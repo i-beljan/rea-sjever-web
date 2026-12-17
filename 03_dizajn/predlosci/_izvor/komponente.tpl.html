@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+{{HEAD|Design system v1.0 · komponente · REA Sjever|Žive komponente design systema nove web stranice REA Sjever sa svim stanjima.}}
+<style>
+/* Samo za ovu stranicu prikaza (nije dio sustava) */
+.ds-sec{padding:var(--sp-7) 0;border-top:1px solid var(--rule)}
+.ds-sec>.wrap>h2{font-size:1.75rem;margin-bottom:var(--sp-2)}
+.ds-sec>.wrap>p.ds-note{color:var(--text-2);max-width:60em;margin-bottom:var(--sp-5)}
+.ds-label{font-family:var(--font-mono);font-size:.78125rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin:var(--sp-5) 0 var(--sp-2)}
+.demo-row{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);align-items:center}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)}
+.demo-pane{padding:var(--sp-5);border:1px solid var(--rule)}
+.demo-pane.on-blue{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+.demo-pane.on-navy{background:var(--c-blue-900);color:#fff;border-color:var(--c-blue-900)}
+.demo-pane.on-tint{background:var(--c-blue-50)}
+.demo-focus{outline:3px solid var(--focus-inner)!important;box-shadow:0 0 0 6px var(--focus-outer)!important}
+.btn.demo-hover{background:var(--c-blue-900);border-color:var(--c-blue-900)}
+.btn--secondary.demo-hover{background:var(--c-blue-50);color:var(--c-blue-900);border-color:var(--c-blue-900)}
+.btn.demo-active{transform:translateY(1px)}
+.input.demo-hover{border-color:var(--c-ink)}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--sp-3)}
+.sw-card{border:1px solid var(--rule)}
+.sw-card i{display:block;height:64px}
+.sw-card div{padding:var(--sp-2) var(--sp-3);font-size:.875rem;line-height:1.4}
+.sw-card code{font-family:var(--font-mono);font-size:.8125rem}
+.type-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--sp-4);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--rule)}
+.space-row{display:flex;align-items:center;gap:var(--sp-3);font-family:var(--font-mono);font-size:.8125rem}
+.space-row i{display:block;height:16px;background:var(--c-blue)}
+.frame{border:1px solid var(--c-line-ui);display:block}
+.skip-demo{position:static;display:inline-block}
+@media(max-width:759px){.type-row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+{{HEADER}}
+<main id="sadrzaj">
+<section class="section" style="padding-bottom:var(--sp-6)">
+  <div class="wrap">
+    <p class="eyebrow">Design system · v1.0 · 17. 12. 2026.</p>
+    <h1 class="mt-3">Komponente i stanja</h1>
+    <p class="lead mt-4">Vodeća ideja: <b>provjerljivo</b>. Svaka tvrdnja ima brojku s datumom, korak s nositeljem ili rok sa statusom. Osnova je smjer S2 (karta, brojke, alati kao proizvodi), plave trake i „Agencija ukratko” dolaze iz S1, a koraci, statusi i obrasci iz S3.</p>
+    <p class="link-row"><a class="tlink" href="{{P}}naslovnica.html">Naslovnica {{I:ARR}}</a><a class="tlink" href="{{P}}usluga-ojn.html">Usluga OJN {{I:ARR}}</a><a class="tlink" href="{{P}}publika-gradovi-i-opcine.html">Gradovi i općine {{I:ARR}}</a><a class="tlink" href="{{P}}publika-gradani.html">Građani {{I:ARR}}</a><a class="tlink" href="{{P}}vodic.html">Vodič {{I:ARR}}</a></p>
+    <nav class="toc mt-5" aria-labelledby="ds-toc"><h2 id="ds-toc">Sadržaj</h2><ol>
+      <li><a href="#boje">Boje</a></li><li><a href="#tipografija">Tipografija</a></li><li><a href="#razmaci">Razmaci</a></li><li><a href="#fokus">Fokus</a></li><li><a href="#gumbi">Gumbi i poveznice</a></li><li><a href="#oznake">Oznake</a></li><li><a href="#brojke">Brojke</a></li><li><a href="#plohe">Ukratko i plohe</a></li><li><a href="#koraci">Koraci</a></li><li><a href="#rokovi">Rokovi i pozivi</a></li><li><a href="#popisi">Usluge i zadaci</a></li><li><a href="#tablice">Tablice i filtri</a></li><li><a href="#obrasci">Obrasci</a></li><li><a href="#rasklopivo">Rasklopivo</a></li><li><a href="#karta">Karta</a></li><li><a href="#alati">Alati</a></li><li><a href="#navigacija">Navigacija</a></li><li><a href="#kolacici">Kolačići</a></li>
+    </ol></nav>
+  </div>
+</section>
+
+<!-- BOJE -->
+<section class="ds-sec" id="boje" aria-labelledby="b-h"><div class="wrap">
+  <h2 id="b-h">Boje</h2>
+  <p class="ds-note">Kontrast u zagradi je prema bijeloj, osim gdje piše drugačije. Zelena #7FBE41 nikad nije tekst na bijelom.</p>
+  <div class="sw-grid">
+    <div class="sw-card"><i style="background:#02528A"></i><div><b>Plava</b> <code>--c-blue #02528A</code><br>naslovi, poveznice, gumbi, trake · 8,15</div></div>
+    <div class="sw-card"><i style="background:#013A63"></i><div><b>Plava 900</b> <code>#013A63</code><br>tamne plohe, hover · 11,75</div></div>
+    <div class="sw-card"><i style="background:#EEF4F9"></i><div><b>Plava 50</b> <code>#EEF4F9</code><br>Ukratko, plohe pomoći</div></div>
+    <div class="sw-card"><i style="background:#D7E6F2"></i><div><b>Plava 100t</b> <code>#D7E6F2</code><br>tekst na plavoj · 6,40 na plavoj</div></div>
+    <div class="sw-card"><i style="background:#7FBE41"></i><div><b>Zelena</b> <code>--c-green #7FBE41</code><br>plohe, fokus, velike brojke na plavoj · 3,63 na plavoj</div></div>
+    <div class="sw-card"><i style="background:#B9DD94"></i><div><b>Zelena 300</b> <code>#B9DD94</code><br>mali tekst na plavoj · 5,37 na plavoj</div></div>
+    <div class="sw-card"><i style="background:#3D6B17"></i><div><b>Zelena 700</b> <code>#3D6B17</code><br>zeleni tekst na svijetlom · 6,34</div></div>
+    <div class="sw-card"><i style="background:#EFF6E7"></i><div><b>Zelena 50</b> <code>#EFF6E7</code><br>oznaka plaćanja, Otvoreno</div></div>
+    <div class="sw-card"><i style="background:#10212F"></i><div><b>Tinta</b> <code>#10212F</code><br>osnovni tekst · 16,40</div></div>
+    <div class="sw-card"><i style="background:#4A5966"></i><div><b>Tinta 2</b> <code>#4A5966</code><br>sekundarni tekst · 7,21</div></div>
+    <div class="sw-card"><i style="background:#71808D"></i><div><b>Rub kontrole</b> <code>#71808D</code><br>polja, odabir · 4,06 (≥ 3)</div></div>
+    <div class="sw-card"><i style="background:#D5DEE6"></i><div><b>Crta</b> <code>#D5DEE6</code><br>samo ukrasne razdjelnice</div></div>
+    <div class="sw-card"><i style="background:#7A4B00"></i><div><b>Jantar 700</b> <code>#7A4B00</code><br>Najavljeno · 6,72 na #FFF3D6</div></div>
+    <div class="sw-card"><i style="background:#B3261E"></i><div><b>Crvena 700</b> <code>#B3261E</code><br>greške · 6,54</div></div>
+    <div class="sw-card"><i style="background:#2F5A10"></i><div><b>Karta 3+</b> <code>#2F5A10</code><br>razred 3+ · 3,61 uz razred 2</div></div>
+    <div class="sw-card"><i style="background:#F4F7FA"></i><div><b>Ploha</b> <code>#F4F7FA</code><br>naizmjenični odjeljci</div></div>
+  </div>
+</div></section>
+
+<!-- TIPOGRAFIJA -->
+<section class="ds-sec" id="tipografija" aria-labelledby="t-h"><div class="wrap">
+  <h2 id="t-h">Tipografija</h2>
+  <p class="ds-note">Hanken Grotesk (varijabilni, 400–700, jedna datoteka po podskupu, latin-ext). Metapodaci u sistemskom monospaceu (bez preuzimanja). Veličine su fluidne između 390 i 1440 px.</p>
+  <div class="type-row"><span class="meta">Display 36→60 / 700</span><span style="font-size:var(--fs-display);font-weight:700;line-height:1.04;color:var(--c-blue);letter-spacing:-.025em">Stručni partner</span></div>
+  <div class="type-row"><span class="meta">H1 32→52 / 700</span><span style="font-size:var(--fs-h1);font-weight:700;line-height:1.08">Objedinjena javna nabava</span></div>
+  <div class="type-row"><span class="meta">H2 26→40 / 650</span><span style="font-size:var(--fs-h2);font-weight:650;line-height:1.15">Rokovi koji su važni sada</span></div>
+  <div class="type-row"><span class="meta">H3 20→24 / 650</span><span style="font-size:var(--fs-h3);font-weight:650">Sedam općina, jedan SECAP</span></div>
+  <div class="type-row"><span class="meta">Uvod 18→21 / 400</span><span class="lead">Javna smo, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice.</span></div>
+  <div class="type-row"><span class="meta">Tijelo 17→18 / 1,55</span><span>Umjesto da svaka općina i ustanova provodi vlastiti postupak, mi provodimo jedan postupak za sve.</span></div>
+  <div class="type-row"><span class="meta">Tijelo građani 18→19 / 1,6</span><span style="font-size:var(--fs-body-plain);line-height:1.6">Ako živite u Koprivnici, Varaždinu ili Virovitici, savjet je za vas besplatan.</span></div>
+  <div class="type-row"><span class="meta">Mali 16</span><span class="small">Praćenje i analiza potrošnje energije i vode u javnim zgradama.</span></div>
+  <div class="type-row"><span class="meta">Meta 13,5 mono</span><span class="meta">Stanje: prosinac 2026. · izvor</span></div>
+  <div class="type-row"><span class="meta">Brojke tnum 40→56</span><span class="stat__v num">230+ 121 50+</span></div>
+</div></section>
+
+<!-- RAZMACI -->
+<section class="ds-sec" id="razmaci" aria-labelledby="r-h"><div class="wrap">
+  <h2 id="r-h">Razmaci, mreža, oblik</h2>
+  <p class="ds-note">Osnova 4 px. Mreža 12 stupaca, sadržaj najviše 1280 px, razmak stupaca 24 px (18 px ispod 480 px). Odjeljci 56 → 96 px. Radijusi 2 / 4 / 8 px; jedina sjena je padajući panel.</p>
+  <div style="display:grid;gap:6px">
+    <p class="space-row"><i style="width:4px"></i>sp-1 4</p><p class="space-row"><i style="width:8px"></i>sp-2 8</p><p class="space-row"><i style="width:12px"></i>sp-3 12</p><p class="space-row"><i style="width:16px"></i>sp-4 16</p><p class="space-row"><i style="width:24px"></i>sp-5 24</p><p class="space-row"><i style="width:32px"></i>sp-6 32</p><p class="space-row"><i style="width:48px"></i>sp-7 48</p><p class="space-row"><i style="width:64px"></i>sp-8 64</p><p class="space-row"><i style="width:96px"></i>sp-9 96</p>
+  </div>
+</div></section>
+
+<!-- FOKUS -->
+<section class="ds-sec" id="fokus" aria-labelledby="f-h"><div class="wrap">
+  <h2 id="f-h">Fokus</h2>
+  <p class="ds-note">Dvobojni prsten: unutarnji 3 px (tinta na svijetlom, bijela na plavom) + vanjski zeleni 3 px. Barem jedan prsten ima ≥ 3 : 1 prema svakoj podlozi. U načinu visokog kontrasta prelazi u sistemsku boju. Ljepljivo zaglavlje ne prekriva fokus (scroll-padding).</p>
+  <div class="demo-grid">
+    <div class="demo-pane"><p class="ds-label" style="margin-top:0">Bijela</p><p class="demo-row"><a class="demo-focus" href="#fokus">Poveznica u fokusu</a><button class="btn demo-focus" type="button">Gumb</button></p></div>
+    <div class="demo-pane on-tint"><p class="ds-label" style="margin-top:0">Plava 50</p><p class="demo-row"><input class="input demo-focus" aria-label="Primjer polja u fokusu" style="max-width:220px"></p></div>
+    <div class="demo-pane on-blue on-dark"><p class="ds-label" style="margin-top:0;color:var(--c-blue-100t)">Plava traka</p><p class="demo-row"><a class="demo-focus" href="#fokus">Poveznica</a><button class="btn btn--on-dark demo-focus" type="button">Gumb</button></p></div>
+    <div class="demo-pane on-navy on-dark"><p class="ds-label" style="margin-top:0;color:var(--c-blue-100t)">Plava 900</p><p class="demo-row"><button class="btn btn--ghost-dark demo-focus" type="button">Gumb</button></p></div>
+  </div>
+  <p class="ds-label">Preskočna poveznica (prikazana kako izgleda u fokusu)</p>
+  <a class="skip skip-demo demo-focus" href="#sadrzaj">Preskoči na sadržaj</a>
+</div></section>
+
+<!-- GUMBI -->
+<section class="ds-sec" id="gumbi" aria-labelledby="g-h"><div class="wrap">
+  <h2 id="g-h">Gumbi i poveznice</h2>
+  <p class="ds-note">Jedan primarni gumb po prikazu. Visina 48 px (mali 44 px). Tekst kaže radnju.</p>
+  <p class="ds-label">Primarni: zadano · hover · fokus · aktivno · onemogućeno</p>
+  <p class="demo-row"><button class="btn" type="button">Iskažite interes {{I:ARR}}</button><button class="btn demo-hover" type="button">Hover</button><button class="btn demo-focus" type="button">Fokus</button><button class="btn demo-active" type="button">Aktivno</button><button class="btn" type="button" disabled>Onemogućeno</button></p>
+  <p class="ds-label">Sekundarni</p>
+  <p class="demo-row"><button class="btn btn--secondary" type="button">Sve usluge i reference</button><button class="btn btn--secondary demo-hover" type="button">Hover</button><button class="btn btn--secondary demo-focus" type="button">Fokus</button><button class="btn btn--secondary btn--s" type="button">Mali (44 px)</button></p>
+  <div class="demo-pane on-blue on-dark mt-4"><p class="demo-row"><a class="btn btn--on-dark" href="#gumbi">Na plavoj: primarni</a><a class="btn btn--ghost-dark" href="#gumbi">Na plavoj: sekundarni</a><a class="tlink" href="#gumbi">Tekstualna poveznica {{I:ARR}}</a></p></div>
+  <p class="ds-label">Poveznice</p>
+  <p>U tekstu: <a href="#gumbi">pravo na pristup informacijama</a>. Vanjska: <a class="ext" href="#gumbi">solarnamapa.hr{{I:EXTL}}</a>.</p>
+  <p class="demo-row mt-3"><a class="tlink" href="#gumbi">Svi projekti, aktualni i provedeni {{I:ARR}}</a></p>
+  <ul class="mt-3" style="max-width:520px"><li class="dl-link">{{I:DL}}<a href="#gumbi">Godišnje izvješće 2025.</a><span class="meta">PDF · <span class="ph">[veličina]</span> · objavljeno <span class="ph">[datum]</span></span></li></ul>
+</div></section>
+
+<!-- OZNAKE -->
+<section class="ds-sec" id="oznake" aria-labelledby="o-h"><div class="wrap">
+  <h2 id="o-h">Oznake</h2>
+  <p class="ds-label">Status poziva ili roka (oblik + riječ + boja)</p>
+  <p class="demo-row"><span class="status status--open">Otvoreno</span><span class="status status--soon">Najavljeno</span><span class="status status--closed">Zatvoreno</span><span class="status status--check">U provjeri</span></p>
+  <p class="ds-label">Model plaćanja (obvezno na svakoj usluzi)</p>
+  <p class="demo-row"><span class="pay">{{I:CHK}}Besplatno za građane gradova osnivača</span><span class="pay pay--paid">{{I:EUR}}Plaća naručitelj</span><span class="pay pay--paid">{{I:EUR}}Po ponudi</span></p>
+  <p class="ds-label">Tko radi korak</p>
+  <p class="demo-row"><span class="who who--you">{{I:YOU}}Radite vi</span><span class="who who--us">{{I:US}}Radi agencija</span><span class="who who--both">{{I:BOTH}}Zajedno</span></p>
+  <p class="ds-label">AI i status alata</p>
+  <p class="demo-row"><span class="tag tag--ai">{{I:AI}}AI asistent</span><span class="tag">javno</span><span class="tag">pilot</span><span class="tag">za naručitelje</span></p>
+  <p class="ds-label">Sadržaj u pripremi (vidljivo samo do objave)</p>
+  <p><span class="ph">[sadržaj u pripremi]</span> <span class="ph">[PROVJERITI]</span></p>
+  <p class="ds-label">Oznaka EU financiranja (projekti)</p>
+  <p class="eu-label"><span class="eu-label__flag">{{EU}}</span><span>Sufinancira Europska unija <span class="ph">[točan tekst izjave prema pravilima programa]</span></span></p>
+</div></section>
+
+<!-- BROJKE -->
+<section class="ds-sec" id="brojke" aria-labelledby="n-h"><div class="wrap">
+  <h2 id="n-h">Brojka s datumom stanja i izvorom</h2>
+  <p class="ds-note">Brojka dolazi samo iz tipa „Brojka” sa statusom „potvrđeno”. Uvijek: opis, „Stanje: mjesec godina.”, izvor jedan klik dalje. Nikad brojač od nule.</p>
+  <div class="stat" style="max-width:360px"><span class="stat__v num">230+</span><span class="stat__l">javnih naručitelja u objedinjenoj nabavi struje i plina</span><span class="stat__src meta">Stanje: prosinac 2026. · <a href="#brojke">izvor</a></span></div>
+</div></section>
+<section class="band stat-band" aria-label="Primjer plave trake s brojkama">
+  <div class="wrap">
+    <ul class="stat-band__list">
+      <li class="stat"><b class="stat__v num">230+</b><span class="stat__l">javnih naručitelja u objedinjenoj nabavi struje i plina</span></li>
+      <li class="stat"><b class="stat__v num">121</b><span class="stat__l">jedinica lokalne samouprave s kojima surađujemo</span></li>
+      <li class="stat"><b class="stat__v num">50+</b><span class="stat__l">dokumenata klimatskog potvrđivanja</span></li>
+      <li class="stat"><b class="stat__v num">23</b><span class="stat__l">grada i općine obuhvaćena SECAP-om</span></li>
+    </ul>
+    <p class="stat-band__foot meta">Stanje: prosinac 2026. · Izvor: REA Sjever, brošura (prosinac 2026.) <a href="#brojke">Izvor i metoda</a></p>
+  </div>
+</section>
+
+<!-- PLOHE -->
+<section class="ds-sec" id="plohe" aria-labelledby="p-h"><div class="wrap">
+  <h2 id="p-h">„Ukratko”, „Agencija ukratko”, „Iz prakse”, obavijesti</h2>
+  <div class="demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <aside class="keybox" aria-labelledby="kb-demo"><h2 id="kb-demo">Ukratko</h2><dl>
+      <div><dt>Za koga</dt><dd>Općine, gradovi, županije i javne ustanove</dd></div>
+      <div><dt>Model plaćanja</dt><dd><span class="pay pay--paid">{{I:EUR}}Plaća naručitelj</span></dd></div>
+      <div><dt>Trajanje</dt><dd><span class="ph">[u pripremi]</span></dd></div>
+      <div><dt>Sljedeći rok</dt><dd><span class="ph">[službeni kalendar — u pripremi]</span></dd></div></dl>
+      <a class="btn" href="#plohe">Iskažite interes {{I:ARR}}</a><p class="keybox__alt">ili nazovite <a href="tel:+38548289245">048 289 245</a></p></aside>
+    <div class="idcard"><h3>Agencija ukratko</h3><dl>
+      <div><dt>Status</dt><dd>javna neprofitna ustanova</dd></div><div><dt>Osnovana</dt><dd>2009.</dd></div>
+      <div><dt>Osnivači</dt><dd>Grad Koprivnica, Grad Varaždin, Grad Virovitica</dd></div><div><dt>Uredi</dt><dd>Koprivnica i Varaždin</dd></div>
+      <div><dt>Surađujemo s</dt><dd>121 jedinicom lokalne samouprave</dd></div></dl><p class="meta">Stanje: prosinac 2026.</p></div>
+  </div>
+  <div class="case mt-6"><span class="case__n num" aria-hidden="true">7</span><div><p class="eyebrow">Iz prakse · središnja Podravina</p><h3>Sedam općina, jedan SECAP</h3><p>Zajednički SECAP za sedam općina središnje Podravine.</p></div><a class="btn btn--on-dark" href="#plohe">Studija slučaja</a></div>
+  <div class="demo-grid mt-6">
+    <div class="notice">{{I:INFO}}<div><p>Koraci su radni prikaz. Prije objave ih potvrđuje nositelj usluge.</p></div></div>
+    <div class="notice notice--warn">{{I:WARN}}<div><p><b>Podatak možda nije aktualan.</b> Zadnja provjera starija je od 14 dana.</p></div></div>
+  </div>
+  <div class="answer mt-6"><h3 class="answer__h">Kratki odgovor (vodič)</h3><p>Sufinanciranje obnove obiteljske kuće dobiva se prijavom na javni poziv.</p></div>
+  <p class="checked meta">Zadnja provjera sadržaja: <span class="ph">[datum]</span> · Sadržaj potvrđuje nositelj usluge. <a href="#plohe">Prijavite grešku na stranici</a></p>
+</div></section>
+
+<!-- KORACI -->
+<section class="ds-sec" id="koraci" aria-labelledby="k-h"><div class="wrap">
+  <h2 id="k-h">Koraci i dijagram „tko što radi”</h2>
+  <p class="ds-note">Ispod 900 px dijagram se ne prikazuje; čitač zaslona uvijek čita popis koraka.</p>
+  <div class="two-col">
+    <ol class="steps">
+      <li class="step"><h3>Pošaljite iskaz interesa</h3><p>Kratki obrazac ili poziv.</p><p class="step__meta"><span class="who who--you">{{I:YOU}}Radite vi</span><span class="meta">trajanje: <span class="ph">[u pripremi]</span></span></p></li>
+      <li class="step"><h3>Razgovor sa savjetnikom</h3><p>Prolazimo vašu situaciju i mogućnosti.</p><p class="step__meta"><span class="who who--both">{{I:BOTH}}Zajedno</span></p></li>
+      <li class="step"><h3>Provodimo postupak</h3><p>Dokumentacija, objava, odabir.</p><p class="step__meta"><span class="who who--us">{{I:US}}Radi agencija</span></p></li>
+    </ol>
+    <div class="lanes" style="--lanes-n:3" aria-hidden="true">
+      <div class="lanes__label">Vi</div><div class="lanes__cell"><div class="lanes__box lanes__box--you"><b>1</b><h4>Iskaz interesa</h4></div></div><div class="lanes__cell"></div><div class="lanes__cell"></div>
+      <div class="lanes__label">REA Sjever</div><div class="lanes__cell"></div><div class="lanes__cell"><div class="lanes__box"><b>2</b><h4>Postupak</h4></div></div><div class="lanes__cell"><div class="lanes__box"><b>3</b><h4>Okvirni sporazum</h4></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ROKOVI -->
+<section class="ds-sec" id="rokovi" aria-labelledby="ro-h"><div class="wrap">
+  <h2 id="ro-h">Redak roka i status poziva</h2>
+  <ol class="deadlines mt-4">
+    <li class="deadline"><p class="deadline__date"><small>Rok poziva</small><b>[d. m. gggg.]</b></p><p class="deadline__status"><span class="status status--open">Otvoreno</span></p><div><h3><a href="#rokovi">Naslov stavke: što, za koga (datum u obliku „d. m. gggg.”, uvijek s godinom)</a></h3><p class="deadline__who meta">Za građane · izvor: službena objava</p></div><svg class="deadline__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+  </ol>
+  <ul class="call-list mt-6"><li class="call"><h3>Energetska obnova obiteljskih kuća</h3><span class="status status--soon">Najavljeno</span><p class="call__meta"><span>Davatelj: <span class="ph">[u pripremi]</span></span><span><a class="ext" href="#rokovi">Službena najava{{I:EXTL}}</a></span></p><div class="notice notice--warn">{{I:WARN}}<div><p><b>Podatak možda nije aktualan.</b> Provjerite službenu objavu.</p></div></div></li></ul>
+</div></section>
+
+<!-- POPISI -->
+<section class="ds-sec" id="popisi" aria-labelledby="pl-h"><div class="wrap">
+  <h2 id="pl-h">Usluge u 4 grupe, zadaci, ulazi po publici</h2>
+  {{SVC}}
+  <ul class="task-list mt-7">
+    <li class="task"><h3><a href="#popisi">Nabava struje i plina</a></h3><p>Jedan postupak za više naručitelja.</p>{{I:ARR}}</li>
+    <li class="task"><h3><a href="#popisi">Reference u mojoj županiji</a></h3><p>Po usluzi i godini.</p>{{I:ARR}}</li>
+  </ul>
+  <div class="demo-grid mt-7" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <nav class="audiences" aria-labelledby="aud-demo"><h2 id="aud-demo">Za koga radimo</h2><ul><li><a class="audiences__t" href="#popisi">Gradovi i općine {{I:ARR}}</a><p>Obveze, planovi, nabava energije.</p><ul class="tasks"><li><a href="#popisi">Nabava struje i plina</a></li><li><a href="#popisi">Projekt za EU sredstva</a></li></ul></li></ul></nav>
+    <form class="finder" role="search" action="#" method="get"><label for="q-demo">Što trebate riješiti?</label><div class="finder__row"><input id="q-demo" type="search"><button class="btn" type="submit">{{I:SEARCH}}Traži</button></div><p class="finder__hint"><span class="meta">Često traženo:</span><a class="chip" href="#popisi">SECAP</a><a class="chip" href="#popisi">ISGE</a></p></form>
+  </div>
+</div></section>
+
+<!-- TABLICE -->
+<section class="ds-sec" id="tablice" aria-labelledby="ta-h"><div class="wrap">
+  <h2 id="ta-h">Tablice, filtri, paginacija</h2>
+  <p class="ds-note">Ispod 760 px retci se slažu u parove oznaka: vrijednost. Filtar je obrazac (GET) i radi bez JavaScripta.</p>
+  <form class="filter" style="--filter-n:3" action="#" method="get" aria-label="Primjer filtra"><div class="field"><label for="d-u">Usluga</label><select class="select" id="d-u"><option>Sve usluge</option></select></div><div class="field"><label for="d-z">Županija</label><select class="select" id="d-z"><option>Sve županije</option></select></div><div class="field"><label for="d-g">Godina</label><select class="select" id="d-g" disabled><option>Onemogućeno</option></select></div><button class="btn btn--secondary" type="submit">Prikaži</button></form>
+  <div class="results-meta"><p class="meta" aria-live="polite">Prikazano: <span class="ph">[broj]</span> referenci</p><p class="meta">Poredano po godini</p></div>
+  <table class="table table--stack"><caption class="meta">Primjer strukture; nazivi naručitelja dolaze iz CMS-a.</caption><thead><tr><th scope="col">Naručitelj</th><th scope="col">Županija</th><th scope="col">Usluga</th><th scope="col">Godina</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Naručitelj"><span class="ph">[naručitelj]</span></th><td data-l="Županija">Koprivničko-križevačka</td><td data-l="Usluga">SECAP</td><td data-l="Godina"><span class="ph">[godina]</span></td></tr>
+    <tr><th scope="row" data-l="Naručitelj"><span class="ph">[naručitelj]</span></th><td data-l="Županija">Varaždinska</td><td data-l="Usluga">Plan rasvjete</td><td data-l="Godina"><span class="ph">[godina]</span></td></tr></tbody></table>
+  <nav class="pager" aria-label="Stranice rezultata"><a href="#tablice" aria-label="Prethodna stranica">←</a><a href="#tablice">1</a><span aria-current="page">2</span><a href="#tablice">3</a><a href="#tablice" aria-label="Sljedeća stranica">→</a></nav>
+</div></section>
+
+<!-- OBRASCI -->
+<section class="ds-sec" id="obrasci" aria-labelledby="ob-h"><div class="wrap">
+  <h2 id="ob-h">Polja obrasca i greške</h2>
+  <p class="ds-note">Oznaka iznad polja, uputa ispod oznake, greška uz polje i u sažetku na vrhu (s poveznicama na polja). Sažetak dobiva fokus nakon slanja.</p>
+  <div class="two-col">
+    <div>
+      <div class="error-summary" role="alert" aria-labelledby="es-demo"><h3 id="es-demo">Provjerite označena polja</h3><ul><li><a href="#d-naziv">Upišite naziv općine, grada ili ustanove</a></li><li><a href="#d-mail">Upišite e-poštu u obliku ime@primjer.hr</a></li></ul></div>
+      <div class="field"><label for="d-zad">Zadano</label><input class="input" id="d-zad" type="text"></div>
+      <div class="field"><label for="d-hov">Hover</label><input class="input demo-hover" id="d-hov" type="text"></div>
+      <div class="field"><label for="d-foc">Fokus</label><input class="input demo-focus" id="d-foc" type="text"></div>
+      <div class="field"><label for="d-hint">S uputom <span class="field__opt">(neobavezno)</span></label><span class="field__hint" id="d-hint-h">Mjesec i godina, npr. 6/2027.</span><input class="input input--s" id="d-hint" type="text" aria-describedby="d-hint-h"></div>
+      <div class="field field--error"><label for="d-naziv">Naziv općine, grada ili ustanove</label><p class="error-msg" id="d-naziv-e">{{I:ERR}}Upišite naziv općine, grada ili ustanove</p><input class="input" id="d-naziv" type="text" aria-invalid="true" aria-describedby="d-naziv-e"></div>
+      <div class="field field--error"><label for="d-mail">E-pošta</label><p class="error-msg" id="d-mail-e">{{I:ERR}}Upišite e-poštu u obliku ime@primjer.hr</p><input class="input" id="d-mail" type="email" value="ime.primjer.hr" aria-invalid="true" aria-describedby="d-mail-e"></div>
+      <div class="field"><label for="d-dis">Onemogućeno</label><input class="input" id="d-dis" type="text" value="Objedinjena javna nabava" disabled></div>
+    </div>
+    <div>
+      <div class="field"><label for="d-sel">Padajući izbor</label><select class="select" id="d-sel"><option>Objedinjena javna nabava struje i plina</option></select></div>
+      <fieldset class="field"><legend>Jedan izbor</legend><div class="choices"><label class="choice"><input type="radio" name="d-r" checked><span>Općina ili grad</span></label><label class="choice"><input type="radio" name="d-r"><span>Županija</span></label><label class="choice"><input type="radio" name="d-r" disabled><span>Onemogućeno</span></label></div></fieldset>
+      <fieldset class="field"><legend>Više izbora</legend><div class="choices choices--row"><label class="choice"><input type="checkbox" checked><span>Električna energija</span></label><label class="choice"><input type="checkbox"><span>Prirodni plin</span></label></div></fieldset>
+      <div class="field"><label for="d-ta">Poruka <span class="field__opt">(neobavezno)</span></label><textarea class="textarea" id="d-ta"></textarea></div>
+      <p class="form-privacy">Podatke koristimo samo za odgovor na ovaj upit. <a href="#obrasci">Kako obrađujemo osobne podatke</a></p>
+      <div class="confirm"><h3>{{I:OK}}Upit je poslan</h3><p>Hvala. Javit ćemo vam se e-poštom.</p></div>
+      <form class="where mt-6" action="#" method="get"><fieldset><legend>Gdje živite?</legend><div class="choices"><label class="choice"><input type="radio" name="grad-d" value="Koprivnica" checked><span>Koprivnica</span></label><label class="choice"><input type="radio" name="grad-d" value="Varaždin"><span>Varaždin</span></label><label class="choice"><input type="radio" name="grad-d" value="Virovitica"><span>Virovitica</span></label><label class="choice"><input type="radio" name="grad-d" value="drugo"><span>Drugo mjesto</span></label></div></fieldset>
+        <div class="where__result"><h3>Savjet je za vas besplatan</h3><p>Odabrali ste: <b>Koprivnica</b>.</p></div></form>
+    </div>
+  </div>
+</div></section>
+
+<!-- RASKLOPIVO -->
+<section class="ds-sec" id="rasklopivo" aria-labelledby="ra-h"><div class="wrap two-col">
+  <div><h2 id="ra-h">Rasklopivo i sadržaj stranice</h2>
+    <div class="faq mt-5"><details open><summary>Koliko usluga košta i tko je plaća?</summary><div class="faq__a">Uslugu plaća naručitelj. <span class="ph">[iznos u pripremi]</span></div></details><details><summary>Na koliko se godina sklapa okvirni sporazum?</summary><div class="faq__a"><span class="ph">[odgovor u pripremi]</span></div></details></div></div>
+  <div><nav class="toc" aria-labelledby="toc-d1"><h2 id="toc-d1">Na ovoj stranici (vodoravno)</h2><ol><li><a href="#rasklopivo">Što dobivate</a></li><li><a href="#rasklopivo">Kako teče</a></li><li><a href="#rasklopivo">Rokovi</a></li></ol></nav>
+    <nav class="toc toc--side mt-6" style="position:static" aria-labelledby="toc-d2"><h2 id="toc-d2">Na ovoj stranici (okomito)</h2><ol><li><a href="#rasklopivo" aria-current="true">Za koga vrijedi</a></li><li><a href="#rasklopivo">Koraci</a></li><li><a href="#rasklopivo">Dokumenti</a></li></ol></nav></div>
+</div></section>
+
+<!-- KARTA -->
+<section class="ds-sec section--alt" id="karta" aria-labelledby="ka-h"><div class="wrap">
+  <h2 id="ka-h">Karta suradnje</h2>
+  <p class="ds-note">SVG iz podataka. Razredi: boja + šrafura + tekstualna tablica. Interakcija samo na zahtjev (izbor općine, legenda kao gumbi s aria-pressed).</p>
+  <div class="map">
+    <figure class="map__fig">{{MAP_SVG}}
+      <fieldset class="legend" id="legend" hidden><legend>Istakni na karti</legend><button type="button" data-f="3" aria-pressed="false"><i class="sw sw3"></i>3 ili više</button><button type="button" data-f="2" aria-pressed="false"><i class="sw sw2"></i>2</button><button type="button" data-f="1" aria-pressed="false"><i class="sw sw1"></i>1</button><button type="button" data-f="0" aria-pressed="false"><i class="sw sw0"></i>još ne</button></fieldset>
+      <figcaption class="meta mt-2">Izvor: REA Sjever (prosinac 2026.). Granice: geoBoundaries / © OpenStreetMap (CC BY-SA).</figcaption></figure>
+    <div class="map__side">
+      <div class="field"><label for="jls">Pronađite svoj grad ili općinu</label><select class="select" id="jls"><option value="">Odaberite…</option>{{OPTIONS}}</select></div>
+      <div class="readout" aria-live="polite" id="readout"><span class="meta">Odabrano</span><p>Odaberite grad ili općinu, ili pređite mišem preko karte.</p></div>
+      <ul class="legend--static"><li><i class="sw sw3"></i>3 ili više usluga i projekata</li><li><i class="sw sw2"></i>2 usluge ili projekta</li><li><i class="sw sw1"></i>1 usluga ili projekt</li><li><i class="sw sw0"></i>još ne surađujemo</li></ul>
+    </div>
+    <details class="map__tbl"><summary>Karta kao tablica: 25 gradova i općina</summary><table class="table table--stack"><caption class="vh">Suradnja po JLS-u</caption><thead><tr><th scope="col">Grad ili općina</th><th scope="col">Vrsta</th><th scope="col">Suradnja</th></tr></thead><tbody>{{ROWS}}</tbody></table></details>
+  </div>
+</div></section>
+
+<!-- ALATI -->
+<section class="ds-sec section--dark on-dark" id="alati" aria-labelledby="al-h"><div class="wrap">
+  <h2 id="al-h">Tehnički list alata i primjer razgovora</h2>
+  <div class="tools mt-5">
+    <div class="tool-list"><article class="tool"><h3>VIREAS <span class="tool__tags"><span class="tag tag--ai">{{I:AI}}AI asistent</span><span class="tag">javno</span></span></h3><dl><dt>Za koga</dt><dd>Građani</dd><dt>Što radi</dt><dd>Virtualni asistent za građane.</dd><dt>Što ne radi</dt><dd><span class="ph">[opseg u pripremi]</span></dd></dl><div class="tool__act"><button class="btn btn--ghost-dark btn--s" type="button" data-ai-launch aria-expanded="false" aria-controls="vn-d">Pokreni VIREAS</button><p class="tool__note" id="vn-d" hidden>U produkciji se asistent učitava tek sada.</p></div></article></div>
+    <aside class="tools__preview" aria-label="Primjer razgovora"><div class="chat"><p class="chat__h">PITAI <span class="meta">općina 24/7/365</span></p><div class="chat__b"><p class="chat__q">Koji otpad se odvozi 11.12.2026.?</p><p class="chat__a">Za petak 11.12.2026. predviđen je odvoz miješanog komunalnog otpada i papira.</p></div><p class="chat__f">Statični primjer iz letka PITAI (prosinac 2026.)</p></div></aside>
+  </div>
+</div></section>
+
+<!-- NAVIGACIJA -->
+<section class="ds-sec" id="navigacija" aria-labelledby="na-h"><div class="wrap">
+  <h2 id="na-h">Zaglavlje, izbornik, krušne mrvice, podnožje</h2>
+  <p class="ds-note">Desktop zaglavlje je na vrhu ove stranice (otvorite strelicu uz „Usluge”). Mobilno zaglavlje (&lt; 1100 px): „Nazovite · Pretraga · Izbornik” uvijek vidljivi; otvoreni izbornik vidi u snimci <code>predlosci/snimke/naslovnica-390-izbornik-otvoren.png</code>. Podnožje je na dnu ove stranice.</p>
+  <div class="demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));align-items:start">
+    <iframe class="frame" style="max-width:100%" src="{{P}}usluga-ojn.html" width="390" height="560" title="Mobilni prikaz stranice usluge (390 px)" loading="lazy"></iframe>
+    <div>
+      <p class="ds-label" style="margin-top:0">Krušne mrvice (desktop; na mobitelu samo „← roditelj”)</p>
+      <nav class="crumbs" aria-label="Primjer putanje" style="padding-top:0"><ol><li><a href="#navigacija">Naslovnica</a></li><li class="crumbs__parent"><a href="#navigacija">Usluge</a></li><li><span aria-current="page">Objedinjena javna nabava</span></li></ol></nav>
+      <p class="ds-label">Pravila</p>
+      <ul class="prose"><li>Glavni izbornik: 7 stavki u dvije označene skupine (Za koga · Što nudimo). „Poduzeća” se ne prikazuju dok K2 ne potvrdi dvije usluge.</li><li>„Usluge” je poveznica i zaseban gumb za padajući panel (4 grupe iz brošure). Esc i klik izvan zatvaraju.</li><li>Bez JavaScripta mobilni izbornik je otvoren ispod zaglavlja.</li><li>Pomoćna traka: Novosti · Kontakt · Pretraga · EN.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- KOLAČIĆI -->
+<section class="ds-sec" id="kolacici" aria-labelledby="co-h"><div class="wrap">
+  <h2 id="co-h">Obavijest o kolačićima</h2>
+  <p class="ds-note">U toku stranice, iznad zaglavlja: ništa ne prekriva sadržaj ni fokus. „Prihvati” i „Odbij” su jednako istaknuti. Ako stranica koristi samo nužne kolačiće (preporuka), obavijest se ne prikazuje. Na predlošcima: dodajte <code>?kolacici</code> u adresu.</p>
+</div>
+  <div class="cookie" role="region" aria-labelledby="cookie-demo-h">
+    <div class="wrap cookie__grid">
+      <div><h3 id="cookie-demo-h" style="font-size:1.25rem;margin-bottom:4px">Kolačići na ovoj stranici</h3><p>Nužni kolačići omogućuju rad stranice. Analitičke kolačiće koristimo samo ako ih prihvatite. <a href="#kolacici">Politika kolačića</a></p></div>
+      <div class="cookie__act"><button class="btn btn--secondary" type="button">Prihvati analitičke</button><button class="btn btn--secondary" type="button">Odbij analitičke</button></div>
+    </div>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+<script src="komponente.js" defer></script>
+</body>
+</html>

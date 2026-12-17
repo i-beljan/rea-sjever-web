@@ -1,0 +1,155 @@
+{
+ "report": [
+  {
+   "page": "naslovnica",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 230,
+   "h1Bottom": 417,
+   "height": 7466
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 402,
+   "height": 6164
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 290,
+   "height": 4493
+  },
+  {
+   "page": "publika-gradani",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 209,
+   "h1Bottom": 265,
+   "height": 4003
+  },
+  {
+   "page": "vodic",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 237,
+   "h1Bottom": 462,
+   "height": 4152
+  },
+  {
+   "page": "komponente",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 250,
+   "h1Bottom": 306,
+   "height": 13369
+  },
+  {
+   "page": "naslovnica",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 122,
+   "h1Bottom": 235,
+   "height": 12746
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 233,
+   "height": 9113
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 164,
+   "height": 7863
+  },
+  {
+   "page": "publika-gradani",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 137,
+   "h1Bottom": 172,
+   "height": 6086
+  },
+  {
+   "page": "vodic",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 165,
+   "h1Bottom": 303,
+   "height": 5621
+  },
+  {
+   "page": "komponente",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 154,
+   "h1Bottom": 188,
+   "height": 23203
+  },
+  {
+   "page": "naslovnica",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-gradani",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "vodic",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  }
+ ],
+ "errors": []
+}

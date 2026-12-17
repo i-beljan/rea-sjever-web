@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+{{HEAD|Za građane: besplatan savjet i status javnih poziva · REA Sjever|Besplatan i neovisan savjet za građane Koprivnice, Varaždina i Virovitice. Status javnih poziva za obnovu kuće i sunčane elektrane.}}
+</head>
+<body class="plain">
+{{HEADER}}
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li class="crumbs__parent"><a href="naslovnica.html">Naslovnica</a></li>
+      <li><span aria-current="page">Građani</span></li>
+    </ol>
+  </nav>
+
+  <header class="wrap page-head page-head--compact">
+    <h1>Za građane</h1>
+    <p class="lead">Ako živite u Koprivnici, Varaždinu ili Virovitici, savjet o obnovi kuće i sunčanoj elektrani za vas je besplatan. Pratimo javne pozive i pomažemo vam da se snađete.</p>
+  </header>
+
+  <!-- T2 Građani · prvi ekran: Gdje živite? + status poziva -->
+  <div class="wrap citizen-top">
+    <div id="gdje">
+      <form class="where" action="#gdje" method="get">
+        <fieldset>
+          <legend>Gdje živite?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="grad" value="Koprivnica"><span>Koprivnica</span></label>
+            <label class="choice"><input type="radio" name="grad" value="Varaždin"><span>Varaždin</span></label>
+            <label class="choice"><input type="radio" name="grad" value="Virovitica"><span>Virovitica</span></label>
+            <label class="choice"><input type="radio" name="grad" value="drugo"><span>Drugo mjesto</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn--secondary btn--s mt-4" type="submit">Prikaži</button>
+        <div aria-live="polite">
+          <div class="where__result" data-for="osnivac" hidden>
+            <h3>Savjet je za vas besplatan</h3>
+            <p>Odabrali ste: <b data-grad>Koprivnica</b>. Agenciju za savjetovanje građana financira vaš grad.</p>
+            <p class="mt-3"><a class="btn btn--s" href="#savjet">Zakažite besplatno savjetovanje</a></p>
+          </div>
+          <div class="where__result where__result--other" data-for="drugo" hidden>
+            <h3>Javite nam se, reći ćemo vam koje su mogućnosti</h3>
+            <p>Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice. Bez obzira na to gdje živite, možete koristiti <a href="vodic.html">vodiče</a>, <a href="#alati">naše alate</a> i službene objave poziva. <span class="ph">[savjetovanje uz ponudu: odluka naručitelja o objavi]</span></p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <section class="calls-summary" aria-labelledby="cs-h">
+      <h2 id="cs-h">Javni pozivi za građane</h2>
+      <ul>
+        <li><span class="status status--open">Otvoreno</span> <a href="#pozivi">Sufinanciranje sunčanih elektrana za kućanstva</a> <span class="meta">Rok: <span class="ph">[datum]</span></span></li>
+        <li><span class="status status--soon">Najavljeno</span> <a href="#pozivi">Energetska obnova obiteljskih kuća</a> <span class="meta">Otvaranje: <span class="ph">[datum]</span></span></li>
+      </ul>
+      <p class="meta">Zadnja provjera: <span class="ph">[datum]</span> · statusi su primjer prikaza</p>
+    </section>
+  </div>
+
+  <!-- T2 · Zadaci -->
+  <section class="section" aria-labelledby="zad-h">
+    <div class="wrap">
+      <h2 id="zad-h" class="mb-h2">Što trebate?</h2>
+      <ul class="task-list">
+        <li class="task"><h3><a href="#pozivi">Je li poziv otvoren?</a></h3><p>Status javnih poziva za kuće i zgrade, s rokom i poveznicom na službenu objavu.</p>{{I:ARR}}</li>
+        <li class="task"><h3><a href="#gdje">Imam li pravo na besplatan savjet?</a></h3><p>Da, ako živite u Koprivnici, Varaždinu ili Virovitici.</p>{{I:ARR}}</li>
+        <li class="task"><h3><a href="vodic.html">Obnova kuće</a></h3><p>Vodič korak po korak: od savjeta do prijave na poziv.</p>{{I:ARR}}</li>
+        <li class="task"><h3><a href="#">Sunčana elektrana na kući</a></h3><p>Od ideje do priključka. Provjerite krov na Mapi solarnog potencijala.</p>{{I:ARR}}</li>
+        <li class="task"><h3><a href="#">Obnova višestambene zgrade</a></h3><p>Od odluke suvlasnika do izvedbe. Radionice za suvlasnike.</p>{{I:ARR}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- T13 (sažeto) · Status javnih poziva -->
+  <section class="section section--alt" id="pozivi" aria-labelledby="poz-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-head__idx">Status javnih poziva</p>
+        <h2 id="poz-h">Je li poziv otvoren?</h2>
+        <p>Uvjete ne prepisujemo. Sažmemo ih i uputimo vas na službenu objavu.</p>
+      </div>
+      <ul class="call-list">
+        <li class="call">
+          <h3>Sufinanciranje sunčanih elektrana za kućanstva</h3>
+          <span class="status status--open">Otvoreno</span>
+          <p class="call__meta"><span>Davatelj: <span class="ph">[u pripremi]</span></span><span>Rok: <span class="ph">[datum]</span></span><span><a class="ext" href="#">Službena objava{{I:EXTL}}</a></span></p>
+          <p class="call__text meta">Zadnja provjera: <span class="ph">[datum]</span> · Kako pomažemo: besplatan savjet za građane gradova osnivača</p>
+        </li>
+        <li class="call">
+          <h3>Energetska obnova obiteljskih kuća</h3>
+          <span class="status status--soon">Najavljeno</span>
+          <p class="call__meta"><span>Davatelj: <span class="ph">[u pripremi]</span></span><span>Otvaranje: <span class="ph">[datum]</span></span><span><a class="ext" href="#">Službena najava{{I:EXTL}}</a></span></p>
+          <div class="notice notice--warn">{{I:WARN}}<div><p><b>Podatak možda nije aktualan.</b> Zadnju provjeru napravili smo prije više od 14 dana. Provjerite službenu objavu ili nas nazovite.</p></div></div>
+        </li>
+        <li class="call">
+          <h3>Obnova višestambenih zgrada</h3>
+          <span class="status status--closed">Zatvoreno</span>
+          <p class="call__meta"><span>Sljedeći poziv: <span class="ph">[nije najavljen]</span></span></p>
+          <p class="call__text">Poziv nije otvoren. Možemo vam pomoći pripremiti se za sljedeći: <a href="#savjet">zakažite savjetovanje</a>.</p>
+        </li>
+      </ul>
+      <p class="meta mt-4"><span class="ph">pozivi i statusi su primjer prikaza; podatke unosi i provjerava savjetnik za građane</span></p>
+    </div>
+  </section>
+
+  <!-- Kako do besplatnog savjeta (koraci S3) -->
+  <section class="section" id="savjet" aria-labelledby="sav-h">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="sav-h">Kako do besplatnog savjeta</h2>
+        <ol class="steps mt-6">
+          <li class="step"><h3>Provjerite imate li pravo</h3><p>Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice.</p><p class="step__meta"><span class="who who--you">{{I:YOU}}Radite vi</span></p></li>
+          <li class="step"><h3>Javite nam se</h3><p>Nazovite 048 289 245 ili pošaljite upit. Recite nam što planirate.</p><p class="step__meta"><span class="who who--you">{{I:YOU}}Radite vi</span></p></li>
+          <li class="step"><h3>Razgovor sa savjetnikom</h3><p>Prođemo vašu kuću, račune i mogućnosti sufinanciranja.</p><p class="step__meta"><span class="who who--both">{{I:BOTH}}Zajedno</span><span class="meta">opseg: <span class="ph">[provjeriti]</span></span></p></li>
+          <li class="step"><h3>Prijava na poziv</h3><p>Prijavu podnosite vi. Kažemo vam koje dokumente trebate.</p><p class="step__meta"><span class="who who--you">{{I:YOU}}Radite vi</span></p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="keybox">
+          <h2>Zakažite savjetovanje</h2>
+          <dl>
+            <div><dt>Za koga</dt><dd>Građani Koprivnice, Varaždina i Virovitice</dd></div>
+            <div><dt>Cijena</dt><dd><span class="pay">{{I:CHK}}Besplatno za građane gradova osnivača</span></dd></div>
+            <div><dt>Gdje</dt><dd>Koprivnica, Trg dr. Žarka Dolinara 1 · Varaždin, Trg bana Josipa Jelačića 17</dd></div>
+            <div><dt>Radno vrijeme</dt><dd><span class="ph">[u pripremi]</span></dd></div>
+          </dl>
+          <a class="btn" href="#">Zakažite besplatno savjetovanje</a>
+          <p class="keybox__alt">ili nazovite <a href="tel:+38548289245">048 289 245</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alati za građane -->
+  <section class="section section--alt" id="alati" aria-labelledby="alg-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-head__idx">Alati</p>
+        <h2 id="alg-h">Alati za građane</h2>
+        <p>Možete ih koristiti sami, bez prijave.</p>
+      </div>
+      <div class="tool-list tool-list--light">
+        <article class="tool tool--light">
+          <h3>VIREAS <span class="tool__tags"><span class="tag tag--ai">{{I:AI}}AI asistent</span></span></h3>
+          <dl>
+            <dt>Što radi</dt><dd>Odgovara na pitanja o energetskoj obnovi kuća. Može pogriješiti; za odluku razgovarajte s nama. <span class="ph">[izvori i opseg u pripremi]</span></dd>
+          </dl>
+          <div class="tool__act"><button class="btn btn--secondary btn--s" type="button" data-ai-launch aria-expanded="false" aria-controls="vireas-note2">Pokreni VIREAS</button>
+            <p class="tool__note" id="vireas-note2" hidden>U produkciji se asistent učitava tek sada, na vaš klik.</p></div>
+        </article>
+        <article class="tool tool--light">
+          <h3>Mapa solarnog potencijala</h3>
+          <dl><dt>Što radi</dt><dd>Prikazuje solarni potencijal krovova na karti.</dd></dl>
+          <div class="tool__act"><a class="tlink ext" href="#">Otvori solarnamapa.hr {{I:EXTL}}</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="{{DS}}komponente.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+[
+ {
+  "file": "naslovnica.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-ojn.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradovi-i-opcine.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradani.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "komponente.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast",
+   "label-content-name-mismatch"
+  ]
+ },
+ {
+  "file": "naslovnica.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-ojn.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradovi-i-opcine.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradani.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "komponente.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast",
+   "label-content-name-mismatch"
+  ]
+ }
+]

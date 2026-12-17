@@ -83,7 +83,7 @@ def header(cur, p, ds):
     gb = ''
     for k, h, t in B:
         if k == 'usl':
-            gb += (f'<li class="nav__item"><a class="nav__link" href="{h}"{ac(k)}>{t}</a>'
+            gb += (f'<li class="nav__item nav__item--mega"><a class="nav__link" href="{h}"{ac(k)}>{t}</a>'
                    f'<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-usluge">'
                    f'{I["CHEV"]}<span class="vh">Prikaži usluge</span></button>{mega(p)}</li>')
         else:
