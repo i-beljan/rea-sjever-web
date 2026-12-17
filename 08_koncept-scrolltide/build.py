@@ -2,7 +2,6 @@
 import json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-src = (HERE / 'izvor.html').read_text(encoding='utf-8')
 logo = (ROOT / 'ulazi' / 'brand' / 'logo-white.svg').read_text(encoding='utf-8')
 vb = re.search(r'viewBox="([^"]+)"', logo).group(1)
 inner = re.sub(r'^\s*<svg[^>]*>', '', logo.strip()); inner = re.sub(r'</svg>\s*$', '', inner)
@@ -29,6 +28,9 @@ mark = [m for m in re.findall(r'<path[^>]*/>', lc) if max_x(re.search(r' d="([^"
 fav_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="218 225 146 146">' + ''.join(mark) + '</svg>'
 fav_svg = re.sub(r'\s+', ' ', fav_svg).replace(' fill-opacity="1"', '').replace(' fill-rule="nonzero"', '')
 favicon = 'data:image/svg+xml,' + urllib.parse.quote(fav_svg, safe='=:/(),.-')
-out = src.replace('{{LENIS_JS}}', lenis_js).replace('{{LENIS_CSS}}', lenis_css).replace('{{FAVICON}}', favicon).replace('{{FONTS}}', fonts).replace('{{LOGO_SYMBOL}}', symbol).replace('{{MAP_JSON}}', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')).replace('{{MAP_HR_JSON}}', (HERE / 'podaci' / 'karta_hr.json').read_text(encoding='utf-8').replace('</', '<\\/'))
-(HERE / 'index.html').write_text(out, encoding='utf-8')
-print('index.html', round(len(out.encode()) / 1024), 'kB')
+for src_name, out_name in (('izvor.html', 'index.html'), ('izvor-kkz.html', 'index-kkz.html')):   # A: osnivači i cijela Hrvatska · B: fokus KKŽ
+    src = (HERE / src_name).read_text(encoding='utf-8')
+    out = src.replace('{{LENIS_JS}}', lenis_js).replace('{{LENIS_CSS}}', lenis_css).replace('{{FAVICON}}', favicon).replace('{{FONTS}}', fonts).replace('{{LOGO_SYMBOL}}', symbol).replace('{{MAP_JSON}}', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')).replace('{{MAP_HR_JSON}}', (HERE / 'podaci' / 'karta_hr.json').read_text(encoding='utf-8').replace('</', '<\\/'))
+    out = out.replace('{{MAP_HR_JSON}}', (HERE / 'podaci' / 'karta_hr.json').read_text(encoding='utf-8').replace('</', '<\\/'))
+    (HERE / out_name).write_text(out, encoding='utf-8')
+    print(out_name, round(len(out.encode()) / 1024), 'kB')

@@ -839,12 +839,15 @@ MORE_CSS = r"""
 """
 
 # ---------- naslovnica u paketu: poveznice na nove stranice ----------
-home = (HERE / 'index.html').read_text(encoding='utf-8')
-for s in pages:
-    home = home.replace(f'https://rea-sjever.hr/{s}/', f'{s}.html')
-if overview:
-    home = home.replace('https://rea-sjever.hr/usluge/', 'usluge.html')
-(OUT / 'index.html').write_text(home, encoding='utf-8')
+HOMES = ['index.html', 'index-kkz.html']          # A: osnivači i cijela Hrvatska · B: fokus Koprivničko-križevačka županija
+for hn in HOMES:
+    if not (HERE / hn).exists(): continue
+    home = (HERE / hn).read_text(encoding='utf-8')
+    for s in pages:
+        home = home.replace(f'https://rea-sjever.hr/{s}/', f'{s}.html')
+    if overview:
+        home = home.replace('https://rea-sjever.hr/usluge/', 'usluge.html')
+    (OUT / hn).write_text(home, encoding='utf-8')
 if overview:
     (OUT / 'usluge.html').write_text(usluge(overview), encoding='utf-8')
 for s, d in pages.items():
@@ -871,9 +874,10 @@ for f in OUT.glob('*.html'):
     if t != t0: f.write_text(t, encoding='utf-8')
 
 # naslovnica u paketu: gumbi u uvodu vode ravno na stranice skupina
-hp = OUT / 'index.html'; t = hp.read_text(encoding='utf-8')
-m = re.search(r'<ul class="who".*?</ul>', t, re.S)
-if m:
+for hp in [OUT / h for h in HOMES if (OUT / h).exists()]:
+  t = hp.read_text(encoding='utf-8')
+  m = re.search(r'<ul class="who".*?</ul>', t, re.S)
+  if m:
     blk = m.group(0)
     for a_, b_ in (('#za-gradove', 'gradovi-i-opcine'), ('#za-ustanove', 'javne-ustanove'), ('#za-gradane', 'gradani'), ('#za-poduzeca', 'poduzeca')):
         if (OUT / f'{b_}.html').exists(): blk = blk.replace(f'href="{a_}"', f'href="{b_}.html"')
@@ -890,7 +894,16 @@ for f in OUT.glob('*.html'):
     t = f.read_text(encoding='utf-8')
     if 'claude:search' not in t:
         t = re.sub(r'(</title>)', r'\1\n<meta name="claude:search" content="' + e(SEARCH) + '" />\n<meta name="robots" content="noindex, nofollow" />', t, count=1)
-        t = t.replace('<body>', '<body>\n' + BADGE, 1)
+        badge = BADGE
+        if f.name in HOMES:   # na naslovnicama: sklopka između dviju verzija
+            cur = 'A' if f.name == 'index.html' else 'B'
+            pill = lambda v, href, txt: (f'<a href="{href}" aria-current="page" style="color:#041a2c;background:#7FBE41;border-radius:999px;padding:3px 8px;text-decoration:none">{txt}</a>' if v == cur
+                                         else f'<a href="{href}" style="color:#cfe6b6;padding:3px 8px;text-decoration:underline;text-underline-offset:3px">{txt}</a>')
+            badge = ('<aside aria-label="Verzije naslovnice"><p style="position:fixed;right:10px;bottom:56px;z-index:45;margin:0;padding:5px 6px 5px 10px;border-radius:999px;'
+                     'background:#041a2c;color:#cfe6b6;font:500 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;'
+                     'box-shadow:0 4px 16px rgb(0 0 0/.25);display:flex;align-items:center;gap:4px">Koncept · naslovnica: '
+                     + pill('A', 'index.html', 'A · Hrvatska') + pill('B', 'index-kkz.html', 'B · KKŽ') + '</p></aside>')
+        t = t.replace('</body>', badge + '\n</body>', 1)   # iza sadržaja, da poveznica „Preskoči na sadržaj” ostane prva
         f.write_text(t, encoding='utf-8')
 for f in sorted(OUT.glob('*.html')):
     print(f.name, round(f.stat().st_size / 1024), 'kB')
