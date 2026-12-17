@@ -4,7 +4,7 @@
 
 Koncept za interni pregled, **nije objavljen na internetu**. Sve je u `08_koncept-scrolltide/`:
 
-- **`stranice/`** — gotove stranice (32 datoteke). Preuzmite mapu i otvorite `index.html` u pregledniku.
+- **`stranice/`** — gotove stranice (30 datoteka). Preuzmite mapu i otvorite `index.html` u pregledniku.
   - `index.html` — naslovnica **A**: gradovi osnivači i suradnja po cijeloj Hrvatskoj
   - `index-kkz.html` — naslovnica **B**: fokus Koprivničko-križevačka županija
   - usluge, 7 stranica usluga, PITAI, 4 stranice „Za koga radimo”, projekti i 10 projekata (svaki s vlastitom scenom), novosti, o nama, tim, kontakt
