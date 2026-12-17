@@ -1,0 +1,50 @@
+{
+  "agent": "A6",
+  "iteracija": 0,
+  "datum": "2026-12-17",
+  "predmet": "statični HTML predlošci 03_dizajn/predlosci/ (22 predloška), prije programiranja",
+  "preporuka": "NOVA ITERACIJA (dizajn i sadržaj, prije programiranja)",
+  "ukupno": 49.5,
+  "max": 100,
+  "prag": 90,
+  "napomena_bodovanja": "Neprovjereno = 0 bodova (EVALUACIJA_RUBRIKA.md). Od 100 bodova na statičnom prototipu provjerljivo je najviše 85; ostvareno 49,5 od 85 (58 %).",
+  "kriticne_pogreske": {
+    "potvrdene": 0,
+    "pod_nadzorom": [
+      "Google Fonts se učitava s fonts.googleapis.com / fonts.gstatic.com: IP posjetitelja ide Googleu bez privole. U prototipu nije kritično, u produkciji bi bilo curenje osobnih podataka (A4: fontove posluživati lokalno)."
+    ]
+  },
+  "kriteriji": [
+    {"kriterij": "Korisnost za ciljne skupine", "max": 20, "bodovi": 10, "status": "djelomično provjereno",
+     "dokaz": "Od 8 scenarija: 2 prolaze strukturno (S1 OJN, S3 građanin uz telefon), 4 djelomično (S2, S5, S6, S7), 1 pada (S4 suvlasnik: obje putanje vode na #), 1 neprovjeren (S8 CMS). Sidro za 80 % (7/8 bez slijepih ulica) nije dosegnuto."},
+    {"kriterij": "Korisničko iskustvo i navigacija", "max": 15, "bodovi": 10, "status": "provjereno na prototipu",
+     "dokaz": "Desktop: svih 11 usluga u mega izborniku i na naslovnici; tipkovnica i Esc rade. Mobitel: stavka 'Usluge' u izborniku vodi na # bez podizbornika. Obrazac pretrage na naslovnici šalje na naslovnica.html?q= umjesto na pretragu. 'Za medije' i 'Novinar ste' vode na različita odredišta. CTA jasan na jedinom predlošku usluge (OJN)."},
+    {"kriterij": "Kvaliteta i struktura sadržaja", "max": 15, "bodovi": 6, "status": "provjereno na prototipu",
+     "dokaz": "Predložak usluge (OJN) ima polja za koga, što dobiva, kako teče, rok, trošak i kontakt, ali su rok, trajanje i trošak [u pripremi]. Samo 1 od 11 usluga ima predložak. 245 oznaka [u pripremi]/[PROVJERITI] u 22 predloška. Sadržaj koji već postoji na rea-sjever.hr (zakonska osnova i rokovi SECAP-a) nije prenesen, nego je zamijenjen oznakom [propis u pripremi]. Neusklađene brojke: naslovnica '+101 JLS u 8 županija izvan KKŽ', reference '72 reference u 17 županija'."},
+    {"kriterij": "Vizualni identitet i originalnost", "max": 10, "bodovi": 7, "status": "provjereno",
+     "dokaz": "Boje brenda #02528A / #7FBE41 i Hanken Grotesk (otvorena verzija HK Groteska) dosljedno na svih 22 predloška; nema generičkih fotografija ni ukrasnih gradijenata. Bez loga se identitet prepoznaje samo po paru boja; raspored podsjeća na državne sustave oblikovanja (tip GOV.UK). Motiv kompasa iz loga nije iskorišten."},
+    {"kriterij": "Tehnička kvaliteta i funkcionalnost", "max": 10, "bodovi": 5, "status": "djelomično provjereno",
+     "dokaz": "0 pogrešaka u konzoli na 44 učitavanja (22 predloška × 2 širine). Oba obrasca: sažetak grešaka, aria-invalid, potvrda nakon slanja. W3C validacija neprovjerena (preuzimanje validatora blokirano u okruženju). Build ne postoji."},
+    {"kriterij": "SEO, GEO i AEO", "max": 10, "bodovi": 4, "status": "djelomično provjereno",
+     "dokaz": "Jedinstveni title i meta description na svim predlošcima; H1 na svakom; 'Kratki odgovor' i FAQ (AEO). 0 JSON-LD blokova, nema canonical ni hreflang ni na EN stranici, nema og: oznaka. Sitemap i robots nisu predmet prototipa (neprovjereno)."},
+    {"kriterij": "Mobilno iskustvo", "max": 5, "bodovi": 3.5, "status": "provjereno",
+     "dokaz": "Nema bočnog pomicanja na 320, 360, 390 i 430 px; nema ciljeva dodira < 24 px osim 4 poveznice unutar teksta (iznimka po WCAG 2.5.8); 'Nazovite' u zaglavlju. Mobilni izbornik nema usluge; naslovnica je 12.680 px (15 ekrana); na karti piše 'pređite mišem'."},
+    {"kriterij": "Pristupačnost", "max": 5, "bodovi": 4, "status": "djelomično provjereno",
+     "dokaz": "axe-core 4 (WCAG 2.0/2.1/2.2 A i AA + best-practice): 0 critical, 0 serious, 1 moderate (region: poveznica za preskakanje izvan orijentira) na svih 44 učitavanja. Fokus: tamni obrub + zeleni prsten od 6 px; preskakanje na sadržaj radi; mega izbornik radi s Enter, Tab i Esc. Zoom 200 % (720 px): bez bočnog pomicanja. Izjava o pristupačnosti postoji kao predložak. Tipkovnica nije provjerena na svim putanjama (karta, filtri); pa11y nije pokrenut."},
+    {"kriterij": "Performanse", "max": 5, "bodovi": 0, "status": "neprovjereno",
+     "dokaz": "Lighthouse nije pokrenut na statičnom prototipu. Indikativno: naslovnica 85 KB HTML, logo SVG 22 KB, fontovi s Googlea."},
+    {"kriterij": "Održavanje i skalabilnost", "max": 5, "bodovi": 0, "status": "neprovjereno",
+     "dokaz": "Nema CMS-a. Sadržajni model je vidljiv i razumljiv (status, zadnja provjera, ostvareno/planirano, oznaka financiranja), ali ručno održavanih činjenica ima mnogo: '121' se pojavljuje 24 puta u 5 predložaka, 'Zadnja provjera' 13 puta u 8 predložaka."}
+  ],
+  "scenariji": [
+    {"id": "S1", "naziv": "Načelnik: objedinjena javna nabava energenata", "klikovi_1440": 1, "klikovi_390": 1, "do_obrasca": 2, "procjena_vremena_s": "20-30", "ishod": "prolazi strukturno", "zapelo": "rok, trajanje i cijena su [u pripremi]; popis naručitelja prazan"},
+    {"id": "S2", "naziv": "Pročelnik: energetski i klimatski dokumenti", "klikovi_1440": 2, "klikovi_390": 3, "procjena_vremena_s": "30-45 do slijepe ulice", "ishod": "djelomično", "zapelo": "SECAP / plan rasvjete / klimatsko vode na #; tablica obveza bez propisa i rokova"},
+    {"id": "S3", "naziv": "Građanin: sufinanciranje energetske obnove", "klikovi_1440": 1, "klikovi_390": 1, "do_konverzije": 2, "procjena_vremena_s": "25-40", "ishod": "prolazi uz telefon", "zapelo": "glavni CTA 'Zakažite besplatno savjetovanje' vodi na #; trenutačno otvoreni poziv (sunčane elektrane) nema stranicu"},
+    {"id": "S4", "naziv": "Predstavnik suvlasnika: višestambena zgrada", "klikovi_1440": "2 do slijepe ulice", "klikovi_390": "2 do slijepe ulice", "procjena_vremena_s": "> 60", "ishod": "pada", "zapelo": "radionica i 'Obnova višestambene zgrade' vode na #; nema predloška"},
+    {"id": "S5", "naziv": "Međunarodni partner: stručnost i reference", "klikovi_1440": 1, "klikovi_390": 2, "procjena_vremena_s": "30 do EN naslovnice; dalje slijepa ulica", "ishod": "djelomično", "zapelo": "28 EN poveznica na #; uloga i rezultati 'to be confirmed'; nema tima ni stručnosti po osobama; HR popis projekata dobar"},
+    {"id": "S6", "naziv": "Novinar: provjerene informacije i kontakt", "klikovi_1440": 1, "klikovi_390": 2, "procjena_vremena_s": "40-60", "ishod": "djelomično", "zapelo": "nema imenovane osobe za medije ni materijala; 'Novinar ste' vodi na #"},
+    {"id": "S7", "naziv": "Korisnik samo na mobitelu", "ishod": "djelomično", "zapelo": "izbornik bez usluga; naslovnica 15 ekrana; ostale putanje iste kao na desktopu (i iste slijepe ulice)"},
+    {"id": "S8", "naziv": "Djelatnik objavljuje sadržaj u CMS-u", "ishod": "neprovjereno", "zapelo": "nema CMS-a; procijenjen samo sadržajni model"}
+  ],
+  "alati": ["Playwright + Google Chrome (1440×900, 390×844 mobile/touch, 320/360/430, 720 za zoom 200 %)", "axe-core 4 (WCAG 2.2 AA + best-practice)", "curl + preglednik u oblaku za rea-sjever.hr (1440 i 500 px)"]
+}

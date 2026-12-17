@@ -1,0 +1,95 @@
+
+===== 1440px =====
+S1 načelnik – OJN
+   klik "Nabava struje i plina" href=usluga-ojn.html (pozicija na stranici y=314 px, 0.3 ekrana)
+   -> URL usluga-ojn.html
+   klik "Rokovi" href=#rokovi (pozicija na stranici y=711 px, 0.8 ekrana)
+   -> URL usluga-ojn.html#rokovi
+   klik "Iskažite interes" href=#iskaz (pozicija na stranici y=2331 px, 2.6 ekrana)
+   -> URL usluga-ojn.html#iskaz
+   prazno slanje -> greške: ["Provjerite označena polja\nUpišite naziv općine, grada ili ustanove\nUpišite ime i prezime\nUpišite e-poštu u obliku ime@pr","invalid:naziv","invalid:ime","invalid:email"]
+   URL usluga-ojn.html#iskaz
+S2 pročelnik – energetski/klimatski dokumenti
+   klik "Gradovi i općine" href=publika-gradovi-i-opcine.html (pozicija na stranici y=58 px, 0.1 ekrana)
+   -> URL publika-gradovi-i-opcine.html
+   klik "Što općina mora po zakonu" href=#obveze (pozicija na stranici y=530 px, 0.6 ekrana)
+   -> URL publika-gradovi-i-opcine.html#obveze
+   klik "SECAP" href=# (pozicija na stranici y=2068 px, 2.3 ekrana)
+   -> URL publika-gradovi-i-opcine.html#
+S3 građanin – sufinanciranje obnove
+   klik "Obnova kuće" href=vodic.html (pozicija na stranici y=686 px, 0.8 ekrana)
+   -> URL vodic.html
+   klik "Zakažite besplatno savjetovanje" href=publika-gradani.html#savjet (pozicija na stranici y=3329 px, 3.7 ekrana)
+   -> URL publika-gradani.html#savjet
+   "Drugo mjesto" -> Javite nam se, reći ćemo vam koje su mogućnosti |  | Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice. Bez obzira na to gdje živite, možete koristiti vodiče, naše alate i službene objave poziva. [savjetovanje uz ponudu: odluka naručitelja o objavi]
+   "Varaždin" -> Savjet je za vas besplatan |  | Odabrali ste: Varaždin. Agenciju za savjetovanje građana financira vaš grad. |  | Zakažite besplatno savjetovanje
+S4 suvlasnik – višestambena zgrada
+   klik "Informativna radionica za suvlasnike" href=# (pozicija na stranici y=1541 px, 1.7 ekrana)
+   -> URL naslovnica.html#
+   klik "Građani" href=publika-gradani.html (pozicija na stranici y=58 px, 0.1 ekrana)
+   -> URL publika-gradani.html
+   klik "Obnova višestambene zgrade" href=# (pozicija na stranici y=1079 px, 1.2 ekrana)
+   -> URL publika-gradani.html#
+S5 međunarodni partner
+   klik "EN" href=# (pozicija na stranici y=58 px, 0.1 ekrana)
+   -> URL naslovnica.html#
+   ! nema vidljivog elementa main a Our EU projects
+   klik "REDESIGN" href=# (pozicija na stranici y=5459 px, 6.1 ekrana)
+   -> URL naslovnica.html#
+   klik "Our team and areas of expertise" href=# (pozicija na stranici y=3257 px, 3.6 ekrana)
+   -> URL en-naslovnica.html#
+S6 novinar
+   klik "Za medije" href=novosti.html#med-h (pozicija na stranici y=7266 px, 8.1 ekrana)
+   -> URL novosti.html#med-h
+   klik "Materijali za medije" href=# (pozicija na stranici y=2739 px, 3.0 ekrana)
+   -> URL novosti.html#
+   klik "Novinar ste" href=# (pozicija na stranici y=964 px, 1.1 ekrana)
+   -> URL kontakt.html#
+
+===== 390px =====
+S1 načelnik – OJN
+   klik "Nabava struje i plina" href=usluga-ojn.html (pozicija na stranici y=645 px, 0.8 ekrana)
+   -> URL usluga-ojn.html
+   klik "Rokovi" href=#rokovi (pozicija na stranici y=1134 px, 1.3 ekrana)
+   -> URL usluga-ojn.html#rokovi
+   klik "Iskažite interes" href=#iskaz (pozicija na stranici y=787 px, 0.9 ekrana)
+   -> URL usluga-ojn.html#iskaz
+   prazno slanje -> greške: ["Provjerite označena polja\nUpišite naziv općine, grada ili ustanove\nUpišite ime i prezime\nUpišite e-poštu u obliku ime@pr","invalid:naziv","invalid:ime","invalid:email"]
+   URL usluga-ojn.html#iskaz
+S2 pročelnik – energetski/klimatski dokumenti
+   klik "Gradovi i općine" href=publika-gradovi-i-opcine.html (pozicija na stranici y=107 px, 0.1 ekrana)
+   -> URL publika-gradovi-i-opcine.html
+   klik "Što općina mora po zakonu" href=#obveze (pozicija na stranici y=623 px, 0.7 ekrana)
+   -> URL publika-gradovi-i-opcine.html#obveze
+   klik "SECAP" href=# (pozicija na stranici y=3252 px, 3.9 ekrana)
+   -> URL publika-gradovi-i-opcine.html#
+S3 građanin – sufinanciranje obnove
+   klik "Obnova kuće" href=vodic.html (pozicija na stranici y=1058 px, 1.3 ekrana)
+   -> URL vodic.html
+   klik "Zakažite besplatno savjetovanje" href=publika-gradani.html#savjet (pozicija na stranici y=4088 px, 4.8 ekrana)
+   -> URL publika-gradani.html#savjet
+   "Drugo mjesto" -> Javite nam se, reći ćemo vam koje su mogućnosti |  | Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice. Bez obzira na to gdje živite, možete koristiti vodiče, naše alate i službene objave poziva. [savjetovanje uz ponudu: odluka naručitelja o objavi]
+   "Varaždin" -> Savjet je za vas besplatan |  | Odabrali ste: Varaždin. Agenciju za savjetovanje građana financira vaš grad. |  | Zakažite besplatno savjetovanje
+S4 suvlasnik – višestambena zgrada
+   klik "Informativna radionica za suvlasnike" href=# (pozicija na stranici y=2607 px, 3.1 ekrana)
+   -> URL naslovnica.html#
+   klik "Građani" href=publika-gradani.html (pozicija na stranici y=892 px, 1.1 ekrana)
+   -> URL publika-gradani.html
+   klik "Obnova višestambene zgrade" href=# (pozicija na stranici y=1714 px, 2.0 ekrana)
+   -> URL publika-gradani.html#
+S5 međunarodni partner
+   klik "English" href=en-naslovnica.html (pozicija na stranici y=493 px, 0.6 ekrana)
+   -> URL en-naslovnica.html
+   klik "Our EU projects" href=#projects (pozicija na stranici y=584 px, 0.7 ekrana)
+   -> URL en-naslovnica.html#projects
+   klik "REDESIGN" href=# (pozicija na stranici y=3043 px, 3.6 ekrana)
+   -> URL en-naslovnica.html#
+   klik "Our team and areas of expertise" href=# (pozicija na stranici y=5411 px, 6.4 ekrana)
+   -> URL en-naslovnica.html#
+S6 novinar
+   klik "Za medije" href=novosti.html#med-h (pozicija na stranici y=12443 px, 14.7 ekrana)
+   -> URL novosti.html#med-h
+   klik "Materijali za medije" href=# (pozicija na stranici y=3934 px, 4.7 ekrana)
+   -> URL novosti.html#
+   klik "Novinar ste" href=# (pozicija na stranici y=1654 px, 2.0 ekrana)
+   -> URL kontakt.html#
