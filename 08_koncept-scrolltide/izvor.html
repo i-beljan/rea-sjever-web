@@ -859,7 +859,7 @@
     return s;
   };
   // founder labels and the HQ pulse
-  const LBL = { 'Grad Koprivnica': ['Koprivnica · sjedište', 'start', 1], 'Grad Varaždin': ['Varaždin', 'end', 0], 'Grad Virovitica': ['Virovitica', 'start', 0] };
+  const LBL = { 'Grad Koprivnica': ['Koprivnica · sjedište', 'start', 1], 'Grad Varaždin': ['Varaždin · ured', 'end', 0], 'Grad Virovitica': ['Virovitica', 'start', 0] };
   const labels = founders.map((f) => {
     const [txt, anchor, hq] = LBL[f.n] || [f.n.replace(/^Grad /, ''), 'start', 0];
     const t = document.createElementNS(NS, 'text'); t.textContent = txt; t.setAttribute('class', 'm-label' + (hq ? ' hq' : '')); t.setAttribute('text-anchor', anchor); gL.appendChild(t);
