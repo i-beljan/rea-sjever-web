@@ -7,7 +7,7 @@
 | F2a Neovisna strateška analiza (A2) | gotovo | `02_strategija/neovisno/`, 3 hipoteze pozicioniranja |
 | F2b Usporedba A1↔A2 (A0) | gotovo | `02_strategija/USPOREDBA_A1_A2.md`, ADR-013/014 |
 | F2c Strategija, IA, funkcionalnosti, putanje, zadatak za dizajnera (A2) | gotovo, **K2 odobren 17. 12.** | 7 dokumenata u `02_strategija/`; 47 stavki [PROVJERITI] u `SAZETAK-faza2.md` |
-| F3 Dizajn | tri smjera gotova, **čeka K3** | axe 0 kršenja na svih 6 stranica × 2 širine; preporuka S2 + elementi S1 i S3 (ADR-020) |
+| F3 Dizajn | K3 odobren (S2+S1+S3); sinteza dio 1 u tijeku | axe 0 kršenja na svih 6 stranica × 2 širine; preporuka S2 + elementi S1 i S3 (ADR-020) |
 | Baseline postojeće stranice (A5) | gotovo | 12/35 na mjerljivim kriterijima; LCP do 10,4 s; axe critical na 7/8 |
 | Spike platforme (A4) | gotovo | preporuka WordPress blok-tema; odluka na K4 |
 | F2–F7 | nije počelo | |
