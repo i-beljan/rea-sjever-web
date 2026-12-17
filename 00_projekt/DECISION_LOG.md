@@ -33,3 +33,7 @@ Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
 **ADR-014** · 17. 12. 2026. · Scroll „zora” prototip ne smije biti hero (odgađa informaciju o tome tko je agencija i za koga radi); eventualno sekcija „Rezultati”. Revidira ADR-003. · A1 nalaz 12, lista „izbjeći”. · Zadržati kao hero (efektno, ali protivno dokazima). · A0 · prihvaćeno
 
 **ADR-007 (stanje)** · 17. 12. 2026. · Spike A4 gotov: preporuka WordPress + nova blok-tema bez Elementora (77/100), alternativa Astro + Sveltia (73), headless odbačen (55). 81 % objava već u blok-uređivaču; 52/54 stranica u Elementoru → nova izrada stranica na bilo kojoj platformi. Odluka naručitelja na K4. · — · — · naručitelj · otvoreno
+
+**ADR-015** · 17. 12. 2026. · Faza 2 A2 prihvaćena kao prijedlog za K2: pozicioniranje (hibrid H1/H3 + temelj H2), IA s 8 stavki glavnog izbornika (publika + ponuda), sadržajni model s 13 tipova (uključujući Brojku kao jedan izvor istine i Javni poziv sa statusom), 56 funkcionalnosti (39 obavezno · 8 poželjno · 9 budući), 10 putanja, projektni zadatak za UX/UI. Primjedba A0 o dvije osi u izborniku prenesena u A3/A6 (USPOREDBA § 7). · — · — · naručitelj (K2) · predloženo
+
+**ADR-016** · 17. 12. 2026. · Definicija A3 ispravljena: ulazi su `PROJEKTNI_ZADATAK_UX_UI.md` i `informacijska-arhitektura.md` (nepostojeće `zahtjevi-za-dizajn.md` i `sitemap.md` uklonjene). · Prijava A2. · — · A0 · prihvaćeno

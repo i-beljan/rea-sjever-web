@@ -75,3 +75,9 @@ Moj ranije izrađen „zora” prototip (`03_dizajn/prototipi/scroll-koncept-v1`
 3. Uloga objedinjenanabava.hr (N6).
 4. Brzi popravci postojeće stranice prije roka OJN-a (15. 4. 2027.): usklađene brojke, obrazac s izborom usluge, popravak `mailto:info@menea.hr`, chatbot greške. Zahtijeva izmjenu produkcije → samo uz odobrenje.
 5. Platforma (ADR-007): A4 preporučuje WordPress s novom blok-temom (77/100) ispred Astro + Git CMS (73). Odluka na K4, ali IA i sadržajni model pišu se tako da rade na obje.
+
+## 7. Pregled A0 nakon faze 2 (17. 12. 2026.)
+
+Provjereno: kontrasti u projektnom zadatku točni (zelena/bijela 2,25:1, zelena/plava 3,63:1, plava/bijela 8,15:1); odluke N1–N4 primijenjene; otvorene odluke ostavljene kao varijante.
+
+Primjedba za A3 i A6 (ne mijenja strategiju): glavni izbornik od 8 stavki miješa dvije osi — publiku (1–4) i ponudu (5–8). A1 upozorava na „dvije taksonomije”. Prihvatljivo je samo ako svaka usluga ima **jedan kanonski URL**, a stranice publike su kurirani ulazi koji vode na iste stranice usluga. A3 treba vizualno razdvojiti dvije grupe i, kao varijantu, testirati spajanje „Gradovi i općine” + „Javne ustanove” u „Javni sektor” (7 stavki). Odluku donosi test putanja (A6), ne ukus.
