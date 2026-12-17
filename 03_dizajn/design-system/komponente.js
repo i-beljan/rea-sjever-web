@@ -87,6 +87,7 @@
       $$('path.m,text', svg).forEach(function (p) { if (SEVEN.indexOf(p.getAttribute('data-n')) > -1) p.classList.add('hl'); });
       svg.setAttribute('data-h', '1'); cb.setAttribute('aria-pressed', 'true'); cb.textContent = 'Ukloni s karte';
       out.textContent = 'Zajednički SECAP: ' + SEVEN.join(', ');
+      var mf = $('.map__fold'); if (mf) mf.open = true;
       $('.map__fig').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
   }

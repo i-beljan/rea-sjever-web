@@ -91,7 +91,7 @@ Globalno (ne urednik po stranici): zaglavlje, izbornik, panel Usluge (generira s
 
 ## 4. Predlošci: popis i stanje
 
-Stanje 17. 12. 2026. (F3 integracija): **svih 22 predložaka su gotovi**, izgrađeni jednom skriptom `predlosci/_izvor/build_sve.py`, pregled za naručitelja je `predlosci/index.html`. Provjere (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka, na 1440 i 390 px.
+Stanje 17. 12. 2026. (F3 integracija + I1-A3a): **31 predložak**; 22 iz F3 gotova, 9 novih s gotovom strukturom i privremenim sadržajem (§ 4b), izgrađeni jednom skriptom `predlosci/_izvor/build_sve.py`, pregled za naručitelja je `predlosci/index.html`. Provjere (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka, na 1440 i 390 px.
 
 | # | Predložak | Stanje | Datoteka / napomena |
 |---|---|---|---|
@@ -114,8 +114,18 @@ Stanje 17. 12. 2026. (F3 integracija): **svih 22 predložaka su gotovi**, izgra�
 | T15 | 404 | **gotov** | `404.html` (poslužitelj vraća HTTP 404 i `noindex`) |
 | T16 | EN naslovnica | **gotov** | `en-naslovnica.html` |
 | T17 | Stranica teksta (izjava o pristupačnosti) | **gotov** | `izjava-o-pristupacnosti.html` |
+| T3a | Usluge: katalog s filtrom publike | **struktura (I1)** | `usluge.html` — 4 grupe + „Za građane i poduzeća”, 14 usluga; filtar `?publika=` |
+| T2 | Publika: Poduzeća | **struktura (I1)** | `publika-poduzeca.html` (ADR-026; sadržaj usluga A2 → A3b) |
+| T18 | Događaj s prijavom | **struktura (I1)** | `dogadaj-radionica-visestambene.html` (datum, program, mjesto `[u pripremi]`) |
+| T13a | Javni poziv: detalj | **struktura (I1)** | `javni-poziv-enu-5-26.html` (rok, uvjeti `[u pripremi]`) |
+| T19 | Tim i stručnost | **struktura (I1)** | `tim.html` (9 imena s rea-sjever.hr/tim/, uloge `[u pripremi]`, bez fotografija) |
+| T20 | Za medije | **struktura (I1)** | `za-medije.html` (imenovana osoba `[PROVJERITI]`) |
+| T21 | O agenciji (roditelj, brojke s definicijom) | **struktura (I1)** | `o-agenciji.html` |
+| T16a | EN About (expertise, team, tools, contact) | **struktura (I1)** | `en-o-nama.html` |
+| T16b | EN projekt | **struktura (I1)** | `en-projekt.html` (REDESIGN) |
+| T3 | Usluga: SECAP, klimatsko potvrđivanje | **A3b** | dodati `usluga-<slug>.tpl.html`; `build_i1.py` ga gradi, a sve poveznice na uslugu (izbornik, katalog, naslovnica) same se prebace s `usluge.html#<slug>` na stranicu |
 
-Poveznice koje su u prototipu još `#` (stranice koje nisu predložak ili nemaju sadržaj): roditeljske stranice izbornika „Usluge”, „Znanje i alati”, „O agenciji”; ostale stranice usluga osim OJN-a; politika kolačića; zaštita osobnih podataka; Rad u REA Sjever; društvene mreže `[PROVJERITI]`; stranice projekta izvan REDESIGN-a. Sve ostale poveznice u zaglavlju i podnožju su stvarne (prenesene u `build.py`).
+Poveznice koje su u prototipu još `#`: vidi § 4b (stanje nakon I1-A3a).
 
 Redoslijed blokova u gotovim predlošcima:
 - **T1:** uvod + Za koga radimo + Što trebate riješiti? → traka brojki (plava) → 01 Aktualno → 02 Usluge (4 grupe) → 03 Karta suradnje + Iz prakse → 04 Alati (tamno) → 05 Projekti → 06 Novosti → 07 Tko stoji iza agencije (Agencija ukratko) + 08 Kontakt → podnožje.
@@ -125,6 +135,38 @@ Redoslijed blokova u gotovim predlošcima:
 - **T9:** uvod + kratki odgovor + zadnja provjera → Na ovoj stranici (lijevo, ljepljivo) | Za koga vrijedi → Status poziva → Koraci → Dokumenti → Česte pogreške → Želite pomoć? → Izvori → zadnja provjera.
 
 Put prioriteta 1 [Č, prototip]: naslovnica → OJN (1 klik: Za koga radimo, česti upiti, Aktualno, Usluge, izbornik) → obrazac (2. klik: „Iskažite interes”, sidro na istoj stranici). Na stranici usluge CTA je na prvom ekranu na 1440 i 390 px.
+
+## 4b. Iteracija 1, I1-A3a: struktura i popravci (17. 12. 2026.)
+
+Ulaz: A6 iteracija 0 (K3, S1, S2, S3, S5; potrebe K1, K2, V2, V3, V6). Izvor: `predlosci/_izvor/build_i1.py` (+ izmjene u `build.py`, `build_2a.py`, `build_2b.py`, predlošcima); sve se gradi s `build_sve.py`. Sadržaj novih predložaka je privremen (`[u pripremi]`), A3b ga zamjenjuje iz `02_strategija/sadrzaj/`.
+
+| Nalaz | Rješenje | Provjera [Č `snimke/provjere-sve.json`] |
+|---|---|---|
+| K3 mobilni izbornik bez usluga | „Usluge” u mobilnom izborniku je `details`: jedan dodir otvara sve 4 grupe, drugi je usluga; „Sve usluge” vodi na katalog | 11 usluga, svaka ≥ 44 px, 2. dodir otvara `usluga-ojn.html`; `snimke/i1-mnav-390-usluge.png` |
+| K3 „Usluge”/„Sve usluge” na nepostojeću stranicu | `usluge.html` (T3a) + filtar publike | filtar „Poduzeća” → 3 usluge; `snimke/i1-usluge-390-filtar-poduzeca.png` |
+| V6 poduzeća | 8 stavki u dvije skupine (Poduzeća 4. u ZA KOGA); naslovnica: redak „Poduzeće ste?” ispod ulaza po publici | jedan red na 1100, 1280 i 1440 px; `snimke/i1-zaglavlje-*.png` |
+| S3 mobilna naslovnica 15 ekrana | karta sklopljena < 900 px (izbor s popisa radi bez karte), uputa bez „mišem”; < 760 px skriveni dodatni sažeci (README § 8, odj. 63) | **8.417 px = 9,97 ekrana** na 390 × 844 (prije 12.680 px = 15) |
+| S1 pretraga s naslovnice | `action="pretraga.html"` | — |
+| S2 „Za medije” dva odredišta | podnožje, mobilni izbornik, kontakt („Novinar ste”), novosti → `za-medije.html` | — |
+| S5 „Studija slučaja” na # | → `referenca-secap-sredisnja-podravina.html` | — |
+| K1 radionica, K2 poziv FNE | T18 događaj s prijavom, T13a poziv; povezani s naslovnice (Aktualno, Novosti), Građana, statusa poziva | S4: naslovnica → radionica 1 klik; S3: „Zakažite besplatno savjetovanje” → `kontakt.html?usluga=savjetovanje#upit` (radni obrazac, tema odabrana) |
+| V3 tim, mediji, EN | T19, T20, T21, T16a, T16b; EN izbornik i podnožje bez `#`; EN tablica projekata generira se iz istih zapisa kao HR (`build_2a.PROJ`) | — |
+| ostale `#` | poveznice izbornika, podnožja, ureda (OpenStreetMap), postojećih stranica (zaštita podataka, kolačići, rad, upravno vijeće, društvene mreže, OJN platforma, solarnamapa.hr) i usluga (`{{U:slug}}`) su stvarne | 0 neispravnih poveznica na datoteke |
+
+Provjere svih 31 predložaka + `index` i `komponente` (1440 i 390 px): axe 0 kršenja, točno jedan H1, nema ciljeva < 24 px, nema bočnog pomicanja na 320 px, 0 JS grešaka.
+
+**Preostale `#` poveznice (49) i razlog** — sve su instance sadržaja koje nisu predložak prototipa ili adrese koje agencija mora dati:
+
+| Predložak | Broj | Razlog |
+|---|---:|---|
+| projekti, naslovnica, en-naslovnica | 14 + 2 + 4 | stranice projekata osim REDESIGN-a (instance T7 / T16b) |
+| novosti, naslovnica, za-medije, vijest, projekt | 9 + 1 + 1 + 2 + 2 | pojedinačne vijesti (instance T8) |
+| projekt | 7 | događaji projekta REDESIGN (vijesti, instance T8) i izvorna vijest 30. 9. 2025. (adresa `[PROVJERITI]`) |
+| javni-pozivi, publika-gradani, vodic | 2 + 1 + 2 | službene najave poziva koji još nisu objavljeni; službeni tekst poziva (PDF) |
+| referenca-secap-sredisnja-podravina | 1 | gdje je zajednički SECAP objavljen `[PROVJERITI]` |
+| izjava-o-pristupacnosti | 1 | EN izjava (`/en/accessibility/`) nije predložak |
+
+Novi CSS (odjeljci 59–65) i JS (11 sklopivo ispod točke, 12 filtar publike) opisani su u `design-system/README.md` § 8a; živi primjeri `design-system/komponente.html#iteracija1`.
 
 ## 4a. Nove komponente dijela 2 (odjeljci 44–58 u `komponente.css`)
 
@@ -212,7 +254,8 @@ Pravila za produkciju [R]: fontovi lokalno (2 woff2, `preload` za latin-ext); CS
 4. **Interni prodajni rokovi OJN-a** (navodi naručitelja) se ne unose kao javni rokovi; tablica rokova čeka službeni kalendar postupka (ADR-021).
 5. **`[u pripremi]`** ne smije doći u produkciju: obvezna polja (model plaćanja, zadnja provjera, vlasnik) blokiraju objavu ako su prazna.
 6. **Zadnja provjera i vlasnik** na usluzi, vodiču i pozivu su obvezna polja.
-7. **„Poduzeća”** nisu u izborniku; ako K2 potvrdi dvije usluge, dodaju se kao četvrta stavka skupine ZA KOGA (izbornik je predviđen za 8 stavki).
+7. **„Poduzeća”** su četvrta stavka skupine ZA KOGA (ADR-026, I1-A3a; naručitelj može promijeniti): stranica `publika-poduzeca.html`, publika `pod` u tipu Usluga.
+8. **Poveznica na uslugu** se ne piše ručno: blok čita zapis Usluga (u prototipu `{{U:slug}}` u izvoru). Usluga bez objavljene stranice ne smije biti u izborniku kao `#`.
 
 ## 9. Što je provjereno (dio 1)
 

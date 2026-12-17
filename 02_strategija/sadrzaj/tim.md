@@ -5,6 +5,7 @@ URL: /tim/ (zadržan); EN: /en/team/ (n; /en/our-team/ → 301), vidi en-team.md
 rješava: V3 (S5 partner, S6 novinar)
 izvori: WEB-T = https://rea-sjever.hr/tim/ (izmjena 15. 9. 2026.). **Imena, funkcije, e-mail i telefoni na WEB-T su u slikama** (kartice s HR i EN nazivom funkcije); A2 ih je pročitao iz slika 17. 12. 2026. Područja rada: stranice usluga na WEB (kontakt za ponudu), vijesti i letak PITAI (LET).
 zadnja provjera: 17. 12. 2026.
+dopuštenje za objavu: stranica smije prikazati imena i uloge kao danas na rea-sjever.hr (potvrda naručitelja 17. 12. 2026.)
 ---
 
 # Tim i stručnost
@@ -29,14 +30,14 @@ Redoslijed kao na WEB-T. Funkcija HR / EN prepisana je iz slika na WEB-T. „Pod
 | Zoran Begić | Voditelj projekata | Project Manager | zoran.begic@rea-sjever.hr | 048 289 241 | `[PROVJERITI]` | `[PROVJERITI]` |
 | Ilija Beljan | Mlađi voditelj projekata | Junior Project Manager | ilija.beljan@rea-sjever.hr | 099 411 9778 | `[PROVJERITI]` | ne |
 | Matej Viljevac | Mlađi voditelj projekata | Junior Project Manager | matej.viljevac@rea-sjever.hr | 099 671 6973 | klimatsko potvrđivanje; strategija ZUO (WEB, kontakt za ponudu); REDESIGN, predstavio rezultate na završnoj konferenciji (vijest 11. 12. 2026.) | `[PROVJERITI K2]` |
-| Nikola Terzić | Stručni suradnik za komunikaciju | Communications Expert | nikola.terzic@rea-sjever.hr | 048 289 245 | komunikacija (WEB-T) → kandidat za kontakt za medije `[PROVJERITI]` | ne |
+| Nikola Terzić | Stručni suradnik za komunikaciju | Communications Expert | nikola.terzic@rea-sjever.hr | 048 289 245 | komunikacija (WEB-T); **kontakt za medije** (potvrda naručitelja 17. 12. 2026.) | „Za medije” |
 | Maja Knežević | Viši stručni suradnik za financije i opće poslove | Senior Finance and General Affairs Expert | maja.knezevic@rea-sjever.hr | 048 289 242 | financije i opći poslovi (WEB-T) | ne |
 | Ilija Stipić | Energetski savjetnik | Energy Advisor | ilija.stipic@rea-sjever.hr | 048 289 240 | `[PROVJERITI]` savjetovanje građana? (funkcija upućuje, ali nije potvrđeno) | `[PROVJERITI]` |
 
 Napomene:
 - **Nositelj OJN-a** nije vidljiv ni na jednoj javnoj stranici A2 izvora. NAV (interno) kaže da OJN vodi zasebna osoba. `[PROVJERITI]` ime za polje „Vlasnik” brojke `ojn-narucitelji`.
 - Kartica Zorana Begića na WEB-T nema fotografiju (silueta) i ima alt „Zoran Begić”. Kartice Nikole Terzića i Ilije Stipića nemaju alt tekst. Nova stranica: ime i funkcija su tekst, a fotografija ima alt (IA § 6.8).
-- [R] Brojevi mobitela (099…) su na WEB-T javni, ali na stranicama usluga zamjenjuju ih opći kontakti ako K2 odluči „opći kontakt” `[PROVJERITI]`. Na stranici tima ostaju samo uz suglasnost osobe `[PROVJERITI]`.
+- Imena, uloge i kontakti prikazuju se kao danas na WEB-T (potvrda naručitelja 17. 12. 2026.). Na stranicama usluga opći ili osobni kontakt i dalje ovisi o K2 `[PROVJERITI K2]`.
 - [R] Polja koja nedostaju za partnere (S5): **jezici**, **područja stručnosti** (2–4 teme iz taksonomije), **kratki životopis** (2 rečenice), **projekti** (relacija). Sve `[PROVJERITI]`. Bez njih je stranica samo imenik.
 - Broj osoba (11) se ne prikazuje kao brojka (registar § 4).
 

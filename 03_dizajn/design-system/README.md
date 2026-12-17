@@ -17,14 +17,14 @@ Svaka tvrdnja na stranici ima **brojku s datumom stanja i izvorom**, **korak s o
 | Datoteka | Sadržaj |
 |---|---|
 | `tokens.css` | sve vrijednosti: boje (brand, neutralne, stanja, karta, semantičke), tipografija, razmaci, mreža, oblik, sjena, dimenzije interakcije, slojevi, pokret, prijelomne točke (komentar) |
-| `komponente.css` | 58 numeriranih odjeljaka (1–43 dio 1, 44–58 dio 2); svaki ima komentar: namjena · stanja · pristupačnost |
+| `komponente.css` | 65 numeriranih odjeljaka (1–43 dio 1, 44–58 dio 2, 59–65 iteracija 1); svaki ima komentar: namjena · stanja · pristupačnost |
 | `komponente.js` | ponašanje (progresivno poboljšanje, ~10 KB, bez biblioteka): mobilni izbornik, panel Usluge, AI na klik, karta, provjera obrasca, „Gdje živite?”, kolačići, „Na ovoj stranici”, prepopunjen obrazac (`?usluga=`), filtar sklopljen na mobitelu |
 | `komponente.html` | žive komponente sa svim stanjima (zadano, hover, fokus, aktivno, onemogućeno, greška) |
 | `assets/logo-color.svg`, `assets/logo-white.svg` | logo iz `ulazi/brand/` sa skraćenim koordinatama (22 KB); oblik i boje nepromijenjeni |
 
 Redoslijed učitavanja: `tokens.css` → `komponente.css` → (na kraju `<body>`, `defer`) `komponente.js`. U `<head>` ide jedna linija `document.documentElement.classList.add('js')` (bez nje mobilni izbornik bljesne otvoren).
 
-Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I -B build_sve.py` gradi svih 22 predložaka i `index.html`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
+Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I -B build_sve.py` gradi svih 31 predložak i `index.html`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
 
 ## 3. Boje i kontrasti
 
@@ -181,6 +181,20 @@ Brojevi su odjeljci u `komponente.css`. „CMS blok” je prijedlog naziva bloka
 | 56 | Sitnice servisnih predložaka | `.page-head--404`, `.tool h3 a` | — | — |
 | 57 | Filtar sklopljen na mobitelu | `.filter__fold` `.filter__sum` `.filter__count` | sklopljeno, otvoreno, fokus, broj odabranih | izvorni `details/summary`; bez JS-a otvoren; sažetak 48 px |
 | 58 | Oznaka financiranja kao izbor | `.eu-label--eu/--euki/--egp/--drugo`, `.editor-note` | — | zastava EU samo uz `--eu`; EUKI i EGP bez zastave; tekst izjave `[PROVJERITI]` |
+
+## 8a. Iteracija 1 (I1-A3a, 17. 12. 2026.): odjeljci 59–65
+
+| Odj. | Komponenta | Klasa / JS | Stanja | Pristupačnost |
+|---|---|---|---|---|
+| 59 | Izbornik s 8 stavki | `.nav` (1100–1279: oznake skupina vizualno skrivene, logo 168 px) | kao izbornik | oznake skupina ostaju u `aria-labelledby` |
+| 60 | Usluge u mobilnom izborniku | `.mnav__sub` (`details`), `.mnav__panel`, `.mnav__grp`, `.mnav__all` | zatvoreno, otvoreno, fokus, trenutna sekcija (`.is-current`) | izvorni disclosure; usluga ≥ 44 px; radi bez JS-a; ≤ 2 dodira do usluge |
+| 61 | Filtar publike + katalog usluga | `.aud-form`, `.aud-filter`, `.chip--radio`, `.svc-cat`; JS 12 (`form[data-aud-filter]`, `[data-aud]`, `[data-aud-group]`, `[data-aud-count]`) | zadano, hover, odabrano (rub 2 px + točka + podebljano), fokus | `fieldset/legend`, izvorni radio; bez JS-a GET + „Prikaži”; broj u `aria-live`; `tr:target` ističe uslugu iz izbornika |
+| 62 | Sklopivo ispod točke | `details[data-fold="899"]`, `.fold__sum`; JS 11 | < 900 sklopljeno, ≥ 900 otvoreno bez sažetka | bez JS-a otvoreno; karta ima tekstualni ekvivalent (izbor s popisa, tablica) |
+| 63 | Kraća naslovnica na mobitelu | `body.page-home`, `.home-m-hide`, `.home-m-only`, `.svc--home`, `.tools--home` | — | skriva se samo sažetak koji je cijel na drugoj stranici; nijedan zadatak nije skriven |
+| 64 | Osobe | `.people`, `.person`, `.person--lead` | s kontaktom, uloga u pripremi, istaknuta osoba (mediji) | ime je naslov; bez fotografija; kontakti ≥ 24 px |
+| 65 | Datum događaja, program | `.event-when`, `.agenda` | stanja događaja: prijave otvorene · popunjeno · zatvorene · održano (riječju + oblik) | datum je tekst |
+
+Pravilo poveznica na usluge: u izvoru se piše `{{U:slug}}` (popis slugova u `build.py`, `SVC_GROUPS` i `SVC_OTHER`). Ako postoji `usluga-<slug>.tpl.html`, poveznica vodi na stranicu usluge, inače na redak kataloga `usluge.html#<slug>` s oznakom `[stranica usluge u pripremi]`. Postojeće stranice koje ostaju (zaštita podataka, kolačići, rad, upravno vijeće) i vanjske adrese su u `LIVE` (`{{L:ključ}}`).
 
 ## 9. Što se ne smije
 

@@ -1052,15 +1052,25 @@ mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-
 .map__fold > .map__fig { height: 100%; }
 
 /* ---------- 63. Naslovnica na mobitelu: kraći sažetak (A6 S3) ----------
-   < 760 px: primjer razgovora PITAI i ulaz za postojeće naručitelje (OJN platforma) skriveni
-   su na naslovnici (cijeli su na stranicama Alati i usluge OJN); opisi usluga u grupama skraćeni na naziv.
+   < 760 px (body.page-home): skriveni su primjer razgovora PITAI, kartice OJN platforme i Mape solarnog potencijala,
+   mala karta Hrvatske, treći projekt, stupac „Ostvareni rezultati” i „Agencija ukratko” (sve je cijelo na stranicama
+   Alati, Projekti, O agenciji i Za medije); opisi usluga u grupama skraćeni na naziv; razmak odjeljaka 40 px.
+   Mjera: 15 ekrana (iteracija 0) → vidi SPECIFIKACIJA § 4b.
    Ništa što vodi do zadatka nije skriveno: svaka usluga i alat ostaju poveznica. */
 @media (max-width: 759px) {
+  .page-home { --section-y: 40px; }
+  .page-home .hero__aud > ul > li > p, .page-home .svc__fact, .page-home .svc .ic-circle { display: none; }
+  .page-home .svc h3 { margin-bottom: var(--sp-1); }
+  .page-home .hero__text .eyebrow { display: none; }
+  .page-home .foot__grid { grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-4); }
+  .page-home .foot__grid > div:first-child, .page-home .foot__grid > div:nth-child(2) { grid-column: 1 / -1; }
   .home-m-hide { display: none !important; }
   .svc--home li p:not(.svc__fact) { display: none; }
   .svc--home li { padding: var(--sp-2) 0; }
   .tools--home .tool dl > dt:first-of-type, .tools--home .tool dl > dd:first-of-type { display: none; }
 }
+.home-m-only { display: none; }
+@media (max-width: 759px) { .home-m-only { display: block; } }
 .aud-more { margin-top: var(--sp-3); font-size: var(--fs-small); color: var(--text-2); }
 .aud-more a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 2px 0; }
 
@@ -1070,7 +1080,8 @@ mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-
    Pristupačnost: popis <ul>, ime je naslov (navigacija po naslovima), e-pošta i telefon kao poveznice ≥ 24 px. */
 .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); border-top: var(--rule-top); }
 .person { padding: var(--sp-4) 0 var(--sp-5); border-bottom: 1px solid var(--rule); }
-.person h3 { font-size: 1.25rem; }
+.person h3, .person .h3-like { font-size: 1.25rem; font-weight: var(--fw-semibold); }
+.person--lead h2 { font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); }
 .person__role { margin-top: 4px; font-weight: var(--fw-medium); }
 .person__area { margin-top: var(--sp-2); font-size: .9375rem; color: var(--text-2); }
 .person__contact { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }

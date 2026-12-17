@@ -3,7 +3,7 @@
 <head>
 {{HEAD|REA Sjever · Regionalna energetska agencija Sjever|Javna, neprofitna energetska agencija: nabava struje i plina, planovi, klimatsko potvrđivanje i savjetovanje za općine, gradove i javne ustanove.}}
 </head>
-<body>
+<body class="page-home">
 {{HEADER}}
 <main id="sadrzaj">
 
@@ -29,11 +29,11 @@
           </ul>
         </li>
         <li>
-          <a class="audiences__t" href="#">Javne ustanove {{I:ARR}}</a>
+          <a class="audiences__t" href="publika-javne-ustanove.html">Javne ustanove {{I:ARR}}</a>
           <p>Škole, vrtići, bolnice i druge ustanove u objedinjenoj nabavi.</p>
           <ul class="tasks">
             <li><a href="usluga-ojn.html#ustanove">Uključite ustanovu u nabavu</a></li>
-            <li><a href="usluga-ojn.html#ustanove">Česta pitanja ustanova</a></li>
+            <li><a href="publika-javne-ustanove.html#pitanja">Česta pitanja ustanova</a></li>
           </ul>
         </li>
         <li>
@@ -46,9 +46,10 @@
           </ul>
         </li>
       </ul>
+      <p class="aud-more">Poduzeće ste? <a href="publika-poduzeca.html">Obnova poslovnih prostora, sunčane elektrane i klimatsko potvrđivanje</a></p>
     </nav>
 
-    <form class="finder hero__finder" role="search" action="#" method="get">
+    <form class="finder hero__finder" role="search" action="pretraga.html" method="get">
       <label for="q">Što trebate riješiti?</label>
       <div class="finder__row">
         <input id="q" name="q" type="search" aria-describedby="q-hint" autocomplete="off">
@@ -56,9 +57,9 @@
       </div>
       <p class="finder__hint" id="q-hint"><span class="meta">Često traženo:</span>
         <a class="chip" href="usluga-ojn.html">Nabava struje i plina</a>
-        <a class="chip" href="#">SECAP</a>
-        <a class="chip" href="#">Klimatsko potvrđivanje</a>
-        <a class="chip" href="#">ISGE</a>
+        <a class="chip" href="{{U:secap}}">SECAP</a>
+        <a class="chip" href="{{U:klimatsko-potvrdivanje}}">Klimatsko potvrđivanje</a>
+        <a class="chip" href="{{U:isge}}">ISGE</a>
       </p>
     </form>
   </div>
@@ -74,7 +75,7 @@
       <li class="stat"><b class="stat__v num">50+</b><span class="stat__l">dokumenata klimatskog potvrđivanja</span></li>
       <li class="stat"><b class="stat__v num">23</b><span class="stat__l">grada i općine obuhvaćena SECAP-om</span></li>
     </ul>
-    <p class="stat-band__foot meta">Stanje: prosinac 2026. · Izvor: REA Sjever, brošura za općine i gradove (prosinac 2026.) <a href="#">Izvor i metoda</a> <a href="#dokaz">Karta suradnje</a></p>
+    <p class="stat-band__foot meta">Stanje: prosinac 2026. · Izvor: REA Sjever, brošura za općine i gradove (prosinac 2026.) <a href="o-agenciji.html#brojke">Što brojimo i izvor</a> <a href="#dokaz">Karta suradnje</a></p>
   </div>
 </section>
 
@@ -96,13 +97,13 @@
       <li class="deadline">
         <p class="deadline__date"><small>Rok poziva</small><span class="ph">[datum u pripremi]</span></p>
         <p class="deadline__status"><span class="status status--open">Otvoreno</span> <span class="ph">primjer</span></p>
-        <div><h3><a href="publika-gradani.html#pozivi">Sufinanciranje sunčanih elektrana za kućanstva: status poziva</a></h3><p class="deadline__who meta">Za građane · izvor: službena objava davatelja</p></div>
+        <div><h3><a href="javni-poziv-enu-5-26.html">Sufinanciranje već ugrađenih sunčanih elektrana na kućama (EnU-5/26)</a></h3><p class="deadline__who meta">Za građane · do 600 €/kW · izvor: Fond za zaštitu okoliša i energetsku učinkovitost</p></div>
         <svg class="deadline__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </li>
       <li class="deadline">
         <p class="deadline__date"><small>Termin</small><span class="ph">[datum u pripremi]</span></p>
         <p class="deadline__status"><span class="status status--soon">Najavljeno</span> <span class="ph">primjer</span></p>
-        <div><h3><a href="#">Informativna radionica za suvlasnike višestambenih zgrada</a></h3><p class="deadline__who meta">Za suvlasnike i upravitelje zgrada</p></div>
+        <div><h3><a href="dogadaj-radionica-visestambene.html">Informativna radionica: financiranje obnove višestambenih zgrada</a></h3><p class="deadline__who meta">Za suvlasnike i upravitelje zgrada · Varaždin · prijave otvorene</p></div>
         <svg class="deadline__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </li>
     </ol>
@@ -115,10 +116,10 @@
     <div class="sec-head">
       <p class="sec-head__idx">02 · Usluge</p>
       <h2 id="usl-h">Usluge za općine, gradove i javne ustanove</h2>
-      <p>Stručna podrška u energetici, zaštiti klime i pripremi projekata, u cijeloj Hrvatskoj.</p>
+      <p class="home-m-hide">Stručna podrška u energetici, zaštiti klime i pripremi projekata, u cijeloj Hrvatskoj.</p>
     </div>
-    {{SVC}}
-    <p class="link-row"><a class="btn btn--secondary" href="#">Sve usluge i reference</a><a class="tlink" href="#">Ne znate koja vam usluga treba? Pošaljite upit {{I:ARR}}</a></p>
+    {{SVC_HOME}}
+    <p class="link-row"><a class="btn btn--secondary" href="usluge.html">Sve usluge, i za građane i poduzeća</a><a class="tlink" href="reference.html">Reference {{I:ARR}}</a><a class="tlink" href="kontakt.html#upit">Ne znate koja vam usluga treba? Pošaljite upit {{I:ARR}}</a></p>
   </div>
 </section>
 
@@ -131,6 +132,8 @@
       <p>Pronađite svoj grad ili općinu i pogledajte s koliko usluga i projekata surađujemo. Izvan županije radimo s još 101 jedinicom lokalne samouprave.</p>
     </div>
     <div class="map">
+      <details class="map__fold" data-fold="899" open>
+      <summary class="fold__sum">Prikaži kartu županije</summary>
       <figure class="map__fig">
         {{MAP_SVG}}
         <fieldset class="legend" id="legend" hidden>
@@ -142,23 +145,24 @@
         </fieldset>
         <figcaption class="meta mt-2">Izvor: REA Sjever (prosinac 2026.). Granice: geoBoundaries / © OpenStreetMap (CC BY-SA). <span class="ph">razvrstavanje preneseno s karte iz brošure, provjeriti</span></figcaption>
       </figure>
+      </details>
       <div class="map__side">
         <div class="stat">
           <span class="map__big num">20<span> / 25</span></span>
           <span class="stat__l">gradova i općina Koprivničko-križevačke županije surađuje s nama</span>
-          <span class="stat__src meta">Stanje: prosinac 2026. · <a href="#">izvor</a></span>
+          <span class="stat__src meta">Stanje: prosinac 2026. · <a href="o-agenciji.html#brojke">što brojimo i izvor</a></span>
         </div>
         <div class="field">
           <label for="jls">Pronađite svoj grad ili općinu</label>
           <select class="select" id="jls"><option value="">Odaberite…</option>{{OPTIONS}}</select>
         </div>
-        <div class="readout" aria-live="polite" id="readout"><span class="meta">Odabrano</span><p>Odaberite grad ili općinu, ili pređite mišem preko karte.</p></div>
-        <div class="map__hr">
+        <div class="readout" aria-live="polite" id="readout"><span class="meta">Odabrano</span><p>Odaberite grad ili općinu s popisa ili na karti.</p></div>
+        <div class="map__hr home-m-hide">
           {{HR_SVG}}
           <div><b class="num">+101</b><span>jedinica lokalne samouprave diljem Hrvatske, u 8 županija izvan Koprivničko-križevačke</span><br><span class="meta">Stanje: prosinac 2026.</span></div>
         </div>
       </div>
-      <div class="case map__case">
+      <div class="case map__case home-m-hide">
         <span class="case__n num" aria-hidden="true">7</span>
         <div>
           <p class="eyebrow">Iz prakse · središnja Podravina</p>
@@ -167,6 +171,7 @@
         </div>
         <button class="btn btn--on-dark" type="button" id="case-btn" hidden aria-pressed="false">Prikaži na karti</button>
       </div>
+      <p class="home-m-only map__caselink"><a class="tlink" href="referenca-secap-sredisnja-podravina.html">Iz prakse: sedam općina, jedan SECAP {{I:ARR}}</a></p>
       <details class="map__tbl">
         <summary>Karta kao tablica: 25 gradova i općina</summary>
         <table class="table table--stack">
@@ -187,7 +192,7 @@
       <h2 id="alati-h">Vlastiti digitalni alati</h2>
       <p>Za svaki alat pišemo za koga je, što radi i što ne radi. Asistenti s umjetnom inteligencijom imaju oznaku AI i pokreću se tek na vaš klik.</p>
     </div>
-    <div class="tools">
+    <div class="tools tools--home">
       <div class="tool-list">
         <article class="tool">
           <h3>PITAI <span class="tool__tags"><span class="tag tag--ai">{{I:AI}}AI asistent</span><span class="tag">usluga za općine</span></span></h3>
@@ -196,7 +201,7 @@
             <dt>Što radi</dt><dd>Odgovara mještanima iz javnih dokumenata općine, jednostavnim jezikom i uz izvor, na hrvatskom, mađarskom i engleskom.</dd>
             <dt>Što ne radi</dt><dd>Ne odgovara izvan javnih dokumenata općine i ne čuva povijest razgovora.</dd>
           </dl>
-          <div class="tool__act"><a class="btn btn--on-dark btn--s" href="#">PITAI za vašu općinu</a></div>
+          <div class="tool__act"><a class="btn btn--on-dark btn--s" href="alat-pitai.html">PITAI za vašu općinu</a></div>
         </article>
         <article class="tool">
           <h3>VIREAS <span class="tool__tags"><span class="tag tag--ai">{{I:AI}}AI asistent</span><span class="tag">javno</span></span></h3>
@@ -208,25 +213,25 @@
           <div class="tool__act"><button class="btn btn--ghost-dark btn--s" type="button" data-ai-launch aria-expanded="false" aria-controls="vireas-note">Pokreni VIREAS</button>
             <p class="tool__note" id="vireas-note" hidden>U produkciji se asistent učitava tek sada, na vaš klik. Do tada stranica ne učitava ništa od njega.</p></div>
         </article>
-        <article class="tool">
+        <article class="tool home-m-hide">
           <h3>Mapa solarnog potencijala <span class="tool__tags"><span class="tag">javno</span></span></h3>
           <dl>
             <dt>Za koga</dt><dd>Građani, općine i gradovi</dd>
             <dt>Što radi</dt><dd>Prikazuje solarni potencijal krovova na karti.</dd>
             <dt>Što ne radi</dt><dd><span class="ph">[opseg u pripremi]</span></dd>
           </dl>
-          <div class="tool__act"><a class="tlink ext" href="#">Otvori solarnamapa.hr {{I:EXTL}}</a></div>
+          <div class="tool__act"><a class="tlink ext" href="{{L:solarna-mapa}}">Otvori solarnamapa.hr {{I:EXTL}}</a></div>
         </article>
-        <article class="tool">
+        <article class="tool home-m-hide">
           <h3>OJN platforma <span class="tool__tags"><span class="tag">za naručitelje</span></span></h3>
           <dl>
             <dt>Za koga</dt><dd>Naručitelji u objedinjenoj nabavi struje i plina</dd>
             <dt>Što radi</dt><dd>Ulaz za naručitelje koji su već u objedinjenoj nabavi.</dd>
           </dl>
-          <div class="tool__act"><a class="tlink ext" href="#">Prijava na platformu {{I:EXTL}}</a></div>
+          <div class="tool__act"><a class="tlink ext" href="{{L:ojn-platforma}}">Prijava na platformu {{I:EXTL}}</a></div>
         </article>
       </div>
-      <aside class="tools__preview" aria-labelledby="prev-h">
+      <aside class="tools__preview home-m-hide" aria-labelledby="prev-h">
         <h3 id="prev-h" class="vh">Primjer rada alata PITAI</h3>
         <div class="chat">
           <p class="chat__h">PITAI <span class="meta">općina 24/7/365</span></p>
@@ -249,18 +254,18 @@
     <div class="sec-head">
       <p class="sec-head__idx">05 · Projekti</p>
       <h2 id="proj-h">Europski projekti: naša uloga i rezultati</h2>
-      <p>Ostvarene rezultate prikazujemo odvojeno od planiranih, uz datum i izvor.</p>
+      <p class="home-m-hide">Ostvarene rezultate prikazujemo odvojeno od planiranih, uz datum i izvor.</p>
     </div>
     <table class="table table--stack proj">
       <caption class="vh">Istaknuti europski projekti</caption>
       <thead><tr><th scope="col">Projekt</th><th scope="col">Uloga REA Sjever</th><th scope="col">Zadnja aktivnost</th><th scope="col">Ostvareni rezultati</th></tr></thead>
       <tbody>
-        <tr><td data-l="Projekt"><a href="#">REDESIGN</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija, <span class="num">11. 12. 2026.</span></td><td data-l="Rezultati"><span class="ph">[rezultati u pripremi]</span></td></tr>
-        <tr><td data-l="Projekt"><a href="#">OUR-CEE</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija u Bukureštu, <span class="num">11. 11. 2026.</span></td><td data-l="Rezultati">Priručnik OUR-CEE <span class="ph">[opis u pripremi]</span></td></tr>
-        <tr><td data-l="Projekt"><a href="#">CROSS-EV</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Drugi sastanak partnera u Koprivnici, <span class="num">17. 11. 2026.</span></td><td data-l="Rezultati"><span class="ph">[planirani rezultati u pripremi]</span></td></tr>
+        <tr><td data-l="Projekt"><a href="projekt.html">REDESIGN</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija, <span class="num">11. 12. 2026.</span></td><td data-l="Rezultati" class="home-m-hide"><span class="ph">[rezultati u pripremi]</span></td></tr>
+        <tr><td data-l="Projekt"><a href="#">OUR-CEE</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija u Bukureštu, <span class="num">11. 11. 2026.</span></td><td data-l="Rezultati" class="home-m-hide">Priručnik OUR-CEE <span class="ph">[opis u pripremi]</span></td></tr>
+        <tr class="home-m-hide"><td data-l="Projekt"><a href="#">CROSS-EV</a></td><td data-l="Uloga"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Drugi sastanak partnera u Koprivnici, <span class="num">17. 11. 2026.</span></td><td data-l="Rezultati" class="home-m-hide"><span class="ph">[planirani rezultati u pripremi]</span></td></tr>
       </tbody>
     </table>
-    <p class="link-row"><a class="tlink" href="#">Svi projekti, aktualni i provedeni {{I:ARR}}</a><a class="tlink" href="#" lang="en" hreflang="en">Projects in English {{I:ARR}}</a></p>
+    <p class="link-row"><a class="tlink" href="projekti.html">Svi projekti, aktualni i provedeni {{I:ARR}}</a><a class="tlink" href="en-naslovnica.html#projects" lang="en" hreflang="en">Projects in English {{I:ARR}}</a></p>
   </div>
 </section>
 
@@ -272,11 +277,11 @@
       <h2 id="nov-h">Novosti</h2>
     </div>
     <div class="news">
-      <article><p class="meta"><time datetime="2026-12-11">11. 12. 2026.</time> · Projekt REDESIGN</p><h3><a href="#">Održana završna konferencija projekta REDESIGN</a></h3></article>
-      <article><p class="meta"><time datetime="2026-12-01">1. 12. 2026.</time> · Događaj</p><h3><a href="#">Poziv na informativnu radionicu</a></h3></article>
-      <article><p class="meta"><time datetime="2026-11-17">17. 11. 2026.</time> · Projekt CROSS-EV</p><h3><a href="#">U Koprivnici održan drugi sastanak partnera projekta CROSS-EV</a></h3></article>
+      <article><p class="meta"><time datetime="2026-12-11">11. 12. 2026.</time> · Projekt REDESIGN</p><h3><a href="vijest.html">Održana završna konferencija projekta REDESIGN</a></h3></article>
+      <article><p class="meta"><time datetime="2026-12-01">1. 12. 2026.</time> · Događaj</p><h3><a href="dogadaj-radionica-visestambene.html">Poziv na informativnu radionicu</a></h3></article>
+      <article class="home-m-hide"><p class="meta"><time datetime="2026-11-17">17. 11. 2026.</time> · Projekt CROSS-EV</p><h3><a href="#">U Koprivnici održan drugi sastanak partnera projekta CROSS-EV</a></h3></article>
     </div>
-    <p class="link-row"><a class="tlink" href="#">Sve novosti {{I:ARR}}</a></p>
+    <p class="link-row"><a class="tlink" href="novosti.html">Sve novosti {{I:ARR}}</a><a class="tlink" href="za-medije.html">Za medije {{I:ARR}}</a></p>
   </div>
 </section>
 
@@ -286,8 +291,8 @@
     <div>
       <p class="sec-head__idx">07 · Tko stoji iza agencije</p>
       <h2 class="mt-3">Javna, neprofitna ustanova triju gradova</h2>
-      <p class="mt-3">Osnovali su nas gradovi Koprivnica, Varaždin i Virovitica. Za njihove građane savjetovanje je besplatno.</p>
-      <div class="idcard mt-5">
+      <p class="mt-3 home-m-hide">Osnovali su nas gradovi Koprivnica, Varaždin i Virovitica. Za njihove građane savjetovanje je besplatno.</p>
+      <div class="idcard mt-5 home-m-hide">
         <h3>Agencija ukratko</h3>
         <dl>
           <div><dt>Status</dt><dd>javna neprofitna ustanova</dd></div>
@@ -298,19 +303,19 @@
         </dl>
         <p class="meta">Stanje: prosinac 2026.</p>
       </div>
-      <p class="link-row"><a class="tlink" href="#">Što radimo za vaš grad osnivač {{I:ARR}}</a><a class="tlink" href="#">Rezultati i godišnja izvješća {{I:ARR}}</a><a class="tlink" href="#">Transparentnost {{I:ARR}}</a></p>
+      <p class="link-row"><a class="tlink" href="o-agenciji.html">O agenciji {{I:ARR}}</a><a class="tlink" href="tim.html">Tim i stručnost {{I:ARR}}</a><a class="tlink" href="dokumenti.html">Transparentnost {{I:ARR}}</a></p>
     </div>
     <div id="kontakt">
       <p class="sec-head__idx">08 · Kontakt</p>
       <h2 class="mt-3">Recite nam što vaša općina planira</h2>
       <p class="mt-3">Predložit ćemo kako to zajedno pripremiti. Upit usmjeravamo osobi koja vodi tu uslugu.</p>
-      <p class="channels mt-4"><a href="tel:+38548289245">048 289 245</a><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></p>
+      <p class="channels mt-4"><a href="tel:+38548289245">048 289 245</a><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a><a class="home-m-only" href="kontakt.html#upit">Obrazac za upit</a></p>
       <div class="offices">
-        <div><b>Koprivnica</b>Trg dr. Žarka Dolinara 1<br><a href="#">Upute za dolazak</a></div>
-        <div><b>Varaždin</b>Trg bana Josipa Jelačića 17<br><a href="#">Upute za dolazak</a></div>
+        <div><b>Koprivnica</b>Trg dr. Žarka Dolinara 1<br><a href="{{L:karta-kc}}">Upute za dolazak<span class="vh"> u ured u Koprivnici</span></a></div>
+        <div><b>Varaždin</b>Trg bana Josipa Jelačića 17<br><a href="{{L:karta-vz}}">Upute za dolazak<span class="vh"> u ured u Varaždinu</span></a></div>
       </div>
-      <p class="meta mt-4">Radno vrijeme: <span class="ph">[u pripremi]</span></p>
-      <p class="mt-5"><a class="btn" href="#">Pošaljite upit {{I:ARR}}</a></p>
+      <p class="meta mt-4 home-m-hide">Radno vrijeme: <span class="ph">[u pripremi]</span></p>
+      <p class="mt-5 home-m-hide"><a class="btn" href="kontakt.html#upit">Pošaljite upit {{I:ARR}}</a></p>
     </div>
   </div>
 </section>

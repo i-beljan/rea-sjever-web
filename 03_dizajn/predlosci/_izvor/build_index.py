@@ -33,6 +33,16 @@ G = [
   ('T15', '404.html', 'Stranica nije pronađena', 'Poruka, pretraga, prečaci, kontakt.'),
   ('T16', 'en-naslovnica.html', 'Naslovnica na engleskom', 'Za partnere; vlastito EN zaglavlje i podnožje, bez miješanja jezika.'),
   ('T17', 'izjava-o-pristupacnosti.html', 'Izjava o pristupačnosti', 'Struktura prema zakonu; podaci koje agencija mora potvrditi označeni su.')]),
+ ('Iteracija 1: novi predlošci (struktura; sadržaj [u pripremi] unosi A3b)', [
+  ('T3a', 'usluge.html', 'Usluge: katalog', 'Sve usluge u 4 grupe + građani i poduzeća; filtar publike (radi i bez JS-a); upit uz svaku uslugu.'),
+  ('T2', 'publika-poduzeca.html', 'Poduzeća', 'Tri usluge s postojeće stranice (ADR-026), model plaćanja „Po ponudi”, upit s unaprijed odabranom temom.'),
+  ('T18', 'dogadaj-radionica-visestambene.html', 'Događaj s prijavom (primjer: radionica za suvlasnike)', 'Datum, Ukratko s „Prijavite se”, program, dolazak i pristupačnost, obrazac prijave, stanja događaja.'),
+  ('T13a', 'javni-poziv-enu-5-26.html', 'Javni poziv: detalj (primjer: EnU-5/26)', 'Kratki odgovor, status i rok, tko se može prijaviti, koraci s „tko radi”, savjetovanje, izvori.'),
+  ('T19', 'tim.html', 'Tim i stručnost', 'Tko vodi koju uslugu, ljudi bez fotografija (imena s postojeće stranice, uloge u pripremi).'),
+  ('T20', 'za-medije.html', 'Za medije', 'Imenovana osoba na prvom ekranu, činjenice s datumom, logotipi za preuzimanje, priopćenja. Jedino odredište za medije.'),
+  ('T21', 'o-agenciji.html', 'O agenciji', 'Roditelj izbornika; brojke s definicijom, stanjem i izvorom (jedan izvor za cijelu stranicu).'),
+  ('T16a', 'en-o-nama.html', 'About (EN)', 'Who we are, expertise, team, tools, contact for project cooperation.'),
+  ('T16b', 'en-projekt.html', 'Project (EN, REDESIGN)', 'Isti zapis Projekt kao HR stranica; ostvareno i planirano odvojeno.')]),
 ]
 
 def page():

@@ -160,6 +160,66 @@
   "incomplete": []
  },
  {
+  "file": "usluge",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "publika-poduzeca",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "dogadaj-radionica-visestambene",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-poziv-enu-5-26",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "tim",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "za-medije",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "o-agenciji",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-o-nama",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-projekt",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "th-has-data-cells"
+  ]
+ },
+ {
   "file": "index",
   "w": 1440,
   "violations": [],
@@ -326,6 +386,66 @@
   "w": 390,
   "violations": [],
   "incomplete": []
+ },
+ {
+  "file": "usluge",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "publika-poduzeca",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "dogadaj-radionica-visestambene",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-poziv-enu-5-26",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "tim",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "za-medije",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "o-agenciji",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-o-nama",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-projekt",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "th-has-data-cells"
+  ]
  },
  {
   "file": "index",

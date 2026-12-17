@@ -314,13 +314,14 @@ def map_parts():
 def build(tpl, out_path, cur, p, ds):
     s = rd(os.path.join(D, tpl))
     svg, hr, opts, rows = map_parts()
-    rep = {'{{HEADER}}': header(cur, p, ds), '{{FOOTER}}': footer(ds, p), '{{SVC}}': svc_groups(p), '{{JS}}': f'<script src="{ds}komponente.js" defer></script>',
+    rep = {'{{HEADER}}': header(cur, p, ds), '{{FOOTER}}': footer(ds, p), '{{SVC}}': svc_groups(p), '{{SVC_HOME}}': svc_groups(p).replace('class="svc"', 'class="svc svc--home"', 1), '{{JS}}': f'<script src="{ds}komponente.js" defer></script>',
            '{{MAP_SVG}}': svg, '{{HR_SVG}}': hr, '{{OPTIONS}}': opts, '{{ROWS}}': rows, '{{EU}}': EU_STARS,
            '{{DS}}': ds, '{{P}}': p}
     s = re.sub(r'\{\{HEAD\|(.*?)\|(.*?)\}\}', lambda m: head(m.group(1), m.group(2), ds), s)
     for k, v in rep.items():
         s = s.replace(k, v)
     s = re.sub(r'\{\{I:(\w+)\}\}', lambda m: I[m.group(1)], s)
+    s = re.sub(r'\{\{PH(?::([^}]*))?\}\}', lambda m: f'<span class="ph">[{m.group(1) or "u pripremi"}]</span>', s)
     s = links(s, p)
     s = finish(s)
     left = re.findall(r'\{\{[^}]+\}\}', s)

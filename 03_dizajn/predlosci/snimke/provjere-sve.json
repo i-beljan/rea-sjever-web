@@ -1,7 +1,8 @@
 {
  "datum": "2026-12-17",
+ "iteracija": "I1-A3a",
  "summary": {
-  "pages": 24,
+  "pages": 33,
   "axeViolations": 0,
   "notOneH1": [],
   "smallTargets": [],
@@ -23,31 +24,85 @@
    "focus": "error-summary"
   },
   "kontaktPrepopunjeno": "pitai",
+  "naslovnica390": {
+   "visinaPx": 8417,
+   "ekrana": 9.97,
+   "kartaOtvorena": false
+  },
+  "mnavUsluge": [
+   "usluga-ojn.html",
+   "usluge.html#isge",
+   "usluge.html#plan-rasvjete",
+   "usluge.html#akcijski-plan-energetske-ucinkovitosti",
+   "usluge.html#secap",
+   "usluge.html#klimatsko-potvrdivanje",
+   "usluge.html#strategija-zelene-urbane-obnove",
+   "usluge.html#priprema-energetskih-projekata",
+   "usluge.html#programi-obnove-kuca",
+   "usluge.html#savjetovanje-mjestana",
+   "alat-pitai.html"
+  ],
+  "mnavDrugiDodir": "usluga-ojn.html",
+  "filtarPoduzeca": {
+   "broj": "Prikazano: 3 usluge · poduzeća",
+   "vidljivo": [
+    "klimatsko-potvrdivanje",
+    "obnova-poslovnih-prostora",
+    "suncane-elektrane-poslovni-krovovi"
+   ]
+  },
+  "izbornik1100": {
+   "stavki": 8,
+   "desniRub": 1076,
+   "sirina": 1100,
+   "jedanRed": true
+  },
+  "izbornik1280": {
+   "stavki": 8,
+   "desniRub": 1256,
+   "sirina": 1280,
+   "jedanRed": true
+  },
+  "izbornik1440": {
+   "stavki": 8,
+   "desniRub": 1360,
+   "sirina": 1440,
+   "jedanRed": true
+  },
   "hashLinks": {
-   "404": 25,
-   "naslovnica": 60,
-   "publika-gradovi-i-opcine": 46,
-   "publika-javne-ustanove": 29,
-   "publika-gradani": 29,
-   "usluga-ojn": 30,
-   "vodic": 27,
-   "reference": 26,
-   "referenca-secap-sredisnja-podravina": 29,
-   "projekti": 39,
-   "projekt": 36,
-   "novosti": 35,
-   "vijest": 27,
-   "dokumenti": 26,
-   "kontakt": 28,
-   "alati": 26,
-   "alat-pitai": 26,
-   "javni-pozivi": 26,
-   "pretraga": 24,
-   "pretraga-prazno": 25,
-   "en-naslovnica": 28,
-   "izjava-o-pristupacnosti": 24,
+   "404": 0,
+   "naslovnica": 3,
+   "publika-gradovi-i-opcine": 0,
+   "publika-javne-ustanove": 0,
+   "publika-gradani": 1,
+   "usluga-ojn": 0,
+   "vodic": 2,
+   "reference": 0,
+   "referenca-secap-sredisnja-podravina": 1,
+   "projekti": 14,
+   "projekt": 9,
+   "novosti": 9,
+   "vijest": 2,
+   "dokumenti": 0,
+   "kontakt": 0,
+   "alati": 0,
+   "alat-pitai": 0,
+   "javni-pozivi": 2,
+   "pretraga": 0,
+   "pretraga-prazno": 0,
+   "en-naslovnica": 4,
+   "izjava-o-pristupacnosti": 1,
+   "usluge": 0,
+   "publika-poduzeca": 0,
+   "dogadaj-radionica-visestambene": 0,
+   "javni-poziv-enu-5-26": 0,
+   "tim": 0,
+   "za-medije": 1,
+   "o-agenciji": 0,
+   "en-o-nama": 0,
+   "en-projekt": 0,
    "index": 0,
-   "komponente": 23
+   "komponente": 0
   },
   "brokenLinks": []
  },
@@ -293,6 +348,87 @@
    "filterFolds": []
   },
   {
+   "page": "usluge",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-poduzeca",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dogadaj-radionica-visestambene",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "javni-poziv-enu-5-26",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "tim",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "za-medije",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "o-agenciji",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-o-nama",
+   "width": 1440,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-projekt",
+   "width": 1440,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
    "page": "index",
    "width": 1440,
    "h1": 1,
@@ -557,6 +693,87 @@
    "filterFolds": []
   },
   {
+   "page": "usluge",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-poduzeca",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dogadaj-radionica-visestambene",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "javni-poziv-enu-5-26",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "tim",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "za-medije",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "o-agenciji",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-o-nama",
+   "width": 390,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-projekt",
+   "width": 390,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
    "page": "index",
    "width": 390,
    "h1": 1,
@@ -708,6 +925,60 @@
   },
   {
    "page": "izjava-o-pristupacnosti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluge",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-poduzeca",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "dogadaj-radionica-visestambene",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "javni-poziv-enu-5-26",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "tim",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "za-medije",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "o-agenciji",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "en-o-nama",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "en-projekt",
    "width": 320,
    "overflow": false,
    "culprits": []
