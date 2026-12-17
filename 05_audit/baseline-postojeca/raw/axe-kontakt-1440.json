@@ -1,0 +1,108 @@
+{
+ "url": "https://rea-sjever.hr/kontakt/",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "#sm-17974912956974539-7"
+     ],
+     "html": "<a class=\"elementor-item has-submenu\" id=\"sm-17974912956974539-7\" aria-haspopup=\"true\" aria-controls=\"sm-17974912956974539-8\" aria-expanded=\"false\">Baza znanja<"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 4,
+   "sample": [
+    {
+     "target": [
+      "#form-field-field_9dcadec"
+     ],
+     "html": "<select name=\"form_fields[field_9dcadec]\" id=\"form-field-field_9dcadec\" class=\"elementor-field-textual elementor-size-sm\" required=\"required\">"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-1371 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Građani</a>"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-1372 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Javni sektor</a>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-column-gap-default.elementor-container > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-column-gap-default.elementor-container > .elementor-element-648e28fd.elementor-col-50[data-id=\"648e28fd\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-34e74bc.elementor-widget-theme-site-logo[data-id=\"34e74bc\"] > .elementor-widget-container > a[href$=\"rea-sjever.hr\"]"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr\">"
+    }
+   ]
+  }
+ ],
+ "passes": 53,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria",
+  "form-field-multiple-labels"
+ ]
+}

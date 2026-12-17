@@ -1,0 +1,135 @@
+{
+ "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "#sm-17974913197329446-7"
+     ],
+     "html": "<a class=\"elementor-item has-submenu\" id=\"sm-17974913197329446-7\" aria-haspopup=\"true\" aria-controls=\"sm-17974913197329446-8\" aria-expanded=\"false\">Baza znanja<"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 24,
+   "sample": [
+    {
+     "target": [
+      ".wp-block-paragraph:nth-child(1)"
+     ],
+     "html": "<p class=\"wp-block-paragraph\">"
+    },
+    {
+     "target": [
+      ".wp-block-paragraph:nth-child(2)"
+     ],
+     "html": "<p class=\"wp-block-paragraph\">"
+    },
+    {
+     "target": [
+      ".wp-block-paragraph:nth-child(2) > em:nth-child(1)"
+     ],
+     "html": "<em>Energy Policy Group</em>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-648e28fd.elementor-col-50[data-id=\"648e28fd\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-34e74bc.elementor-widget-theme-site-logo[data-id=\"34e74bc\"] > .elementor-widget-container > a[href$=\"rea-sjever.hr\"]"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr\">"
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "tags": [],
+   "nodes": 4,
+   "sample": [
+    {
+     "target": [
+      ".elementor-element-0d1fe05"
+     ],
+     "html": "<div class=\"elementor-element elementor-element-0d1fe05 elementor-widget elementor-widget-theme-post-title elementor-page-title elementor-widget-heading\" data-i"
+    },
+    {
+     "target": [
+      ".elementor-element-403ea68"
+     ],
+     "html": "<div class=\"elementor-element elementor-element-403ea68 elementor-widget elementor-widget-theme-post-content\" data-id=\"403ea68\" data-element_type=\"widget\" data-"
+    },
+    {
+     "target": [
+      ".elementor-post-info__item--type-date"
+     ],
+     "html": "<span class=\"elementor-icon-list-text elementor-post-info__item elementor-post-info__item--type-date\">\n\t\t\t\t\t\t\t\t\t\t<time>11. prosinca 2026.</time>\t\t\t\t\t</span>"
+    }
+   ]
+  }
+ ],
+ "passes": 49,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria",
+  "link-in-text-block"
+ ]
+}

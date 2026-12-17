@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Osnova from '../../layouts/Osnova.astro';
+const docs = await getCollection('dokumenti', (d) => d.data.skupina === 'javna-nabava');
+const nazivVrste = { 'plan-nabave': 'Planovi nabave', pravilnik: 'Pravilnici', 'registar-ugovora': 'Registri ugovora', odluka: 'Odluke', izvjesce: 'Izvješća', ostalo: 'Ostalo' } as const;
+const skupine = Object.entries(nazivVrste)
+  .map(([vrsta, naziv]) => ({ naziv, stavke: docs.filter((d) => d.data.vrsta === vrsta).sort((a, b) => (b.data.godina ?? 0) - (a.data.godina ?? 0) || a.data.naslov.localeCompare(b.data.naslov, 'hr')) }))
+  .filter((s) => s.stavke.length);
+---
+<Osnova naslov="Javna nabava" opis="Planovi nabave, pravilnici i registri ugovora REA Sjever (spike).">
+  <h1>Javna nabava</h1>
+  <p>Zapisi su uvezeni sa stranice <a href="https://rea-sjever.hr/javna-nabava/">rea-sjever.hr/javna-nabava/</a>; poveznice vode na postojeće PDF-ove.</p>
+  {skupine.map((s) => (
+    <section>
+      <h2>{s.naziv}</h2>
+      <table>
+        <thead><tr><th scope="col">Dokument</th><th scope="col">Godina</th><th scope="col">Datoteka</th></tr></thead>
+        <tbody>
+          {s.stavke.map((d) => (
+            <tr><td>{d.data.naslov}</td><td>{d.data.godina ?? '–'}</td><td><a href={d.data.datoteka}>PDF<span class="sr"> – {d.data.naslov}</span></a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Osnova>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>

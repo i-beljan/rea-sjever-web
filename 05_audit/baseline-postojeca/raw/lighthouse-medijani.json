@@ -1,0 +1,728 @@
+{
+ "medians": {
+  "home-hr": {
+   "perf": 39,
+   "a11y": 92,
+   "bp": 92,
+   "seo": 92,
+   "fcp": 2504.9669999999996,
+   "lcp": 9941.22275,
+   "cls": 0,
+   "tbt": 1473.9999999999982,
+   "si": 7219.180126197145,
+   "kb": 4772.03515625,
+   "req": 144,
+   "lcpRuns": [
+    9806,
+    9941,
+    10155
+   ],
+   "failedAudits": [
+    "first-contentful-paint(66)",
+    "largest-contentful-paint(0)",
+    "speed-index(33)",
+    "total-blocking-time(9)",
+    "max-potential-fid(2)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(4)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "link-name(0)",
+    "total-byte-weight(50)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(50)",
+    "inspector-issues(0)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "forced-reflow-insight(0)",
+    "image-delivery-insight(50)",
+    "lcp-breakdown-insight(0)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 117,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.youtube.com": {
+     "n": 9,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "fonts.gstatic.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "googleads.g.doubleclick.net": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.doubleclick.net": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "i.ytimg.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    },
+    "jnn-pa.googleapis.com": {
+     "n": 2,
+     "fail": 0
+    }
+   },
+   "warn": 0
+  },
+  "home-en": {
+   "perf": 52,
+   "a11y": 92,
+   "bp": 96,
+   "seo": 92,
+   "fcp": 2511.1059999999998,
+   "lcp": 5477.749999999999,
+   "cls": 0,
+   "tbt": 1087,
+   "si": 4601.874126478738,
+   "kb": 2004.0029296875,
+   "req": 89,
+   "lcpRuns": [
+    4531,
+    5478,
+    5496
+   ],
+   "failedAudits": [
+    "first-contentful-paint(73)",
+    "largest-contentful-paint(36)",
+    "speed-index(70)",
+    "total-blocking-time(24)",
+    "max-potential-fid(5)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(17)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "link-name(0)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(50)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "image-delivery-insight(50)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 79,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 1
+  },
+  "usluga-ojn": {
+   "perf": 67,
+   "a11y": 92,
+   "bp": 96,
+   "seo": 100,
+   "fcp": 2454.4170000000004,
+   "lcp": 2788.07,
+   "cls": 0,
+   "tbt": 972.5,
+   "si": 5147.865338302833,
+   "kb": 2232.611328125,
+   "req": 89,
+   "lcpRuns": [
+    4390,
+    2788,
+    2681
+   ],
+   "failedAudits": [
+    "first-contentful-paint(73)",
+    "largest-contentful-paint(39)",
+    "speed-index(70)",
+    "total-blocking-time(22)",
+    "max-potential-fid(9)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(14)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "link-name(0)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(50)",
+    "unused-javascript(50)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "image-delivery-insight(50)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 79,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 3,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  },
+  "secap": {
+   "perf": 63,
+   "a11y": 96,
+   "bp": 96,
+   "seo": 100,
+   "fcp": 2545.531,
+   "lcp": 3217.3779999999997,
+   "cls": 0,
+   "tbt": 1427.5,
+   "si": 4513.046647650361,
+   "kb": 1750.9677734375,
+   "req": 88,
+   "lcpRuns": [
+    5434,
+    2970,
+    3217
+   ],
+   "failedAudits": [
+    "first-contentful-paint(65)",
+    "largest-contentful-paint(20)",
+    "speed-index(73)",
+    "total-blocking-time(11)",
+    "max-potential-fid(4)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(16)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(50)",
+    "unused-javascript(50)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "image-delivery-insight(50)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 78,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  },
+  "kontakt": {
+   "perf": 56.99999999999999,
+   "a11y": 96,
+   "bp": 96,
+   "seo": 92,
+   "fcp": 2367.4929999999995,
+   "lcp": 3625.688,
+   "cls": 0,
+   "tbt": 1979.5,
+   "si": 4788.631485721933,
+   "kb": 3177.9033203125,
+   "req": 99,
+   "lcpRuns": [
+    3763,
+    3626,
+    3450
+   ],
+   "failedAudits": [
+    "first-contentful-paint(72)",
+    "largest-contentful-paint(56)",
+    "speed-index(67)",
+    "total-blocking-time(2)",
+    "max-potential-fid(1)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(6)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "total-byte-weight(50)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(50)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "forced-reflow-insight(0)",
+    "image-delivery-insight(50)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 83,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 5,
+     "fail": 1
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 3,
+     "fail": 1
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    },
+    "brunhild.challenges.cloudflare.com": {
+     "n": 1,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  },
+  "novosti": {
+   "perf": 52,
+   "a11y": 92,
+   "bp": 96,
+   "seo": 92,
+   "fcp": 2650.1459999999997,
+   "lcp": 3219.425,
+   "cls": 0.1306737043629125,
+   "tbt": 805,
+   "si": 6320.03868070912,
+   "kb": 3658.5537109375,
+   "req": 104,
+   "lcpRuns": [
+    5473,
+    3102,
+    3219
+   ],
+   "failedAudits": [
+    "first-contentful-paint(69)",
+    "largest-contentful-paint(19)",
+    "speed-index(42)",
+    "total-blocking-time(36)",
+    "max-potential-fid(5)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(5)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "label-content-name-mismatch(0)",
+    "link-name(0)",
+    "total-byte-weight(50)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(50)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "image-delivery-insight(0)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 94,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  },
+  "novost": {
+   "perf": 57.99999999999999,
+   "a11y": 96,
+   "bp": 96,
+   "seo": 92,
+   "fcp": 2540.255,
+   "lcp": 2953.362,
+   "cls": 0,
+   "tbt": 1910.3799999999992,
+   "si": 5640.723631136242,
+   "kb": 2275.6064453125,
+   "req": 99,
+   "lcpRuns": [
+    2953,
+    2942,
+    3172
+   ],
+   "failedAudits": [
+    "first-contentful-paint(61)",
+    "largest-contentful-paint(79)",
+    "speed-index(49)",
+    "total-blocking-time(0)",
+    "max-potential-fid(0)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(9)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(50)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "forced-reflow-insight(0)",
+    "image-delivery-insight(0)",
+    "lcp-discovery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 89,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  },
+  "projekti": {
+   "perf": 36,
+   "a11y": 92,
+   "bp": 96,
+   "seo": 92,
+   "fcp": 2461.171,
+   "lcp": 10357.281,
+   "cls": 0.1463822147647856,
+   "tbt": 1887.9999999999986,
+   "si": 4891.058131549678,
+   "kb": 2781.1533203125,
+   "req": 118,
+   "lcpRuns": [
+    8871,
+    10357,
+    10592
+   ],
+   "failedAudits": [
+    "first-contentful-paint(67)",
+    "largest-contentful-paint(1)",
+    "speed-index(53)",
+    "total-blocking-time(8)",
+    "max-potential-fid(4)",
+    "cumulative-layout-shift(77)",
+    "errors-in-console(0)",
+    "server-response-time(0)",
+    "interactive(10)",
+    "mainthread-work-breakdown(0)",
+    "bootup-time(0)",
+    "layout-shifts(0)",
+    "unsized-images(50)",
+    "color-contrast(0)",
+    "heading-order(0)",
+    "link-name(0)",
+    "total-byte-weight(50)",
+    "unminified-css(50)",
+    "unminified-javascript(50)",
+    "unused-css-rules(0)",
+    "unused-javascript(0)",
+    "meta-description(0)",
+    "cache-insight(0)",
+    "cls-culprits-insight(0)",
+    "document-latency-insight(0)",
+    "font-display-insight(0)",
+    "image-delivery-insight(0)",
+    "legacy-javascript-insight(50)",
+    "network-dependency-tree-insight(0)",
+    "render-blocking-insight(0)"
+   ],
+   "hosts": {
+    "rea-sjever.hr": {
+     "n": 108,
+     "fail": 0
+    },
+    "www.googletagmanager.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "challenges.cloudflare.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "static.cloudflareinsights.com": {
+     "n": 1,
+     "fail": 0
+    },
+    "": {
+     "n": 1,
+     "fail": 0
+    },
+    "www.google-analytics.com": {
+     "n": 2,
+     "fail": 0
+    },
+    "www.chatbase.co": {
+     "n": 2,
+     "fail": 1
+    }
+   },
+   "warn": 0
+  }
+ },
+ "hostsAll": {
+  "rea-sjever.hr": {
+   "n": 727,
+   "fail": 0
+  },
+  "www.googletagmanager.com": {
+   "n": 17,
+   "fail": 0
+  },
+  "challenges.cloudflare.com": {
+   "n": 19,
+   "fail": 1
+  },
+  "static.cloudflareinsights.com": {
+   "n": 8,
+   "fail": 0
+  },
+  "": {
+   "n": 10,
+   "fail": 1
+  },
+  "www.youtube.com": {
+   "n": 9,
+   "fail": 0
+  },
+  "www.google-analytics.com": {
+   "n": 16,
+   "fail": 0
+  },
+  "fonts.gstatic.com": {
+   "n": 1,
+   "fail": 0
+  },
+  "googleads.g.doubleclick.net": {
+   "n": 2,
+   "fail": 0
+  },
+  "static.doubleclick.net": {
+   "n": 1,
+   "fail": 0
+  },
+  "www.google.com": {
+   "n": 1,
+   "fail": 0
+  },
+  "i.ytimg.com": {
+   "n": 1,
+   "fail": 0
+  },
+  "www.chatbase.co": {
+   "n": 16,
+   "fail": 8
+  },
+  "jnn-pa.googleapis.com": {
+   "n": 2,
+   "fail": 0
+  },
+  "brunhild.challenges.cloudflare.com": {
+   "n": 1,
+   "fail": 1
+  }
+ }
+}

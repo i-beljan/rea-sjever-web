@@ -67,7 +67,14 @@ if ( function_exists( 'pll_save_post_translations' ) ) {
 }
 // Preusmjeravanja: stari URL -> novi URL (ulaz za plan 301 preusmjeravanja).
 $csv = fopen( __DIR__ . '/preusmjeravanja-uzorak.csv', 'w' );
-fputcsv( $csv, [ 'stari_url', 'novi_url' ], ';' );
-foreach ( $mapa as $stari => $novi ) { fputcsv( $csv, [ get_post_meta( $novi, '_rea_stari_url', true ), get_permalink( $novi ) ], ';' ); }
+fputcsv( $csv, [ 'stari_url', 'novi_url', 'napomena' ], ';' );
+foreach ( $mapa as $stari => $novi ) {
+	// get_permalink() u CLI-ju ne prolazi Polylangove filtre, pa se putanja slaže kao na webu: [/en]/<kategorija>/<slug>/
+	$jez = function_exists( 'pll_get_post_language' ) ? pll_get_post_language( $novi ) : 'hr';
+	$kat = get_the_category( $novi )[0]->slug ?? 'vijesti';
+	$put = ( 'en' === $jez ? '/en' : '' ) . '/' . $kat . '/' . get_post_field( 'post_name', $novi ) . '/';
+	$staro = get_post_meta( $novi, '_rea_stari_url', true );
+	fputcsv( $csv, [ $staro, home_url( $put ), wp_parse_url( $staro, PHP_URL_PATH ) === $put ? 'ista putanja' : 'treba 301' ], ';' );
+}
 fclose( $csv );
 echo "Gotovo: " . count( $mapa ) . " objava.\n";

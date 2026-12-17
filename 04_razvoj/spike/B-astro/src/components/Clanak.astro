@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Osnova from '../layouts/Osnova.astro';
+import { alternative, datum, jezikUnosa, urlUnosa } from '../lib';
+interface Props { unos: CollectionEntry<'novosti'> }
+const { unos } = Astro.props;
+const jezik = jezikUnosa(unos);
+const { Content } = await render(unos);
+const alt = await alternative(unos);
+const clanak = {
+  '@type': 'NewsArticle',
+  headline: unos.data.naslov,
+  datePublished: unos.data.datum.toISOString(),
+  inLanguage: jezik === 'hr' ? 'hr-HR' : 'en-GB',
+  publisher: { '@id': 'https://rea-sjever.hr/#organizacija' },
+  mainEntityOfPage: new URL(urlUnosa(unos), Astro.site).href,
+};
+---
+<Osnova naslov={unos.data.naslov} opis={unos.data.sazetak} jezik={jezik} alternative={alt} jsonld={[clanak]}>
+  <article class="clanak">
+    <h1>{unos.data.naslov}</h1>
+    <p><time datetime={unos.data.datum.toISOString()}>{datum(unos.data.datum, jezik)}</time></p>
+    {unos.data.slika && <Image src={unos.data.slika} alt={unos.data.slika_alt} widths={[640, 1280]} sizes="(min-width: 44rem) 44rem, 100vw" loading="eager" fetchpriority="high" />}
+    <Content />
+  </article>
+</Osnova>

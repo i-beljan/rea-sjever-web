@@ -1,0 +1,868 @@
+[
+ {
+  "url": "https://rea-sjever.hr/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/o-nama/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/tim/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/rad-u-rea-sjever/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/upravno-vijece-i-osnivaci/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/zastita-podataka/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/zastita-podataka-gdpr/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/usluge/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/klimatsko-potvrdivanje/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/strategija-zelene-urbane-obnove/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/strucni-dokumenti/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/javna-nabava/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/sluzbeni-dokumenti/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/novosti/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/nzeb-ready/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/kontakt/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/home/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://www.facebook.com/reanorth",
+  "status": 302,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://www.linkedin.com/company/reanorth",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://www.youtube.com/channel/UCjxBieOAkEScp7pe3uPkD_w",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/energetska-obnova-visestambenih-zgrada/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/solarna-elektrana-na-krovu-vase-kuce/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://www.virovitica.hr/greenvtc/",
+  "status": 200,
+  "from": [
+   "home-hr"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/onesun/",
+  "status": 200,
+  "from": [
+   "home-hr"
+  ]
+ },
+ {
+  "url": "https://www.living-lab.hr/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://www.objedinjenanabava.hr/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "novosti",
+   "novost"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/poziv-na-informativnu-radionicu/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/e-water/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/cross-ev/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/indigenum/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/redesign/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/procuramed/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/baunow/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/ruralmed-mobility/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/i-proder/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/aktualni-projekti/our-cee/",
+  "status": 200,
+  "from": [
+   "home-hr",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://goo.gl/maps/krCH8hWzpM3miR2C8",
+  "status": 302,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://goo.gl/maps/cjA2N1W4wDa26Ceh9",
+  "status": 302,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://cookiedatabase.org/tcf/purposes/",
+  "status": 403,
+  "from": [
+   "home-hr",
+   "home-en",
+   "usluga-ojn",
+   "secap",
+   "kontakt",
+   "novosti",
+   "novost",
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/our-team/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/news/",
+  "status": 200,
+  "from": [
+   "home-en",
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/contact/",
+  "status": 200,
+  "from": [
+   "home-en",
+   "kontakt"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/category/news/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/news/final-conference-of-redesign-project/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/news/rea-north-at-the-our-cee-final-conference-in-bucharest/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/en/news/online-webinar-held-within-the-redesign-project-bioclimatic-design-and-construction-quality-assurance/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/testna-voznja-elektricni-nissan-leaf/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/secap/",
+  "status": 200,
+  "from": [
+   "home-en"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/od-biciklistickih-staza-do-hotela-za-koje-sve-projekte-je-potrebno-izraditi-procjenu-otpornosti-na-klimatske-promjene/",
+  "status": 200,
+  "from": [
+   "usluga-ojn"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/nekategorizirano-hr/objedinjena-javna-nabava-energenata-kljucne-prednosti-za-gradove-opcine-zupanije-i-javne-ustanove/",
+  "status": 200,
+  "from": [
+   "usluga-ojn"
+  ]
+ },
+ {
+  "url": "https://eu-mayors.ec.europa.eu/en/home",
+  "status": 200,
+  "from": [
+   "secap"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/rea-sjever-na-zavrsnoj-konferenciji-projekta-our-cee-u-bukurestu/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/geobuilding-projekt-ucenici-srednjih-skola-iz-madarske-i-hrvatske-sudjelovali-naradionici-o-energetskoj-obnovi-zgrada-primjenom-geotermalne-energije/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-odrzan-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/u-briselu-odrzan-pocetni-sastanak-partnera-projekta-factoreno/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-sisku-odrzan-drugi-trening-o-energetskoj-obnovi-zgrada-javne-namjene/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/poziv-na-redesign-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/vijesti/u-sofiji-odrzan-pocetni-sastanak-partnera-projekta-skillsboost-see/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/novosti/2/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/novosti/3/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/novosti/19/",
+  "status": 200,
+  "from": [
+   "novosti"
+  ]
+ },
+ {
+  "url": "https://www.euki.de/landingpages/hrvatska/",
+  "status": 200,
+  "from": [
+   "novost"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/cdn-cgi/l/email-protection",
+  "status": 404,
+  "from": [
+   "novost"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/cro-skills-reload-ponovno-pokretanje-nacionalne-kvalifikacijske-platforme-i-nacionalnih-smjernica-na-podrucju-zgradarstva/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/nzeb-ready-enhancing-market-readiness-for-nzeb-implementation/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/european-city-calculator-prospective-modelling-tool-supporting-public-authorities-in-reaching-climate-neutrality/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/one-sun-connecting-north-and-south/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/climate-action-zlatibor-2/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/social-green-nastavak/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/prominent-plus/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/compose-plus/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/edufootprint-plus/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/green-aura/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/react/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/c-track-50/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/prominent-med/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/compose/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/social-green/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ },
+ {
+  "url": "https://rea-sjever.hr/projekti/boostee-ce/",
+  "status": 200,
+  "from": [
+   "projekti"
+  ]
+ }
+]

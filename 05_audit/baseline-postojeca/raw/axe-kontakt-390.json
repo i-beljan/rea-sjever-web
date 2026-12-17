@@ -1,0 +1,56 @@
+{
+ "url": "https://rea-sjever.hr/kontakt/",
+ "violations": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 5,
+   "sample": [
+    {
+     "target": [
+      "#form-field-field_9dcadec"
+     ],
+     "html": "<select name=\"form_fields[field_9dcadec]\" id=\"form-field-field_9dcadec\" class=\"elementor-field-textual elementor-size-sm\" required=\"required\">"
+    },
+    {
+     "target": [
+      ".cmplz-blocked-content-notice"
+     ],
+     "html": "<button class=\"cmplz-blocked-content-notice cmplz-accept-category cmplz-accept-marketing\" data-service=\"google-maps\" data-category=\"marketing\" aria-label=\"Klikn"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-1371 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Građani</a>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  }
+ ],
+ "passes": 52,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria",
+  "form-field-multiple-labels"
+ ]
+}

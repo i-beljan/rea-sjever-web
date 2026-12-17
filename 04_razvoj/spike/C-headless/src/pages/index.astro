@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+const novosti = (await getCollection('novosti')).sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+---
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Headless spike | REA Sjever</title></head>
+<body><main><h1>Novosti (iz WordPress REST API-ja)</h1><ul>
+{novosti.map((n) => <li><a href={`/vijesti/${n.id}/`} set:html={n.data.naslov} /> – {n.data.datum.toLocaleDateString('hr-HR')}</li>)}
+</ul></main></body></html>

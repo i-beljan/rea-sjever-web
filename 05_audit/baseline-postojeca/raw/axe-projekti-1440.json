@@ -1,0 +1,146 @@
+{
+ "url": "https://rea-sjever.hr/projekti/",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "#sm-17974913309323992-7"
+     ],
+     "html": "<a class=\"elementor-item has-submenu\" id=\"sm-17974913309323992-7\" aria-haspopup=\"true\" aria-controls=\"sm-17974913309323992-8\" aria-expanded=\"false\">Baza znanja<"
+    }
+   ]
+  },
+  {
+   "id": "aria-allowed-role",
+   "impact": "minor",
+   "help": "ARIA role should be appropriate for the element",
+   "tags": [],
+   "nodes": 54,
+   "sample": [
+    {
+     "target": [
+      ".elementor-element-34b940d > .elementor-widget-container > .elementor-posts-container.elementor-posts.elementor-posts--skin-classic > .post-12679.category-aktualni-projekti"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12679 post type-post status-publish format-standard has-post-thumbnail hentry category-aktualni-projekti"
+    },
+    {
+     "target": [
+      ".elementor-element-34b940d > .elementor-widget-container > .elementor-posts-container.elementor-posts.elementor-posts--skin-classic > .post-12563.category-aktualni-projekti"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12563 post type-post status-publish format-standard has-post-thumbnail hentry category-aktualni-projekti"
+    },
+    {
+     "target": [
+      ".elementor-element-34b940d > .elementor-widget-container > .elementor-posts-container.elementor-posts.elementor-posts--skin-classic > .post-12543.category-aktualni-projekti"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12543 post type-post status-publish format-standard has-post-thumbnail hentry category-aktualni-projekti"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 59,
+   "sample": [
+    {
+     "target": [
+      "a[href$=\"#aktualni\"] > .elementor-button-content-wrapper > .elementor-button-text"
+     ],
+     "html": "<span class=\"elementor-button-text\">Aktualni projekti</span>"
+    },
+    {
+     "target": [
+      "a[href$=\"#provedeni\"] > .elementor-button-content-wrapper > .elementor-button-text"
+     ],
+     "html": "<span class=\"elementor-button-text\">Provedeni projekti</span>"
+    },
+    {
+     "target": [
+      ".post-12679.category-aktualni-projekti > .elementor-post__text > h3 > a"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr/projekti/aktualni-projekti/e-water/\">\n\t\t\t\tE-WATER\t\t\t</a>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 7,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-648e28fd.elementor-col-50[data-id=\"648e28fd\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-34e74bc.elementor-widget-theme-site-logo[data-id=\"34e74bc\"] > .elementor-widget-container > a[href$=\"rea-sjever.hr\"]"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr\">"
+    },
+    {
+     "target": [
+      ".elementor-element-34b940d > .elementor-widget-container > .elementor-posts-container.elementor-posts.elementor-posts--skin-classic > .post-12563.category-aktualni-projekti > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/projekti/aktualni-projekti/cross-ev/\" tabindex=\"-1\">"
+    },
+    {
+     "target": [
+      ".elementor-element-34b940d > .elementor-widget-container > .elementor-posts-container.elementor-posts.elementor-posts--skin-classic > .post-11908.category-aktualni-projekti > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/\" tabindex=\"-1\">"
+    }
+   ]
+  }
+ ],
+ "passes": 50,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}

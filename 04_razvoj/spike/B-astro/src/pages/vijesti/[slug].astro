@@ -1,0 +1,8 @@
+---
+import Clanak from '../../components/Clanak.astro';
+import { novostiNa, slugUnosa } from '../../lib';
+export async function getStaticPaths() {
+  return (await novostiNa('hr')).map((unos) => ({ params: { slug: slugUnosa(unos) }, props: { unos } }));
+}
+---
+<Clanak unos={Astro.props.unos} />

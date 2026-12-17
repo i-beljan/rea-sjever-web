@@ -1,0 +1,114 @@
+{
+ "url": "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "#sm-1797491269390252-7"
+     ],
+     "html": "<a class=\"elementor-item has-submenu\" id=\"sm-1797491269390252-7\" aria-haspopup=\"true\" aria-controls=\"sm-1797491269390252-8\" aria-expanded=\"false\">Baza znanja<sp"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 5,
+   "sample": [
+    {
+     "target": [
+      "a[rel=\"noopener\"][target=\"_blank\"] > strong"
+     ],
+     "html": "<strong>objedinjenanajava.hr</strong>"
+    },
+    {
+     "target": [
+      ".elementor-element-8ac8911 > .elementor-widget-container > .elementor-button-wrapper > .elementor-button.elementor-button-link.elementor-size-sm > .elementor-button-content-wrapper > .elementor-button-text"
+     ],
+     "html": "<span class=\"elementor-button-text\">Pročitajte više</span>"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-1371 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Građani</a>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 2,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-648e28fd.elementor-col-50[data-id=\"648e28fd\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-34e74bc.elementor-widget-theme-site-logo[data-id=\"34e74bc\"] > .elementor-widget-container > a[href$=\"rea-sjever.hr\"]"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr\">"
+    },
+    {
+     "target": [
+      ".elementor-element-04ee5ec > .elementor-widget-container > a"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr/vijesti/od-biciklistickih-staza-do-hotela-za-koje-sve-projekte-je-potrebno-izraditi-procjenu-otpornosti-na-klimatske-promjene/\">"
+    }
+   ]
+  }
+ ],
+ "passes": 50,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria",
+  "link-in-text-block"
+ ]
+}

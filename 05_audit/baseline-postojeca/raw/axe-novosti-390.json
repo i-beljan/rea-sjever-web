@@ -1,0 +1,143 @@
+{
+ "url": "https://rea-sjever.hr/novosti/",
+ "violations": [
+  {
+   "id": "aria-allowed-role",
+   "impact": "minor",
+   "help": "ARIA role should be appropriate for the element",
+   "tags": [],
+   "nodes": 12,
+   "sample": [
+    {
+     "target": [
+      ".post-13029"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13029 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-13021"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13021 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-12972"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12972 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 41,
+   "sample": [
+    {
+     "target": [
+      ".post-13029 > .elementor-post__text > .elementor-post__meta-data > .elementor-post-date"
+     ],
+     "html": "<span class=\"elementor-post-date\">\n\t\t\t11. prosinca 2026.\t\t</span>"
+    },
+    {
+     "target": [
+      ".post-13029 > .elementor-post__text > .elementor-post__excerpt > p"
+     ],
+     "html": "<p>Regionalna energetska agencija Sjever (REA Sjever) održala je 9. prosinca 2026. završnu konferenciju projekta REDESIGN pod nazivom „Energetska obnova zgrada "
+    },
+    {
+     "target": [
+      ".post-13029 > .elementor-post__text > .elementor-post__read-more"
+     ],
+     "html": "<a class=\"elementor-post__read-more\" href=\"https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/\" aria-label=\"Read more about Održana za"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "tags": [
+    "wcag21a",
+    "wcag253"
+   ],
+   "nodes": 12,
+   "sample": [
+    {
+     "target": [
+      ".post-13029 > .elementor-post__text > .elementor-post__read-more"
+     ],
+     "html": "<a class=\"elementor-post__read-more\" href=\"https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/\" aria-label=\"Read more about Održana za"
+    },
+    {
+     "target": [
+      ".post-13021 > .elementor-post__text > .elementor-post__read-more"
+     ],
+     "html": "<a class=\"elementor-post__read-more\" href=\"https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/\" aria-label=\"Re"
+    },
+    {
+     "target": [
+      ".post-12972 > .elementor-post__text > .elementor-post__read-more"
+     ],
+     "html": "<a class=\"elementor-post__read-more\" href=\"https://rea-sjever.hr/vijesti/poziv-na-informativnu-radionicu/\" aria-label=\"Read more about POZIV NA INFORMATIVNU RAD"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 11,
+   "sample": [
+    {
+     "target": [
+      ".post-13029 > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/\" tabindex=\"-1\">"
+    },
+    {
+     "target": [
+      ".post-13021 > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/\" tabindex"
+    },
+    {
+     "target": [
+      ".post-12972 > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/poziv-na-informativnu-radionicu/\" tabindex=\"-1\">"
+    }
+   ]
+  }
+ ],
+ "passes": 46,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}

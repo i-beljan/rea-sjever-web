@@ -119,3 +119,12 @@ add_filter( 'rest_endpoints', function ( $e ) {
 	if ( ! is_user_logged_in() ) { unset( $e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\d]+)'] ); }
 	return $e;
 } );
+
+/* 6. Jezik i prijevodi u REST-u (Polylang besplatni ih ne izlaže) – potrebno za opciju C i za migraciju */
+add_action( 'rest_api_init', function () {
+	if ( ! function_exists( 'pll_get_post_language' ) ) { return; }
+	foreach ( [ 'post', 'page', 'projekt', 'dokument' ] as $tip ) {
+		register_rest_field( $tip, 'jezik', [ 'get_callback' => fn( $o ) => pll_get_post_language( $o['id'] ) ] );
+		register_rest_field( $tip, 'prijevodi', [ 'get_callback' => fn( $o ) => (object) pll_get_post_translations( $o['id'] ) ] );
+	}
+} );

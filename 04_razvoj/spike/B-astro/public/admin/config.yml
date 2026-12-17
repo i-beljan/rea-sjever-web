@@ -1,0 +1,80 @@
+# Sveltia CMS – konfiguracija za spike (ADR-007, opcija B). Nije produkcijska.
+# Prijava: GitHub OAuth (treba mali OAuth posrednik, npr. Sveltia CMS Authenticator na Cloudflare Workers)
+# ili osobni pristupni token. Svaki urednik treba GitHub račun s pravom pisanja u repozitorij,
+# osim uz "Sveltia CMS Additions" (auth_type: additions) – vidi ADR-007, rizici.
+backend:
+  name: github
+  repo: i-beljan/rea-sjever-web   # [PROVJERITI] stvarni repozitorij sadržaja i grana
+  branch: main
+  # base_url: https://<oauth-posrednik>.workers.dev   # [PROVJERITI] nakon odluke o hostingu
+
+publish_mode: editorial_workflow   # skica -> pregled -> objava (zaštita od nehotične objave)
+locale: hr
+
+media_folder: public/uploads
+public_folder: /uploads
+
+i18n:
+  structure: multiple_folders      # novosti/hr/... i novosti/en/...
+  locales: [hr, en]
+  default_locale: hr
+
+collections:
+  - name: novosti
+    label: Novosti
+    label_singular: Novost
+    folder: src/content/novosti
+    path: '{{slug}}/index'          # mapa po objavi; slike uz tekst
+    media_folder: ''                # slike u mapi objave
+    public_folder: ''
+    create: true
+    i18n: true
+    slug: '{{naslov}}'
+    summary: '{{naslov}} – {{datum | date("DD. MM. YYYY.")}}'
+    sortable_fields: [datum, naslov]
+    fields:
+      - { name: naslov, label: Naslov, widget: string, i18n: true }
+      - { name: datum, label: Datum objave, widget: datetime, i18n: duplicate }
+      - { name: sazetak, label: Sažetak (do 400 znakova), widget: text, i18n: true, pattern: ['^[\s\S]{1,400}$', 'Najviše 400 znakova'] }
+      - { name: slika, label: Naslovna slika, widget: image, required: false, i18n: duplicate }
+      - { name: slika_alt, label: Opis slike (alternativni tekst), widget: string, required: false, i18n: true, hint: 'Obavezno ako slika nosi informaciju. Opišite što se vidi.' }
+      - { name: kategorije, label: Kategorije, widget: select, multiple: true, options: [Vijesti, Projekti, Natječaji za posao], default: [Vijesti], i18n: duplicate }
+      - { name: kljuc_prijevoda, label: Ključ prijevoda, widget: hidden, required: false, i18n: duplicate }
+      - { name: skica, label: Skica (ne objavljuj), widget: boolean, default: false, i18n: duplicate }
+      - { name: body, label: Tekst, widget: markdown, i18n: true }
+
+  - name: dokumenti
+    label: Dokumenti
+    label_singular: Dokument
+    folder: src/content/dokumenti
+    extension: yml
+    format: yaml
+    create: true
+    slug: '{{naslov}}'
+    summary: '{{naslov}} ({{godina}})'
+    view_groups:
+      - { label: Vrsta, field: vrsta }
+    fields:
+      - { name: naslov, label: Naslov, widget: string }
+      - name: skupina
+        label: Rubrika
+        widget: select
+        options:
+          - { label: Javna nabava, value: javna-nabava }
+          - { label: Stručni dokumenti, value: strucni }
+          - { label: Službeni dokumenti, value: sluzbeni }
+          - { label: Pravo na pristup informacijama, value: pristup-informacijama }
+      - name: vrsta
+        label: Vrsta
+        widget: select
+        options:
+          - { label: Plan nabave, value: plan-nabave }
+          - { label: Pravilnik, value: pravilnik }
+          - { label: Registar ugovora, value: registar-ugovora }
+          - { label: Odluka, value: odluka }
+          - { label: Izvješće, value: izvjesce }
+          - { label: Ostalo, value: ostalo }
+      - { name: godina, label: Godina, widget: number, value_type: int, required: false }
+      - { name: datum_objave, label: Datum objave, widget: datetime, time_format: false, required: false }
+      - { name: datoteka, label: PDF, widget: file, media_folder: /public/dokumenti, public_folder: /dokumenti, accept: application/pdf }
+      - { name: jezik, label: Jezik, widget: hidden, default: hr }

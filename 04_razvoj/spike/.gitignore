@@ -1,0 +1,12 @@
+# Spike: ne verzionirati preuzete pakete, instalaciju WordPressa, ovisnosti ni build izlaze
+node_modules/
+dist/
+.astro/
+A-wordpress/_preuzeto/
+A-wordpress/wp/
+A-wordpress/preusmjeravanja-uzorak.csv
+B-astro/public/admin/sveltia-cms.js
+B-astro/public/admin/chunks/
+*.log
+# Slike se ponovno preuzimaju s rea-sjever.hr naredbom "npm run uvoz" (B-astro)
+B-astro/src/content/novosti/**/naslovna.*

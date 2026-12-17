@@ -1,0 +1,128 @@
+{
+ "url": "https://rea-sjever.hr/en/home/",
+ "violations": [
+  {
+   "id": "aria-allowed-role",
+   "impact": "minor",
+   "help": "ARIA role should be appropriate for the element",
+   "tags": [],
+   "nodes": 3,
+   "sample": [
+    {
+     "target": [
+      ".post-13036"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13036 post type-post status-publish format-standard has-post-thumbnail hentry category-news\" role=\"listi"
+    },
+    {
+     "target": [
+      ".post-12957"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12957 post type-post status-publish format-standard has-post-thumbnail hentry category-news\" role=\"listi"
+    },
+    {
+     "target": [
+      ".post-12941"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12941 post type-post status-publish format-standard has-post-thumbnail hentry category-news\" role=\"listi"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 9,
+   "sample": [
+    {
+     "target": [
+      ".post-13036 > .elementor-post__card > .elementor-post__badge"
+     ],
+     "html": "<div class=\"elementor-post__badge\">News</div>"
+    },
+    {
+     "target": [
+      ".post-13036 > .elementor-post__card > .elementor-post__text > .elementor-post__excerpt > p"
+     ],
+     "html": "<p>On 9 December 2026, Regional Energy Agency North (REA North) held the final conference of REDESIGN project entitled “Energy Renovation of the Worst-Performin"
+    },
+    {
+     "target": [
+      ".post-13036 > .elementor-post__card > .elementor-post__meta-data > .elementor-post-date"
+     ],
+     "html": "<span class=\"elementor-post-date\">\n\t\t\t11. December 2026.\t\t</span>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Contact</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-widget-wrap.elementor-element-populated > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 3,
+   "sample": [
+    {
+     "target": [
+      ".post-13036 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/en/news/final-conference-of-redesign-project/\" tabindex=\"-1\">"
+    },
+    {
+     "target": [
+      ".post-12957 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/en/news/rea-north-at-the-our-cee-final-conference-in-bucharest/\" tabindex=\"-1\">"
+    },
+    {
+     "target": [
+      ".post-12941 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/en/news/online-webinar-held-within-the-redesign-project-bioclimatic-design-and-constructi"
+    }
+   ]
+  }
+ ],
+ "passes": 50,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}

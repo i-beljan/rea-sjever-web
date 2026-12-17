@@ -1,0 +1,55 @@
+{
+ "objave": [
+  {
+   "id": 13036,
+   "jezik": "en",
+   "slug": "final-conference-of-redesign-project",
+   "slika": true,
+   "alt": false,
+   "md_znakova": 6378,
+   "html_ostaci": 4,
+   "slike_u_tekstu_s_postojece_stranice": 4
+  },
+  {
+   "id": 13029,
+   "jezik": "hr",
+   "slug": "odrzana-zavrsna-konferencija-projekta-redesign",
+   "slika": true,
+   "alt": false,
+   "md_znakova": 5896,
+   "html_ostaci": 4,
+   "slike_u_tekstu_s_postojece_stranice": 4
+  },
+  {
+   "id": 13021,
+   "jezik": "hr",
+   "slug": "ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu",
+   "slika": true,
+   "alt": false,
+   "md_znakova": 1572,
+   "html_ostaci": 0,
+   "slike_u_tekstu_s_postojece_stranice": 0
+  },
+  {
+   "id": 12972,
+   "jezik": "hr",
+   "slug": "poziv-na-informativnu-radionicu",
+   "slika": true,
+   "alt": false,
+   "md_znakova": 2149,
+   "html_ostaci": 0,
+   "slike_u_tekstu_s_postojece_stranice": 0
+  },
+  {
+   "id": 12968,
+   "jezik": "hr",
+   "slug": "u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev",
+   "slika": true,
+   "alt": false,
+   "md_znakova": 2713,
+   "html_ostaci": 1,
+   "slike_u_tekstu_s_postojece_stranice": 1
+  }
+ ],
+ "dokumenti_javne_nabave": 27
+}

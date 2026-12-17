@@ -20,5 +20,5 @@ foreach ( [
 // URL: jezik iz putanje, zadani jezik bez prefiksa (kao na postojećoj stranici: / i /en/).
 $o = (array) get_option( 'polylang', [] ); $o['force_lang'] = 1; $o['hide_default'] = 1; $o['rewrite'] = 1; $o['default_lang'] = 'hr';
 update_option( 'polylang', $o );
-flush_rewrite_rules();
+delete_option( 'rewrite_rules' ); // pravila se regeneriraju pri prvom zahtjevu (Polylang dodaje svoja samo u web kontekstu)
 echo "Jezici: " . implode( ', ', wp_list_pluck( PLL()->model->get_languages_list(), 'slug' ) ) . "\n";

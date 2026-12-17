@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('novosti')).map((unos) => ({ params: { slug: unos.id }, props: { unos } }));
+}
+const { unos } = Astro.props;
+const { Content } = await render(unos);
+---
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title set:html={unos.data.naslov} /></head>
+<body><main><article><h1 set:html={unos.data.naslov} /><Content /></article></main></body></html>

@@ -6,8 +6,15 @@
   "scripts": {
     "cms": "node scripts/kopiraj-cms.mjs",
     "uvoz": "node scripts/uvoz-wp.mjs",
-    "dev": "npm run cms && astro dev",
-    "build": "npm run cms && astro build",
-    "preview": "astro preview"
+    "dev": "npm run cms && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "npm run cms && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@sveltia/cms": "^5.10.0",
+    "astro": "^7.5.2",
+    "turndown": "^7.2.5"
   }
 }

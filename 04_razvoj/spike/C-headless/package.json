@@ -1,0 +1,13 @@
+{
+  "name": "rea-sjever-spike-headless",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --port 4322"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

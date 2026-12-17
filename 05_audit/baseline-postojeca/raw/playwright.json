@@ -1,0 +1,621 @@
+{
+ "home-hr": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 8,
+   "overflowers": [
+    "DIV.slick-track",
+    "DIV.wb_ps_item slick-slide",
+    "DIV.wb_ps_single_item",
+    "DIV.wb_ps_thumbnail",
+    "A."
+   ],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "warning: Unrecognized feature: 'web-share'.",
+    "warning: Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://rea-sjever.hr').",
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')",
+    "warning: No available adapters."
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 1,
+    "minor": 1
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [
+    "DIV.slick-track",
+    "DIV.wb_ps_item slick-slide",
+    "DIV.wb_ps_single_item",
+    "DIV.wb_ps_thumbnail",
+    "A."
+   ],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "warning: Unrecognized feature: 'web-share'.",
+    "warning: Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://rea-sjever.hr').",
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')",
+    "warning: No available adapters."
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 1
+   }
+  }
+ },
+ "home-en": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 2,
+   "overflowers": [
+    "IMG.attachment-full size-full wp-image-12955",
+    "IMG.attachment-full size-full wp-image-12940"
+   ],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Close dialogue | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Close dialogue | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 1,
+    "minor": 1
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 2,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Close dialogue | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 2px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Close dialogue | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 1
+   }
+  }
+ },
+ "usluga-ojn": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 2px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 1,
+    "minor": 0
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 0
+   }
+  }
+ },
+ "secap": {
+  "390": {
+   "scrollW": 610,
+   "clientW": 390,
+   "hScroll": true,
+   "smallTargets": 5,
+   "overflowers": [
+    "DIV.cmplz-cookiebanner banner-1 bottom-right",
+    "DIV.cmplz-header",
+    "DIV.cmplz-close",
+    "svg.[object SVGAnimatedString]",
+    "path.[object SVGAnimatedString]"
+   ],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 1,
+    "minor": 0
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 0
+   }
+  }
+ },
+ "kontakt": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 6,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "warning: No available adapters.",
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')",
+    "warning: WebGL: INVALID_VALUE: getVertexAttrib: index out of range",
+    "warning: OTS parsing error: Size of decompressed WOFF 2.0 is less than compressed size",
+    "warning: [.WebGL-0x1de403499200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x1de403499200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: No available adapters.",
+    "error: %c%d font-size:0;color:transparent NaN",
+    "error: %c%d font-size:0;color:transparent NaN",
+    "error: %c%o font-size:0;color:transparent {}",
+    "error: %c%o font-size:0;color:transparent {}",
+    "warning: %c%d font-size:0;color:transparent NaN",
+    "warning: %c%d font-size:0;color:transparent NaN",
+    "warning: %c%o font-size:0;color:transparent {}",
+    "warning: %c%o font-size:0;color:transparent {}"
+   ],
+   "failed": [
+    "401 https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a6b41850190ac48f/1797491290166/b79ee0d11c1b2a4d5648",
+    "brunhild.challenges.cloudflare.com net::ERR_TUNNEL_CONNECTION_FAILED",
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 1,
+    "minor": 0
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 6,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "warning: No available adapters.",
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')",
+    "error: %c%d font-size:0;color:transparent NaN",
+    "error: %c%d font-size:0;color:transparent NaN",
+    "error: %c%o font-size:0;color:transparent {}",
+    "error: %c%o font-size:0;color:transparent {}",
+    "warning: %c%d font-size:0;color:transparent NaN",
+    "warning: %c%d font-size:0;color:transparent NaN",
+    "warning: %c%o font-size:0;color:transparent {}",
+    "warning: %c%o font-size:0;color:transparent {}",
+    "warning: OTS parsing error: Size of decompressed WOFF 2.0 is less than compressed size",
+    "warning: WebGL: INVALID_VALUE: getVertexAttrib: index out of range",
+    "warning: [.WebGL-0x1de40532b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x1de40532b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "warning: No available adapters."
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr",
+    "401 https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a6b418771a86eb64/1797491296531/8e60d2347d4bca1d1c2e",
+    "brunhild.challenges.cloudflare.com net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 0
+   }
+  }
+ },
+ "novosti": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 21,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 3,
+    "moderate": 1,
+    "minor": 1
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 20,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 3,
+    "moderate": 2,
+    "minor": 1
+   }
+  }
+ },
+ "novost": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 4,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 2,
+    "minor": 0
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 4,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 3,
+    "minor": 0
+   }
+  }
+ },
+ "projekti": {
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 2px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 1,
+    "minor": 1
+   }
+  },
+  "1440": {
+   "scrollW": 1440,
+   "clientW": 1440,
+   "hScroll": false,
+   "smallTargets": 5,
+   "overflowers": [],
+   "tabs": [
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true",
+    "BUTTON:Prihvati | outline=solid 3px shadow=true",
+    "BUTTON:Zabrani | outline=solid 3px shadow=true",
+    "BUTTON:Postavke | outline=solid 3px shadow=true",
+    "A:Politika kolačića | outline=solid 2px shadow=true",
+    "A:GDPR | outline=solid 2px shadow=true",
+    "DIV:Zatvorite datoteku | outline=solid 2px shadow=true"
+   ],
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 ()",
+    "pageerror: Cannot read properties of undefined (reading 'theme')"
+   ],
+   "failed": [
+    "404 https://www.chatbase.co/api/get-chatbot-styles/5ShwevUylNcN2nJd72zDr"
+   ],
+   "axe": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 1
+   }
+  }
+ }
+}

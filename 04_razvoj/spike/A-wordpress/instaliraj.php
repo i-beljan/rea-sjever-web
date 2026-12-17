@@ -15,7 +15,7 @@ if ( ! is_blog_installed() ) {
 	file_put_contents( __DIR__ . '/wp/.lozinka-admin', $lozinka . "\n" ); // samo lokalno, u .gitignore
 	echo "Instalirano.\n";
 }
-update_option( 'permalink_structure', '/%postname%/' );
+update_option( 'permalink_structure', '/%category%/%postname%/' ); // kao postojeća stranica: /vijesti/slug/, /en/news/slug/
 update_option( 'blog_public', 0 ); // spike se ne indeksira
 switch_theme( 'rea-sjever' );
 foreach ( [ 'sqlite-database-integration/load.php', 'polylang/polylang.php' ] as $p ) {
@@ -26,5 +26,6 @@ foreach ( [ 'sqlite-database-integration/load.php', 'polylang/polylang.php' ] as
 if ( ! username_exists( 'urednica' ) ) {
 	wp_insert_user( [ 'user_login' => 'urednica', 'user_pass' => wp_generate_password( 20 ), 'role' => 'editor', 'user_email' => 'urednica@example.test' ] );
 }
-flush_rewrite_rules();
+wp_delete_post( 1, true ); // zadana "Hello world" objava
+delete_option( 'rewrite_rules' ); // pravila se regeneriraju pri prvom zahtjevu (Polylang dodaje svoja samo u web kontekstu)
 echo "Gotovo.\n";

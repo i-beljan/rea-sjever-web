@@ -1,0 +1,66 @@
+---
+import '../styles/osnova.css';
+import type { Jezik } from '../lib';
+interface Props {
+  naslov: string;
+  opis: string;
+  jezik?: Jezik;
+  alternative?: { jezik: Jezik; url: string }[];
+  jsonld?: Record<string, unknown>[];
+}
+const { naslov, opis, jezik = 'hr', alternative = [], jsonld = [] } = Astro.props;
+const kanonski = new URL(Astro.url.pathname, Astro.site);
+const t = {
+  hr: { preskoci: 'Preskoči na sadržaj', nav: 'Glavna navigacija', novosti: 'Novosti', dokumenti: 'Javna nabava', drugi: 'English', drugiUrl: '/en/', pocetna: '/' },
+  en: { preskoci: 'Skip to content', nav: 'Main navigation', novosti: 'News', dokumenti: 'Public procurement (HR)', drugi: 'Hrvatski', drugiUrl: '/', pocetna: '/en/' },
+}[jezik];
+const prijevod = alternative.find((a) => a.jezik !== jezik)?.url ?? t.drugiUrl;
+const organizacija = {
+  '@type': 'Organization', // [PROVJERITI] s A2: Organization ili GovernmentOrganization
+  '@id': 'https://rea-sjever.hr/#organizacija',
+  name: 'Regionalna energetska agencija Sjever',
+  alternateName: 'REA Sjever',
+  url: 'https://rea-sjever.hr/',
+  logo: 'https://rea-sjever.hr/logo.svg',
+  email: 'info@rea-sjever.hr',
+  address: { '@type': 'PostalAddress', streetAddress: 'Trg dr. Žarka Dolinara 1', postalCode: '48000', addressLocality: 'Koprivnica', addressCountry: 'HR' },
+};
+---
+<!doctype html>
+<html lang={jezik}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{naslov} | REA Sjever</title>
+    <meta name="description" content={opis} />
+    <link rel="canonical" href={kanonski} />
+    {alternative.map((a) => <link rel="alternate" hreflang={a.jezik} href={new URL(a.url, Astro.site)} />)}
+    {alternative.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternative.find((a) => a.jezik === 'hr')?.url ?? '/', Astro.site)} />}
+    <meta property="og:title" content={naslov} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:locale" content={jezik === 'hr' ? 'hr_HR' : 'en_GB'} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="robots" content="noindex" /><!-- spike -->
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [organizacija, ...jsonld] })} />
+  </head>
+  <body>
+    <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
+    <header class="zaglavlje">
+      <div class="omot">
+        <a href={t.pocetna}><img src="/logo.svg" alt="Regionalna energetska agencija Sjever" width="220" height="60" /></a>
+        <nav aria-label={t.nav}>
+          <ul>
+            <li><a href={t.pocetna}>{t.novosti}</a></li>
+            <li><a href="/dokumenti/javna-nabava/">{t.dokumenti}</a></li>
+            <li><a href={prijevod} hreflang={jezik === 'hr' ? 'en' : 'hr'} lang={jezik === 'hr' ? 'en' : 'hr'}>{t.drugi}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="sadrzaj" class="omot"><slot /></main>
+    <footer class="podnozje">
+      <div class="omot">Regionalna energetska agencija Sjever · Trg dr. Žarka Dolinara 1, 48000 Koprivnica · <a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></div>
+    </footer>
+  </body>
+</html>

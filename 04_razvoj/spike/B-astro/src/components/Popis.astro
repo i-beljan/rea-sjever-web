@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { urlUnosa, datum, type Jezik } from '../lib';
+interface Props { unosi: CollectionEntry<'novosti'>[]; jezik: Jezik }
+const { unosi, jezik } = Astro.props;
+---
+<ul class="mreza">
+  {unosi.map((e, i) => (
+    <li class="kartica">
+      <article>
+        {e.data.slika && <Image src={e.data.slika} alt={e.data.slika_alt} widths={[400, 800]} sizes="(min-width: 72rem) 22rem, 100vw" loading={i < 3 ? 'eager' : 'lazy'} />}
+        <time datetime={e.data.datum.toISOString()}>{datum(e.data.datum, jezik)}</time>
+        <h2><a href={urlUnosa(e)}>{e.data.naslov}</a></h2>
+        <p>{e.data.sazetak}</p>
+      </article>
+    </li>
+  ))}
+</ul>

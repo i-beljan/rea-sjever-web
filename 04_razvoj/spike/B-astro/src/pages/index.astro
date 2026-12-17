@@ -1,0 +1,10 @@
+---
+import Osnova from '../layouts/Osnova.astro';
+import Popis from '../components/Popis.astro';
+import { novostiNa } from '../lib';
+const unosi = await novostiNa('hr');
+---
+<Osnova naslov="Novosti" opis="Novosti Regionalne energetske agencije Sjever (spike)." alternative={[{ jezik: 'hr', url: '/' }, { jezik: 'en', url: '/en/' }]}>
+  <h1>Novosti</h1>
+  <Popis unosi={unosi} jezik="hr" />
+</Osnova>

@@ -1,0 +1,55 @@
+{
+ "url": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+ "violations": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 8,
+   "sample": [
+    {
+     "target": [
+      "p:nth-child(2) > a[rel=\"noopener\"][target=\"_blank\"]"
+     ],
+     "html": "<a href=\"https://eu-mayors.ec.europa.eu/en/home\" target=\"_blank\" rel=\"noopener\">Covenant of Mayors</a>"
+    },
+    {
+     "target": [
+      ".elementor-element-a011b8f > .elementor-widget-container > h2"
+     ],
+     "html": "<h2 class=\"elementor-heading-title elementor-size-default\">Zakonska osnova i preduvjeti</h2>"
+    },
+    {
+     "target": [
+      ".elementor-element-a42c107 > .elementor-widget-container > h2"
+     ],
+     "html": "<h2 class=\"elementor-heading-title elementor-size-default\">Prednosti izrade SECAP-a</h2>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  }
+ ],
+ "passes": 47,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}
