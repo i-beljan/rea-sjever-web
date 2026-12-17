@@ -6,11 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>REA Sjever · Stručni partner općina i gradova za energiju i klimu</title>
 <meta name="description" content="Regionalna energetska agencija Sjever: javna, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice. Nabava struje i plina, ISGE, planski dokumenti, klimatsko potvrđivanje i podrška mještanima." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
 <style>
+{{FONTS}}
   html, body { background: #041a2c; }
   :root {
     --blue: #02528A;        /* Pantone 2945 C */
@@ -27,7 +25,7 @@
     --line: rgb(11 30 45 / 0.14);
     --line-dark: rgb(238 242 245 / 0.14);
     --font: 'Hanken Grotesk', 'HK Grotesk', system-ui, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --pad: clamp(1.25rem, 4.5vw, 4.5rem);
   }
@@ -79,7 +77,7 @@
   /* ---------------- the stage: karta suradnje ---------------- */
   .stage { position: relative; }
   .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .mreza { height: 520svh; background: var(--paper); }
+  .mreza { height: 460svh; background: var(--paper); }
   .mreza .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
   .mreza .lift { position: absolute; inset: 0; will-change: transform; }
   .apron { position: absolute; left: 0; right: 0; top: 100%; height: 120vh; background: var(--paper); }
@@ -147,6 +145,51 @@
     .cue { bottom: 3.6rem; }
   }
 
+  .m-city circle.dot { fill: #fff; stroke: var(--green); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .m-city text { font: 600 6.2px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 1.6px; stroke-linejoin: round; }
+  .m-city text.hq { fill: var(--green); }
+  .pulse { fill: none; stroke: var(--green); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease) infinite; }
+  @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+
+  /* ---------------- second moment: 230+ naručitelja, jedan postupak ---------------- */
+  .ojn { height: 380svh; background: var(--paper); }
+  .ojn .stage__pin { display: flex; align-items: center; }
+  .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; width: 100%; }
+  .ojn h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+  .ojn .lead { color: var(--muted); font-size: 1.05rem; max-width: 30rem; margin: 1.1rem 0 0; }
+  .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 9.5rem; border-top: 1px solid var(--text); padding-top: 1rem; }
+  .ojn__step .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ojn__step .k b { color: var(--blue); }
+  .ojn__step h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin-top: 0.5rem; line-height: 1.05; }
+  .ojn__step p { margin: 0.6rem 0 0; color: var(--muted); max-width: 30rem; }
+  .ojn .steps i { background: var(--line); }
+  .ojn .steps i.on { background: var(--blue); }
+  .ojn__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .ojn__art svg { width: 100%; height: auto; max-height: 82svh; overflow: visible; }
+  .ojn .count { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--muted); }
+  .ojn .count tspan.n { font: 700 34px var(--font); letter-spacing: -0.03em; fill: var(--blue); }
+  .o-dot { fill: var(--blue); }
+  .o-ghost { fill: none; stroke: var(--blue); stroke-opacity: 0.18; stroke-width: 2; stroke-dasharray: 3 7; }
+  .o-leg { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; }
+  .o-node circle { fill: var(--paper); stroke: var(--blue); stroke-width: 2; transition: fill 0.3s; }
+  .o-node.on circle { fill: var(--blue); }
+  .o-node text { font: 700 15px var(--font); fill: var(--blue); text-anchor: middle; dominant-baseline: central; }
+  .o-node.on text { fill: #fff; }
+  .o-label { font: 600 15px var(--font); fill: var(--text); letter-spacing: -0.01em; }
+  .o-rider circle:first-child { fill: var(--green); opacity: 0.3; }
+  .o-rider circle:last-child { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  @media (max-width: 880px) {
+    .ojn .stage__pin { align-items: flex-start; padding-top: 5.2rem; }
+    .ojn__grid { grid-template-columns: 1fr; gap: 0.4rem; }
+    .ojn .lead, .ojn__cta .pill--line { display: none; }
+    .ojn h2 { font-size: 1.85rem; }
+    .ojn__step { margin-top: 0.8rem; min-height: 8.6rem; padding-top: 0.7rem; }
+    .ojn__step h3 { font-size: 1.3rem; }
+    .ojn__step p { font-size: 0.92rem; }
+    .ojn__cta { margin-top: 0.6rem; }
+    .ojn__art svg { max-height: 42svh; }
+  }
+
   /* ---------------- paper sections ---------------- */
   main { background: var(--paper); }
   section.s { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
@@ -174,6 +217,9 @@
   .group li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
   .group li b { display: block; font-weight: 600; font-size: 1.04rem; letter-spacing: -0.015em; }
   .group li span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
+  .group a.svc { display: block; text-decoration: none; }
+  .group a.svc b::after { content: ' →'; color: var(--blue); opacity: 0; transition: opacity 0.2s; }
+  .group a.svc:hover b { color: var(--blue); } .group a.svc:hover b::after { opacity: 1; }
   .group .tag { display: inline-block; margin-left: 0.4rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--blue); color: #fff; vertical-align: 2px; }
   @media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
 
@@ -201,6 +247,7 @@
   .toollist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
   .toollist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
   .toollist b { font-size: 1.3rem; letter-spacing: -0.025em; }
+  .toollist b a { text-decoration-thickness: 1px; text-underline-offset: 4px; } .toollist b a:hover { color: var(--blue); }
   .toollist span { grid-column: 1 / -1; color: var(--muted); font-size: 0.96rem; }
   .toollist em { font-style: normal; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); align-self: center; }
   @media (max-width: 960px) { .tools { grid-template-columns: 1fr; } }
@@ -210,6 +257,7 @@
   .ptable td { padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .ptable td:first-child b { font-size: 1.15rem; letter-spacing: -0.02em; display: block; }
   .ptable td:first-child span { color: var(--muted); font-size: 0.88rem; }
+  .ptable td:first-child a { text-decoration: none; } .ptable td:first-child a:hover { color: var(--blue); text-decoration: underline; }
   .role { display: inline-block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
   .role.lead { background: var(--blue); color: #fff; box-shadow: none; }
   @media (max-width: 760px) {
@@ -250,7 +298,7 @@
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-    .hero-enter > *, .cue span { animation: none; }
+    .hero-enter > *, .cue span, .pulse { animation: none; }
   }
 </style>
 </head>
@@ -264,12 +312,12 @@
     <ul class="nav-links">
       <li><a href="#za-koga">Za koga radimo</a></li>
       <li><a href="#usluge">Usluge</a></li>
-      <li><a href="#alati">Alati</a></li>
+      <li><a href="#ojn">Nabava energije</a></li>
       <li><a href="#projekti">Projekti</a></li>
       <li><a href="#novosti">Novosti</a></li>
       <li class="sep" aria-hidden="true"></li>
       <li><a href="#kontakt">Kontakt</a></li>
-      <li><a href="#" lang="en">EN</a></li>
+      <li><a href="https://rea-sjever.hr/en/" lang="en">EN</a></li>
     </ul>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Izbornik</button>
@@ -285,6 +333,7 @@
   <a href="#za-koga">Poduzeća</a>
   <span class="grp">Što nudimo</span>
   <a href="#usluge">Usluge</a>
+  <a href="#ojn">Objedinjena nabava energije</a>
   <a href="#alati">Alati</a>
   <a href="#projekti">Projekti</a>
   <a href="#novosti">Novosti</a>
@@ -347,7 +396,6 @@
         <span class="hide-m">Izvor: REA Sjever · granice geoBoundaries / © OpenStreetMap</span>
         <span>Koprivnica <b data-time>--:--</b></span>
       </div>
-      <div class="apron"></div>
     </div>
 
     <div class="sr-only">
@@ -369,9 +417,9 @@
       </div>
       <ul class="rows">
         <li data-reveal><a class="row" href="#usluge"><span class="n">01</span><div><h3>Gradovi i općine</h3><div class="tasks"><span>Što općina mora po zakonu</span><span>Nabava struje i plina</span><span>Projekt za EU sredstva</span></div></div><p>Obveze, planski dokumenti, nabava energije i priprema projekata — za JLS u cijeloj Hrvatskoj.</p><span class="arr" aria-hidden="true">→</span></a></li>
-        <li data-reveal style="--i:1"><a class="row" href="#usluge"><span class="n">02</span><div><h3>Javne ustanove</h3><div class="tasks"><span>Uključite ustanovu u objedinjenu nabavu</span><span>Praćenje potrošnje (ISGE)</span></div></div><p>Škole, vrtići, domovi zdravlja i gradska poduzeća — većina od 230+ naručitelja u objedinjenoj nabavi.</p><span class="arr" aria-hidden="true">→</span></a></li>
-        <li data-reveal style="--i:2"><a class="row" href="#kontakt"><span class="n">03</span><div><h3>Građani</h3><div class="tasks"><span>Do 600 €/kW za sunčanu elektranu (EnU-5/26)</span><span>Obnova kuće</span><span>Višestambene zgrade</span></div></div><p>Neovisan savjet o sufinanciranju — besplatan za građane Koprivnice, Varaždina i Virovitice.</p><span class="arr" aria-hidden="true">→</span></a></li>
-        <li data-reveal style="--i:3"><a class="row" href="#usluge"><span class="n">04</span><div><h3>Poduzeća</h3><div class="tasks"><span>Klimatsko potvrđivanje projekata</span></div></div><p>Procjena otpornosti infrastrukturnih projekata na klimatske promjene, za prijave na EU sredstva.</p><span class="arr" aria-hidden="true">→</span></a></li>
+        <li data-reveal style="--i:1"><a class="row" href="#ojn"><span class="n">02</span><div><h3>Javne ustanove</h3><div class="tasks"><span>Uključite ustanovu u objedinjenu nabavu</span><span>Praćenje potrošnje (ISGE)</span></div></div><p>Škole, vrtići, domovi zdravlja i gradska poduzeća — većina od 230+ naručitelja u objedinjenoj nabavi.</p><span class="arr" aria-hidden="true">→</span></a></li>
+        <li data-reveal style="--i:2"><a class="row" href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/"><span class="n">03</span><div><h3>Građani</h3><div class="tasks"><span>Do 600 €/kW za sunčanu elektranu (EnU-5/26)</span><span>Obnova kuće</span><span>Višestambene zgrade</span></div></div><p>Neovisan savjet o sufinanciranju — besplatan za građane Koprivnice, Varaždina i Virovitice.</p><span class="arr" aria-hidden="true">→</span></a></li>
+        <li data-reveal style="--i:3"><a class="row" href="https://rea-sjever.hr/klimatsko-potvrdivanje/"><span class="n">04</span><div><h3>Poduzeća</h3><div class="tasks"><span>Klimatsko potvrđivanje projekata</span></div></div><p>Procjena otpornosti infrastrukturnih projekata na klimatske promjene, za prijave na EU sredstva.</p><span class="arr" aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
@@ -387,23 +435,23 @@
         <article class="group" data-reveal>
           <header><span class="gn">01</span><h3>Nabava i potrošnja energije</h3></header>
           <ul>
-            <li><b>Objedinjena javna nabava električne energije i prirodnog plina</b><span>Jedan postupak za više naručitelja — od dokumentacije do okvirnog sporazuma.</span></li>
-            <li><b>Upravljanje i održavanje ISGE-a</b><span>Praćenje i analiza potrošnje energije i vode u javnim zgradama.</span></li>
+            <li><a class="svc" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/"><b>Objedinjena javna nabava električne energije i prirodnog plina</b><span>Jedan postupak za više naručitelja — od dokumentacije do okvirnog sporazuma.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/"><b>Upravljanje i održavanje ISGE-a</b><span>Praćenje i analiza potrošnje energije i vode u javnim zgradama.</span></a></li>
           </ul>
         </article>
         <article class="group" data-reveal style="--i:1">
           <header><span class="gn">02</span><h3>Planski dokumenti</h3></header>
           <ul>
-            <li><b>Plan rasvjete i akcijski plan vanjske rasvjete</b><span>Usklađivanje s propisima i plan modernizacije.</span></li>
-            <li><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b><span>Planiranje mjera i praćenje provedbe.</span></li>
-            <li><b>SECAP</b><span>Izrada, izvješća o provedbi i revizije akcijskog plana energetski i klimatski održivog razvitka.</span></li>
+            <li><a class="svc" href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/"><b>Plan rasvjete i akcijski plan vanjske rasvjete</b><span>Usklađivanje s propisima i plan modernizacije.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/"><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b><span>Planiranje mjera i praćenje provedbe.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/"><b>SECAP</b><span>Izrada, izvješća o provedbi i revizije akcijskog plana energetski i klimatski održivog razvitka.</span></a></li>
           </ul>
         </article>
         <article class="group" data-reveal>
           <header><span class="gn">03</span><h3>Priprema projekata</h3></header>
           <ul>
-            <li><b>Klimatsko potvrđivanje</b><span>Procjena otpornosti infrastrukturnih projekata na klimatske promjene.</span></li>
-            <li><b>Strategija zelene urbane obnove</b><span>Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.</span></li>
+            <li><a class="svc" href="https://rea-sjever.hr/klimatsko-potvrdivanje/"><b>Klimatsko potvrđivanje</b><span>Procjena otpornosti infrastrukturnih projekata na klimatske promjene.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/strategija-zelene-urbane-obnove/"><b>Strategija zelene urbane obnove</b><span>Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.</span></a></li>
             <li><b>Priprema energetskih projekata</b><span>Stručne podloge za energetska ulaganja općine.</span></li>
           </ul>
         </article>
@@ -415,6 +463,36 @@
             <li><b>PITAI — virtualni asistent općine <span class="tag">AI</span></b><span>Odgovori mještanima 24/7/365, iz javnih dokumenata općine.</span></li>
           </ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SECOND MOMENT: 230+ naručitelja skupljaju se u jedan postupak ======== -->
+  <section class="stage ojn" id="ojn" aria-labelledby="ojn-h">
+    <div class="stage__pin">
+      <div class="wrap ojn__grid">
+        <div class="ojn__copy">
+          <p class="eyebrow">Objedinjena javna nabava struje i plina</p>
+          <h2 id="ojn-h">230+ naručitelja, <span class="g">jedan</span> postupak.</h2>
+          <p class="lead">Već gotovo deset godina REA Sjever kao središnje tijelo za javnu nabavu provodi zajedničke postupke za gradove, općine, županije i javne ustanove iz cijele Hrvatske — od savjetovanja do ugovora.</p>
+          <div class="ojn__step" aria-live="polite">
+            <span class="k">Korak <b data-o-n>1</b> / 5</span>
+            <h3 data-o-t>Ovlaštenje</h3>
+            <p data-o-b>Naručitelj ovlašćuje REA Sjever kao središnje tijelo za javnu nabavu i dostavlja postojeći ugovor i račun.</p>
+            <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="ojn__cta">
+            <a class="pill pill--green" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Uključite se u nabavu <span class="arr" aria-hidden="true">→</span></a>
+            <a class="pill pill--line" href="https://objedinjenanabava.hr" rel="noopener">OJN platforma</a>
+          </div>
+        </div>
+        <div class="ojn__art" aria-hidden="true">
+          <svg viewBox="0 0 640 560" data-ojn>
+            <text class="count" x="0" y="34"><tspan class="n" data-o-count>0</tspan><tspan dx="10">naručitelja</tspan></text>
+            <g data-o-ghost></g><g data-o-legs></g><g data-o-dots></g><g data-o-nodes></g>
+            <g class="o-rider" data-o-rider opacity="0"><circle r="16"/><circle r="7"/></g>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -450,10 +528,10 @@
           <p class="chat__note">Primjeri upita — PITAI Legrad. Odgovara samo iz javnih dokumenata općine, ne čuva povijest razgovora, infrastruktura u EU.</p>
         </div>
         <ul class="toollist" data-reveal style="--i:1">
-          <li><b>PITAI</b><em>za općine · AI</em><span>Virtualni asistent općine na hrvatskom, mađarskom i engleskom. Općina ga sama ažurira. Uspostava u tri koraka: odabir dokumenata, učitavanje i provjera, pokretanje.</span></li>
-          <li><b>VIREAS</b><em>za građane · AI</em><span>Virtualni asistent agencije za pitanja o energetskoj obnovi i sufinanciranju.</span></li>
-          <li><b>Solarna mapa</b><em>za građane</em><span>Procjena pogodnosti krova za sunčanu elektranu — solarnamapa.hr.</span></li>
-          <li><b>OJN platforma</b><em>za naručitelje</em><span>Ulaz za naručitelje uključene u objedinjenu nabavu — objedinjenanabava.hr.</span></li>
+          <li><b><a href="https://pitai.opcinalegrad.hr" rel="noopener">PITAI</a></b><em>za općine · AI</em><span>Virtualni asistent općine na hrvatskom, mađarskom i engleskom. Općina ga sama ažurira. Uspostava u tri koraka: odabir dokumenata, učitavanje i provjera, pokretanje.</span></li>
+          <li><b><a href="https://vireas.rea-sjever.hr" rel="noopener">VIREAS</a></b><em>za građane · AI</em><span>Virtualni asistent agencije za pitanja o energetskoj obnovi i sufinanciranju.</span></li>
+          <li><b><a href="https://solarnamapa.hr" rel="noopener">Solarna mapa</a></b><em>za građane</em><span>Procjena pogodnosti krova za sunčanu elektranu — solarnamapa.hr.</span></li>
+          <li><b><a href="https://objedinjenanabava.hr" rel="noopener">OJN platforma</a></b><em>za naručitelje</em><span>Ulaz za naručitelje uključene u objedinjenu nabavu — objedinjenanabava.hr.</span></li>
         </ul>
       </div>
     </div>
@@ -464,16 +542,16 @@
     <div class="wrap">
       <div class="s-head">
         <div data-reveal><p class="eyebrow">EU projekti u provedbi</p><h2 id="projekti-h">Europski novac, <span class="g">lokalni</span> rezultati.</h2></div>
-        <p data-reveal style="--i:1">Agencija vodi ili sudjeluje u projektima Interrega, LIFE-a i EUKI-ja s partnerima iz cijele Europe.</p>
+        <p data-reveal style="--i:1">Agencija vodi ili sudjeluje u projektima Interrega, LIFE-a i EUKI-ja s partnerima iz cijele Europe. <a href="https://rea-sjever.hr/projekti/">Svi projekti →</a></p>
       </div>
       <table class="ptable" data-reveal>
         <thead><tr><th scope="col">Projekt</th><th scope="col">Program</th><th scope="col">Trajanje</th><th scope="col">Uloga REA Sjever</th></tr></thead>
         <tbody>
-          <tr><td><b>CROSS-EV</b><span>Prekogranična infrastruktura za punjenje električnih vozila u ruralnim područjima</span></td><td>Interreg Hrvatska – Mađarska</td><td>05/2026 – 04/2028</td><td><span class="role lead">Vodeći partner</span></td></tr>
-          <tr><td><b>REDESIGN</b><span>Usklađena metodologija obnove javnih zgrada s najlošijim energetskim svojstvima</span></td><td>EUKI</td><td>03/2025 – 12/2026</td><td><span class="role lead">Vodeći partner</span></td></tr>
-          <tr><td><b>E-WATER</b><span>Dizalice topline voda-voda i podzemne vode</span></td><td>Interreg Hrvatska – Mađarska</td><td>05/2026 – 04/2028</td><td><span class="role">Partner</span></td></tr>
-          <tr><td><b>INDIGENUM</b><span>Digitalna rješenja za energetsku učinkovitost na prekograničnom području</span></td><td>Interreg Slovenija – Hrvatska</td><td>03/2026 – 02/2028</td><td><span class="role">Partner</span></td></tr>
-          <tr><td><b>GeoBuilding</b><span>Plitka geotermalna energija u energetskoj obnovi zgrada</span></td><td>Interreg Mađarska – Hrvatska</td><td>09/2025 – 08/2029</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/cross-ev/">CROSS-EV</a></b><span>Prekogranična infrastruktura za punjenje električnih vozila u ruralnim područjima</span></td><td>Interreg Hrvatska – Mađarska</td><td>05/2026 – 04/2028</td><td><span class="role lead">Vodeći partner</span></td></tr>
+          <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/redesign/">REDESIGN</a></b><span>Usklađena metodologija obnove javnih zgrada s najlošijim energetskim svojstvima</span></td><td>EUKI</td><td>03/2025 – 12/2026</td><td><span class="role lead">Vodeći partner</span></td></tr>
+          <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/e-water/">E-WATER</a></b><span>Dizalice topline voda-voda i podzemne vode</span></td><td>Interreg Hrvatska – Mađarska</td><td>05/2026 – 04/2028</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/indigenum/">INDIGENUM</a></b><span>Digitalna rješenja za energetsku učinkovitost na prekograničnom području</span></td><td>Interreg Slovenija – Hrvatska</td><td>03/2026 – 02/2028</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/">GeoBuilding</a></b><span>Plitka geotermalna energija u energetskoj obnovi zgrada</span></td><td>Interreg Mađarska – Hrvatska</td><td>09/2025 – 08/2029</td><td><span class="role">Partner</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -484,12 +562,12 @@
     <div class="wrap">
       <div class="s-head">
         <div data-reveal><p class="eyebrow">Novosti</p><h2 id="novosti-h">Što se <span class="g">događa</span>.</h2></div>
-        <a class="pill pill--line" href="#" data-reveal style="--i:1">Sve novosti <span class="arr" aria-hidden="true">→</span></a>
+        <a class="pill pill--line" href="https://rea-sjever.hr/vijesti/" data-reveal style="--i:1">Sve novosti <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="news">
-        <a href="#" data-reveal><time datetime="2026-12-11">11. 12. 2026. · Projekt REDESIGN</time><h3>Održana završna konferencija projekta REDESIGN</h3><p>U Zagrebu o ubrzavanju obnove javnih zgrada s najlošijim energetskim svojstvima i minimalnim standardima (MEPS).</p></a>
-        <a href="#" data-reveal style="--i:1"><time datetime="2026-12-08">8. 12. 2026. · Za građane</time><h3>Do 600 €/kW sufinanciranja za ugrađenu sunčanu elektranu</h3><p>Fond za zaštitu okoliša i energetsku učinkovitost objavio je javni poziv EnU-5/26 za građane koji su elektranu već ugradili.</p></a>
-        <a href="#" data-reveal style="--i:2"><time datetime="2026-11-12">12. 11. 2026. · Za gradove i općine</time><h3>Do 60.000 eura bespovratno iz instrumenta EUCF</h3><p>Prijave na 8. poziv Europskog instrumenta za gradove za investicijske koncepte energetskih projekata otvorene su do 21. prosinca 2026.</p></a>
+        <a href="https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/" data-reveal><time datetime="2026-12-11">11. 12. 2026. · Projekt REDESIGN</time><h3>Održana završna konferencija projekta REDESIGN</h3><p>U Zagrebu o ubrzavanju obnove javnih zgrada s najlošijim energetskim svojstvima i minimalnim standardima (MEPS).</p></a>
+        <a href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/" data-reveal style="--i:1"><time datetime="2026-12-08">8. 12. 2026. · Za građane</time><h3>Do 600 €/kW sufinanciranja za ugrađenu sunčanu elektranu</h3><p>Fond za zaštitu okoliša i energetsku učinkovitost objavio je javni poziv EnU-5/26 za građane koji su elektranu već ugradili.</p></a>
+        <a href="https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/" data-reveal style="--i:2"><time datetime="2026-11-12">12. 11. 2026. · Za gradove i općine</time><h3>Do 60.000 eura bespovratno iz instrumenta EUCF</h3><p>Prijave na 8. poziv Europskog instrumenta za gradove za investicijske koncepte energetskih projekata otvorene su do 21. prosinca 2026.</p></a>
       </div>
     </div>
   </section>
@@ -526,10 +604,11 @@
   <div class="wrap">
     <span>© 2026. Regionalna energetska agencija Sjever · javna ustanova gradova Koprivnice, Varaždina i Virovitice</span>
     <nav aria-label="Podnožje">
-      <a href="#">Pravo na pristup informacijama</a>
-      <a href="#">Zaštita osobnih podataka</a>
-      <a href="#">Izjava o pristupačnosti</a>
-      <a href="#">Kolačići</a>
+      <a href="https://rea-sjever.hr/zastita-podataka/">Pravo na pristup informacijama</a>
+      <a href="https://rea-sjever.hr/zastita-podataka-i-gdpr/">Zaštita osobnih podataka</a>
+      <a href="https://rea-sjever.hr/javna-nabava/">Javna nabava</a>
+      <a href="https://rea-sjever.hr/tim/">Naš tim</a>
+      <a href="https://rea-sjever.hr/politika-kolacica-eu/">Kolačići</a>
     </nav>
   </div>
 </footer>
@@ -607,7 +686,7 @@
   // 0.26–0.36  2 services · 0.36–0.48 1 service    (counter climbs to 20 / 25)
   // 0.54–0.72  camera pulls back: the county shrinks into Croatia; counter 20 → 121
   // 0.74–0.84  the four confirmed numbers arrive
-  // 0.88–1.00  the scene lifts away; the paper apron fills the screen
+  // 0.84–1.00  hold the final frame; the stage then scrolls off into the paper page
   const D = JSON.parse(document.getElementById('map-data').textContent);
   const stage = document.getElementById('mreza');
   const svg = stage.querySelector('[data-map]');
@@ -637,6 +716,19 @@
   // labels: three towns of the county
   const LABELS = [['Koprivnica', ''], ['Križevci', ''], ['Đurđevac', 'small'], ['Legrad', 'small']];
   const labels = LABELS.map(([n, cls]) => { const m = munis.find((x) => x.n === n); const t = document.createElementNS(NS, 'text'); t.textContent = n; t.setAttribute('class', 'm-label ' + cls); t.setAttribute('x', m.cx); t.setAttribute('y', m.cy); t.setAttribute('text-anchor', 'middle'); gL.appendChild(t); return t; });
+  // HQ pulse at Koprivnica (county view)
+  const pulse = document.createElementNS(NS, 'circle'); pulse.setAttribute('class', 'pulse'); pulse.setAttribute('cx', kc.cx); pulse.setAttribute('cy', kc.cy); pulse.setAttribute('r', 16); gL.appendChild(pulse);
+  // founding cities (Croatia view) — equirectangular fit to the country outline, anchored on Koprivnica
+  const hrb = hrPath.getBBox();
+  const proj = (lon, lat) => [hrb.x + (lon - 13.49) / (19.45 - 13.49) * hrb.width, hrb.y + (46.555 - lat) / (46.555 - 42.39) * hrb.height];
+  const gC = document.createElementNS(NS, 'g'); gC.setAttribute('class', 'm-city'); gC.setAttribute('opacity', '0'); svg.appendChild(gC);
+  const CITIES = [['Koprivnica · sjedište', 16.8335, 46.1639, 1, 'start', -1], ['Varaždin', 16.3366, 46.3057, 0, 'end', 0], ['Virovitica', 17.3839, 45.8319, 0, 'start', 1]];
+  const cityEls = CITIES.map(([n, lon, lat, hq, anchor, below]) => {
+    const g = document.createElementNS(NS, 'g');
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'dot'); c.setAttribute('r', '2.2');
+    const t = document.createElementNS(NS, 'text'); t.textContent = n; if (hq) t.setAttribute('class', 'hq'); t.setAttribute('text-anchor', anchor);
+    g.append(c, t); gC.appendChild(g); return { g, c, t, lon, lat, anchor, below };
+  });
   // screen-reader list
   const sr = stage.querySelector('[data-sr-list]');
   [[3, 'tri ili više usluga ili projekata'], [2, 'dvije usluge ili projekta'], [1, 'jedna usluga ili projekt'], [0, 'još ne surađujemo']].forEach(([lv, txt]) => {
@@ -650,6 +742,14 @@
   const s1 = hb.width / kb.width;
   const c1 = { x: hb.x + hb.width / 2, y: hb.y + hb.height / 2 };
   const kcx = kb.x + kb.width / 2, kcy = kb.y + kb.height / 2;
+  // place cities after camera constants exist (anchored on Koprivnica's real position in the county map)
+  const placeCities = () => {
+    const [px, py] = proj(16.8335, 46.1639);
+    const kx = s1 * (kc.cx - kcx) + c1.x, ky = s1 * (kc.cy - kcy) + c1.y;
+    const dx = kx - px, dy = ky - py;
+    cityEls.forEach((e) => { const [x, y] = proj(e.lon, e.lat); e.c.setAttribute('cx', x + dx); e.c.setAttribute('cy', y + dy); e.t.setAttribute('x', x + dx + (e.anchor === 'start' ? 3.5 : e.anchor === 'end' ? -4 : 0)); e.t.setAttribute('y', y + dy + (e.below === 1 ? 9.5 : e.below === -1 ? -6 : -4)); });
+  };
+  placeCities();
   const camera = (t) => {
     const s = s0 * Math.pow(s1 / s0, t);
     const cx = lerp(c0.x, c1.x, t), cy = lerp(c0.y, c1.y, t);
@@ -670,7 +770,7 @@
     { e: 'S nama već rade · Koprivničko-križevačka županija', t: 'Tri ili više usluga i projekata', b: 'Osam gradova i općina, među njima Koprivnica, Križevci i Legrad.' },
     { e: 'S nama već rade · Koprivničko-križevačka županija', t: 'Dvije usluge ili projekta', b: 'Još pet općina — od Koprivničkog Ivanca do Virja.' },
     { e: 'S nama već rade · Koprivničko-križevačka županija', t: 'Jedna usluga ili projekt', b: 'Sedam općina, od Kalnika do Kloštra Podravskog. Ukupno 20 od 25.' },
-    { e: 'Diljem Hrvatske', t: 'Još 101 grad i općina te 8 županija', b: 'Ukupno 121 jedinica lokalne samouprave — od Međimurja do Dalmacije.' },
+    { e: 'Diljem Hrvatske', t: 'Još 101 grad i općina te 8 županija', b: 'Ukupno 121 jedinica lokalne samouprave. Na karti: gradovi osnivači Koprivnica, Varaždin i Virovitica.' },
   ];
   let cur = -1;
   const mobile = () => innerWidth <= 880;
@@ -689,6 +789,8 @@
     camera(z);
     hrPath.setAttribute('opacity', (smooth(range(p, 0.5, 0.62))).toFixed(3));
     labels.forEach((l) => l.setAttribute('opacity', (1 - range(p, 0.5, 0.56)).toFixed(3)));
+    pulse.setAttribute('opacity', (range(p, 0.06, 0.12) * (1 - range(p, 0.48, 0.54))).toFixed(3));
+    gC.setAttribute('opacity', smooth(range(p, 0.66, 0.74)).toFixed(3));
     const base = mobile() ? 0.35 : 0.55;
     mapbox.style.opacity = String(lerp(base, 1, ease(range(p, 0.04, 0.14))));
 
@@ -697,13 +799,13 @@
     hero.style.opacity = String(1 - out);
     hero.style.transform = `translate3d(0, ${(-out * 5).toFixed(2)}vh, 0)`;
     hero.style.visibility = out > 0.99 ? 'hidden' : '';
-    const pin = ease(range(p, 0.11, 0.17)) * (1 - range(p, 0.86, 0.9));
+    const pin = ease(range(p, 0.11, 0.17));
     panel.style.opacity = String(pin);
     const st = ease(range(p, 0.74, 0.84));
     elB.style.opacity = String(1 - st); stepsWrap.style.opacity = String(1 - st);
     panel.style.translate = mobile() ? '' : `0 ${(-st * 16).toFixed(2)}vh`;
     if (mobile()) mapbox.style.opacity = String(lerp(lerp(base, 1, ease(range(p, 0.04, 0.14))), 0.1, st));
-    stats.style.opacity = String(ease(range(p, 0.74, 0.84)) * (1 - range(p, 0.86, 0.9)));
+    stats.style.opacity = String(ease(range(p, 0.74, 0.84)));
     stats.style.transform = `translate3d(0, ${((1 - ease(range(p, 0.74, 0.84))) * 3).toFixed(2)}vh, 0)`;
     cue.style.opacity = String(1 - range(p, 0, 0.05));
 
@@ -722,9 +824,82 @@
     }
 
     // exit: scene lifts, apron fills
-    const ex = smooth(range(p, 0.88, 1));
-    lift.style.transform = `translate3d(0, ${(-ex * 104).toFixed(2)}vh, 0)`;
-    hud.style.opacity = String(1 - range(p, 0.86, 0.9));
+    hud.style.opacity = String(1 - range(p, 0.9, 0.97));
+  });
+
+  /* ================= SECOND MOMENT: OJN ================= */
+  // 0.02–0.26  230 dots (one per buyer) gather into one point; the counter climbs to 230+
+  // 0.28–0.92  the joint procedure draws through five steps, a rider on the line
+  const ojn = document.getElementById('ojn');
+  const osvg = ojn.querySelector('[data-ojn]');
+  const NODES = [[70, 120], [560, 170], [110, 300], [540, 400], [300, 512]];
+  const OSTEPS = [
+    ['Ovlaštenje', 'Naručitelj ovlašćuje REA Sjever kao središnje tijelo za javnu nabavu i dostavlja postojeći ugovor i račun.'],
+    ['Analiza potrošnje', 'Za svakog naručitelja analiziramo potrošnju struje i plina i određujemo količinu koju treba ugovoriti.'],
+    ['Dokumentacija i postupak', 'Pripremamo dokumentaciju i provodimo postupak u ime svih naručitelja — uključujući komunikaciju s DKOM-om ako se netko žali.'],
+    ['Okvirni sporazum', 'Okvirni sporazum sklapa se s ekonomski najpovoljnijim ponuditeljem. Jedan postupak umjesto stotinu.'],
+    ['Ugovori i stabilnija cijena', 'Slijede ugovori s odabranim opskrbljivačem. Zajednički nastup donosi povoljnije i stabilnije cijene i manji rizik nalaza revizije.'],
+  ];
+  const LABEL_POS = [[70, 120, 'start', 36, 6], [560, 170, 'end', -30, 6], [110, 300, 'start', 30, 6], [540, 400, 'end', -30, 6], [300, 512, 'start', 30, 6]];
+  const legD = [];
+  for (let i = 0; i < 4; i++) {
+    const [x0, y0] = NODES[i], [x1, y1] = NODES[i + 1];
+    const my = (y0 + y1) / 2;
+    legD.push(`M${x0} ${y0} C ${x0 + (x1 - x0) * 0.55} ${y0 - 40}, ${x1 - (x1 - x0) * 0.1} ${my}, ${x1} ${y1}`);
+  }
+  const gGhost = osvg.querySelector('[data-o-ghost]'), gLegs = osvg.querySelector('[data-o-legs]'), gDots = osvg.querySelector('[data-o-dots]'), gNodes = osvg.querySelector('[data-o-nodes]');
+  const legs = legD.map((d) => {
+    const g = document.createElementNS(NS, 'path'); g.setAttribute('d', d); g.setAttribute('class', 'o-ghost'); gGhost.appendChild(g);
+    const l = document.createElementNS(NS, 'path'); l.setAttribute('d', d); l.setAttribute('class', 'o-leg'); l.setAttribute('pathLength', '1'); l.setAttribute('stroke-dasharray', '1 1'); l.setAttribute('stroke-dashoffset', '1'); gLegs.appendChild(l); return l;
+  });
+  const nodes = NODES.map(([x, y], i) => {
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'o-node');
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 17);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y); t.textContent = i + 1;
+    const [lx, ly, an, ox, oy] = LABEL_POS[i];
+    const lab = document.createElementNS(NS, 'text'); lab.setAttribute('class', 'o-label'); lab.setAttribute('x', lx + ox); lab.setAttribute('y', ly + oy); lab.style.textAnchor = an; lab.style.dominantBaseline = 'auto'; lab.textContent = OSTEPS[i][0];
+    g.append(c, t, lab); gNodes.appendChild(g); return g;
+  });
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const dots = Array.from({ length: 230 }, (_, i) => {
+    const c = document.createElementNS(NS, 'circle');
+    const x = 30 + rnd() * 580, y = 70 + rnd() * 470;
+    c.setAttribute('r', (1.6 + rnd() * 1.6).toFixed(2)); c.setAttribute('class', 'o-dot'); gDots.appendChild(c);
+    return { c, x, y, d: rnd() * 0.12 };
+  });
+  const rider = osvg.querySelector('[data-o-rider]');
+  const oCount = osvg.querySelector('[data-o-count]');
+  const oN = ojn.querySelector('[data-o-n]'), oT = ojn.querySelector('[data-o-t]'), oB = ojn.querySelector('[data-o-b]');
+  const oBars = [...ojn.querySelectorAll('.steps i')];
+  let ocur = -1;
+  drive(ojn, (p) => {
+    const [sx, sy] = NODES[0];
+    let arrived = 0;
+    for (const d of dots) {
+      const k = smooth(range(p, 0.02 + d.d, 0.14 + d.d));
+      if (k > 0.98) arrived++;
+      d.c.setAttribute('cx', lerp(d.x, sx, k).toFixed(1)); d.c.setAttribute('cy', lerp(d.y, sy, k).toFixed(1));
+      d.c.setAttribute('opacity', (1 - range(p, 0.24, 0.3)).toFixed(2));
+    }
+    const gathered = Math.round(lerp(0, 230, ease(range(p, 0.04, 0.26))));
+    oCount.textContent = gathered >= 230 ? '230+' : String(gathered);
+    const u = range(p, 0.28, 0.92) * 4;
+    let rx = sx, ry = sy;
+    legs.forEach((l, i) => {
+      const k = ease(clamp(u - i));
+      l.style.strokeDashoffset = String(1 - k);
+      if (u >= i && u <= i + 1) { const pt = l.getPointAtLength(l.getTotalLength() * k); rx = pt.x; ry = pt.y; }
+    });
+    if (u > 4) [rx, ry] = NODES[4];
+    rider.setAttribute('transform', `translate(${rx.toFixed(1)} ${ry.toFixed(1)})`);
+    rider.setAttribute('opacity', range(p, 0.2, 0.28).toFixed(2));
+    const step = p < 0.28 ? 0 : Math.min(4, Math.floor(u + 0.02) + (u >= 0.02 ? 0 : 0));
+    const st = p < 0.3 ? 0 : Math.min(4, 1 + Math.floor(clamp(u - 0.85, 0, 4)));
+    nodes.forEach((n, i) => n.classList.toggle('on', i <= st));
+    if (st !== ocur) {
+      ocur = st; oN.textContent = st + 1; oT.textContent = OSTEPS[st][0]; oB.textContent = OSTEPS[st][1];
+      oBars.forEach((b, i) => b.classList.toggle('on', i <= st));
+    }
   });
 
   /* mini map for the case study */
