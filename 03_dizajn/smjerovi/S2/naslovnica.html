@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REA Sjever · Regionalna energetska agencija Sjever · S2 prototip</title>
+<meta name="description" content="Javna, neprofitna energetska agencija: nabava struje i plina, planovi, klimatsko potvrđivanje i savjetovanje za općine, gradove i javne ustanove.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* S2 · Moderan, tehnološki i inovativan · REA Sjever · prototip K3
+   Tokeni su ovdje; vrijednosti i kontrasti u OBRAZLOZENJE.md */
+:root{
+  --blue:#02528A;          /* brand, 8,15:1 na bijeloj */
+  --blue-deep:#013A63;     /* tamne plohe (alati, podnožje) */
+  --blue-50:#EEF4F9;
+  --blue-100:#D9E6F1;
+  --green:#7FBE41;         /* brand: samo plohe, grafike, veliki tekst na plavoj */
+  --green-700:#3D6B17;     /* zelena za tekst i oznake na bijeloj */
+  --green-50:#EFF6E7;
+  --green-200:#D3E8BC;
+  --ink:#10212F;
+  --ink-2:#4A5966;
+  --line:#D5DEE6;          /* dekorativne linije */
+  --line-ui:#71808D;       /* rubovi polja i kontrola, >= 3:1 */
+  --bg-alt:#F4F7FA;
+  --amber-700:#8A4B00;     /* status „najavljen” */
+  --focus:#02528A;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --wrap:1280px;--gut:24px;
+  --r:4px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;font-family:var(--font);font-size:18px;line-height:1.55;color:var(--ink);background:#fff;font-feature-settings:"tnum" 0}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.dark{--focus:#9FD16B;color:#fff}
+.dark a{color:#fff}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:650;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.dark h2,.dark h3{color:#fff}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--blue);color:#fff;padding:12px 16px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.meta{font-family:var(--mono);font-size:13px;line-height:1.4;letter-spacing:.02em;color:var(--ink-2)}
+.dark .meta{color:#C9D8E6}
+.ph{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(2,82,138,.06) 6px 12px);border:1px dashed var(--line-ui);padding:0 6px;border-radius:2px;color:var(--ink-2);font-size:.9em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dark .ph{color:#DCE7F1;border-color:#8FB0CB;background:none}
+
+/* ---------- zaglavlje ---------- */
+.util{background:var(--blue-deep);color:#fff;font-size:14px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
+.util a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
+.util a:hover{text-decoration:underline}
+.util ul{display:flex;gap:20px}
+.util .lang{font-family:var(--mono);font-size:13px;border:1px solid #8FB0CB;padding:0 8px;border-radius:2px}
+.util{--focus:#9FD16B}
+.site-head{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:32px;min-height:80px}
+.logo{display:block;width:196px;flex:none}
+.logo svg{width:100%;height:auto}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav ul{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:550;font-size:16px;border-radius:var(--r)}
+.nav a:hover{background:var(--blue-50);color:var(--blue)}
+.nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue);border-radius:0}
+.nav .grp-label{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
+.nav .sep{width:1px;height:28px;background:var(--line-ui);margin:0 12px}
+.m-actions{display:none;margin-left:auto;gap:4px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line-ui);background:#fff;color:var(--ink);border-radius:var(--r);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.icon-btn svg{width:20px;height:20px}
+.mnav{display:none}
+@media (max-width:1100px){
+  .nav,.util{display:none}
+  .m-actions{display:flex}
+  .head-row{min-height:64px;gap:12px}
+  .logo{width:150px}
+  .mnav{border-top:1px solid var(--line);background:#fff;padding:8px 0 24px}
+  .mnav[data-open="true"]{display:block}
+  .mnav h2{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:16px 0 4px}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
+  .mnav .mutil{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+  .mnav .mutil a{border:0;font-weight:500;font-size:16px;min-height:44px}
+}
+
+/* ---------- gumbi ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r);font:inherit;font-size:17px;font-weight:650;text-decoration:none;cursor:pointer;border:2px solid var(--blue);line-height:1.2}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn-secondary{background:#fff;color:var(--blue)}
+.btn-secondary:hover{background:var(--blue-50)}
+.dark .btn-primary{background:var(--green);border-color:var(--green);color:var(--ink)}
+.dark .btn-primary:hover{background:#94CB5E}
+.tlink{display:inline-flex;align-items:center;gap:6px;font-weight:650;min-height:44px}
+.tlink svg{width:18px;height:18px;transition:transform .15s}
+.tlink:hover svg{transform:translateX(3px)}
+
+/* ---------- oznake ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.02em}
+.tag svg{width:12px;height:12px}
+.tag-ai{color:var(--blue);background:var(--blue-50)}
+.dark .tag-ai{color:#fff;background:transparent;border-color:#9FD16B}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;white-space:nowrap}
+.st::before{content:"";width:10px;height:10px;flex:none}
+.st-open{color:var(--green-700)} .st-open::before{background:var(--green-700);border-radius:50%}
+.st-soon{color:var(--amber-700)} .st-soon::before{border:2px solid var(--amber-700);border-radius:50%}
+.st-closed{color:var(--ink-2)} .st-closed::before{background:var(--ink-2);clip-path:polygon(0 40%,100% 40%,100% 60%,0 60%)}
+.st-prep{color:var(--ink-2)} .st-prep::before{border:2px dashed var(--ink-2);border-radius:50%}
+.pay{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-700)}
+
+/* ---------- odjeljci ---------- */
+.sec{padding:var(--s9) 0}
+.sec-alt{background:var(--bg-alt)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:end;margin-bottom:var(--s7)}
+.sec-head .idx{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.sec-head .idx::after{content:"";flex:1;height:1px;background:var(--line)}
+.dark .sec-head .idx::after{background:#2D628C}
+.sec-head h2{grid-column:1/8;font-size:40px}
+.sec-head p{grid-column:8/13;color:var(--ink-2)}
+.dark .sec-head p{color:#DCE7F1}
+.data-pt{display:flex;flex-direction:column;gap:6px}
+.data-pt .v{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.data-pt .l{font-size:16px;line-height:1.4}
+.data-pt .src{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.data-pt .src a{color:inherit}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .sec{padding:64px 0}
+  .sec-head{display:block;margin-bottom:32px}
+  .sec-head h2{font-size:30px;margin-top:12px}
+  .sec-head p{margin-top:12px}
+  .data-pt .v{font-size:44px}
+}
+@media (max-width:420px){:root{--gut:18px}}
+@media (max-width:360px){.logo{width:108px}.m-actions{gap:2px}.icon-btn{min-width:40px;padding:0 8px}}
+
+/* ---------- podnožje ---------- */
+.foot{background:var(--blue-deep);color:#fff;padding:64px 0 32px;font-size:16px}
+.foot a{color:#fff}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot h2{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#C9D8E6;margin-bottom:12px}
+.foot li{margin:6px 0}
+.foot li a{display:inline-flex;min-height:32px;align-items:center}
+.foot .logo-w{width:210px;margin-bottom:20px}
+.foot .bottom{border-top:1px solid #2D628C;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#C9D8E6}
+.foot button.linkbtn{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;min-height:32px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ciljevi dodira >= 24 px za samostalne poveznice */
+.src a,.proj td a,.offices a,.foot .bottom a,.alt a,.rel a,.data-pt .src a{display:inline-block;padding:3px 0;min-height:24px}
+.src a{padding:4px 0}
+
+/* ---------- naslovnica ---------- */
+.hero{padding:56px 0 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);grid-template-areas:"t t t t t t t a a a a a" "f f f f f f f a a a a a"}
+.hero-text{grid-area:t;padding-right:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;color:var(--blue)}
+.hero h1{font-size:60px;line-height:1.04;letter-spacing:-.025em;font-weight:700;color:var(--blue)}
+.hero h1 span{color:var(--ink)}
+.lead{font-size:20px;line-height:1.55;margin-top:24px;max-width:36em;color:var(--ink)}
+.finder{grid-area:f;margin-top:32px;padding-right:24px;padding-bottom:48px}
+.finder label{display:block;font-weight:650;font-size:17px;margin-bottom:8px}
+.finder-row{display:flex;gap:8px;max-width:620px}
+.finder input{flex:1;min-width:0;min-height:52px;border:2px solid var(--line-ui);border-radius:var(--r);padding:0 16px;font:inherit;font-size:18px;color:var(--ink);background:#fff}
+.finder input:focus-visible{border-color:var(--blue);outline-offset:1px}
+.finder .hint{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.finder .hint a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line-ui);border-radius:999px;text-decoration:none;font-size:15px;font-weight:550;color:var(--ink)}
+.finder .hint a:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-50)}
+.aud{grid-area:a;align-self:start;border-top:4px solid var(--blue);background:var(--bg-alt);padding:20px 28px 12px;margin-bottom:48px}
+.aud>h2{font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:4px}
+.aud>ul>li{padding:16px 0;border-bottom:1px solid var(--line)}
+.aud>ul>li:last-child{border-bottom:0}
+.aud-t{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:700;text-decoration:none;color:var(--blue);min-height:44px}
+.aud-t svg{width:22px;height:22px;transition:transform .15s}
+.aud-t:hover svg{transform:translateX(4px)}
+.aud p{font-size:16px;color:var(--ink-2);margin:2px 0 8px}
+.tasks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tasks a{display:inline-flex;align-items:center;min-height:32px;font-size:16px;font-weight:550}
+.strip{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr) auto;align-items:stretch}
+.strip>div{padding:20px 20px 20px 0;border-right:1px solid var(--line);margin-right:20px}
+.strip b{display:block;font-size:34px;line-height:1;color:var(--blue);font-weight:700;letter-spacing:-.02em}
+.strip span{display:block;font-size:15px;line-height:1.35;margin-top:6px}
+.strip .src{display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:0;margin-right:0;padding-right:0}
+.strip .src a{font-size:15px;font-weight:650;font-family:var(--font)}
+
+/* aktualno */
+.feed{border-top:2px solid var(--ink)}
+.feed li{display:grid;grid-template-columns:200px 160px 1fr 48px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.feed .when .meta{display:block;text-transform:uppercase;letter-spacing:.06em}
+.feed h3{font-size:21px;font-weight:650;line-height:1.3}
+.feed h3 a{text-decoration:none;color:var(--ink)}
+.feed h3 a::after{content:"";position:absolute;inset:0}
+.feed li:hover h3 a{color:var(--blue);text-decoration:underline}
+.feed h3 a:focus-visible{outline:none}
+.feed li:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.feed .who{margin-top:4px}
+.feed .arr{width:24px;height:24px;color:var(--blue);justify-self:end}
+
+/* usluge */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.svc>section{padding:24px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.svc>section:last-child{border-right:0;margin-right:0}
+.svc h3{display:flex;align-items:center;gap:12px;font-size:20px;color:var(--blue);margin-bottom:12px;min-height:56px}
+.svc h3 .ic{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.svc h3 .ic svg{width:22px;height:22px}
+.svc h3 .n{font-family:var(--mono);font-size:14px;color:var(--green-700);font-weight:600}
+.svc li{padding:12px 0;border-top:1px solid var(--line)}
+.svc li a{font-weight:650;font-size:17px;line-height:1.3;display:inline-block;padding:2px 0}
+.svc li p{font-size:15px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+.svc .datum{display:inline-flex;gap:6px;margin-top:8px;align-items:baseline;font-size:14px;background:var(--blue-50);padding:4px 8px;border-left:3px solid var(--green)}
+.svc .datum b{color:var(--blue);font-size:16px}
+.svc-foot{margin-top:32px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+
+/* karta */
+.proof{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.map-fig{grid-column:1/9;margin:0;background:#fff;border:1px solid var(--line);padding:16px}
+.map-fig svg{width:100%;height:auto}
+.map-fig path.m{stroke:#fff;stroke-width:1.2;transition:opacity .15s}
+.c3{fill:#2F5A10}.c2{fill:#7FBE41}.c1{fill:url(#hatch1)}.c0{fill:#E4E9EE}
+.sw3{background:#2F5A10}.sw2{background:#7FBE41}.sw1{background:repeating-linear-gradient(135deg,#D3E8BC 0 3px,#7FBE41 3px 4.5px)}.sw0{background:#E4E9EE}
+.map-fig .ol{fill:none;stroke:var(--blue);stroke-width:2.5;pointer-events:none}
+.map-fig text{font-family:var(--font);font-size:11.5px;font-weight:600;fill:var(--ink);pointer-events:none;text-anchor:middle}
+.map-fig text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.map-fig text.on3{fill:#fff;stroke:#2F5A10}
+.map-fig text.big{font-size:13.5px;font-weight:700}
+svg[data-f] path.m{opacity:.18}
+svg[data-f="3"] path.c3,svg[data-f="2"] path.c2,svg[data-f="1"] path.c1,svg[data-f="0"] path.c0{opacity:1}
+svg[data-h] path.m{opacity:.18}
+svg[data-h] path.m.hl{opacity:1;stroke:var(--ink);stroke-width:2.5}
+svg[data-f="3"] text:not([data-c="3"]),svg[data-f="2"] text:not([data-c="2"]),svg[data-f="1"] text:not([data-c="1"]),svg[data-f="0"] text:not([data-c="0"]),svg[data-h] text:not(.hl){fill:var(--ink-2);stroke:#fff}
+path.m.sel{stroke:var(--ink)!important;stroke-width:3!important;opacity:1!important}
+.map-fig figcaption{margin-top:8px}
+.side{grid-column:9/13;display:flex;flex-direction:column;gap:24px}
+.big2025{font-size:72px;font-weight:700;line-height:1;color:var(--blue);letter-spacing:-.03em}
+.big2025 span{color:var(--ink-2);font-weight:500}
+.legend{border:0;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.legend legend{font-weight:650;font-size:16px;padding:0;float:left;margin-right:8px;line-height:44px}
+.legend button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line-ui);background:#fff;border-radius:var(--r);font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+.legend button i{width:18px;height:18px;flex:none;border:1px solid #71808D}
+.legend button[aria-pressed="true"]{border:2px solid var(--blue);background:var(--blue-50);font-weight:650}
+.legend button[aria-pressed="true"] i{outline:2px solid var(--blue);outline-offset:2px}
+.find label{display:block;font-weight:650;font-size:16px;margin-bottom:6px}
+.find select{width:100%;min-height:48px;border:2px solid var(--line-ui);border-radius:var(--r);font:inherit;font-size:17px;padding:0 12px;background:#fff;color:var(--ink)}
+.readout{border-left:4px solid var(--green);background:#fff;padding:12px 16px;min-height:76px}
+.readout .meta{text-transform:uppercase;letter-spacing:.06em}
+.readout p{font-weight:650;font-size:17px;margin-top:4px}
+.hr-inset{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.hr-inset svg{width:120px;height:auto}
+.hr-inset b{display:block;font-size:40px;line-height:1;color:var(--blue);font-weight:700}
+.case{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;background:var(--blue);color:#fff;padding:28px 32px;margin-top:8px;--focus:#9FD16B}
+.case .seven{font-size:96px;font-weight:700;line-height:.85;color:var(--green)}
+.case .meta{color:#DCE7F1;text-transform:uppercase;letter-spacing:.06em}
+.case h3{color:#fff;font-size:24px;margin:6px 0}
+.case p{max-width:46em}
+.case .btn{background:#fff;color:var(--blue);border-color:#fff}
+.case .btn:hover{background:var(--blue-50)}
+.tbl-wrap{grid-column:1/-1}
+details.tbl summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);border-bottom:2px solid var(--ink)}
+
+/* alati */
+.tools{background:var(--blue-deep)}
+.tools-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.tool-list{grid-column:1/8;border-top:1px solid #2D628C}
+.tool{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid #2D628C}
+.tool h3{font-size:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tool .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tool dl{grid-column:1/-1;display:grid;grid-template-columns:110px 1fr;gap:4px 16px;margin:4px 0 0;font-size:16px}
+.tool dt{font-family:var(--mono);font-size:12.5px;color:#C9D8E6;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}
+.tool dd{margin:0}
+.tool .act{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tool .act .btn{min-height:44px;font-size:16px}
+.tool .note{font-size:15px;color:#DCE7F1;border-left:3px solid var(--green);padding:4px 12px}
+.preview{grid-column:8/13;align-self:start;position:sticky;top:110px}
+.chat{background:#fff;color:var(--ink);border-radius:8px;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;color:var(--blue)}
+.chat-h .meta{font-weight:400;color:var(--ink-2)}
+.chat-b{padding:18px;display:flex;flex-direction:column;gap:12px;background:#F7FAFC}
+.q{align-self:flex-end;background:var(--blue-50);padding:10px 14px;border-radius:10px 10px 2px 10px;max-width:85%;font-size:16px}
+.a{align-self:flex-start;background:var(--green-50);padding:10px 14px;border-radius:10px 10px 10px 2px;max-width:90%;font-size:16px;border:1px solid var(--green-200)}
+.chat-f{padding:12px 18px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+.preview .cap{margin-top:12px}
+.prax{margin-top:20px;border-left:3px solid var(--green);padding:4px 0 4px 16px}
+.prax .meta{text-transform:uppercase;letter-spacing:.06em}
+
+/* projekti, novosti */
+.proj td:first-child{font-weight:700;color:var(--blue);white-space:nowrap}
+.proj td{padding:16px 16px 16px 0}
+.proj th:nth-child(1){width:16%}.proj th:nth-child(2){width:24%}.proj th:nth-child(3){width:30%}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.news article{padding:20px 24px 20px 0;border-right:1px solid var(--line);margin-right:24px;position:relative}
+.news article:last-child{border-right:0;margin-right:0}
+.news h3{font-size:20px;line-height:1.3;margin-top:10px}
+.news h3 a{color:var(--ink);text-decoration:none}
+.news h3 a::after{content:"";position:absolute;inset:0}
+.news article:hover h3 a{color:var(--blue);text-decoration:underline}
+.news h3 a:focus-visible{outline:none}
+.news article:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:4px}
+.row-links{margin-top:24px;display:flex;gap:24px;flex-wrap:wrap}
+
+/* povjerenje i kontakt */
+.trust{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.trust>div:first-child{grid-column:1/7}
+.trust>div:last-child{grid-column:8/13}
+.trust h2{font-size:32px;margin-bottom:16px}
+.founders{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin:20px 0}
+.founders li{padding:14px 12px 14px 0;border-right:1px solid var(--line);margin-right:12px}
+.founders li:last-child{border:0}
+.founders b{display:block;font-size:19px}
+.founders a{font-size:15px;display:inline-flex;min-height:32px;align-items:center}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 24px;border-top:2px solid var(--ink)}
+.offices>div{padding-top:14px}
+.offices b{display:block}
+.chan{display:flex;flex-direction:column;gap:4px;margin-top:16px;font-size:20px;font-weight:650}
+.chan a{display:inline-flex;min-height:40px;align-items:center}
+
+@media (max-width:1100px){
+  .hero h1{font-size:48px}
+  .feed li{grid-template-columns:150px 130px 1fr 32px}
+}
+@media (max-width:900px){
+  .hero{padding-top:28px}
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-text{padding:0}
+  .hero h1{font-size:36px;line-height:1.08}
+  .eyebrow{margin-bottom:12px;font-size:12px}
+  .lead{font-size:17px;margin-top:14px}
+  .aud{margin:24px calc(var(--gut)*-1) 0;padding:12px var(--gut) 4px}
+  .aud>ul>li{padding:10px 0}
+  .aud-t{font-size:20px}
+  .aud p{font-size:15px;margin:0 0 4px}
+  .finder{padding:0 0 32px;margin-top:28px}
+  .strip{grid-template-columns:1fr 1fr;margin:0}
+  .strip>div{padding:16px 12px 16px 0;margin-right:12px;border-bottom:1px solid var(--line)}
+  .strip>div:nth-child(2n){border-right:0;margin-right:0}
+  .strip b{font-size:28px}
+  .strip .src{grid-column:1/-1;border-bottom:0}
+  .feed li{grid-template-columns:1fr 28px;gap:6px 12px;padding:18px 0}
+  .feed .when,.feed .what,.feed .stc{grid-column:1}
+  .feed .arr{grid-column:2;grid-row:1/4;align-self:center}
+  .feed h3{font-size:19px}
+  .svc{grid-template-columns:1fr}
+  .svc>section{border-right:0;margin-right:0;padding:20px 0 4px;border-bottom:1px solid var(--line)}
+  .svc h3{min-height:0}
+  .proof{display:flex;flex-direction:column}
+  .side{order:-1}
+  .hr-inset{order:5}
+  .map-fig{padding:8px;margin:0 calc(var(--gut)*-1);border-left:0;border-right:0}
+  .map-fig text.o{display:none}
+  .map-fig text.big{font-size:20px}
+  .big2025{font-size:56px}
+  .case{grid-template-columns:1fr;gap:12px;padding:24px var(--gut);margin:0 calc(var(--gut)*-1)}
+  .case .seven{font-size:72px}
+  .tools-grid{display:flex;flex-direction:column}
+  .preview{position:static;margin-top:16px}
+  .tool dl{grid-template-columns:1fr;gap:0}
+  .tool dd{margin-bottom:8px}
+  .tool{grid-template-columns:1fr}
+  .proj thead{display:none}
+  .proj tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}
+  .proj td{display:block;border:0;padding:3px 0}
+  .proj td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+  .news{grid-template-columns:1fr}
+  .news article{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:18px 0}
+  .trust{display:flex;flex-direction:column;gap:48px}
+  .founders{grid-template-columns:1fr}
+  .founders li{border-right:0;border-bottom:1px solid var(--line);margin:0}
+  .offices{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<div class="util">
+  <div class="wrap">
+    <p>Javna, neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice</p>
+    <nav aria-label="Pomoćni izbornik">
+      <ul>
+        <li><a href="#">Novosti</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#">Pretraga</a></li>
+        <li><a class="lang" href="#" lang="en" hreflang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="naslovnica.html" aria-label="REA Sjever, naslovnica"><svg role="img" aria-label="Regionalna energetska agencija Sjever" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="219.0 226.0 403.4 143.5">
+<path fill="#02528A" d="M 352.95 280.00 C 362.49 289.54 362.49 305.01 352.95 314.55 L 308.04 359.46 C 298.50 369 283.04 369 273.50 359.46 L 228.59 314.55 C 219.05 305.01 219.05 289.54 228.59 280.00 L 273.50 235.09 C 283.04 225.55 298.50 225.55 308.04 235.09 Z M 352.95 280.00 "/>
+<path fill="#fff" d="M 286.86 349.37 L 288.76 348.89 C 288.91 350.09 289.75 350.82 291.00 350.82 C 292.08 350.82 292.77 350.28 292.77 349.45 C 292.77 348.71 292.21 348.25 290.63 347.62 C 288.38 346.74 287.58 345.92 287.58 344.48 C 287.58 342.71 288.92 341.52 290.92 341.52 C 292.37 341.52 293.51 342.18 294.18 343.40 L 292.58 344.39 C 292.21 343.66 291.58 343.23 290.86 343.23 C 290.09 343.23 289.51 343.74 289.51 344.39 C 289.51 345.01 290.03 345.43 291.63 346.06 C 293.94 346.94 294.69 347.74 294.69 349.28 C 294.69 351.20 293.17 352.53 290.97 352.53 C 288.83 352.53 287.16 351.25 286.86 349.37 "/>
+<path fill="#7FBE41" d="M 295.03 240 L 295.03 250.72 L 293.03 250.72 L 288.53 243.30 L 288.53 250.72 L 286.61 250.72 L 286.61 240 L 288.60 240 L 293.10 247.38 L 293.10 240 Z M 295.03 240 "/>
+<path fill="#fff" d="M 235.15 290.71 L 237.16 290.71 L 239.42 298.50 L 241.74 291.33 L 243.39 291.33 L 245.73 298.50 L 247.98 290.71 L 249.99 290.71 L 246.77 301.44 L 244.90 301.44 L 242.57 294.38 L 240.23 301.44 L 238.37 301.44 Z M 235.15 290.71 "/>
+<path fill="#fff" d="M 335.64 290.71 L 342.78 290.71 L 342.78 292.48 L 337.56 292.48 L 337.56 295.04 L 342.41 295.04 L 342.41 296.81 L 337.56 296.81 L 337.56 299.67 L 342.78 299.67 L 342.78 301.44 L 335.64 301.44 Z M 335.64 290.71 "/>
+<path fill="#7FBE41" d="M 314.19 298.78 C 314.19 296.03 312.65 293.66 310.41 292.56 L 310.42 292.55 C 309.59 292.02 309.02 291.30 308.86 290.44 C 308.78 290.02 308.80 289.60 308.91 289.18 C 308.91 289.18 308.90 289.18 308.89 289.18 C 308.97 288.77 309.02 288.35 309.02 287.92 C 309.02 284.23 306.08 281.24 302.45 281.24 C 301.72 281.24 301.01 281.37 300.35 281.60 L 300.35 281.58 C 299.55 281.75 298.76 281.69 298.03 281.35 C 297.39 281.05 296.87 280.56 296.50 279.94 L 296.48 279.94 C 295.35 277.95 293.22 276.61 290.77 276.61 C 288.32 276.61 286.19 277.95 285.07 279.94 L 285.05 279.94 C 284.67 280.56 284.16 281.05 283.51 281.35 C 282.79 281.69 281.99 281.75 281.19 281.58 L 281.19 281.60 C 280.53 281.37 279.83 281.24 279.09 281.24 C 275.47 281.24 272.53 284.23 272.53 287.92 C 272.53 288.35 272.57 288.77 272.65 289.18 C 272.64 289.18 272.64 289.18 272.63 289.18 C 272.74 289.60 272.76 290.02 272.68 290.44 C 272.52 291.30 271.95 292.02 271.12 292.55 L 271.13 292.56 C 268.90 293.66 267.35 296.03 267.35 298.78 C 267.35 300.50 267.96 302.07 268.96 303.28 C 268.64 304.74 268.92 306.33 269.87 307.63 C 271.64 310.03 275.00 310.54 277.40 308.78 C 277.40 308.78 281.65 305.69 286.09 308.81 C 289.52 311.22 285.53 315.37 281.89 317.12 C 284.36 316.55 287.43 316.20 290.77 316.20 C 294.11 316.20 297.18 316.55 299.65 317.12 C 298.21 316.43 296.71 315.35 295.64 314.16 C 294.74 313.28 291.77 309.60 294.86 301.33 C 294.86 301.33 293.84 305.53 294.80 309.41 C 294.98 309.20 295.19 309 295.46 308.81 C 299.89 305.69 304.14 308.78 304.14 308.78 C 306.54 310.54 309.91 310.03 311.67 307.63 C 312.63 306.33 312.91 304.74 312.58 303.28 C 313.58 302.07 314.19 300.50 314.19 298.78 "/>
+<path fill="#7FBE41" d="M 255.31 288.46 L 268.44 279.14 L 264.72 277.44 C 265.63 275.88 266.66 274.39 267.83 272.96 C 269.64 270.79 271.76 268.81 274.13 267.11 C 278.86 263.70 284.63 261.46 290.77 260.78 C 284.64 260.09 278.15 260.98 272.15 263.53 C 269.15 264.80 266.28 266.47 263.62 268.50 C 261.46 270.16 259.44 272.10 257.64 274.19 L 253.80 272.43 Z M 255.31 288.46 "/>
+<path fill="#7FBE41" d="M 270.93 323.33 C 269.37 322.42 267.88 321.39 266.46 320.21 C 264.28 318.40 262.30 316.28 260.61 313.92 C 257.20 309.19 254.96 303.42 254.28 297.28 C 253.59 303.41 254.48 309.90 257.03 315.90 C 258.30 318.90 259.97 321.77 262.00 324.42 C 263.66 326.58 265.59 328.60 267.69 330.41 L 265.93 334.25 L 281.96 332.74 L 272.64 319.61 Z M 270.93 323.33 "/>
+<path fill="#7FBE41" d="M 327.75 322.12 L 326.23 306.09 L 313.11 315.41 L 316.82 317.11 C 315.91 318.67 314.89 320.16 313.71 321.58 C 311.90 323.76 309.78 325.74 307.41 327.44 C 302.69 330.85 296.91 333.09 290.77 333.76 C 296.91 334.46 303.39 333.57 309.39 331.02 C 312.39 329.75 315.27 328.08 317.92 326.05 C 320.08 324.39 322.10 322.46 323.91 320.36 Z M 327.75 322.12 "/>
+<path fill="#7FBE41" d="M 310.61 271.22 C 312.17 272.14 313.66 273.16 315.08 274.34 C 317.26 276.15 319.24 278.26 320.94 280.63 C 324.34 285.36 326.59 291.14 327.26 297.28 C 327.95 291.14 327.07 284.66 324.51 278.66 C 323.25 275.66 321.58 272.78 319.54 270.13 C 317.89 267.97 315.95 265.95 313.85 264.14 L 315.62 260.30 L 299.59 261.82 L 308.91 274.94 Z M 310.61 271.22 "/>
+<path fill="#fff" d="M 296.16 292.31 L 301.62 292.31 L 273.47 317.26 L 286.02 300.39 L 281.26 300.39 L 308.07 277.28 Z M 296.16 292.31 "/>
+<path fill="#fff" d="M 243.21 308.35 L 241.46 308.35 C 245.72 327.35 260.70 342.33 279.69 346.59 L 279.69 344.84 C 261.64 340.63 247.41 326.40 243.21 308.35 "/>
+<path fill="#fff" d="M 279.69 249.71 L 279.69 247.96 C 260.70 252.22 245.72 267.20 241.46 286.20 L 243.21 286.20 C 247.41 268.15 261.64 253.92 279.69 249.71 "/>
+<path fill="#fff" d="M 301.85 344.84 L 301.85 346.59 C 320.85 342.33 335.82 327.35 340.09 308.35 L 338.33 308.35 C 334.13 326.40 319.90 340.63 301.85 344.84 "/>
+<path fill="#fff" d="M 338.33 286.20 L 340.09 286.20 C 335.82 267.20 320.84 252.22 301.85 247.96 L 301.85 249.71 C 319.90 253.92 334.13 268.15 338.33 286.20 "/>
+<path fill="#02528A" d="M 391.48 251.48 C 394.39 251.48 395.97 250.69 395.97 248.25 C 395.97 245.80 394.39 245.08 391.48 245.08 L 388.21 245.08 L 388.21 251.48 Z M 397.37 266.01 L 391.37 255.62 L 388.21 255.62 L 388.21 266.01 L 383.75 266.01 L 383.75 240.95 L 391.94 240.95 C 397.91 240.95 400.46 243.68 400.46 248.17 C 400.46 251.77 398.81 254.07 395.83 255.08 L 402.58 266.01 Z M 397.37 266.01 "/>
+<path fill="#02528A" d="M 415.92 255.33 C 415.92 252.96 414.20 251.52 411.86 251.52 C 409.17 251.52 407.94 253.5 407.76 255.33 Z M 419.95 258.57 L 407.80 258.57 C 407.98 260.90 409.42 262.45 412.22 262.45 C 413.80 262.45 415.24 261.94 416.46 260.54 L 419.45 263.17 C 417.51 265.32 415.17 266.37 412.19 266.37 C 406.08 266.37 403.49 261.98 403.49 257.23 C 403.49 252.60 406.00 247.92 411.90 247.92 C 417.40 247.92 420.06 251.98 420.06 256.91 C 420.06 257.45 420.03 257.99 419.95 258.57 "/>
+<path fill="#02528A" d="M 427.22 254.54 C 427.22 256.23 428.23 257.59 430.24 257.59 C 432.21 257.59 433.19 256.26 433.19 254.54 C 433.19 252.71 432.07 251.52 430.24 251.52 C 428.40 251.52 427.22 252.74 427.22 254.54 M 434.33 268.81 C 434.33 267.19 431.10 267.26 428.01 266.73 L 426.50 268.20 C 426.46 268.31 426.46 268.42 426.46 268.49 C 426.46 270 428.66 270.46 430.67 270.46 C 432.50 270.46 434.33 270.03 434.33 268.81 M 438.65 268.42 C 438.65 272.12 435.27 273.70 430.49 273.70 C 425.21 273.70 422.19 271.76 422.19 268.09 C 422.19 267.66 422.22 267.48 422.26 267.30 L 424.77 265.68 C 423.55 265.00 422.69 263.89 422.69 262.05 C 422.69 260.51 423.30 259.39 424.34 258.49 C 423.44 257.38 422.90 255.98 422.90 254.43 C 422.90 250.58 426.21 247.92 430.17 247.92 C 431.71 247.92 433.15 248.32 434.33 249.04 L 437.03 246.74 L 439.30 249.47 L 436.75 251.55 C 437.21 252.45 437.50 253.5 437.50 254.64 C 437.50 258.60 434.19 261.12 430.31 261.12 C 429.08 261.12 427.94 260.87 426.89 260.43 C 426.57 260.65 426.39 260.94 426.39 261.37 C 426.39 264.78 438.65 261.51 438.65 268.42 "/>
+<path fill="#02528A" d="M 442.10 248.28 L 446.42 248.28 L 446.42 266.01 L 442.10 266.01 Z M 442 240.95 L 446.53 240.95 L 446.53 244.94 L 442 244.94 Z M 442 240.95 "/>
+<path fill="#02528A" d="M 463.32 257.13 C 463.32 254.21 462.02 251.70 458.75 251.70 C 455.48 251.70 454.19 254.21 454.19 257.13 C 454.19 260.00 455.48 262.59 458.75 262.59 C 462.02 262.59 463.32 260.00 463.32 257.13 M 449.87 257.13 C 449.87 252.09 453.25 247.92 458.75 247.92 C 464.21 247.92 467.63 252.09 467.63 257.13 C 467.63 262.12 464.21 266.37 458.75 266.37 C 453.25 266.37 449.87 262.12 449.87 257.13 "/>
+<path fill="#02528A" d="M 487.01 254.57 L 487.01 266.01 L 482.70 266.01 L 482.70 255.65 C 482.70 254.43 482.70 251.70 479.42 251.70 C 475.40 251.70 475.40 255.76 475.40 258.92 L 475.40 266.01 L 471.08 266.01 L 471.08 248.28 L 475.40 248.28 L 475.40 250.33 C 476.66 248.64 478.60 247.92 480.75 247.92 C 484.75 247.92 487.01 250.37 487.01 254.57 "/>
+<path fill="#02528A" d="M 501.79 258.57 L 497.94 258.57 C 496.47 258.57 495.60 258.75 495.03 259.17 C 494.57 259.50 494.31 260.00 494.31 260.65 C 494.31 261.91 495.35 262.70 497.08 262.70 C 499.67 262.70 501.79 260.87 501.79 258.57 M 506.10 254.83 L 506.10 266.01 L 502.15 266.01 L 501.79 263.71 C 500.75 265.36 498.73 266.37 496.40 266.37 C 492.66 266.37 490 263.96 490 260.58 C 490 258.49 490.93 256.91 492.66 256.12 C 493.84 255.58 495.35 255.33 497.37 255.33 L 501.79 255.33 L 501.79 254.83 C 501.79 252.89 500.5 251.70 498.44 251.70 C 496.65 251.70 494.96 252.63 493.66 254.36 L 490.54 251.73 C 492.66 249.18 495.28 247.92 498.52 247.92 C 503.19 247.92 506.10 250.55 506.10 254.83 "/>
+<path fill="#02528A" d="M 510.46 261.76 L 510.46 240.95 L 514.77 240.95 L 514.77 261.48 C 514.77 262.27 515.24 262.59 516.03 262.59 C 516.42 262.59 516.89 262.52 517.39 262.37 L 517.39 265.83 C 516.42 266.19 515.45 266.37 514.63 266.37 C 512.22 266.37 510.46 264.93 510.46 261.76 "/>
+<path fill="#02528A" d="M 536.56 254.57 L 536.56 266.01 L 532.25 266.01 L 532.25 255.65 C 532.25 254.43 532.25 251.70 528.97 251.70 C 524.94 251.70 524.94 255.76 524.94 258.92 L 524.94 266.01 L 520.63 266.01 L 520.63 248.28 L 524.94 248.28 L 524.94 250.33 C 526.20 248.64 528.15 247.92 530.30 247.92 C 534.29 247.92 536.56 250.37 536.56 254.57 "/>
+<path fill="#02528A" d="M 551.34 258.57 L 547.49 258.57 C 546.01 258.57 545.16 258.75 544.58 259.17 C 544.11 259.50 543.86 260.00 543.86 260.65 C 543.86 261.91 544.90 262.70 546.63 262.70 C 549.22 262.70 551.34 260.87 551.34 258.57 M 555.65 254.83 L 555.65 266.01 L 551.69 266.01 L 551.34 263.71 C 550.30 265.36 548.28 266.37 545.94 266.37 C 542.21 266.37 539.55 263.96 539.55 260.58 C 539.55 258.49 540.48 256.91 542.21 256.12 C 543.39 255.58 544.90 255.33 546.91 255.33 L 551.34 255.33 L 551.34 254.83 C 551.34 252.89 550.04 251.70 547.99 251.70 C 546.20 251.70 544.51 252.63 543.21 254.36 L 540.08 251.73 C 542.21 249.18 544.83 247.92 548.07 247.92 C 552.74 247.92 555.65 250.55 555.65 254.83 "/>
+<path fill="#02528A" d="M 394.07 295.28 C 394.07 292.91 392.34 291.47 390.00 291.47 C 387.30 291.47 386.08 293.45 385.90 295.28 Z M 398.09 298.51 L 385.94 298.51 C 386.12 300.85 387.56 302.40 390.36 302.40 C 391.94 302.40 393.38 301.89 394.60 300.49 L 397.59 303.12 C 395.65 305.28 393.31 306.32 390.33 306.32 C 384.21 306.32 381.62 301.93 381.62 297.19 C 381.62 292.55 384.14 287.87 390.04 287.87 C 395.54 287.87 398.20 291.94 398.20 296.86 C 398.20 297.40 398.16 297.94 398.09 298.51 "/>
+<path fill="#02528A" d="M 417.69 294.53 L 417.69 305.96 L 413.37 305.96 L 413.37 295.60 C 413.37 294.38 413.37 291.65 410.10 291.65 C 406.08 291.65 406.08 295.71 406.08 298.87 L 406.08 305.96 L 401.76 305.96 L 401.76 288.23 L 406.08 288.23 L 406.08 290.28 C 407.33 288.59 409.27 287.87 411.43 287.87 C 415.42 287.87 417.69 290.32 417.69 294.53 "/>
+<path fill="#02528A" d="M 433.29 295.28 C 433.29 292.91 431.57 291.47 429.23 291.47 C 426.53 291.47 425.31 293.45 425.13 295.28 Z M 437.32 298.51 L 425.17 298.51 C 425.35 300.85 426.78 302.40 429.59 302.40 C 431.17 302.40 432.61 301.89 433.83 300.49 L 436.82 303.12 C 434.87 305.28 432.54 306.32 429.55 306.32 C 423.44 306.32 420.85 301.93 420.85 297.19 C 420.85 292.55 423.37 287.87 429.26 287.87 C 434.77 287.87 437.43 291.94 437.43 296.86 C 437.43 297.40 437.39 297.94 437.32 298.51 "/>
+<path fill="#02528A" d="M 453.46 288.88 L 451.38 292.69 C 450.77 292.30 450.08 292.08 449.22 292.08 C 446.60 292.08 445.30 293.70 445.30 297.04 L 445.30 305.96 L 440.99 305.96 L 440.99 288.23 L 445.34 288.23 L 445.34 291.25 C 446.09 289.06 448.07 287.87 450.08 287.87 C 451.27 287.87 452.32 288.16 453.46 288.88 "/>
+<path fill="#02528A" d="M 458.35 294.49 C 458.35 296.18 459.36 297.55 461.38 297.55 C 463.35 297.55 464.33 296.21 464.33 294.49 C 464.33 292.66 463.21 291.47 461.38 291.47 C 459.54 291.47 458.35 292.69 458.35 294.49 M 465.48 308.76 C 465.48 307.14 462.24 307.22 459.15 306.67 L 457.64 308.15 C 457.60 308.26 457.60 308.37 457.60 308.44 C 457.60 309.95 459.80 310.42 461.81 310.42 C 463.64 310.42 465.48 309.99 465.48 308.76 M 469.79 308.37 C 469.79 312.07 466.41 313.65 461.63 313.65 C 456.34 313.65 453.32 311.71 453.32 308.04 C 453.32 307.61 453.36 307.43 453.39 307.25 L 455.91 305.64 C 454.69 304.95 453.83 303.83 453.83 302.00 C 453.83 300.46 454.44 299.34 455.48 298.44 C 454.58 297.33 454.04 295.93 454.04 294.38 C 454.04 290.53 457.35 287.87 461.30 287.87 C 462.85 287.87 464.29 288.27 465.48 288.99 L 468.17 286.69 L 470.44 289.42 L 467.88 291.51 C 468.35 292.41 468.64 293.45 468.64 294.60 C 468.64 298.55 465.33 301.07 461.45 301.07 C 460.23 301.07 459.08 300.82 458.03 300.39 C 457.71 300.60 457.53 300.89 457.53 301.32 C 457.53 304.74 469.79 301.46 469.79 308.37 "/>
+<path fill="#02528A" d="M 484.21 295.28 C 484.21 292.91 482.48 291.47 480.15 291.47 C 477.45 291.47 476.23 293.45 476.05 295.28 Z M 488.24 298.51 L 476.08 298.51 C 476.26 300.85 477.70 302.40 480.50 302.40 C 482.09 302.40 483.52 301.89 484.75 300.49 L 487.73 303.12 C 485.79 305.28 483.45 306.32 480.47 306.32 C 474.36 306.32 471.77 301.93 471.77 297.19 C 471.77 292.55 474.28 287.87 480.18 287.87 C 485.68 287.87 488.34 291.94 488.34 296.86 C 488.34 297.40 488.31 297.94 488.24 298.51 "/>
+<path fill="#02528A" d="M 496.94 291.65 L 496.94 300.67 C 496.94 302.08 497.80 302.72 499.20 302.72 C 499.82 302.72 500.57 302.58 501.36 302.33 L 501.36 305.78 C 500.28 306.14 499.20 306.32 498.12 306.32 C 495.14 306.32 492.62 304.77 492.62 301 L 492.62 291.65 L 489.75 291.65 L 489.75 288.23 L 492.62 288.23 L 492.62 284.10 L 496.94 280.90 L 496.94 288.23 L 501.36 288.23 L 501.36 291.65 Z M 496.94 291.65 "/>
+<path fill="#02528A" d="M 503.66 301.36 L 507.11 299.81 C 507.58 301.10 508.51 302.72 510.89 302.72 C 512.90 302.72 513.76 301.57 513.76 300.64 C 513.76 297.65 504.63 299.63 504.63 293.05 C 504.63 289.64 507.72 287.87 511.14 287.87 C 514.19 287.87 516.53 289.31 517.86 291.72 L 514.52 293.55 C 513.91 292.44 512.94 291.29 511 291.29 C 509.59 291.29 508.73 291.97 508.73 292.80 C 508.73 295.5 518.01 293.91 518.01 300.39 C 518.01 304.52 514.45 306.32 511.10 306.32 C 507.37 306.32 504.52 304.05 503.66 301.36 "/>
+<path fill="#02528A" d="M 521.67 280.90 L 525.99 280.90 L 525.99 295.42 L 532.5 288.23 L 538.28 288.23 L 531.67 295.10 L 539.04 305.96 L 533.90 305.96 L 528.72 297.76 L 525.99 300.78 L 525.99 305.96 L 521.67 305.96 Z M 521.67 280.90 "/>
+<path fill="#02528A" d="M 551.05 298.51 L 547.20 298.51 C 545.73 298.51 544.87 298.70 544.29 299.13 C 543.82 299.45 543.57 299.95 543.57 300.60 C 543.57 301.86 544.62 302.65 546.34 302.65 C 548.93 302.65 551.05 300.82 551.05 298.51 M 555.37 294.78 L 555.37 305.96 L 551.41 305.96 L 551.05 303.66 C 550.01 305.31 547.99 306.32 545.66 306.32 C 541.92 306.32 539.26 303.91 539.26 300.53 C 539.26 298.44 540.19 296.86 541.92 296.07 C 543.10 295.53 544.62 295.28 546.63 295.28 L 551.05 295.28 L 551.05 294.78 C 551.05 292.83 549.76 291.65 547.71 291.65 C 545.91 291.65 544.22 292.58 542.92 294.31 L 539.80 291.69 C 541.92 289.13 544.54 287.87 547.78 287.87 C 552.45 287.87 555.37 290.50 555.37 294.78 "/>
+<path fill="#02528A" d="M 393.24 338.47 L 389.39 338.47 C 387.92 338.47 387.05 338.65 386.48 339.08 C 386.01 339.40 385.76 339.91 385.76 340.55 C 385.76 341.81 386.80 342.60 388.53 342.60 C 391.12 342.60 393.24 340.77 393.24 338.47 M 397.55 334.73 L 397.55 345.91 L 393.60 345.91 L 393.24 343.61 C 392.19 345.26 390.18 346.27 387.85 346.27 C 384.10 346.27 381.44 343.86 381.44 340.48 C 381.44 338.40 382.38 336.82 384.10 336.02 C 385.29 335.48 386.80 335.23 388.82 335.23 L 393.24 335.23 L 393.24 334.73 C 393.24 332.79 391.94 331.60 389.89 331.60 C 388.10 331.60 386.41 332.54 385.11 334.26 L 381.98 331.64 C 384.10 329.08 386.73 327.83 389.97 327.83 C 394.64 327.83 397.55 330.45 397.55 334.73 "/>
+<path fill="#02528A" d="M 405.61 334.44 C 405.61 336.13 406.61 337.50 408.63 337.50 C 410.60 337.50 411.58 336.17 411.58 334.44 C 411.58 332.61 410.46 331.42 408.63 331.42 C 406.80 331.42 405.61 332.64 405.61 334.44 M 412.73 348.71 C 412.73 347.10 409.49 347.17 406.40 346.63 L 404.89 348.10 C 404.85 348.21 404.85 348.32 404.85 348.39 C 404.85 349.90 407.05 350.37 409.06 350.37 C 410.89 350.37 412.73 349.94 412.73 348.71 M 417.04 348.32 C 417.04 352.02 413.66 353.60 408.88 353.60 C 403.59 353.60 400.57 351.66 400.57 348 C 400.57 347.57 400.61 347.38 400.65 347.20 L 403.16 345.58 C 401.94 344.91 401.08 343.79 401.08 341.95 C 401.08 340.41 401.69 339.30 402.73 338.40 C 401.83 337.28 401.30 335.88 401.30 334.33 C 401.30 330.49 404.60 327.83 408.55 327.83 C 410.10 327.83 411.54 328.22 412.73 328.94 L 415.42 326.64 L 417.69 329.37 L 415.14 331.46 C 415.60 332.35 415.89 333.40 415.89 334.55 C 415.89 338.50 412.58 341.02 408.70 341.02 C 407.48 341.02 406.33 340.77 405.28 340.33 C 404.96 340.55 404.78 340.84 404.78 341.27 C 404.78 344.69 417.04 341.42 417.04 348.32 "/>
+<path fill="#02528A" d="M 431.46 335.23 C 431.46 332.86 429.73 331.42 427.40 331.42 C 424.70 331.42 423.48 333.40 423.30 335.23 Z M 435.49 338.47 L 423.33 338.47 C 423.51 340.80 424.95 342.35 427.76 342.35 C 429.34 342.35 430.78 341.85 432.00 340.44 L 434.98 343.07 C 433.04 345.23 430.70 346.27 427.72 346.27 C 421.61 346.27 419.02 341.89 419.02 337.14 C 419.02 332.50 421.54 327.83 427.43 327.83 C 432.93 327.83 435.59 331.89 435.59 336.82 C 435.59 337.35 435.56 337.89 435.49 338.47 "/>
+<path fill="#02528A" d="M 455.08 334.48 L 455.08 345.91 L 450.77 345.91 L 450.77 335.55 C 450.77 334.33 450.77 331.60 447.5 331.60 C 443.47 331.60 443.47 335.66 443.47 338.83 L 443.47 345.91 L 439.16 345.91 L 439.16 328.19 L 443.47 328.19 L 443.47 330.23 C 444.73 328.55 446.67 327.83 448.83 327.83 C 452.82 327.83 455.08 330.27 455.08 334.48 "/>
+<path fill="#02528A" d="M 458.17 337.10 C 458.17 332.43 460.94 327.83 466.73 327.83 C 470.26 327.83 473.03 329.51 474.39 333.04 L 470.29 334.66 C 469.82 332.79 468.5 331.60 466.73 331.60 C 463.75 331.60 462.60 334.30 462.60 337.10 C 462.60 339.91 463.71 342.5 466.73 342.5 C 468.46 342.5 469.82 341.34 470.29 339.51 L 474.21 341.02 C 473.03 344.33 470.29 346.27 466.77 346.27 C 460.98 346.27 458.17 341.78 458.17 337.10 "/>
+<path fill="#02528A" d="M 477.48 328.19 L 481.80 328.19 L 481.80 345.91 L 477.48 345.91 Z M 477.37 320.85 L 481.91 320.85 L 481.91 324.84 L 477.37 324.84 Z M 477.37 320.85 "/>
+<path fill="#02528A" d="M 486.76 320.85 L 491.29 320.85 L 491.29 324.84 L 486.76 324.84 Z M 484.24 353.07 L 484.24 349.61 C 484.75 349.76 485.21 349.83 485.61 349.83 C 486.40 349.83 486.87 349.51 486.87 348.71 L 486.87 328.19 L 491.18 328.19 L 491.18 349.00 C 491.18 352.17 489.42 353.60 487.01 353.60 C 486.19 353.60 485.21 353.42 484.24 353.07 "/>
+<path fill="#02528A" d="M 506.39 338.47 L 502.55 338.47 C 501.07 338.47 500.21 338.65 499.63 339.08 C 499.16 339.40 498.91 339.91 498.91 340.55 C 498.91 341.81 499.96 342.60 501.68 342.60 C 504.27 342.60 506.39 340.77 506.39 338.47 M 510.71 334.73 L 510.71 345.91 L 506.75 345.91 L 506.39 343.61 C 505.35 345.26 503.33 346.27 501.00 346.27 C 497.26 346.27 494.60 343.86 494.60 340.48 C 494.60 338.40 495.53 336.82 497.26 336.02 C 498.44 335.48 499.96 335.23 501.97 335.23 L 506.39 335.23 L 506.39 334.73 C 506.39 332.79 505.10 331.60 503.05 331.60 C 501.25 331.60 499.56 332.54 498.26 334.26 L 495.14 331.64 C 497.26 329.08 499.88 327.83 503.12 327.83 C 507.79 327.83 510.71 330.45 510.71 334.73 "/>
+<path fill="#7FBE41" d="M 522.21 338.83 L 526.67 337.71 C 527 340.51 528.97 342.21 531.89 342.21 C 534.40 342.21 536.02 340.95 536.02 339.01 C 536.02 337.28 534.73 336.20 531.02 334.73 C 525.77 332.68 523.90 330.77 523.90 327.39 C 523.90 323.26 527.03 320.49 531.71 320.49 C 535.08 320.49 537.75 322.04 539.33 324.88 L 535.59 327.18 C 534.73 325.49 533.25 324.48 531.56 324.48 C 529.76 324.48 528.40 325.67 528.40 327.18 C 528.40 328.66 529.62 329.62 533.36 331.10 C 538.75 333.15 540.51 335.02 540.51 338.61 C 540.51 343.10 536.95 346.20 531.81 346.20 C 526.82 346.20 522.93 343.21 522.21 338.83 "/>
+<path fill="#7FBE41" d="M 543.93 320.85 L 548.46 320.85 L 548.46 324.84 L 543.93 324.84 Z M 541.41 353.07 L 541.41 349.61 C 541.92 349.76 542.38 349.83 542.78 349.83 C 543.57 349.83 544.04 349.51 544.04 348.71 L 544.04 328.19 L 548.35 328.19 L 548.35 349.00 C 548.35 352.17 546.59 353.60 544.18 353.60 C 543.35 353.60 542.38 353.42 541.41 353.07 "/>
+<path fill="#7FBE41" d="M 564.39 335.23 C 564.39 332.86 562.66 331.42 560.32 331.42 C 557.63 331.42 556.41 333.40 556.23 335.23 Z M 568.41 338.47 L 556.26 338.47 C 556.44 340.80 557.88 342.35 560.69 342.35 C 562.27 342.35 563.71 341.85 564.92 340.44 L 567.91 343.07 C 565.97 345.23 563.63 346.27 560.65 346.27 C 554.54 346.27 551.95 341.89 551.95 337.14 C 551.95 332.50 554.46 327.83 560.36 327.83 C 565.86 327.83 568.52 331.89 568.52 336.82 C 568.52 337.35 568.49 337.89 568.41 338.47 "/>
+<path fill="#7FBE41" d="M 569.39 328.19 L 574.10 328.19 L 578.37 340.30 L 582.73 328.19 L 587.40 328.19 L 580.17 345.91 L 576.61 345.91 Z M 569.39 328.19 "/>
+<path fill="#7FBE41" d="M 600.16 335.23 C 600.16 332.86 598.44 331.42 596.10 331.42 C 593.41 331.42 592.18 333.40 592.00 335.23 Z M 604.19 338.47 L 592.04 338.47 C 592.22 340.80 593.66 342.35 596.46 342.35 C 598.04 342.35 599.48 341.85 600.70 340.44 L 603.69 343.07 C 601.75 345.23 599.41 346.27 596.42 346.27 C 590.32 346.27 587.73 341.89 587.73 337.14 C 587.73 332.50 590.24 327.83 596.14 327.83 C 601.64 327.83 604.30 331.89 604.30 336.82 C 604.30 337.35 604.26 337.89 604.19 338.47 "/>
+<path fill="#7FBE41" d="M 620.33 328.83 L 618.25 332.64 C 617.64 332.25 616.96 332.03 616.09 332.03 C 613.47 332.03 612.17 333.65 612.17 337 L 612.17 345.91 L 607.86 345.91 L 607.86 328.19 L 612.21 328.19 L 612.21 331.21 C 612.96 329.01 614.94 327.83 616.96 327.83 C 618.14 327.83 619.19 328.11 620.33 328.83 "/>
+</svg></a>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <ul aria-label="Publike">
+        <li><a href="#">Gradovi i općine</a></li>
+        <li><a href="#">Javne ustanove</a></li>
+        <li><a href="#">Građani</a></li>
+      </ul>
+      <span class="sep" aria-hidden="true"></span>
+      <ul aria-label="Ponuda">
+        <li><a href="#">Usluge</a></li>
+        <li><a href="#">Projekti</a></li>
+        <li><a href="#">Znanje i alati</a></li>
+        <li><a href="#">O agenciji</a></li>
+      </ul>
+    </nav>
+    <div class="m-actions">
+      <a class="icon-btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="vh">Pretraga</span></a>
+      <a class="icon-btn" href="#kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="vh">Kontakt</span></a>
+      <button class="icon-btn" type="button" aria-expanded="false" aria-controls="mnav" id="mnav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Izbornik</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Glavni izbornik (mobitel)" data-open="false">
+    <div class="wrap">
+      <h2>Za koga radimo</h2>
+      <ul>
+        <li><a href="#">Gradovi i općine <span aria-hidden="true">→</span></a></li>
+        <li><a href="#">Javne ustanove <span aria-hidden="true">→</span></a></li>
+        <li><a href="#">Građani <span aria-hidden="true">→</span></a></li>
+      </ul>
+      <h2>Ponuda i agencija</h2>
+      <ul>
+        <li><a href="#">Usluge <span aria-hidden="true">→</span></a></li>
+        <li><a href="#">Projekti <span aria-hidden="true">→</span></a></li>
+        <li><a href="#">Znanje i alati <span aria-hidden="true">→</span></a></li>
+        <li><a href="#">O agenciji <span aria-hidden="true">→</span></a></li>
+      </ul>
+      <div class="mutil"><a href="#">Novosti</a><a href="#kontakt">Kontakt</a><a href="#" lang="en" hreflang="en">English</a></div>
+    </div>
+  </nav>
+</header>
+
+<main id="sadrzaj">
+
+<!-- 2 · Uvod + 3 · Ulazi po publici -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="meta eyebrow">Za općine, gradove i javne ustanove</p>
+      <h1 id="h1">Stručni partner općina i gradova <span>za energiju i klimu.</span></h1>
+      <p class="lead">Javna smo, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice. Općinama, gradovima i ustanovama u cijeloj Hrvatskoj pomažemo od nabave struje i plina do planova i klimatskog potvrđivanja, a građanima gradova osnivača savjetujemo besplatno.</p>
+    </div>
+
+    <nav class="aud" aria-labelledby="aud-h">
+      <h2 id="aud-h">Za koga radimo</h2>
+      <ul>
+        <li>
+          <a class="aud-t" href="#">Gradovi i općine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Obveze, planovi, nabava energije i priprema projekata.</p>
+          <ul class="tasks">
+            <li><a href="#">Što općina mora po zakonu?</a></li>
+            <li><a href="usluga-ojn.html">Nabava struje i plina</a></li>
+            <li><a href="#">Projekt za EU sredstva</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="aud-t" href="#">Javne ustanove <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Škole, vrtići, bolnice i druge ustanove u objedinjenoj nabavi.</p>
+          <ul class="tasks">
+            <li><a href="usluga-ojn.html#ustanove">Uključite ustanovu u nabavu</a></li>
+            <li><a href="usluga-ojn.html#pitanja">Česta pitanja ustanova</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="aud-t" href="#">Građani <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Besplatan i neovisan savjet za građane Koprivnice, Varaždina i Virovitice.</p>
+          <ul class="tasks">
+            <li><a href="#">Status javnih poziva</a></li>
+            <li><a href="#">Imam li pravo na besplatan savjet?</a></li>
+            <li><a href="#">Obnova kuće</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <form class="finder" role="search" action="#" method="get">
+      <label for="q">Što trebate riješiti?</label>
+      <div class="finder-row">
+        <input id="q" name="q" type="search" aria-describedby="q-hint">
+        <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Traži</button>
+      </div>
+      <p class="hint" id="q-hint"><span class="meta">Često traženo:</span>
+        <a href="usluga-ojn.html">Nabava struje i plina</a>
+        <a href="#">SECAP</a>
+        <a href="#">Klimatsko potvrđivanje</a>
+        <a href="#">ISGE</a>
+      </p>
+    </form>
+
+    <div class="strip" aria-label="Iskustvo u brojkama, stanje prosinac 2026.">
+      <div><b class="num">230+</b><span>javnih naručitelja u objedinjenoj nabavi struje i plina</span></div>
+      <div><b class="num">121</b><span>jedinica lokalne samouprave s kojima surađujemo</span></div>
+      <div><b class="num">50+</b><span>dokumenata klimatskog potvrđivanja</span></div>
+      <div><b class="num">23</b><span>grada i općine obuhvaćena SECAP-om</span></div>
+      <p class="src meta">Stanje: prosinac 2026.<a href="#">Izvor i metoda</a><a href="#dokaz">Karta suradnje</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Aktualno -->
+<section class="sec" aria-labelledby="akt-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">01 · Aktualno</p>
+      <h2 id="akt-h">Rokovi koji su važni sada</h2>
+      <p>Najviše tri stavke. Svaka ima rok i nestaje sa stranice kad rok prođe.</p>
+    </div>
+    <ol class="feed">
+      <li>
+        <div class="when"><span class="meta">Rok za iskaz interesa</span><span class="ph">[datum u pripremi]</span></div>
+        <div class="stc"><span class="st st-soon">Najavljen</span> <span class="ph">primjer</span></div>
+        <div class="what"><h3><a href="usluga-ojn.html#rokovi">Objedinjena nabava električne energije: sljedeći postupak</a></h3><p class="who meta">Za općine, gradove, županije i javne ustanove</p></div>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </li>
+      <li>
+        <div class="when"><span class="meta">Rok poziva</span><span class="ph">[datum u pripremi]</span></div>
+        <div class="stc"><span class="st st-open">Otvoren</span> <span class="ph">primjer</span></div>
+        <div class="what"><h3><a href="#">Sufinanciranje sunčanih elektrana za kućanstva: status poziva</a></h3><p class="who meta">Za građane · izvor: službena objava davatelja</p></div>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </li>
+      <li>
+        <div class="when"><span class="meta">Termin</span><span class="ph">[datum u pripremi]</span></div>
+        <div class="stc"><span class="st st-soon">Najavljen</span> <span class="ph">primjer</span></div>
+        <div class="what"><h3><a href="#">Informativna radionica za suvlasnike višestambenih zgrada</a></h3><p class="who meta">Za suvlasnike i upravitelje zgrada</p></div>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Usluge -->
+<section class="sec" aria-labelledby="usl-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">02 · Usluge</p>
+      <h2 id="usl-h">Usluge za općine, gradove i javne ustanove</h2>
+      <p>Stručna podrška u energetici, zaštiti klime i pripremi projekata, u cijeloj Hrvatskoj.</p>
+    </div>
+    <div class="svc">
+      <section aria-labelledby="g1">
+        <h3 id="g1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span><span class="n">01</span><br>Nabava i potrošnja energije</span></h3>
+        <ul>
+          <li><a href="usluga-ojn.html">Objedinjena javna nabava električne energije i prirodnog plina</a><p>Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma.</p>
+            <p class="datum"><b class="num">230+</b> javnih naručitelja · stanje: prosinac 2026.</p></li>
+          <li><a href="#">Upravljanje i održavanje ISGE-a</a><p>Praćenje i analiza potrošnje energije i vode u javnim zgradama.</p></li>
+        </ul>
+      </section>
+      <section aria-labelledby="g2">
+        <h3 id="g2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4"/></svg></span><span><span class="n">02</span><br>Planski dokumenti</span></h3>
+        <ul>
+          <li><a href="#">Plan rasvjete i akcijski plan vanjske rasvjete</a><p>Usklađivanje s propisima i plan modernizacije.</p></li>
+          <li><a href="#">Akcijski plan energetske učinkovitosti i godišnja izvješća</a><p>Planiranje mjera i praćenje provedbe.</p></li>
+          <li><a href="#">SECAP</a><p>Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizije.</p></li>
+        </ul>
+      </section>
+      <section aria-labelledby="g3">
+        <h3 id="g3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4 4 0 1 0 0 6.8M7.5 11h6M7.5 13.5h6"/></svg></span><span><span class="n">03</span><br>Priprema projekata</span></h3>
+        <ul>
+          <li><a href="#">Klimatsko potvrđivanje</a><p>Procjena otpornosti infrastrukturnih projekata na klimatske promjene.</p></li>
+          <li><a href="#">Strategija zelene urbane obnove</a><p>Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.</p></li>
+          <li><a href="#">Priprema energetskih projekata</a><p>Stručne podloge za energetska ulaganja općine.</p></li>
+        </ul>
+      </section>
+      <section aria-labelledby="g4">
+        <h3 id="g4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14.2c2.4.3 4 2.3 4 4.8"/></svg></span><span><span class="n">04</span><br>Podrška mještanima</span></h3>
+        <ul>
+          <li><a href="#">Lokalni programi energetske obnove kuća</a><p>Financijski instrumenti općine za obnovu obiteljskih kuća.</p></li>
+          <li><a href="#">Energetsko savjetovanje mještana</a><p>Organizacija savjetovanja u vašoj općini.</p></li>
+          <li><a href="#">PITAI – virtualni asistent općine</a> <span class="tag tag-ai">AI</span><p>Odgovori mještanima 24/7/365.</p></li>
+        </ul>
+      </section>
+    </div>
+    <div class="svc-foot">
+      <a class="btn btn-secondary" href="#">Sve usluge i reference</a>
+      <a class="tlink" href="#">Ne znate koja vam usluga treba? Pošaljite upit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Dokaz: karta suradnje -->
+<section class="sec sec-alt" id="dokaz" aria-labelledby="dok-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">03 · S nama već rade</p>
+      <h2 id="dok-h">Karta suradnje u Koprivničko-križevačkoj županiji</h2>
+      <p>Pronađite svoj grad ili općinu i pogledajte s koliko usluga i projekata surađujemo. Izvan županije radimo s još 101 jedinicom lokalne samouprave.</p>
+    </div>
+    <div class="proof">
+      <figure class="map-fig">
+        <svg id="kkz" viewBox="-4 -4 808 571" role="img" aria-labelledby="kkz-t"><defs><pattern id="hatch1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3E8BC"/><path d="M0 0V7" stroke="#7FBE41" stroke-width="2.2"/></pattern></defs><title id="kkz-t">Karta gradova i općina Koprivničko-križevačke županije prema broju usluga i projekata s REA Sjever, stanje prosinac 2026. Isti podaci su u tablici ispod karte.</title><path class="m c3" data-n="Koprivnica" data-t="grad" data-c="3" d="M417.7 321.1L418.6 302.0L425.5 287.9L431.8 284.1L435.7 284.4L435.7 277.7L437.6 274.7L444.2 280.6L452.2 273.7L451.9 271.7L444.9 266.6L425.5 259.7L426.9 256.5L422.8 250.6L423.0 248.2L434.6 243.5L440.1 244.2L446.4 247.5L449.2 242.4L454.6 243.0L459.5 240.1L460.5 237.6L452.4 235.7L452.8 234.2L448.3 229.1L433.6 222.1L434.8 219.2L440.1 216.9L445.2 211.6L447.8 214.3L450.0 213.0L454.6 214.3L459.0 212.8L457.8 209.9L447.4 209.6L447.5 205.5L445.8 204.8L438.0 205.0L434.4 208.2L427.5 200.3L423.3 190.9L405.1 191.3L406.7 197.2L400.0 199.9L390.2 198.4L390.3 197.1L385.3 195.2L388.9 191.3L383.4 188.2L379.9 191.2L379.1 198.1L376.3 203.6L376.6 210.4L373.1 209.3L373.4 203.7L362.9 198.0L357.6 198.7L338.4 188.9L332.9 221.4L359.8 238.5L360.2 250.4L339.8 241.6L336.2 248.8L335.7 261.6L337.0 266.9L342.8 265.6L343.8 270.8L338.6 273.3L343.1 280.9L340.1 282.2L342.2 288.4L339.1 297.9L341.2 299.5L343.7 297.0L345.8 297.0L345.7 291.7L348.1 291.3L347.7 288.2L351.6 286.9L353.4 288.7L349.1 292.5L349.7 296.7L352.0 297.1L354.1 300.5L352.6 303.0L352.6 311.0L356.6 316.8L362.8 308.9L365.5 301.2L369.0 301.1L368.0 288.7L365.2 288.3L368.8 281.7L366.4 273.7L373.8 270.4L375.4 274.3L372.5 278.7L371.6 286.3L375.4 292.6L379.2 289.6L379.2 294.4L375.7 303.3L378.6 318.0L381.5 317.7L382.6 319.9L385.4 320.5L389.9 316.1L401.2 322.9L405.2 319.5L415.0 319.4Z"><title>Koprivnica: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Križevci" data-t="grad" data-c="3" d="M314.4 383.0L307.3 372.5L303.9 361.3L278.3 325.2L266.2 320.6L275.3 303.4L258.4 280.0L213.1 270.6L205.9 240.8L208.1 240.0L207.0 239.5L208.3 235.8L204.7 234.0L202.2 228.1L196.8 224.5L189.2 223.1L182.2 215.3L172.1 208.9L167.9 211.1L168.3 213.6L169.7 214.4L171.0 213.1L170.3 229.6L162.5 229.6L160.9 225.9L149.2 220.4L141.9 223.2L129.7 222.9L125.1 228.4L116.6 230.5L116.6 236.2L122.1 238.3L125.5 249.3L130.1 253.9L142.4 260.4L144.1 265.3L139.9 278.8L142.2 278.8L141.5 281.2L143.5 281.4L144.2 284.4L142.4 291.5L145.0 291.7L144.9 293.7L138.9 300.7L138.6 306.7L142.1 310.1L141.8 307.4L148.6 308.8L148.0 313.2L150.7 321.6L147.5 339.2L145.1 341.0L142.5 339.3L137.9 340.5L125.9 373.4L111.8 373.5L106.7 367.5L103.1 389.8L98.3 389.4L94.5 404.0L57.3 411.4L45.8 419.0L52.9 423.4L58.8 415.5L66.0 417.5L74.6 427.3L75.0 437.7L78.8 443.2L90.4 445.2L100.3 451.8L103.6 462.4L99.6 478.2L101.5 488.2L110.3 485.2L111.6 481.4L124.6 472.7L131.9 462.2L143.2 462.5L145.5 473.4L142.0 478.8L143.1 479.3L149.7 471.6L159.4 474.0L175.7 458.7L180.1 463.0L193.3 460.4L200.5 447.9L209.3 423.5L217.2 417.1L213.1 397.9L210.6 395.1L211.4 392.8L217.3 387.6L217.9 393.2L227.2 392.7L218.1 397.1L226.2 396.8L222.1 399.4L225.1 400.0L226.2 405.4L227.9 398.5L230.4 400.2L231.4 394.0L232.6 398.7L231.9 389.3L236.9 394.6L238.4 390.1L235.2 384.3L241.7 385.9L239.4 375.5L243.9 373.7L244.6 381.9L254.2 375.7L262.2 386.0L271.5 405.8L287.0 404.7L302.7 423.3L306.3 423.0L307.8 415.4L313.9 408.6L316.3 402.7L313.7 396.6L314.6 390.8L316.7 388.9Z"><title>Križevci: 3 ili više usluga i projekata</title></path><path class="m c0" data-n="Đurđevac" data-t="grad" data-c="0" d="M621.0 538.9L628.2 525.4L630.7 516.8L628.1 513.1L625.7 513.7L628.7 503.7L637.0 503.4L642.5 493.0L636.8 483.5L636.4 479.7L630.0 480.8L628.9 479.3L628.9 470.0L631.9 456.8L634.4 449.1L637.9 445.4L650.7 441.0L655.7 427.3L653.6 425.6L646.2 424.8L634.3 429.8L624.7 428.9L622.4 431.6L621.7 428.0L626.6 420.6L619.0 418.3L617.6 414.1L625.8 409.6L624.5 408.4L630.2 397.9L631.7 389.9L628.8 381.6L628.9 376.2L631.7 376.1L632.0 374.3L634.9 376.3L640.2 376.7L641.1 371.1L649.3 368.2L649.0 365.6L652.9 366.5L662.4 362.6L674.1 363.0L678.5 354.8L674.2 349.7L676.8 336.2L666.4 328.0L645.3 328.6L642.2 320.1L637.0 319.3L634.9 317.1L628.7 323.4L626.3 320.8L624.2 321.1L617.1 312.4L616.4 314.8L612.2 317.2L610.4 320.7L611.1 323.7L606.9 326.0L606.0 329.4L593.2 333.0L583.7 328.5L578.6 320.8L576.6 320.8L575.6 324.5L583.3 341.1L580.9 342.3L576.9 340.4L577.6 343.6L573.9 344.4L574.8 352.2L570.3 354.5L571.2 357.7L569.4 357.6L562.2 367.4L573.5 375.8L570.2 377.8L564.6 392.4L555.2 399.4L549.4 417.3L547.8 417.8L542.1 413.4L539.4 416.6L538.0 415.4L534.2 417.4L535.2 415.7L531.4 408.3L529.0 408.2L530.1 404.3L529.0 401.2L525.0 404.0L524.8 409.7L518.7 415.0L524.1 404.3L517.3 405.9L514.9 409.9L516.7 410.3L516.5 411.8L512.7 411.6L511.1 416.1L508.6 440.2L516.1 443.9L521.3 441.8L524.5 449.4L527.9 449.4L531.1 453.7L535.0 455.3L540.5 468.6L535.8 474.7L534.2 502.2L542.9 502.9L549.4 499.4L550.6 496.1L553.6 496.1L556.2 504.1L567.3 505.0L579.9 491.4L588.6 491.8L597.0 510.4L593.3 517.7L594.2 523.4L600.8 534.9L606.0 538.4Z"><title>Đurđevac: još ne surađujemo</title></path><path class="m c3" data-n="Legrad" data-t="općina" data-c="3" d="M491.1 120.8L484.7 114.1L474.5 111.6L469.8 106.3L465.2 96.5L455.5 91.7L456.9 96.9L453.6 99.8L448.8 98.9L445.1 94.3L438.9 98.2L437.8 106.3L440.5 116.0L438.2 122.4L443.3 126.3L446.8 124.9L451.5 119.9L460.9 120.7L461.5 128.0L453.8 139.4L444.8 135.5L443.1 136.2L443.1 139.0L451.8 142.8L455.4 143.8L464.7 138.2L480.8 137.6ZM381.1 128.5L385.0 120.3L385.3 114.5L385.6 115.9L392.3 116.6L393.5 109.9L399.3 106.5L400.5 101.4L403.8 102.7L405.0 97.5L407.9 103.4L412.8 99.4L411.4 106.6L414.1 106.2L415.5 103.9L414.5 100.9L416.7 99.5L418.2 101.4L420.7 100.3L421.4 101.5L429.9 91.9L428.2 87.3L432.1 85.6L433.4 87.4L432.0 90.0L438.1 90.1L441.6 87.8L442.9 80.8L448.3 78.8L451.8 81.5L452.6 73.6L450.7 64.6L446.4 61.9L444.2 57.6L442.5 50.2L444.0 42.8L440.7 36.5L445.7 27.8L446.3 22.5L440.0 22.5L439.2 20.7L442.0 16.7L441.1 14.4L433.4 12.5L431.4 10.4L435.6 4.7L434.7 0.7L432.2 0.0L427.4 3.6L424.2 2.1L419.3 12.6L418.9 23.7L428.2 29.4L422.0 33.3L417.0 39.8L411.8 39.0L408.4 40.8L406.2 53.3L390.9 77.1L384.9 76.1L379.5 56.0L353.9 56.0L353.3 51.1L347.9 50.0L340.5 60.5L346.0 65.6L346.2 79.3L348.5 88.0L346.2 91.6L341.9 93.2L340.3 99.0L342.8 106.5L346.9 108.9L344.8 117.1L348.5 118.4L355.7 116.7L364.5 119.8L363.3 120.8L364.1 123.4L373.5 128.9L374.8 132.1L377.4 131.5L379.9 133.0L382.4 131.4Z"><title>Legrad: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Đelekovec" data-t="općina" data-c="3" d="M459.8 141.6L455.4 143.8L451.8 142.8L443.1 139.0L443.1 136.2L444.8 135.5L453.8 139.4L461.5 128.0L460.9 120.7L451.5 119.9L446.8 124.9L443.3 126.3L438.2 122.4L440.5 116.0L437.8 106.3L438.9 98.2L445.1 94.3L448.8 98.9L453.6 99.8L456.9 96.9L455.5 91.7L451.0 87.6L451.8 81.5L448.3 78.8L442.9 80.8L441.6 87.8L438.1 90.1L432.0 90.0L433.4 87.4L432.1 85.6L428.2 87.3L429.9 91.9L421.4 101.5L420.7 100.3L418.2 101.4L416.7 99.5L414.5 100.9L415.5 103.9L414.1 106.2L411.4 106.6L412.8 99.4L407.9 103.4L405.0 97.5L403.8 102.7L400.5 101.4L399.3 106.5L393.5 109.9L392.3 116.6L385.6 115.9L385.3 114.5L385.0 120.3L381.1 128.5L386.8 130.8L380.6 145.1L384.3 145.0L386.5 141.9L390.7 144.2L391.6 139.5L394.6 136.6L397.6 139.8L396.5 143.3L400.7 142.1L418.5 143.5L419.7 146.3L422.6 144.3L427.7 146.5L427.2 150.2L440.8 152.9L442.9 150.4L445.8 150.1L445.1 148.4L453.3 148.7L454.2 146.2L459.3 144.8Z"><title>Đelekovec: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Gola" data-t="općina" data-c="3" d="M691.2 290.8L694.4 288.5L697.1 282.5L695.8 278.9L692.4 277.8L690.6 270.8L694.0 270.7L700.7 265.5L696.5 261.2L695.3 258.1L696.7 256.3L693.3 251.9L696.2 244.8L686.0 237.4L679.9 239.1L675.6 235.2L676.9 232.0L675.6 231.4L675.8 228.9L678.2 228.1L678.1 221.9L673.2 219.5L665.9 220.6L662.0 218.0L656.9 223.6L650.6 223.4L648.3 216.8L649.5 213.2L647.8 210.8L643.6 209.7L638.4 213.7L631.8 206.6L630.8 202.5L620.6 198.1L614.8 202.4L612.0 198.9L608.4 198.8L600.6 188.8L601.0 183.1L590.0 182.4L551.0 158.4L549.1 159.7L545.6 158.2L542.6 161.4L537.7 155.9L532.5 159.3L529.9 156.1L528.0 157.5L523.7 156.0L523.8 147.7L522.1 144.6L524.2 144.5L524.1 141.8L501.7 146.5L502.8 157.0L518.5 173.1L520.7 177.5L523.8 174.8L526.2 175.4L527.5 172.9L534.2 175.6L536.6 198.2L543.9 204.5L551.2 205.2L558.7 214.8L562.7 217.0L567.5 212.9L571.6 214.6L578.5 221.3L579.5 234.1L581.7 237.9L588.2 241.4L588.0 239.4L592.5 235.1L594.2 228.4L593.4 237.2L598.5 242.4L607.2 236.0L612.5 238.8L614.8 241.8L613.3 247.3L615.4 255.1L612.3 258.1L618.6 261.4L625.5 255.3L626.6 270.6L630.8 273.8L640.5 268.8L643.0 269.3L646.2 273.3L654.7 269.6L658.3 270.8L659.7 274.3L661.7 274.7L664.5 272.2L668.5 272.0L672.4 277.9L685.9 279.6L689.1 276.2L689.8 288.8Z"><title>Gola: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Hlebine" data-t="općina" data-c="3" d="M488.7 230.2L489.5 238.9L483.2 250.1L492.8 260.1L500.6 261.4L500.3 265.7L508.9 266.0L511.5 255.9L514.7 258.7L517.0 259.3L517.7 257.9L527.3 260.8L528.0 263.8L537.8 267.4L539.1 264.9L546.4 262.1L571.0 261.5L573.3 258.9L583.9 261.5L589.7 257.5L588.2 241.4L581.7 237.9L579.5 234.1L578.5 221.3L571.6 214.6L567.5 212.9L562.7 217.0L563.2 221.3L554.0 230.1L544.3 225.3L541.1 220.5L534.9 218.1L506.5 230.1L499.9 230.2L498.8 232.2L492.4 228.9Z"><title>Hlebine: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Novigrad Podravski" data-t="općina" data-c="3" d="M456.5 371.4L466.1 371.8L467.2 374.2L465.8 376.2L473.8 375.3L479.5 371.8L478.5 368.4L487.7 352.8L491.6 358.1L495.0 358.3L494.5 366.8L497.3 367.2L500.6 364.9L514.0 348.5L517.9 349.1L522.4 333.6L519.5 321.6L521.2 315.9L528.1 308.1L527.7 306.3L554.3 288.2L558.2 286.9L556.4 275.6L550.7 268.7L539.1 264.9L537.8 267.4L528.0 263.8L527.3 260.8L517.7 257.9L517.0 259.3L514.7 258.7L511.5 255.9L508.9 266.0L506.9 267.6L509.9 272.3L509.7 275.9L497.2 282.8L494.6 285.4L494.3 289.2L490.5 288.8L489.2 294.7L486.0 294.8L484.5 288.5L482.5 288.0L480.9 291.7L478.7 291.1L477.1 294.9L467.5 290.6L457.6 275.4L453.9 286.2L439.8 311.6L435.7 324.6L439.1 330.7L444.6 330.7L438.1 341.6L440.6 346.0L438.3 352.8L440.8 353.1L441.1 350.7L447.4 351.6L451.5 356.0L451.9 358.6L449.4 370.1L450.9 371.3L454.2 369.3Z"><title>Novigrad Podravski: 3 ili više usluga i projekata</title></path><path class="m c3" data-n="Ferdinandovac" data-t="općina" data-c="3" d="M705.5 390.9L712.9 392.6L714.7 390.9L719.4 390.6L719.6 393.9L722.4 393.3L720.9 397.6L722.6 401.7L726.1 405.1L731.6 403.5L734.8 404.8L735.3 411.9L740.2 413.8L746.3 413.3L749.6 416.7L753.9 416.7L754.4 414.1L760.0 411.7L761.7 407.9L770.9 404.3L771.8 399.8L789.5 397.0L791.8 390.8L790.2 387.8L787.8 386.6L778.9 387.8L769.1 384.9L756.8 389.0L756.6 387.7L761.5 386.2L759.0 369.9L762.2 369.6L771.0 361.6L770.7 357.0L754.7 354.4L744.3 356.1L738.8 354.0L735.4 348.9L738.8 345.7L741.2 346.3L743.1 349.4L749.2 351.5L752.0 350.8L755.4 345.4L749.9 347.9L746.1 346.8L743.9 339.6L744.0 332.4L737.5 328.6L729.6 327.6L715.7 333.9L713.2 332.2L712.7 329.4L706.6 320.0L701.6 323.3L700.8 329.8L695.5 326.5L692.3 327.6L691.8 323.8L688.0 322.1L685.5 323.8L686.8 326.7L683.8 325.4L675.3 331.9L673.6 331.2L675.0 328.1L671.2 322.2L667.9 323.8L666.4 328.0L676.8 336.2L674.2 349.7L678.5 354.8L674.1 363.0L666.4 363.4L665.2 368.7L671.3 368.5L674.0 372.7L675.2 368.8L681.9 362.0L683.1 361.2L686.7 363.4L683.9 360.0L688.8 357.2L693.9 363.8L696.0 380.7L699.6 382.0L698.7 384.5L705.2 388.9Z"><title>Ferdinandovac: 3 ili više usluga i projekata</title></path><path class="m c2" data-n="Koprivnički Ivanec" data-t="općina" data-c="2" d="M422.6 144.3L419.7 146.3L418.5 143.5L400.7 142.1L396.5 143.3L397.6 139.8L394.6 136.6L391.6 139.5L390.7 144.2L386.5 141.9L384.3 145.0L376.0 144.5L349.1 156.1L346.8 164.8L341.2 171.6L338.4 188.9L357.6 198.7L362.9 198.0L373.4 203.7L373.1 209.3L376.6 210.4L376.3 203.6L379.1 198.1L379.9 191.2L383.4 188.2L388.9 191.3L385.3 195.2L390.3 197.1L390.2 198.4L400.0 199.9L406.7 197.2L405.1 191.3L420.1 190.2L419.6 161.8Z"><title>Koprivnički Ivanec: 2 usluge ili projekta</title></path><path class="m c2" data-n="Peteranec" data-t="općina" data-c="2" d="M419.6 161.8L420.1 190.2L423.3 190.9L427.5 200.3L434.4 208.2L438.0 205.0L445.8 204.8L447.5 205.5L447.4 209.6L457.8 209.9L459.0 212.8L454.6 214.3L450.0 213.0L447.8 214.3L445.2 211.6L440.1 216.9L434.8 219.2L433.6 222.1L448.3 229.1L452.8 234.2L452.4 235.7L465.3 237.8L472.0 234.0L483.0 233.3L484.0 229.3L488.7 230.2L492.4 228.9L498.8 232.2L499.9 230.2L506.5 230.1L534.9 218.1L541.1 220.5L544.3 225.3L554.0 230.1L563.2 221.3L562.7 217.0L558.7 214.8L551.2 205.2L543.9 204.5L536.6 198.2L534.2 175.6L527.5 172.9L526.2 175.4L523.8 174.8L517.3 180.6L510.5 182.9L498.5 173.6L493.9 182.6L489.1 184.6L488.1 188.2L489.6 190.4L483.0 196.0L478.0 196.4L471.2 190.9L469.7 185.8L464.8 185.2L465.9 181.0L464.1 179.9L465.3 179.0L458.9 178.6L453.3 175.8L450.8 172.3L447.6 173.4L440.5 162.8L434.9 161.5L429.9 168.9L426.5 169.0L421.8 161.5Z"><title>Peteranec: 2 usluge ili projekta</title></path><path class="m c2" data-n="Koprivnički Bregi" data-t="općina" data-c="2" d="M435.7 324.6L439.8 311.6L453.9 286.2L457.6 275.4L467.5 290.6L477.1 294.9L478.7 291.1L480.9 291.7L482.5 288.0L484.5 288.5L486.0 294.8L489.2 294.7L490.5 288.8L494.3 289.2L494.6 285.4L497.2 282.8L509.7 275.9L509.9 272.3L506.9 267.6L508.9 266.0L500.3 265.7L500.6 261.4L492.8 260.1L483.2 250.1L489.5 238.9L488.7 230.2L484.0 229.3L483.0 233.3L472.0 234.0L465.3 237.8L460.5 237.6L459.5 240.1L454.6 243.0L449.2 242.4L446.4 247.5L440.1 244.2L434.6 243.5L423.0 248.2L422.8 250.6L426.9 256.5L425.5 259.7L444.9 266.6L451.9 271.7L452.2 273.7L444.2 280.6L437.6 274.7L435.7 277.7L435.7 284.4L431.8 284.1L425.5 287.9L418.6 302.0L417.7 321.1L418.6 324.5L422.2 324.6L422.5 323.1L424.7 325.0L427.3 323.0L429.3 326.4Z"><title>Koprivnički Bregi: 2 usluge ili projekta</title></path><path class="m c2" data-n="Virje" data-t="općina" data-c="2" d="M461.8 438.4L465.6 437.3L468.4 440.6L472.6 440.1L479.5 435.4L484.6 442.2L489.9 441.6L491.5 437.4L494.5 436.3L495.4 434.0L502.5 434.9L504.3 433.8L508.8 437.5L511.1 416.1L512.7 411.6L516.5 411.8L516.7 410.3L514.9 409.9L517.3 405.9L524.1 404.3L518.7 415.0L524.8 409.7L525.0 404.0L529.0 401.2L530.1 404.3L529.0 408.2L531.4 408.3L535.2 415.7L534.2 417.4L538.0 415.4L539.4 416.6L542.1 413.4L547.8 417.8L549.4 417.3L555.2 399.4L564.6 392.4L570.2 377.8L573.5 375.8L562.2 367.4L569.4 357.6L571.2 357.7L570.3 354.5L574.8 352.2L573.9 344.4L577.6 343.6L576.9 340.4L580.9 342.3L583.3 341.1L575.6 324.5L559.9 314.8L565.8 308.6L558.2 304.4L554.3 288.2L527.7 306.3L528.1 308.1L521.2 315.9L519.5 321.6L522.4 333.6L517.9 349.1L514.0 348.5L500.6 364.9L497.3 367.2L494.5 366.8L495.0 358.3L491.6 358.1L487.7 352.8L478.5 368.4L479.5 371.8L473.8 375.3L465.8 376.2L467.2 374.2L466.1 371.8L456.5 371.4L454.2 373.3L460.4 377.1L464.2 382.0L470.4 379.9L475.0 390.2L470.6 390.1L470.1 386.3L467.5 387.1L468.1 394.8L465.1 398.6L465.9 401.0L470.2 402.4L467.8 406.3L471.4 410.4L471.7 415.5L467.1 424.1L463.1 427.0L459.8 434.7L459.7 437.4Z"><title>Virje: 2 usluge ili projekta</title></path><path class="m c2" data-n="Gornja Rijeka" data-t="općina" data-c="2" d="M57.1 288.5L58.9 277.3L56.4 275.3L55.2 268.8L67.8 262.4L63.5 261.1L59.9 253.3L46.1 262.3L47.3 269.0L43.2 271.9L27.9 272.7L27.5 275.6L30.1 280.0L28.6 284.3L31.2 287.3L32.3 294.2L27.2 296.0L24.2 304.1L22.0 302.4L19.2 305.1L16.9 319.4L13.0 323.0L5.1 323.3L3.4 331.1L4.8 335.9L3.8 339.9L6.7 342.2L8.2 348.4L7.6 352.4L3.4 354.9L3.0 368.1L6.5 371.4L14.3 367.5L19.2 361.8L22.6 354.3L32.2 357.3L34.8 355.2L34.2 352.8L41.0 347.7L42.8 342.8L46.8 343.1L54.5 338.6L64.2 338.1L69.5 335.0L69.6 332.4L61.1 329.2L63.5 325.9L59.8 322.3L60.0 320.6L64.0 313.7L60.3 302.8L62.4 292.9L58.9 292.4Z"><title>Gornja Rijeka: 2 usluge ili projekta</title></path><path class="m c1" data-n="Drnje" data-t="općina" data-c="1" d="M524.1 141.8L525.6 138.1L523.8 134.6L520.7 134.7L518.2 137.8L509.9 136.3L508.5 138.8L495.6 127.4L493.0 121.1L491.1 120.8L480.8 137.6L464.7 138.2L459.8 141.6L459.3 144.8L454.2 146.2L453.3 148.7L445.1 148.4L445.8 150.1L442.9 150.4L440.8 152.9L427.2 150.2L427.7 146.5L422.6 144.3L419.6 161.8L421.8 161.5L426.5 169.0L429.9 168.9L434.9 161.5L440.5 162.8L447.6 173.4L450.8 172.3L453.3 175.8L458.9 178.6L465.3 179.0L464.1 179.9L465.9 181.0L464.8 185.2L469.7 185.8L471.2 190.9L478.0 196.4L483.0 196.0L489.6 190.4L488.1 188.2L489.1 184.6L493.9 182.6L498.5 173.6L510.5 182.9L517.3 180.6L520.7 177.5L518.5 173.1L502.8 157.0L501.7 146.5Z"><title>Drnje: 1 usluga ili projekt</title></path><path class="m c1" data-n="Rasinja" data-t="općina" data-c="1" d="M381.1 128.5L382.4 131.4L379.9 133.0L377.4 131.5L374.8 132.1L373.5 128.9L364.1 123.4L363.3 120.8L364.5 119.8L355.7 116.7L348.5 118.4L344.8 117.1L342.8 121.5L336.1 127.1L326.7 126.9L321.2 132.2L321.4 138.8L310.9 152.1L300.5 153.7L295.5 161.5L293.6 169.3L285.6 170.4L284.0 179.4L280.6 179.6L277.6 183.7L264.0 182.8L260.1 179.6L255.1 182.1L251.2 187.2L230.0 187.4L215.1 185.8L210.3 181.2L204.3 180.3L197.9 183.3L180.2 196.9L174.2 204.8L165.4 207.4L167.9 211.1L172.1 208.9L182.2 215.3L189.2 223.1L196.8 224.5L202.2 228.1L204.7 234.0L208.3 235.8L207.0 239.5L208.1 240.0L205.9 240.8L207.7 246.5L208.4 244.9L225.8 260.5L261.1 249.0L266.7 244.6L274.6 249.6L298.0 230.2L305.0 234.0L309.1 229.7L312.2 220.6L317.4 222.6L332.9 221.4L341.2 171.6L346.8 164.8L349.1 156.1L376.0 144.5L380.6 145.1L386.8 130.8Z"><title>Rasinja: 1 usluga ili projekt</title></path><path class="m c1" data-n="Novo Virje" data-t="općina" data-c="1" d="M691.9 295.1L689.8 288.8L689.1 276.2L685.9 279.6L672.4 277.9L668.5 272.0L664.5 272.2L661.7 274.7L659.4 279.6L660.2 286.9L655.9 289.3L654.9 293.9L647.2 292.1L633.9 282.9L632.5 291.0L629.0 296.9L623.2 296.8L620.6 292.0L617.2 293.2L623.3 300.3L620.4 304.3L617.4 305.4L614.1 303.9L610.7 306.1L607.6 305.8L602.2 312.6L601.8 318.8L606.0 329.4L606.9 326.0L611.1 323.7L610.4 320.7L612.2 317.2L616.4 314.8L617.1 312.4L624.2 321.1L626.3 320.8L628.7 323.4L634.9 317.1L637.0 319.3L642.2 320.1L645.3 328.6L666.4 328.0L667.9 323.8L671.2 322.2L675.0 328.1L673.6 331.2L675.3 331.9L683.8 325.4L686.8 326.7L685.5 323.8L688.0 322.1L691.8 323.8L692.3 327.6L695.5 326.5L700.8 329.8L701.6 323.3L706.6 320.0L712.7 329.4L717.1 325.3L723.5 326.9L727.7 325.9L727.0 321.2L731.3 312.1L735.4 311.3L739.6 307.7L736.9 305.6L728.8 306.4L727.9 308.0L719.8 306.1L727.2 294.4L725.3 289.7L722.6 288.7L720.9 290.1L720.0 296.4L716.9 292.4L712.6 291.6L708.2 291.9L700.2 297.4L696.3 297.8Z"><title>Novo Virje: 1 usluga ili projekt</title></path><path class="m c1" data-n="Kalinovac" data-t="općina" data-c="1" d="M705.5 390.9L705.2 388.9L698.7 384.5L699.6 382.0L696.0 380.7L693.9 363.8L688.8 357.2L683.9 360.0L686.7 363.4L683.1 361.2L681.9 362.0L675.2 368.8L674.0 372.7L671.3 368.5L665.2 368.7L666.4 363.4L662.4 362.6L652.9 366.5L649.0 365.6L649.3 368.2L641.1 371.1L640.2 376.7L634.9 376.3L632.0 374.3L631.7 376.1L628.9 376.2L628.8 381.6L631.7 389.9L630.2 397.9L624.5 408.4L625.8 409.6L617.6 414.1L619.0 418.3L626.6 420.6L621.7 428.0L622.4 431.6L624.7 428.9L634.3 429.8L646.2 424.8L653.6 425.6L655.7 427.3L658.0 426.7L656.6 424.6L659.6 420.3L664.8 419.8L668.7 423.0L668.5 427.3L673.5 426.6L677.0 429.4L678.6 425.3L682.7 425.1L684.5 427.2L687.2 426.2L692.3 415.7L694.9 400.0L700.0 399.8L701.8 397.7L701.6 393.4Z"><title>Kalinovac: 1 usluga ili projekt</title></path><path class="m c1" data-n="Kloštar Podravski" data-t="općina" data-c="1" d="M645.5 563.4L643.0 543.3L655.0 540.2L651.0 534.2L640.5 533.2L641.5 525.6L647.0 520.6L658.1 516.6L664.6 509.5L666.6 499.5L674.6 486.9L696.2 462.7L703.7 447.1L708.7 447.1L712.7 451.7L719.4 452.0L722.1 446.8L719.2 442.5L718.6 440.7L720.0 440.3L718.6 437.5L714.4 438.3L712.4 433.1L713.2 431.4L708.7 428.3L707.5 425.4L701.4 432.8L691.6 429.2L692.4 428.4L687.6 428.9L687.2 426.2L684.5 427.2L682.7 425.1L678.6 425.3L677.0 429.4L673.5 426.6L668.5 427.3L668.7 423.0L664.8 419.8L659.6 420.3L656.6 424.6L658.0 426.7L655.7 427.3L650.7 441.0L637.9 445.4L634.4 449.1L628.9 470.0L628.9 479.3L630.0 480.8L636.4 479.7L636.8 483.5L642.5 493.0L637.0 503.4L628.7 503.7L625.7 513.7L628.1 513.1L630.7 516.8L628.2 525.4L621.0 538.9L623.1 551.8L629.2 555.1L635.0 555.6L635.0 561.0Z"><title>Kloštar Podravski: 1 usluga ili projekt</title></path><path class="m c1" data-n="Kalnik" data-t="općina" data-c="1" d="M58.1 279.5L61.8 280.5L66.5 285.8L71.3 283.5L75.6 284.7L73.9 291.9L72.0 291.8L71.3 293.8L75.1 305.3L77.7 303.6L76.4 294.7L81.5 296.0L83.2 291.6L86.1 297.9L87.9 294.7L91.9 295.7L93.6 301.4L96.7 302.1L98.2 297.9L103.6 297.3L106.5 303.3L111.8 301.3L115.6 302.7L115.2 306.7L119.8 308.1L121.2 302.2L123.2 304.8L126.4 302.5L125.4 288.2L132.3 289.4L136.7 292.6L142.9 293.3L144.2 284.4L143.5 281.4L141.5 281.2L142.2 278.8L139.9 278.8L144.1 265.3L142.4 260.4L130.1 253.9L125.5 249.3L100.6 265.0L84.8 268.0L74.8 259.8L74.6 253.4L71.2 251.8L73.0 249.0L71.2 245.1L67.7 246.0L67.2 250.4L64.9 249.7L59.9 253.3L63.5 261.1L67.8 262.4L55.2 268.8L56.4 275.3L58.9 277.3Z"><title>Kalnik: 1 usluga ili projekt</title></path><path class="m c1" data-n="Sveti Petar Orehovec" data-t="općina" data-c="1" d="M6.5 371.4L6.9 378.0L4.1 381.9L5.8 386.3L1.3 389.4L0.0 392.4L8.6 404.1L13.4 402.3L12.1 399.1L21.3 398.3L29.4 401.1L30.5 406.9L34.4 408.2L39.0 414.8L45.8 419.0L57.3 411.4L94.5 404.0L98.3 389.4L103.1 389.8L106.7 367.5L111.8 373.5L125.9 373.4L137.9 340.5L142.5 339.3L145.1 341.0L147.5 339.2L150.7 321.6L148.0 313.2L148.6 308.8L141.8 307.4L142.1 310.1L138.6 306.7L138.9 300.7L144.9 293.7L145.0 291.7L142.4 291.5L142.9 293.3L136.7 292.6L132.3 289.4L125.4 288.2L126.4 302.5L123.2 304.8L121.2 302.2L119.8 308.1L115.2 306.7L115.6 302.7L111.8 301.3L106.5 303.3L103.6 297.3L98.2 297.9L96.7 302.1L93.6 301.4L91.9 295.7L87.9 294.7L86.1 297.9L83.2 291.6L81.5 296.0L76.4 294.7L77.7 303.6L75.1 305.3L71.3 293.8L72.0 291.8L73.9 291.9L75.6 284.7L71.3 283.5L66.5 285.8L61.8 280.5L58.1 279.5L57.1 288.5L58.9 292.4L62.4 292.9L60.3 302.8L64.0 313.7L60.0 320.6L59.8 322.3L63.5 325.9L61.1 329.2L69.6 332.4L69.5 335.0L64.2 338.1L54.5 338.6L46.8 343.1L42.8 342.8L41.0 347.7L34.2 352.8L34.8 355.2L32.2 357.3L22.6 354.3L19.2 361.8L14.3 367.5Z"><title>Sveti Petar Orehovec: 1 usluga ili projekt</title></path><path class="m c0" data-n="Sokolovac" data-t="općina" data-c="0" d="M409.6 319.5L405.2 319.5L401.2 322.9L389.9 316.1L385.4 320.5L382.6 319.9L381.5 317.7L378.6 318.0L375.7 303.3L379.2 294.4L379.2 289.6L375.4 292.6L371.6 286.3L372.5 278.7L375.4 274.3L373.8 270.4L366.4 273.7L368.8 281.7L365.2 288.3L368.0 288.7L369.0 301.1L365.5 301.2L362.8 308.9L356.6 316.8L352.6 311.0L352.6 303.0L354.1 300.5L352.0 297.1L349.7 296.7L349.1 292.5L353.4 288.7L351.6 286.9L347.7 288.2L348.1 291.3L345.7 291.7L345.8 297.0L343.7 297.0L341.2 299.5L339.1 297.9L342.2 288.4L340.1 282.2L343.1 280.9L338.6 273.3L343.8 270.8L342.8 265.6L337.0 266.9L335.7 261.6L336.2 248.8L339.8 241.6L360.2 250.4L359.8 238.5L332.9 221.4L317.4 222.6L312.2 220.6L309.1 229.7L305.0 234.0L298.0 230.2L274.6 249.6L266.7 244.6L261.1 249.0L225.8 260.5L208.4 244.9L207.7 246.5L213.1 270.6L258.4 280.0L275.3 303.4L266.2 320.6L278.3 325.2L303.9 361.3L307.3 372.5L314.4 383.0L314.4 376.9L321.2 373.6L323.8 367.5L336.0 365.6L341.8 355.8L353.6 355.5L359.2 350.4L361.8 350.6L375.5 369.9L377.4 369.9L385.9 364.5L389.5 357.1L393.1 359.1L404.5 350.5L407.2 352.5L409.9 345.5L407.5 345.1L407.6 339.0L405.5 336.6L407.3 334.2L406.2 322.2Z"><title>Sokolovac: još ne surađujemo</title></path><path class="m c0" data-n="Molve" data-t="općina" data-c="0" d="M661.7 274.7L659.7 274.3L658.3 270.8L654.7 269.6L646.2 273.3L643.0 269.3L640.5 268.8L630.8 273.8L626.6 270.6L625.5 255.3L618.6 261.4L612.3 258.1L615.4 255.1L613.3 247.3L614.8 241.8L612.5 238.8L607.2 236.0L598.5 242.4L593.4 237.2L594.2 228.4L592.5 235.1L588.0 239.4L589.7 257.5L583.9 261.5L573.3 258.9L571.0 261.5L546.4 262.1L539.1 264.9L550.7 268.7L556.4 275.6L558.2 286.9L554.3 288.2L558.2 304.4L565.8 308.6L559.9 314.8L575.6 324.5L576.6 320.8L578.6 320.8L583.7 328.5L593.2 333.0L606.0 329.4L601.8 318.8L602.2 312.6L607.6 305.8L610.7 306.1L614.1 303.9L617.4 305.4L620.4 304.3L623.3 300.3L617.2 293.2L620.6 292.0L623.2 296.8L629.0 296.9L632.5 291.0L633.9 282.9L647.2 292.1L654.9 293.9L655.9 289.3L660.2 286.9L659.4 279.6Z"><title>Molve: još ne surađujemo</title></path><path class="m c0" data-n="Sveti Ivan Žabno" data-t="općina" data-c="0" d="M306.3 423.0L302.7 423.3L287.0 404.7L271.5 405.8L262.2 386.0L254.2 375.7L244.6 381.9L243.9 373.7L239.4 375.5L241.7 385.9L235.2 384.3L238.4 390.1L236.9 394.6L231.9 389.3L232.6 398.7L231.4 394.0L230.4 400.2L227.9 398.5L226.2 405.4L225.1 400.0L222.1 399.4L226.2 396.8L218.1 397.1L227.2 392.7L217.9 393.2L217.3 387.6L211.4 392.8L210.6 395.1L213.1 397.9L217.2 417.1L209.3 423.5L200.5 447.9L193.3 460.4L180.1 463.0L175.7 458.7L159.4 474.0L166.1 475.5L174.7 484.1L183.3 488.7L188.5 496.0L195.8 497.3L196.4 505.9L212.2 518.5L213.6 511.9L223.4 509.9L230.7 517.1L244.5 518.5L262.9 514.5L267.6 507.2L276.8 507.2L288.0 511.2L295.6 520.8L299.6 509.5L295.9 501.9L299.1 474.9L295.2 458.4L298.4 453.5Z"><title>Sveti Ivan Žabno: još ne surađujemo</title></path><path class="m c0" data-n="Podravske Sesvete" data-t="općina" data-c="0" d="M687.2 426.2L687.6 428.9L692.4 428.4L691.6 429.2L701.4 432.8L707.5 425.4L708.7 428.3L713.2 431.4L712.4 433.1L714.4 438.3L718.6 437.5L722.8 443.3L729.7 445.2L739.2 444.5L759.0 448.5L764.6 447.6L766.8 444.8L772.7 446.9L777.6 443.4L783.7 447.4L785.8 443.7L790.6 440.8L789.7 436.8L791.0 433.9L798.3 429.2L800.0 424.7L798.3 422.3L793.3 420.5L783.5 424.7L771.9 419.2L767.8 414.5L760.0 411.7L754.4 414.1L753.9 416.7L749.6 416.7L746.3 413.3L740.2 413.8L735.3 411.9L734.8 404.8L731.6 403.5L726.1 405.1L722.6 401.7L720.9 397.6L722.4 393.3L719.6 393.9L719.4 390.6L714.7 390.9L712.9 392.6L705.5 390.9L701.6 393.4L701.8 397.7L700.0 399.8L694.9 400.0L692.3 415.7Z"><title>Podravske Sesvete: još ne surađujemo</title></path><path class="ol" d="M295.9 501.9L299.6 509.5L295.6 520.8L288.0 511.2L276.8 507.2L267.6 507.2L262.9 514.5L244.5 518.5L230.7 517.1L223.4 509.9L213.6 511.9L212.2 518.5L196.4 505.9L195.8 497.3L188.5 496.0L183.3 488.7L174.7 484.1L166.1 475.5L149.7 471.6L143.1 479.3L142.0 478.8L145.5 473.4L143.2 462.5L131.9 462.2L124.6 472.7L111.6 481.4L110.3 485.2L101.5 488.2L99.6 478.2L103.6 462.4L100.3 451.8L90.4 445.2L78.8 443.2L75.0 437.7L74.6 427.3L66.0 417.5L58.8 415.5L52.9 423.4L39.0 414.8L34.4 408.2L30.5 406.9L29.4 401.1L21.3 398.3L12.1 399.1L13.4 402.3L8.6 404.1L0.0 392.4L1.3 389.4L5.8 386.3L4.1 381.9L6.9 378.0L6.5 371.4L3.0 368.1L3.4 354.9L7.6 352.4L8.2 348.4L6.7 342.2L3.8 339.9L4.8 335.9L3.4 331.1L5.1 323.3L13.0 323.0L16.9 319.4L19.2 305.1L22.0 302.4L24.2 304.1L27.2 296.0L32.3 294.2L31.2 287.3L28.6 284.3L30.1 280.0L27.5 275.6L27.9 272.7L43.2 271.9L47.3 269.0L46.1 262.3L64.9 249.7L67.2 250.4L67.7 246.0L71.2 245.1L73.0 249.0L71.2 251.8L74.6 253.4L74.8 259.8L84.8 268.0L100.6 265.0L125.5 249.3L122.1 238.3L116.6 236.2L116.6 230.5L125.1 228.4L129.7 222.9L141.9 223.2L149.2 220.4L160.9 225.9L162.5 229.6L170.3 229.6L171.0 213.1L169.7 214.4L168.3 213.6L165.4 207.4L174.2 204.8L180.2 196.9L197.9 183.3L204.3 180.3L210.3 181.2L215.1 185.8L230.0 187.4L251.2 187.2L255.1 182.1L260.1 179.6L264.0 182.8L277.6 183.7L280.6 179.6L284.0 179.4L285.6 170.4L293.6 169.3L295.5 161.5L300.5 153.7L310.9 152.1L321.4 138.8L321.2 132.2L326.7 126.9L336.1 127.1L342.8 121.5L346.9 108.9L342.8 106.5L340.3 99.0L341.9 93.2L346.2 91.6L348.5 88.0L346.2 79.3L346.0 65.6L340.5 60.5L347.9 50.0L353.3 51.1L353.9 56.0L379.5 56.0L384.9 76.1L390.9 77.1L406.2 53.3L408.4 40.8L411.8 39.0L417.0 39.8L422.0 33.3L428.2 29.4L418.9 23.7L419.3 12.6L424.2 2.1L427.4 3.6L432.2 0.0L434.7 0.7L435.6 4.7L431.4 10.4L433.4 12.5L441.1 14.4L442.0 16.7L439.2 20.7L440.0 22.5L446.3 22.5L445.7 27.8L440.7 36.5L444.0 42.8L442.5 50.2L444.2 57.6L446.4 61.9L450.7 64.6L452.6 73.6L451.0 87.6L455.5 91.7L465.2 96.5L469.8 106.3L474.5 111.6L484.7 114.1L491.1 120.8L493.0 121.1L495.6 127.4L508.5 138.8L509.9 136.3L518.2 137.8L520.7 134.7L523.8 134.6L525.6 138.1L524.2 144.5L522.1 144.6L523.8 147.7L523.7 156.0L528.0 157.5L529.9 156.1L532.5 159.3L537.7 155.9L542.6 161.4L545.6 158.2L549.1 159.7L551.0 158.4L590.0 182.4L601.0 183.1L600.6 188.8L608.4 198.8L612.0 198.9L614.8 202.4L620.6 198.1L630.8 202.5L631.8 206.6L638.4 213.7L643.6 209.7L647.8 210.8L649.5 213.2L648.3 216.8L650.6 223.4L656.9 223.6L662.0 218.0L665.9 220.6L673.2 219.5L678.1 221.9L678.2 228.1L675.8 228.9L675.6 231.4L676.9 232.0L675.6 235.2L679.9 239.1L686.0 237.4L696.2 244.8L693.3 251.9L696.7 256.3L695.3 258.1L696.5 261.2L700.7 265.5L694.0 270.7L690.6 270.8L692.4 277.8L695.8 278.9L697.1 282.5L694.4 288.5L691.2 290.8L691.9 295.1L696.3 297.8L700.2 297.4L708.2 291.9L712.6 291.6L716.9 292.4L720.0 296.4L720.9 290.1L722.6 288.7L725.3 289.7L727.2 294.4L719.8 306.1L727.9 308.0L728.8 306.4L736.9 305.6L739.6 307.7L735.4 311.3L731.3 312.1L727.0 321.2L727.7 325.9L723.5 326.9L717.1 325.3L712.7 329.4L713.2 332.2L715.7 333.9L729.6 327.6L737.5 328.6L744.0 332.4L743.9 339.6L746.1 346.8L749.9 347.9L755.4 345.4L752.0 350.8L749.2 351.5L743.1 349.4L741.2 346.3L738.8 345.7L735.4 348.9L738.8 354.0L744.3 356.1L754.7 354.4L770.7 357.0L771.0 361.6L762.2 369.6L759.0 369.9L761.5 386.2L756.6 387.7L756.8 389.0L769.1 384.9L778.9 387.8L787.8 386.6L790.2 387.8L791.8 390.8L789.5 397.0L771.8 399.8L770.9 404.3L761.7 407.9L760.0 411.7L767.8 414.5L771.9 419.2L783.5 424.7L793.3 420.5L798.3 422.3L800.0 424.7L798.3 429.2L791.0 433.9L789.7 436.8L790.6 440.8L785.8 443.7L783.7 447.4L777.6 443.4L772.7 446.9L766.8 444.8L764.6 447.6L759.0 448.5L739.2 444.5L729.7 445.2L722.8 443.3L720.0 440.3L718.6 440.7L719.2 442.5L722.1 446.8L719.4 452.0L712.7 451.7L708.7 447.1L703.7 447.1L696.2 462.7L674.6 486.9L666.6 499.5L664.6 509.5L658.1 516.6L647.0 520.6L641.5 525.6L640.5 533.2L651.0 534.2L655.0 540.2L643.0 543.3L645.5 563.4L635.0 561.0L635.0 555.6L629.2 555.1L623.1 551.8L621.0 538.9L606.0 538.4L600.8 534.9L594.2 523.4L593.3 517.7L597.0 510.4L588.6 491.8L579.9 491.4L567.3 505.0L556.2 504.1L553.6 496.1L550.6 496.1L549.4 499.4L542.9 502.9L534.2 502.2L535.8 474.7L540.5 468.6L535.0 455.3L531.1 453.7L527.9 449.4L524.5 449.4L521.3 441.8L516.1 443.9L508.6 440.2L508.8 437.5L504.3 433.8L502.5 434.9L495.4 434.0L494.5 436.3L491.5 437.4L489.9 441.6L484.6 442.2L479.5 435.4L472.6 440.1L468.4 440.6L465.6 437.3L461.8 438.4L459.7 437.4L463.1 427.0L467.1 424.1L471.7 415.5L471.4 410.4L467.8 406.3L470.2 402.4L465.9 401.0L465.1 398.6L468.1 394.8L467.5 387.1L470.1 386.3L470.6 390.1L475.0 390.2L470.4 379.9L464.2 382.0L460.4 377.1L454.2 373.3L456.5 371.4L454.2 369.3L450.9 371.3L449.4 370.1L451.9 358.6L451.5 356.0L447.4 351.6L441.1 350.7L440.8 353.1L438.3 352.8L440.6 346.0L438.1 341.6L444.6 330.7L439.1 330.7L435.7 324.6L429.3 326.4L427.3 323.0L424.7 325.0L422.5 323.1L422.2 324.6L418.6 324.5L417.7 321.1L415.0 319.4L409.6 319.5L406.2 322.2L407.3 334.2L405.5 336.6L407.6 339.0L407.5 345.1L409.9 345.5L407.2 352.5L404.5 350.5L393.1 359.1L389.5 357.1L385.9 364.5L377.4 369.9L375.5 369.9L361.8 350.6L359.2 350.4L353.6 355.5L341.8 355.8L336.0 365.6L323.8 367.5L321.2 373.6L314.4 376.9L314.4 383.0L316.7 388.9L314.6 390.8L313.7 396.6L316.3 402.7L313.9 408.6L307.8 415.4L298.4 453.5L295.2 458.4L299.1 474.9Z"/><g aria-hidden="true"><text data-n="Koprivnica" data-c="3" class="big on3" x="380" y="258">Koprivnica</text><text data-n="Križevci" data-c="3" class="big on3" x="215" y="355">Križevci</text><text data-n="Đurđevac" data-c="0" class="big " x="566" y="430">Đurđevac</text><text data-n="Legrad" data-c="3" class="o on3" x="424" y="74">Legrad</text><text data-n="Đelekovec" data-c="3" class="o on3" x="416" y="120">Đelekovec</text><text data-n="Gola" data-c="3" class="o on3" x="611" y="220">Gola</text><text data-n="Hlebine" data-c="3" class="o on3" x="537" y="244">Hlebine</text><text data-n="Novigrad Podravski" data-c="3" class="o on3" x="479" y="316">Novigrad<tspan x="479" dy="13">Podravski</tspan></text><text data-n="Ferdinandovac" data-c="3" class="o on3" x="730" y="370">Ferdinandovac</text><text data-n="Koprivnički Ivanec" data-c="2" class="o " x="380" y="177">Koprivnički<tspan x="380" dy="13">Ivanec</tspan></text><text data-n="Peteranec" data-c="2" class="o " x="482" y="203">Peteranec</text><text data-n="Koprivnički Bregi" data-c="2" class="o " x="482" y="276">Koprivnički<tspan x="482" dy="13">Bregi</tspan></text><text data-n="Virje" data-c="2" class="o " x="531" y="370">Virje</text><text data-n="Gornja Rijeka" data-c="2" class="o " x="41" y="306">Gornja<tspan x="41" dy="13">Rijeka</tspan></text><text data-n="Drnje" data-c="1" class="o " x="463" y="163">Drnje</text><text data-n="Rasinja" data-c="1" class="o " x="262" y="196">Rasinja</text><text data-n="Novo Virje" data-c="1" class="o " x="672" y="306">Novo Virje</text><text data-n="Kalinovac" data-c="1" class="o " x="666" y="400">Kalinovac</text><text data-n="Kloštar Podravski" data-c="1" class="o " x="657" y="487">Kloštar<tspan x="657" dy="13">Podravski</tspan></text><text data-n="Kalnik" data-c="1" class="o " x="99" y="280">Kalnik</text><text data-n="Sveti Petar Orehovec" data-c="1" class="o " x="86" y="347">Sveti<tspan x="86" dy="13">Petar Orehovec</tspan></text><text data-n="Sokolovac" data-c="0" class="o " x="314" y="306">Sokolovac</text><text data-n="Molve" data-c="0" class="o " x="608" y="285">Molve</text><text data-n="Sveti Ivan Žabno" data-c="0" class="o " x="254" y="433">Sveti<tspan x="254" dy="13">Ivan Žabno</tspan></text><text data-n="Podravske Sesvete" data-c="0" class="o " x="732" y="417">Podravske<tspan x="732" dy="13">Sesvete</tspan></text></g></svg>
+          <fieldset class="legend" id="legend" hidden>
+            <legend>Istakni na karti</legend>
+            <button type="button" data-f="3" aria-pressed="false"><i class="sw3"></i>3 ili više usluga i projekata</button>
+            <button type="button" data-f="2" aria-pressed="false"><i class="sw2"></i>2 usluge ili projekta</button>
+            <button type="button" data-f="1" aria-pressed="false"><i class="sw1"></i>1 usluga ili projekt</button>
+            <button type="button" data-f="0" aria-pressed="false"><i class="sw0"></i>još ne surađujemo</button>
+          </fieldset>
+        <figcaption class="meta">Izvor: REA Sjever (prosinac 2026.). Granice: geoBoundaries / © OpenStreetMap (CC BY-SA). <span class="ph">razvrstavanje preneseno s karte iz brošure, provjeriti</span></figcaption>
+      </figure>
+      <div class="side">
+        <div class="data-pt">
+          <span class="big2025 num">20<span> / 25</span></span>
+          <span class="l">gradova i općina Koprivničko-križevačke županije surađuje s nama</span>
+          <span class="src">Stanje: prosinac 2026. · <a href="#">izvor</a></span>
+        </div>
+        <div class="find">
+          <label for="jls">Pronađite svoj grad ili općinu</label>
+          <select id="jls">
+            <option value="">Odaberite…</option>
+            <option value="Drnje">Drnje</option><option value="Ferdinandovac">Ferdinandovac</option><option value="Gola">Gola</option><option value="Gornja Rijeka">Gornja Rijeka</option><option value="Hlebine">Hlebine</option><option value="Kalinovac">Kalinovac</option><option value="Kalnik">Kalnik</option><option value="Kloštar Podravski">Kloštar Podravski</option><option value="Koprivnica">Koprivnica</option><option value="Koprivnički Bregi">Koprivnički Bregi</option><option value="Koprivnički Ivanec">Koprivnički Ivanec</option><option value="Križevci">Križevci</option><option value="Legrad">Legrad</option><option value="Molve">Molve</option><option value="Novigrad Podravski">Novigrad Podravski</option><option value="Novo Virje">Novo Virje</option><option value="Peteranec">Peteranec</option><option value="Podravske Sesvete">Podravske Sesvete</option><option value="Rasinja">Rasinja</option><option value="Sokolovac">Sokolovac</option><option value="Sveti Ivan Žabno">Sveti Ivan Žabno</option><option value="Sveti Petar Orehovec">Sveti Petar Orehovec</option><option value="Virje">Virje</option><option value="Đelekovec">Đelekovec</option><option value="Đurđevac">Đurđevac</option>
+          </select>
+        </div>
+        <div class="readout" aria-live="polite" id="readout"><span class="meta">Odabrano</span><p>Odaberite grad ili općinu, ili pređite mišem preko karte.</p></div>
+        <div class="hr-inset">
+          <svg viewBox="0 0 240 242" role="img" aria-label="Hrvatska, istaknuta Koprivničko-križevačka županija"><path d="M20.7 101.7L17.7 101.8L17.6 101.5L17.9 101.0L17.5 100.5L15.9 100.6L17.5 101.8L16.8 103.8L16.6 101.5L12.4 98.3L14.1 98.2L14.4 97.0L12.3 96.7L13.1 95.3L11.0 91.2L8.1 89.0L8.0 87.4L5.6 86.7L6.1 84.7L5.3 82.9L10.1 82.9L4.3 82.1L4.9 81.1L3.6 78.8L4.5 76.2L3.4 75.0L4.7 74.3L3.2 73.0L5.0 72.1L2.0 71.2L0.5 61.2L7.5 64.6L11.9 63.2L14.7 65.6L19.9 63.8L19.0 60.9L20.6 60.1L24.2 62.3L28.9 63.1L30.4 61.0L33.6 63.0L40.2 59.2L40.7 55.0L43.5 51.2L45.0 51.8L44.5 53.9L48.4 56.6L48.4 59.7L52.6 61.1L53.5 63.6L57.2 62.6L58.1 59.6L64.3 62.3L67.6 65.8L69.8 65.6L71.8 63.3L74.8 63.8L76.4 62.0L73.0 59.2L72.0 55.2L74.7 52.8L77.2 52.6L75.7 50.1L74.9 51.4L75.2 48.9L73.8 51.2L73.4 49.8L71.2 48.2L76.9 44.3L80.0 44.0L79.6 42.8L82.1 42.5L82.5 41.1L86.7 42.7L89.4 41.2L88.2 37.8L90.3 29.7L85.9 27.0L84.9 23.7L86.9 19.6L91.8 20.1L92.7 17.2L101.7 14.3L104.2 12.1L103.5 9.4L107.0 8.7L108.7 10.3L113.3 10.3L110.9 3.3L116.0 0.0L121.9 4.3L127.9 5.6L130.0 9.5L134.9 10.5L137.9 17.0L147.8 22.4L148.5 25.9L150.8 26.6L149.5 27.7L152.3 29.0L151.6 30.5L153.3 30.6L151.8 31.6L154.4 32.9L153.8 34.0L154.9 32.5L155.8 33.8L156.4 32.8L155.8 34.3L157.1 34.7L155.2 35.4L164.2 35.9L168.0 41.5L174.8 43.3L176.3 45.8L177.9 44.3L181.5 44.1L185.0 45.9L189.4 44.6L195.3 46.9L196.4 45.4L199.7 47.5L201.5 44.2L204.9 43.8L206.8 41.5L208.3 37.1L213.6 39.3L214.8 37.2L217.9 36.9L216.8 38.3L218.1 39.9L216.3 40.2L215.8 42.9L218.6 42.7L218.8 44.4L216.0 45.6L218.5 47.1L220.5 45.8L221.1 47.1L218.3 48.6L221.0 48.7L220.6 50.0L218.5 49.2L221.0 52.2L219.3 52.9L220.1 54.0L218.5 54.7L219.8 55.3L217.9 57.2L219.8 59.3L222.7 58.0L226.1 60.7L225.3 62.0L222.0 61.7L221.5 64.0L223.2 66.3L221.0 68.6L225.7 70.9L227.7 74.0L230.0 75.0L232.7 74.0L232.5 76.2L238.9 76.8L240.0 79.0L239.1 80.6L236.1 80.8L234.8 78.3L233.4 78.3L233.6 80.4L229.1 78.6L229.8 79.9L227.7 82.8L225.5 81.9L226.1 89.7L224.1 91.7L227.6 91.5L228.3 93.1L224.7 96.1L221.9 95.3L222.8 98.8L220.9 99.1L215.9 98.8L212.5 95.9L212.0 93.7L214.1 93.9L213.8 90.9L211.1 90.7L211.4 89.3L208.6 86.7L208.9 84.9L208.1 87.1L206.1 86.5L207.1 84.8L204.7 84.8L204.9 86.5L203.5 84.9L203.2 87.8L198.5 84.0L194.6 84.4L192.5 82.3L190.3 83.1L190.6 84.7L188.6 85.9L186.1 85.5L184.6 82.2L183.1 83.0L181.7 81.6L178.9 84.3L179.2 85.6L175.7 87.8L168.4 82.6L165.7 84.1L163.4 82.8L160.9 83.9L161.2 82.4L159.6 83.0L159.5 81.1L156.0 82.3L152.4 79.4L151.2 81.9L148.2 81.6L142.9 77.2L141.8 77.9L142.3 76.6L141.1 77.4L140.2 75.7L140.4 77.1L138.9 77.1L139.6 75.5L138.4 74.3L134.1 79.6L125.2 76.9L121.8 77.5L119.8 82.1L117.0 83.8L115.4 90.2L112.8 90.6L104.7 84.3L101.7 77.7L94.7 77.3L92.1 79.7L92.7 83.7L90.7 86.8L92.3 92.1L90.5 94.1L92.8 99.3L90.2 100.5L93.7 106.4L96.9 104.9L103.3 112.1L101.9 115.7L106.0 118.5L108.1 125.1L106.4 126.5L109.9 128.3L108.7 131.3L109.9 135.2L108.0 136.2L110.2 136.2L114.1 141.7L118.4 143.6L118.7 146.6L121.5 146.9L123.3 151.2L130.0 157.1L131.2 161.5L137.1 166.2L141.7 173.1L147.7 177.9L152.2 178.7L153.1 180.8L151.5 183.1L155.2 191.5L158.6 193.9L158.8 196.2L167.1 201.4L170.0 208.1L164.8 210.1L161.3 208.3L159.9 205.1L158.4 204.8L158.5 202.9L157.9 204.2L154.9 200.0L146.0 194.5L136.9 183.3L126.9 181.2L122.5 177.2L116.8 177.0L120.3 175.6L118.4 174.8L115.2 174.5L108.5 177.1L105.9 176.5L108.3 177.9L105.6 178.2L105.7 179.2L99.2 177.2L100.7 176.4L100.9 175.3L100.0 175.2L100.1 176.2L99.6 175.5L99.5 175.6L99.5 176.2L98.1 174.3L97.6 170.1L100.1 169.9L98.6 169.1L97.8 169.3L97.2 168.9L98.2 168.5L99.1 169.3L98.2 167.5L99.0 167.6L99.4 166.7L98.1 167.5L96.3 166.2L95.4 164.5L97.3 164.7L95.1 162.2L96.3 164.2L95.3 164.0L95.1 164.6L92.4 162.5L88.8 162.1L88.4 161.0L86.6 160.0L85.6 158.7L88.3 160.2L88.4 159.1L83.4 156.6L81.6 154.0L79.2 152.9L66.6 137.1L67.6 135.2L65.3 133.4L66.0 132.3L66.7 132.3L67.9 134.3L68.2 134.5L68.3 134.6L69.3 131.5L72.8 134.1L73.1 131.6L71.3 129.6L72.0 129.1L77.5 133.7L81.8 134.2L82.0 135.3L82.4 135.7L79.8 136.6L82.0 138.2L83.8 137.4L85.5 140.7L86.3 140.1L82.1 135.3L82.0 132.8L80.1 132.9L72.3 127.4L60.4 115.1L56.4 106.8L56.1 99.4L57.9 93.2L54.7 83.6L50.4 82.3L45.2 77.7L43.0 73.0L42.1 72.5L42.4 74.2L40.0 72.0L33.5 69.9L29.6 82.3L28.9 83.6L27.9 82.6L27.4 82.5L28.5 84.2L26.7 85.8L27.1 88.0L26.3 87.2L27.4 91.6L23.2 93.5L24.6 91.9L22.1 88.5L23.6 91.6L21.8 93.0L21.6 95.9L19.8 96.0L20.7 97.0L19.4 100.8ZM212.4 77.7L214.4 82.1L217.1 79.4L215.3 76.6L214.2 78.6ZM141.4 203.8L159.3 209.4L160.3 211.5L162.8 212.2L162.6 210.9L170.9 216.2L169.4 214.7L170.0 213.3L169.4 214.3L167.6 213.0L168.7 211.2L173.1 212.8L174.0 211.4L175.4 212.2L177.3 217.6L181.7 219.7L185.8 223.4L186.0 224.6L187.4 225.1L188.0 226.6L189.5 226.5L191.8 229.6L196.4 228.9L199.2 231.7L199.2 236.5L203.2 241.8L191.1 232.2L190.0 228.5L184.1 226.9L184.2 226.1L185.2 226.7L184.9 225.9L187.0 225.7L187.1 225.6L187.2 225.4L184.6 225.8L183.5 223.9L183.5 224.9L181.0 223.7L177.0 220.6L177.2 218.9L173.5 217.7L172.9 218.9L169.5 216.1L171.6 218.1L172.1 220.4L171.3 218.3L159.4 214.2L158.3 211.7L150.1 207.6L144.1 207.5L141.7 206.1L142.8 205.1ZM171.1 224.2L159.3 221.4L159.0 220.8L158.1 220.8L155.5 219.0L155.2 219.2L156.9 220.7L154.7 219.6L154.2 219.0L154.8 219.4L157.0 218.0L156.6 219.0L159.1 219.0L165.5 221.8L167.6 222.2L168.3 221.9ZM126.8 207.1L135.8 209.0L143.3 207.7L143.2 208.1L145.9 209.0L146.9 208.7L147.9 210.7L149.6 211.4L140.4 210.7L135.9 212.7L126.8 210.9L130.0 208.7L127.1 208.1ZM149.3 199.3L127.7 199.5L115.9 195.2L117.9 195.6L120.3 194.4L124.0 196.2L125.3 195.8L122.0 193.5L123.7 192.9L124.5 194.6L128.0 194.2L129.3 196.2L128.8 196.2L128.2 196.0L128.1 195.9L128.0 196.0L130.1 197.4L136.4 197.2L136.8 197.9L147.2 198.4ZM134.4 222.0L134.7 219.5L139.1 220.1L137.3 222.5ZM122.7 190.9L117.7 188.2L119.8 186.2L118.6 183.8L133.3 185.9L133.3 187.1L135.0 186.6L137.4 188.3L134.6 191.0ZM117.2 187.4L109.6 184.3L109.2 182.7L112.3 182.7L113.8 184.5L114.4 183.6ZM111.0 178.7L109.3 177.7L111.4 177.9L111.4 176.5L116.9 178.2ZM109.8 205.6L103.8 206.2L104.9 204.4L103.1 203.4L106.1 202.0L108.6 201.8L109.0 203.2L111.4 202.3ZM79.3 163.9L73.1 160.0L69.8 155.7L71.5 156.1L71.5 157.0L76.4 161.7L79.4 163.6ZM79.2 154.9L73.2 151.1L71.0 147.6L72.5 147.7L75.2 150.4L76.0 150.3L76.5 152.1ZM73.6 155.0L75.9 158.9L71.0 155.2ZM63.4 139.2L71.3 147.2L70.6 147.9L69.6 145.7L68.9 146.6L63.5 140.8ZM57.6 120.6L56.1 116.1L50.0 107.5L56.0 115.0L55.7 113.1L57.2 112.9L60.2 117.4L62.9 118.6L64.1 120.8L57.4 116.7L64.0 124.1L62.6 120.6L65.5 122.8L71.2 129.8L68.2 127.6L70.4 129.9L69.2 129.9L69.8 130.9L66.3 129.1L68.1 131.5L67.2 131.3L64.6 128.9L65.3 126.2L62.3 125.6L60.6 122.5ZM65.9 153.7L60.5 145.2L53.9 140.1L53.5 139.6L53.8 139.0L56.0 140.4L55.1 138.1L58.7 142.5L60.8 143.9L61.2 143.7L62.9 148.0L70.0 154.5L69.0 154.9L66.4 152.6L66.0 153.0L68.9 156.3ZM62.3 129.6L64.9 130.4L66.2 131.9L62.7 131.8ZM58.8 136.9L61.9 139.9L62.1 141.1L59.7 139.3ZM50.3 100.8L55.4 106.4L54.9 107.8L50.4 103.8L51.0 104.8L47.7 103.7L47.3 101.9L49.9 102.0L47.9 99.4L49.7 100.1L49.6 99.0L50.8 99.0ZM53.2 125.2L53.6 128.0L52.6 128.6L50.5 127.0L51.9 126.4L51.2 124.3ZM45.9 80.8L44.6 81.6L47.5 81.2L47.6 85.8L50.3 86.4L53.5 91.4L53.1 92.5L50.9 92.1L50.8 94.0L45.5 91.7L45.9 90.9L45.7 88.0L45.5 89.6L41.7 89.4L38.0 86.1L39.7 82.9L41.8 83.1L41.8 77.3L42.7 78.3L42.9 76.1L44.4 76.5ZM37.1 109.6L32.6 95.8L33.2 93.2L36.0 96.0L36.3 92.9L37.4 93.5L34.7 90.2L34.6 87.3L31.7 84.3L33.6 80.2L35.5 81.8L34.9 84.4L36.5 89.4L40.2 93.0L39.1 93.1L38.6 102.8L40.8 111.3L42.5 111.8L41.4 113.1ZM41.6 120.9L38.6 118.0L38.3 116.6L42.4 120.0ZM37.1 115.3L35.4 115.8L36.4 113.4L34.3 107.0L36.6 108.7L36.5 112.4L39.1 116.8ZM29.9 112.0L30.2 110.1L31.8 108.4L32.2 109.7L30.7 110.7L31.9 113.3Z" fill="#C9D5DF"/><path d="M130.2 29.9L129.2 36.9L128.3 36.2L125.2 36.8L123.0 34.7L121.8 34.9L121.8 34.1L119.8 35.3L119.8 33.6L118.7 33.1L118.1 31.9L117.5 32.2L114.9 30.7L115.1 27.3L116.5 25.9L116.2 24.9L118.2 23.6L119.0 24.6L119.8 24.5L121.0 23.7L120.6 22.8L121.2 22.4L123.2 22.8L122.9 21.7L124.5 20.5L128.7 20.3L131.5 17.5L131.8 14.0L133.3 14.3L133.9 15.4L134.7 13.6L135.7 13.0L135.3 12.2L136.0 11.6L136.8 15.9L139.6 18.3L140.3 18.1L140.3 19.2L144.1 20.5L146.5 22.5L147.8 22.4L147.7 23.0L148.7 23.5L148.9 24.5L148.5 25.9L150.0 25.6L149.8 26.5L150.8 26.6L149.5 27.7L150.7 27.6L151.6 28.4L150.8 28.8L152.3 29.0L151.6 30.5L153.3 30.6L151.8 31.6L153.7 32.2L153.0 33.3L149.1 33.3L146.0 37.1L146.7 37.8L146.1 38.0L146.2 39.0L145.7 38.9L145.0 37.8L144.1 37.6L143.5 35.5L142.4 36.1L140.8 36.0L141.1 34.4L140.2 33.1L137.2 32.9L138.0 30.6L136.2 28.7L136.5 27.7L134.8 27.1L134.7 28.7L133.1 29.6L132.3 28.6Z" fill="#02528A"/></svg>
+          <div><b class="num">+101</b><span>jedinica lokalne samouprave diljem Hrvatske, u 8 županija izvan Koprivničko-križevačke</span><br><span class="meta">Stanje: prosinac 2026.</span></div>
+        </div>
+      </div>
+      <div class="case">
+        <span class="seven num" aria-hidden="true">7</span>
+        <div>
+          <p class="meta">Iz prakse · središnja Podravina</p>
+          <h3>Sedam općina, jedan SECAP</h3>
+          <p>Zajednički SECAP za općine Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec. SECAP je sve češće preduvjet za prijavu projekata.</p>
+        </div>
+        <button class="btn" type="button" id="case-btn" hidden aria-pressed="false">Prikaži na karti</button>
+      </div>
+      <div class="tbl-wrap">
+        <details class="tbl">
+          <summary>Karta kao tablica: 25 gradova i općina</summary>
+          <table>
+            <caption class="vh">Suradnja s gradovima i općinama Koprivničko-križevačke županije, stanje prosinac 2026.</caption>
+            <thead><tr><th scope="col">Grad ili općina</th><th scope="col">Vrsta</th><th scope="col">Suradnja</th></tr></thead>
+            <tbody><tr><th scope="row">Ferdinandovac</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Gola</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Hlebine</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Koprivnica</th><td>grad</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Križevci</th><td>grad</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Legrad</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Novigrad Podravski</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Đelekovec</th><td>općina</td><td>3 ili više usluga i projekata</td></tr><tr><th scope="row">Gornja Rijeka</th><td>općina</td><td>2 usluge ili projekta</td></tr><tr><th scope="row">Koprivnički Bregi</th><td>općina</td><td>2 usluge ili projekta</td></tr><tr><th scope="row">Koprivnički Ivanec</th><td>općina</td><td>2 usluge ili projekta</td></tr><tr><th scope="row">Peteranec</th><td>općina</td><td>2 usluge ili projekta</td></tr><tr><th scope="row">Virje</th><td>općina</td><td>2 usluge ili projekta</td></tr><tr><th scope="row">Drnje</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Kalinovac</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Kalnik</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Kloštar Podravski</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Novo Virje</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Rasinja</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Sveti Petar Orehovec</th><td>općina</td><td>1 usluga ili projekt</td></tr><tr><th scope="row">Molve</th><td>općina</td><td>još ne surađujemo</td></tr><tr><th scope="row">Podravske Sesvete</th><td>općina</td><td>još ne surađujemo</td></tr><tr><th scope="row">Sokolovac</th><td>općina</td><td>još ne surađujemo</td></tr><tr><th scope="row">Sveti Ivan Žabno</th><td>općina</td><td>još ne surađujemo</td></tr><tr><th scope="row">Đurđevac</th><td>grad</td><td>još ne surađujemo</td></tr></tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Alati -->
+<section class="sec tools dark" aria-labelledby="alati-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">04 · Alati</p>
+      <h2 id="alati-h">Vlastiti digitalni alati</h2>
+      <p>Za svaki alat pišemo za koga je, što radi i što ne radi. Asistenti s umjetnom inteligencijom imaju oznaku AI i pokreću se tek na vaš klik.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-list">
+        <article class="tool">
+          <h3>PITAI <span class="tags"><span class="tag tag-ai">AI asistent</span><span class="tag">usluga za općine</span></span></h3>
+          <dl>
+            <dt>Za koga</dt><dd>Općine i njihovi mještani</dd>
+            <dt>Što radi</dt><dd>Odgovara mještanima iz javnih dokumenata općine, jednostavnim jezikom i uz izvor, na hrvatskom, mađarskom i engleskom.</dd>
+            <dt>Što ne radi</dt><dd>Ne odgovara izvan javnih dokumenata općine i ne čuva povijest razgovora.</dd>
+          </dl>
+          <div class="act"><a class="btn btn-primary" href="#">PITAI za vašu općinu</a></div>
+        </article>
+        <article class="tool">
+          <h3>VIREAS <span class="tags"><span class="tag tag-ai">AI asistent</span><span class="tag">javno</span></span></h3>
+          <dl>
+            <dt>Za koga</dt><dd>Građani</dd>
+            <dt>Što radi</dt><dd>Virtualni asistent za građane, razvijen u projektu BauNOW (Interreg Euro-MED).</dd>
+            <dt>Što ne radi</dt><dd><span class="ph">[opseg u pripremi]</span></dd>
+          </dl>
+          <div class="act"><button class="btn btn-secondary" type="button" id="vireas-btn" aria-expanded="false" aria-controls="vireas-note">Pokreni VIREAS</button>
+            <p class="note" id="vireas-note" hidden>U produkciji: asistent se otvara tek sada, na vaš klik. Do tada stranica ne učitava ništa od njega.</p></div>
+        </article>
+        <article class="tool">
+          <h3>Mapa solarnog potencijala <span class="tags"><span class="tag">javno</span></span></h3>
+          <dl>
+            <dt>Za koga</dt><dd>Građani, općine i gradovi</dd>
+            <dt>Što radi</dt><dd>Prikazuje solarni potencijal krovova na karti.</dd>
+            <dt>Što ne radi</dt><dd><span class="ph">[opseg u pripremi]</span></dd>
+          </dl>
+          <div class="act"><a class="tlink" href="#">Otvori solarnamapa.hr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh"> (vanjska stranica)</span></a></div>
+        </article>
+        <article class="tool">
+          <h3>OJN platforma <span class="tags"><span class="tag">za naručitelje</span></span></h3>
+          <dl>
+            <dt>Za koga</dt><dd>Naručitelji u objedinjenoj nabavi struje i plina</dd>
+            <dt>Što radi</dt><dd>Ulaz za naručitelje koji su već u objedinjenoj nabavi.</dd>
+          </dl>
+          <div class="act"><a class="tlink" href="#">Prijava na platformu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh"> (vanjska stranica)</span></a></div>
+        </article>
+      </div>
+      <aside class="preview" aria-labelledby="prev-h">
+        <h3 id="prev-h" class="vh">Primjer rada alata PITAI</h3>
+        <div class="chat">
+          <div class="chat-h">PITAI <span class="meta">općina 24/7/365</span></div>
+          <div class="chat-b">
+            <p class="q">Koji otpad se odvozi 11.12.2026.?</p>
+            <p class="a">Za petak 11.12.2026. predviđen je odvoz miješanog komunalnog otpada i papira.</p>
+          </div>
+          <p class="chat-f">Odgovara samo iz javnih dokumenata općine · ne čuva povijest razgovora · infrastruktura u EU</p>
+        </div>
+        <p class="cap meta">Primjer upita: PITAI Legrad (iz letka PITAI, prosinac 2026.). Statični prikaz, ne pokreće asistenta.</p>
+        <div class="prax">
+          <p class="meta">Iz prakse</p>
+          <p><b>PITAI Legrad:</b> probne odgovore o vrtiću, otpadu, grobljima, porezima i potporama provjerili smo s djelatnicima Općine prije pokretanja.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Projekti -->
+<section class="sec" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">05 · Projekti</p>
+      <h2 id="proj-h">Europski projekti: naša uloga i rezultati</h2>
+      <p>Ostvarene rezultate prikazujemo odvojeno od planiranih, uz datum i izvor.</p>
+    </div>
+    <table class="proj">
+      <caption class="vh">Istaknuti europski projekti</caption>
+      <thead><tr><th scope="col">Projekt</th><th scope="col">Uloga REA Sjever</th><th scope="col">Zadnja aktivnost</th><th scope="col">Ostvareni rezultati</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Projekt"><a href="#">REDESIGN</a></td><td data-l="Uloga REA Sjever"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija, <span class="num">11. 12. 2026.</span></td><td data-l="Ostvareni rezultati"><span class="ph">[rezultati u pripremi]</span></td></tr>
+        <tr><td data-l="Projekt"><a href="#">OUR-CEE</a></td><td data-l="Uloga REA Sjever"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Završna konferencija u Bukureštu, <span class="num">11. 11. 2026.</span></td><td data-l="Ostvareni rezultati">Priručnik OUR-CEE <span class="ph">[opis u pripremi]</span></td></tr>
+        <tr><td data-l="Projekt"><a href="#">CROSS-EV</a></td><td data-l="Uloga REA Sjever"><span class="ph">[uloga u pripremi]</span></td><td data-l="Zadnja aktivnost">Drugi sastanak partnera u Koprivnici, <span class="num">17. 11. 2026.</span></td><td data-l="Ostvareni rezultati"><span class="ph">[planirani rezultati u pripremi]</span></td></tr>
+      </tbody>
+    </table>
+    <div class="row-links"><a class="tlink" href="#">Svi projekti, aktualni i provedeni <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#" lang="en" hreflang="en">Projects in English <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 9 · Novosti -->
+<section class="sec" aria-labelledby="nov-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="idx meta">06 · Novosti</p>
+      <h2 id="nov-h">Novosti</h2>
+    </div>
+    <div class="news">
+      <article><p class="meta"><time datetime="2026-12-11">11. 12. 2026.</time> · Projekt REDESIGN</p><h3><a href="#">Održana završna konferencija projekta REDESIGN</a></h3></article>
+      <article><p class="meta"><time datetime="2026-12-01">1. 12. 2026.</time> · Događaj</p><h3><a href="#">Poziv na informativnu radionicu</a></h3></article>
+      <article><p class="meta"><time datetime="2026-11-17">17. 11. 2026.</time> · Projekt CROSS-EV</p><h3><a href="#">U Koprivnici održan drugi sastanak partnera projekta CROSS-EV</a></h3></article>
+    </div>
+    <div class="row-links"><a class="tlink" href="#">Sve novosti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 10 · Povjerenje · 11 · Kontakt -->
+<section class="sec sec-alt" aria-label="Tko smo i kontakt">
+  <div class="wrap trust">
+    <div>
+      <p class="meta">07 · Tko stoji iza agencije</p>
+      <h2 style="margin-top:12px">Javna, neprofitna ustanova triju gradova</h2>
+      <p>Osnovali su nas gradovi Koprivnica, Varaždin i Virovitica. Za njihove građane savjetovanje je besplatno.</p>
+      <ul class="founders">
+        <li><b>Grad Koprivnica</b><a href="#">Što radimo za Koprivnicu</a></li>
+        <li><b>Grad Varaždin</b><a href="#">Što radimo za Varaždin</a></li>
+        <li><b>Grad Virovitica</b><a href="#">Što radimo za Viroviticu</a></li>
+      </ul>
+      <div class="row-links" style="margin-top:0"><a class="tlink" href="#">Rezultati i godišnja izvješća <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#">Transparentnost <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div id="kontakt">
+      <p class="meta">08 · Kontakt</p>
+      <h2 style="margin-top:12px">Recite nam što vaša općina planira</h2>
+      <p>Predložit ćemo kako to zajedno pripremiti. Upit usmjeravamo osobi koja vodi tu uslugu.</p>
+      <p class="chan"><a href="tel:+38548289245">048 289 245</a><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></p>
+      <div class="offices">
+        <div><b>Koprivnica</b>Trg dr. Žarka Dolinara 1<br><a href="#">Upute za dolazak</a></div>
+        <div><b>Varaždin</b>Trg bana Josipa Jelačića 17<br><a href="#">Upute za dolazak</a></div>
+      </div>
+      <p class="meta" style="margin-bottom:16px">Radno vrijeme: <span class="ph">[u pripremi]</span></p>
+      <a class="btn btn-primary" href="#">Pošaljite upit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-w"><svg role="img" aria-label="Regionalna energetska agencija Sjever" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="219.0 226.0 403.4 143.5">
+
+<path fill="#02528A" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="#fff" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00 -0.00 C 9.54 -9.55 9.54 -25.03 -0.00 -34.58 L -44.96 -79.54 C -54.51 -89.09 -70.00 -89.09 -79.55 -79.54 L -124.51 -34.58 C -134.06 -25.03 -134.06 -9.55 -124.51 -0.00 L -79.55 44.96 C -70.00 54.51 -54.51 54.51 -44.96 44.96 Z M -0.00 -0.00 " transform="matrix(0.99, 0, 0, -0.99, 352.95, 280.00)"/>
+<path fill="#fff" d="M 286.86 349.37 L 288.76 348.89 C 288.91 350.09 289.75 350.82 291.00 350.82 C 292.08 350.82 292.77 350.28 292.77 349.45 C 292.77 348.71 292.21 348.25 290.63 347.62 C 288.38 346.74 287.58 345.92 287.58 344.48 C 287.58 342.71 288.92 341.52 290.92 341.52 C 292.37 341.52 293.51 342.18 294.18 343.40 L 292.58 344.39 C 292.21 343.66 291.58 343.23 290.86 343.23 C 290.09 343.23 289.51 343.74 289.51 344.39 C 289.51 345.01 290.03 345.43 291.63 346.06 C 293.94 346.94 294.69 347.74 294.69 349.28 C 294.69 351.20 293.17 352.53 290.97 352.53 C 288.83 352.53 287.16 351.25 286.86 349.37 "/>
+<path fill="#7FBE41" d="M 295.03 240 L 295.03 250.72 L 293.03 250.72 L 288.53 243.30 L 288.53 250.72 L 286.61 250.72 L 286.61 240 L 288.60 240 L 293.10 247.38 L 293.10 240 Z M 295.03 240 "/>
+<path fill="#fff" d="M 235.15 290.71 L 237.16 290.71 L 239.42 298.50 L 241.74 291.33 L 243.39 291.33 L 245.73 298.50 L 247.98 290.71 L 249.99 290.71 L 246.77 301.44 L 244.90 301.44 L 242.57 294.38 L 240.23 301.44 L 238.37 301.44 Z M 235.15 290.71 "/>
+<path fill="#fff" d="M 335.64 290.71 L 342.78 290.71 L 342.78 292.48 L 337.56 292.48 L 337.56 295.04 L 342.41 295.04 L 342.41 296.81 L 337.56 296.81 L 337.56 299.67 L 342.78 299.67 L 342.78 301.44 L 335.64 301.44 Z M 335.64 290.71 "/>
+<path fill="#7FBE41" d="M 314.19 298.78 C 314.19 296.03 312.65 293.66 310.41 292.56 L 310.42 292.55 C 309.59 292.02 309.02 291.30 308.86 290.44 C 308.78 290.02 308.80 289.60 308.91 289.18 C 308.91 289.18 308.90 289.18 308.89 289.18 C 308.97 288.77 309.02 288.35 309.02 287.92 C 309.02 284.23 306.08 281.24 302.45 281.24 C 301.72 281.24 301.01 281.37 300.35 281.60 L 300.35 281.58 C 299.55 281.75 298.76 281.69 298.03 281.35 C 297.39 281.05 296.87 280.56 296.50 279.94 L 296.48 279.94 C 295.35 277.95 293.22 276.61 290.77 276.61 C 288.32 276.61 286.19 277.95 285.07 279.94 L 285.05 279.94 C 284.67 280.56 284.16 281.05 283.51 281.35 C 282.79 281.69 281.99 281.75 281.19 281.58 L 281.19 281.60 C 280.53 281.37 279.83 281.24 279.09 281.24 C 275.47 281.24 272.53 284.23 272.53 287.92 C 272.53 288.35 272.57 288.77 272.65 289.18 C 272.64 289.18 272.64 289.18 272.63 289.18 C 272.74 289.60 272.76 290.02 272.68 290.44 C 272.52 291.30 271.95 292.02 271.12 292.55 L 271.13 292.56 C 268.90 293.66 267.35 296.03 267.35 298.78 C 267.35 300.50 267.96 302.07 268.96 303.28 C 268.64 304.74 268.92 306.33 269.87 307.63 C 271.64 310.03 275.00 310.54 277.40 308.78 C 277.40 308.78 281.65 305.69 286.09 308.81 C 289.52 311.22 285.53 315.37 281.89 317.12 C 284.36 316.55 287.43 316.20 290.77 316.20 C 294.11 316.20 297.18 316.55 299.65 317.12 C 298.21 316.43 296.71 315.35 295.64 314.16 C 294.74 313.28 291.77 309.60 294.86 301.33 C 294.86 301.33 293.84 305.53 294.80 309.41 C 294.98 309.20 295.19 309 295.46 308.81 C 299.89 305.69 304.14 308.78 304.14 308.78 C 306.54 310.54 309.91 310.03 311.67 307.63 C 312.63 306.33 312.91 304.74 312.58 303.28 C 313.58 302.07 314.19 300.50 314.19 298.78 "/>
+<path fill="#7FBE41" d="M 255.31 288.46 L 268.44 279.14 L 264.72 277.44 C 265.63 275.88 266.66 274.39 267.83 272.96 C 269.64 270.79 271.76 268.81 274.13 267.11 C 278.86 263.70 284.63 261.46 290.77 260.78 C 284.64 260.09 278.15 260.98 272.15 263.53 C 269.15 264.80 266.28 266.47 263.62 268.50 C 261.46 270.16 259.44 272.10 257.64 274.19 L 253.80 272.43 Z M 255.31 288.46 "/>
+<path fill="#7FBE41" d="M 270.93 323.33 C 269.37 322.42 267.88 321.39 266.46 320.21 C 264.28 318.40 262.30 316.28 260.61 313.92 C 257.20 309.19 254.96 303.42 254.28 297.28 C 253.59 303.41 254.48 309.90 257.03 315.90 C 258.30 318.90 259.97 321.77 262.00 324.42 C 263.66 326.58 265.59 328.60 267.69 330.41 L 265.93 334.25 L 281.96 332.74 L 272.64 319.61 Z M 270.93 323.33 "/>
+<path fill="#7FBE41" d="M 327.75 322.12 L 326.23 306.09 L 313.11 315.41 L 316.82 317.11 C 315.91 318.67 314.89 320.16 313.71 321.58 C 311.90 323.76 309.78 325.74 307.41 327.44 C 302.69 330.85 296.91 333.09 290.77 333.76 C 296.91 334.46 303.39 333.57 309.39 331.02 C 312.39 329.75 315.27 328.08 317.92 326.05 C 320.08 324.39 322.10 322.46 323.91 320.36 Z M 327.75 322.12 "/>
+<path fill="#7FBE41" d="M 310.61 271.22 C 312.17 272.14 313.66 273.16 315.08 274.34 C 317.26 276.15 319.24 278.26 320.94 280.63 C 324.34 285.36 326.59 291.14 327.26 297.28 C 327.95 291.14 327.07 284.66 324.51 278.66 C 323.25 275.66 321.58 272.78 319.54 270.13 C 317.89 267.97 315.95 265.95 313.85 264.14 L 315.62 260.30 L 299.59 261.82 L 308.91 274.94 Z M 310.61 271.22 "/>
+<path fill="#fff" d="M 296.16 292.31 L 301.62 292.31 L 273.47 317.26 L 286.02 300.39 L 281.26 300.39 L 308.07 277.28 Z M 296.16 292.31 "/>
+<path fill="#fff" d="M 243.21 308.35 L 241.46 308.35 C 245.72 327.35 260.70 342.33 279.69 346.59 L 279.69 344.84 C 261.64 340.63 247.41 326.40 243.21 308.35 "/>
+<path fill="#fff" d="M 279.69 249.71 L 279.69 247.96 C 260.70 252.22 245.72 267.20 241.46 286.20 L 243.21 286.20 C 247.41 268.15 261.64 253.92 279.69 249.71 "/>
+<path fill="#fff" d="M 301.85 344.84 L 301.85 346.59 C 320.85 342.33 335.82 327.35 340.09 308.35 L 338.33 308.35 C 334.13 326.40 319.90 340.63 301.85 344.84 "/>
+<path fill="#fff" d="M 338.33 286.20 L 340.09 286.20 C 335.82 267.20 320.84 252.22 301.85 247.96 L 301.85 249.71 C 319.90 253.92 334.13 268.15 338.33 286.20 "/>
+<path fill="#fff" d="M 391.48 251.48 C 394.39 251.48 395.97 250.69 395.97 248.25 C 395.97 245.80 394.39 245.08 391.48 245.08 L 388.21 245.08 L 388.21 251.48 Z M 397.37 266.01 L 391.37 255.62 L 388.21 255.62 L 388.21 266.01 L 383.75 266.01 L 383.75 240.95 L 391.94 240.95 C 397.91 240.95 400.46 243.68 400.46 248.17 C 400.46 251.77 398.81 254.07 395.83 255.08 L 402.58 266.01 Z M 397.37 266.01 "/>
+<path fill="#fff" d="M 415.92 255.33 C 415.92 252.96 414.20 251.52 411.86 251.52 C 409.17 251.52 407.94 253.5 407.76 255.33 Z M 419.95 258.57 L 407.80 258.57 C 407.98 260.90 409.42 262.45 412.22 262.45 C 413.80 262.45 415.24 261.94 416.46 260.54 L 419.45 263.17 C 417.51 265.32 415.17 266.37 412.19 266.37 C 406.08 266.37 403.49 261.98 403.49 257.23 C 403.49 252.60 406.00 247.92 411.90 247.92 C 417.40 247.92 420.06 251.98 420.06 256.91 C 420.06 257.45 420.03 257.99 419.95 258.57 "/>
+<path fill="#fff" d="M 427.22 254.54 C 427.22 256.23 428.23 257.59 430.24 257.59 C 432.21 257.59 433.19 256.26 433.19 254.54 C 433.19 252.71 432.07 251.52 430.24 251.52 C 428.40 251.52 427.22 252.74 427.22 254.54 M 434.33 268.81 C 434.33 267.19 431.10 267.26 428.01 266.73 L 426.50 268.20 C 426.46 268.31 426.46 268.42 426.46 268.49 C 426.46 270 428.66 270.46 430.67 270.46 C 432.50 270.46 434.33 270.03 434.33 268.81 M 438.65 268.42 C 438.65 272.12 435.27 273.70 430.49 273.70 C 425.21 273.70 422.19 271.76 422.19 268.09 C 422.19 267.66 422.22 267.48 422.26 267.30 L 424.77 265.68 C 423.55 265.00 422.69 263.89 422.69 262.05 C 422.69 260.51 423.30 259.39 424.34 258.49 C 423.44 257.38 422.90 255.98 422.90 254.43 C 422.90 250.58 426.21 247.92 430.17 247.92 C 431.71 247.92 433.15 248.32 434.33 249.04 L 437.03 246.74 L 439.30 249.47 L 436.75 251.55 C 437.21 252.45 437.50 253.5 437.50 254.64 C 437.50 258.60 434.19 261.12 430.31 261.12 C 429.08 261.12 427.94 260.87 426.89 260.43 C 426.57 260.65 426.39 260.94 426.39 261.37 C 426.39 264.78 438.65 261.51 438.65 268.42 "/>
+<path fill="#fff" d="M 442.10 248.28 L 446.42 248.28 L 446.42 266.01 L 442.10 266.01 Z M 442 240.95 L 446.53 240.95 L 446.53 244.94 L 442 244.94 Z M 442 240.95 "/>
+<path fill="#fff" d="M 463.32 257.13 C 463.32 254.21 462.02 251.70 458.75 251.70 C 455.48 251.70 454.19 254.21 454.19 257.13 C 454.19 260.00 455.48 262.59 458.75 262.59 C 462.02 262.59 463.32 260.00 463.32 257.13 M 449.87 257.13 C 449.87 252.09 453.25 247.92 458.75 247.92 C 464.21 247.92 467.63 252.09 467.63 257.13 C 467.63 262.12 464.21 266.37 458.75 266.37 C 453.25 266.37 449.87 262.12 449.87 257.13 "/>
+<path fill="#fff" d="M 487.01 254.57 L 487.01 266.01 L 482.70 266.01 L 482.70 255.65 C 482.70 254.43 482.70 251.70 479.42 251.70 C 475.40 251.70 475.40 255.76 475.40 258.92 L 475.40 266.01 L 471.08 266.01 L 471.08 248.28 L 475.40 248.28 L 475.40 250.33 C 476.66 248.64 478.60 247.92 480.75 247.92 C 484.75 247.92 487.01 250.37 487.01 254.57 "/>
+<path fill="#fff" d="M 501.79 258.57 L 497.94 258.57 C 496.47 258.57 495.60 258.75 495.03 259.17 C 494.57 259.50 494.31 260.00 494.31 260.65 C 494.31 261.91 495.35 262.70 497.08 262.70 C 499.67 262.70 501.79 260.87 501.79 258.57 M 506.10 254.83 L 506.10 266.01 L 502.15 266.01 L 501.79 263.71 C 500.75 265.36 498.73 266.37 496.40 266.37 C 492.66 266.37 490 263.96 490 260.58 C 490 258.49 490.93 256.91 492.66 256.12 C 493.84 255.58 495.35 255.33 497.37 255.33 L 501.79 255.33 L 501.79 254.83 C 501.79 252.89 500.5 251.70 498.44 251.70 C 496.65 251.70 494.96 252.63 493.66 254.36 L 490.54 251.73 C 492.66 249.18 495.28 247.92 498.52 247.92 C 503.19 247.92 506.10 250.55 506.10 254.83 "/>
+<path fill="#fff" d="M 510.46 261.76 L 510.46 240.95 L 514.77 240.95 L 514.77 261.48 C 514.77 262.27 515.24 262.59 516.03 262.59 C 516.42 262.59 516.89 262.52 517.39 262.37 L 517.39 265.83 C 516.42 266.19 515.45 266.37 514.63 266.37 C 512.22 266.37 510.46 264.93 510.46 261.76 "/>
+<path fill="#fff" d="M 536.56 254.57 L 536.56 266.01 L 532.25 266.01 L 532.25 255.65 C 532.25 254.43 532.25 251.70 528.97 251.70 C 524.94 251.70 524.94 255.76 524.94 258.92 L 524.94 266.01 L 520.63 266.01 L 520.63 248.28 L 524.94 248.28 L 524.94 250.33 C 526.20 248.64 528.15 247.92 530.30 247.92 C 534.29 247.92 536.56 250.37 536.56 254.57 "/>
+<path fill="#fff" d="M 551.34 258.57 L 547.49 258.57 C 546.01 258.57 545.16 258.75 544.58 259.17 C 544.11 259.50 543.86 260.00 543.86 260.65 C 543.86 261.91 544.90 262.70 546.63 262.70 C 549.22 262.70 551.34 260.87 551.34 258.57 M 555.65 254.83 L 555.65 266.01 L 551.69 266.01 L 551.34 263.71 C 550.30 265.36 548.28 266.37 545.94 266.37 C 542.21 266.37 539.55 263.96 539.55 260.58 C 539.55 258.49 540.48 256.91 542.21 256.12 C 543.39 255.58 544.90 255.33 546.91 255.33 L 551.34 255.33 L 551.34 254.83 C 551.34 252.89 550.04 251.70 547.99 251.70 C 546.20 251.70 544.51 252.63 543.21 254.36 L 540.08 251.73 C 542.21 249.18 544.83 247.92 548.07 247.92 C 552.74 247.92 555.65 250.55 555.65 254.83 "/>
+<path fill="#fff" d="M 394.07 295.28 C 394.07 292.91 392.34 291.47 390.00 291.47 C 387.30 291.47 386.08 293.45 385.90 295.28 Z M 398.09 298.51 L 385.94 298.51 C 386.12 300.85 387.56 302.40 390.36 302.40 C 391.94 302.40 393.38 301.89 394.60 300.49 L 397.59 303.12 C 395.65 305.28 393.31 306.32 390.33 306.32 C 384.21 306.32 381.62 301.93 381.62 297.19 C 381.62 292.55 384.14 287.87 390.04 287.87 C 395.54 287.87 398.20 291.94 398.20 296.86 C 398.20 297.40 398.16 297.94 398.09 298.51 "/>
+<path fill="#fff" d="M 417.69 294.53 L 417.69 305.96 L 413.37 305.96 L 413.37 295.60 C 413.37 294.38 413.37 291.65 410.10 291.65 C 406.08 291.65 406.08 295.71 406.08 298.87 L 406.08 305.96 L 401.76 305.96 L 401.76 288.23 L 406.08 288.23 L 406.08 290.28 C 407.33 288.59 409.27 287.87 411.43 287.87 C 415.42 287.87 417.69 290.32 417.69 294.53 "/>
+<path fill="#fff" d="M 433.29 295.28 C 433.29 292.91 431.57 291.47 429.23 291.47 C 426.53 291.47 425.31 293.45 425.13 295.28 Z M 437.32 298.51 L 425.17 298.51 C 425.35 300.85 426.78 302.40 429.59 302.40 C 431.17 302.40 432.61 301.89 433.83 300.49 L 436.82 303.12 C 434.87 305.28 432.54 306.32 429.55 306.32 C 423.44 306.32 420.85 301.93 420.85 297.19 C 420.85 292.55 423.37 287.87 429.26 287.87 C 434.77 287.87 437.43 291.94 437.43 296.86 C 437.43 297.40 437.39 297.94 437.32 298.51 "/>
+<path fill="#fff" d="M 453.46 288.88 L 451.38 292.69 C 450.77 292.30 450.08 292.08 449.22 292.08 C 446.60 292.08 445.30 293.70 445.30 297.04 L 445.30 305.96 L 440.99 305.96 L 440.99 288.23 L 445.34 288.23 L 445.34 291.25 C 446.09 289.06 448.07 287.87 450.08 287.87 C 451.27 287.87 452.32 288.16 453.46 288.88 "/>
+<path fill="#fff" d="M 458.35 294.49 C 458.35 296.18 459.36 297.55 461.38 297.55 C 463.35 297.55 464.33 296.21 464.33 294.49 C 464.33 292.66 463.21 291.47 461.38 291.47 C 459.54 291.47 458.35 292.69 458.35 294.49 M 465.48 308.76 C 465.48 307.14 462.24 307.22 459.15 306.67 L 457.64 308.15 C 457.60 308.26 457.60 308.37 457.60 308.44 C 457.60 309.95 459.80 310.42 461.81 310.42 C 463.64 310.42 465.48 309.99 465.48 308.76 M 469.79 308.37 C 469.79 312.07 466.41 313.65 461.63 313.65 C 456.34 313.65 453.32 311.71 453.32 308.04 C 453.32 307.61 453.36 307.43 453.39 307.25 L 455.91 305.64 C 454.69 304.95 453.83 303.83 453.83 302.00 C 453.83 300.46 454.44 299.34 455.48 298.44 C 454.58 297.33 454.04 295.93 454.04 294.38 C 454.04 290.53 457.35 287.87 461.30 287.87 C 462.85 287.87 464.29 288.27 465.48 288.99 L 468.17 286.69 L 470.44 289.42 L 467.88 291.51 C 468.35 292.41 468.64 293.45 468.64 294.60 C 468.64 298.55 465.33 301.07 461.45 301.07 C 460.23 301.07 459.08 300.82 458.03 300.39 C 457.71 300.60 457.53 300.89 457.53 301.32 C 457.53 304.74 469.79 301.46 469.79 308.37 "/>
+<path fill="#fff" d="M 484.21 295.28 C 484.21 292.91 482.48 291.47 480.15 291.47 C 477.45 291.47 476.23 293.45 476.05 295.28 Z M 488.24 298.51 L 476.08 298.51 C 476.26 300.85 477.70 302.40 480.50 302.40 C 482.09 302.40 483.52 301.89 484.75 300.49 L 487.73 303.12 C 485.79 305.28 483.45 306.32 480.47 306.32 C 474.36 306.32 471.77 301.93 471.77 297.19 C 471.77 292.55 474.28 287.87 480.18 287.87 C 485.68 287.87 488.34 291.94 488.34 296.86 C 488.34 297.40 488.30 297.94 488.24 298.51 "/>
+<path fill="#fff" d="M 496.94 291.65 L 496.94 300.67 C 496.94 302.08 497.80 302.72 499.20 302.72 C 499.82 302.72 500.57 302.58 501.36 302.33 L 501.36 305.78 C 500.28 306.14 499.20 306.32 498.12 306.32 C 495.14 306.32 492.62 304.77 492.62 301 L 492.62 291.65 L 489.75 291.65 L 489.75 288.23 L 492.62 288.23 L 492.62 284.10 L 496.94 280.90 L 496.94 288.23 L 501.36 288.23 L 501.36 291.65 Z M 496.94 291.65 "/>
+<path fill="#fff" d="M 503.66 301.36 L 507.11 299.81 C 507.58 301.10 508.51 302.72 510.89 302.72 C 512.90 302.72 513.76 301.57 513.76 300.64 C 513.76 297.65 504.63 299.63 504.63 293.05 C 504.63 289.64 507.72 287.87 511.14 287.87 C 514.19 287.87 516.53 289.31 517.86 291.72 L 514.52 293.55 C 513.91 292.44 512.94 291.29 511 291.29 C 509.59 291.29 508.73 291.97 508.73 292.80 C 508.73 295.5 518.01 293.91 518.01 300.39 C 518.01 304.52 514.45 306.32 511.10 306.32 C 507.37 306.32 504.52 304.05 503.66 301.36 "/>
+<path fill="#fff" d="M 521.67 280.90 L 525.99 280.90 L 525.99 295.42 L 532.5 288.23 L 538.28 288.23 L 531.67 295.10 L 539.04 305.96 L 533.90 305.96 L 528.72 297.76 L 525.99 300.78 L 525.99 305.96 L 521.67 305.96 Z M 521.67 280.90 "/>
+<path fill="#fff" d="M 551.05 298.51 L 547.20 298.51 C 545.73 298.51 544.87 298.70 544.29 299.13 C 543.82 299.45 543.57 299.95 543.57 300.60 C 543.57 301.86 544.62 302.65 546.34 302.65 C 548.93 302.65 551.05 300.82 551.05 298.51 M 555.37 294.78 L 555.37 305.96 L 551.41 305.96 L 551.05 303.66 C 550.01 305.31 547.99 306.32 545.66 306.32 C 541.92 306.32 539.26 303.91 539.26 300.53 C 539.26 298.44 540.19 296.86 541.92 296.07 C 543.10 295.53 544.62 295.28 546.63 295.28 L 551.05 295.28 L 551.05 294.78 C 551.05 292.83 549.76 291.65 547.71 291.65 C 545.91 291.65 544.22 292.58 542.92 294.31 L 539.80 291.69 C 541.92 289.13 544.54 287.87 547.78 287.87 C 552.45 287.87 555.37 290.50 555.37 294.78 "/>
+<path fill="#fff" d="M 393.24 338.47 L 389.39 338.47 C 387.92 338.47 387.05 338.65 386.48 339.08 C 386.01 339.40 385.76 339.91 385.76 340.55 C 385.76 341.81 386.80 342.60 388.53 342.60 C 391.12 342.60 393.24 340.77 393.24 338.47 M 397.55 334.73 L 397.55 345.91 L 393.60 345.91 L 393.24 343.61 C 392.19 345.26 390.18 346.27 387.85 346.27 C 384.10 346.27 381.44 343.86 381.44 340.48 C 381.44 338.40 382.38 336.82 384.10 336.02 C 385.29 335.48 386.80 335.23 388.82 335.23 L 393.24 335.23 L 393.24 334.73 C 393.24 332.79 391.94 331.60 389.89 331.60 C 388.10 331.60 386.41 332.54 385.11 334.26 L 381.98 331.64 C 384.10 329.08 386.73 327.83 389.97 327.83 C 394.64 327.83 397.55 330.45 397.55 334.73 "/>
+<path fill="#fff" d="M 405.61 334.44 C 405.61 336.13 406.61 337.50 408.63 337.50 C 410.60 337.50 411.58 336.17 411.58 334.44 C 411.58 332.61 410.46 331.42 408.63 331.42 C 406.80 331.42 405.61 332.64 405.61 334.44 M 412.73 348.71 C 412.73 347.10 409.49 347.17 406.40 346.63 L 404.89 348.10 C 404.85 348.21 404.85 348.32 404.85 348.39 C 404.85 349.90 407.05 350.37 409.06 350.37 C 410.89 350.37 412.73 349.94 412.73 348.71 M 417.04 348.32 C 417.04 352.02 413.66 353.60 408.88 353.60 C 403.59 353.60 400.57 351.66 400.57 348 C 400.57 347.57 400.61 347.38 400.65 347.20 L 403.16 345.58 C 401.94 344.91 401.08 343.79 401.08 341.95 C 401.08 340.41 401.69 339.30 402.73 338.40 C 401.83 337.28 401.30 335.88 401.30 334.33 C 401.30 330.49 404.60 327.83 408.55 327.83 C 410.10 327.83 411.54 328.22 412.73 328.94 L 415.42 326.64 L 417.69 329.37 L 415.14 331.46 C 415.60 332.35 415.89 333.40 415.89 334.55 C 415.89 338.50 412.58 341.02 408.70 341.02 C 407.48 341.02 406.33 340.77 405.28 340.33 C 404.96 340.55 404.78 340.84 404.78 341.27 C 404.78 344.69 417.04 341.42 417.04 348.32 "/>
+<path fill="#fff" d="M 431.46 335.23 C 431.46 332.86 429.73 331.42 427.40 331.42 C 424.70 331.42 423.48 333.40 423.30 335.23 Z M 435.49 338.47 L 423.33 338.47 C 423.51 340.80 424.95 342.35 427.76 342.35 C 429.34 342.35 430.78 341.85 432.00 340.44 L 434.98 343.07 C 433.04 345.23 430.70 346.27 427.72 346.27 C 421.61 346.27 419.02 341.89 419.02 337.14 C 419.02 332.50 421.54 327.83 427.43 327.83 C 432.93 327.83 435.59 331.89 435.59 336.82 C 435.59 337.35 435.56 337.89 435.49 338.47 "/>
+<path fill="#fff" d="M 455.08 334.48 L 455.08 345.91 L 450.77 345.91 L 450.77 335.55 C 450.77 334.33 450.77 331.60 447.5 331.60 C 443.47 331.60 443.47 335.66 443.47 338.83 L 443.47 345.91 L 439.16 345.91 L 439.16 328.19 L 443.47 328.19 L 443.47 330.23 C 444.73 328.55 446.67 327.83 448.83 327.83 C 452.82 327.83 455.08 330.27 455.08 334.48 "/>
+<path fill="#fff" d="M 458.17 337.10 C 458.17 332.43 460.94 327.83 466.73 327.83 C 470.26 327.83 473.03 329.51 474.39 333.04 L 470.29 334.66 C 469.82 332.79 468.5 331.60 466.73 331.60 C 463.75 331.60 462.60 334.30 462.60 337.10 C 462.60 339.91 463.71 342.5 466.73 342.5 C 468.46 342.5 469.82 341.34 470.29 339.51 L 474.21 341.02 C 473.03 344.33 470.29 346.27 466.77 346.27 C 460.98 346.27 458.17 341.78 458.17 337.10 "/>
+<path fill="#fff" d="M 477.48 328.19 L 481.80 328.19 L 481.80 345.91 L 477.48 345.91 Z M 477.37 320.85 L 481.91 320.85 L 481.91 324.84 L 477.37 324.84 Z M 477.37 320.85 "/>
+<path fill="#fff" d="M 486.76 320.85 L 491.29 320.85 L 491.29 324.84 L 486.76 324.84 Z M 484.24 353.07 L 484.24 349.61 C 484.75 349.76 485.21 349.83 485.61 349.83 C 486.40 349.83 486.87 349.51 486.87 348.71 L 486.87 328.19 L 491.18 328.19 L 491.18 349.00 C 491.18 352.17 489.42 353.60 487.01 353.60 C 486.19 353.60 485.21 353.42 484.24 353.07 "/>
+<path fill="#fff" d="M 506.39 338.47 L 502.55 338.47 C 501.07 338.47 500.21 338.65 499.63 339.08 C 499.16 339.40 498.91 339.91 498.91 340.55 C 498.91 341.81 499.96 342.60 501.68 342.60 C 504.27 342.60 506.39 340.77 506.39 338.47 M 510.71 334.73 L 510.71 345.91 L 506.75 345.91 L 506.39 343.61 C 505.35 345.26 503.33 346.27 501.00 346.27 C 497.26 346.27 494.60 343.86 494.60 340.48 C 494.60 338.40 495.53 336.82 497.26 336.02 C 498.44 335.48 499.96 335.23 501.97 335.23 L 506.39 335.23 L 506.39 334.73 C 506.39 332.79 505.10 331.60 503.05 331.60 C 501.25 331.60 499.56 332.54 498.26 334.26 L 495.14 331.64 C 497.26 329.08 499.88 327.83 503.12 327.83 C 507.79 327.83 510.71 330.45 510.71 334.73 "/>
+<path fill="#7FBE41" d="M 522.21 338.83 L 526.67 337.71 C 527 340.51 528.97 342.21 531.89 342.21 C 534.40 342.21 536.02 340.95 536.02 339.01 C 536.02 337.28 534.73 336.20 531.02 334.73 C 525.77 332.68 523.90 330.77 523.90 327.39 C 523.90 323.26 527.03 320.49 531.71 320.49 C 535.08 320.49 537.75 322.04 539.33 324.88 L 535.59 327.18 C 534.73 325.49 533.25 324.48 531.56 324.48 C 529.76 324.48 528.40 325.67 528.40 327.18 C 528.40 328.66 529.62 329.62 533.36 331.10 C 538.75 333.15 540.51 335.02 540.51 338.61 C 540.51 343.10 536.95 346.20 531.81 346.20 C 526.82 346.20 522.93 343.21 522.21 338.83 "/>
+<path fill="#7FBE41" d="M 543.93 320.85 L 548.46 320.85 L 548.46 324.84 L 543.93 324.84 Z M 541.41 353.07 L 541.41 349.61 C 541.92 349.76 542.38 349.83 542.78 349.83 C 543.57 349.83 544.04 349.51 544.04 348.71 L 544.04 328.19 L 548.35 328.19 L 548.35 349.00 C 548.35 352.17 546.59 353.60 544.18 353.60 C 543.35 353.60 542.38 353.42 541.41 353.07 "/>
+<path fill="#7FBE41" d="M 564.39 335.23 C 564.39 332.86 562.66 331.42 560.32 331.42 C 557.63 331.42 556.41 333.40 556.23 335.23 Z M 568.41 338.47 L 556.26 338.47 C 556.44 340.80 557.88 342.35 560.69 342.35 C 562.27 342.35 563.71 341.85 564.92 340.44 L 567.91 343.07 C 565.97 345.23 563.63 346.27 560.65 346.27 C 554.54 346.27 551.95 341.89 551.95 337.14 C 551.95 332.50 554.46 327.83 560.36 327.83 C 565.86 327.83 568.52 331.89 568.52 336.82 C 568.52 337.35 568.49 337.89 568.41 338.47 "/>
+<path fill="#7FBE41" d="M 569.39 328.19 L 574.10 328.19 L 578.37 340.30 L 582.73 328.19 L 587.40 328.19 L 580.17 345.91 L 576.61 345.91 Z M 569.39 328.19 "/>
+<path fill="#7FBE41" d="M 600.16 335.23 C 600.16 332.86 598.44 331.42 596.10 331.42 C 593.41 331.42 592.18 333.40 592.00 335.23 Z M 604.19 338.47 L 592.04 338.47 C 592.22 340.80 593.66 342.35 596.46 342.35 C 598.04 342.35 599.48 341.85 600.70 340.44 L 603.69 343.07 C 601.75 345.23 599.41 346.27 596.42 346.27 C 590.32 346.27 587.73 341.89 587.73 337.14 C 587.73 332.50 590.24 327.83 596.14 327.83 C 601.64 327.83 604.30 331.89 604.30 336.82 C 604.30 337.35 604.26 337.89 604.19 338.47 "/>
+<path fill="#7FBE41" d="M 620.33 328.83 L 618.25 332.64 C 617.64 332.25 616.96 332.03 616.09 332.03 C 613.47 332.03 612.17 333.65 612.17 337 L 612.17 345.91 L 607.86 345.91 L 607.86 328.19 L 612.21 328.19 L 612.21 331.21 C 612.96 329.01 614.94 327.83 616.96 327.83 C 618.14 327.83 619.19 328.11 620.33 328.83 "/>
+</svg></div>
+        <p>Javna, neprofitna ustanova. Osnivači: Grad Koprivnica, Grad Varaždin i Grad Virovitica.</p>
+        <p class="meta" style="margin-top:12px">Članstva: <span class="ph">[sadržaj u pripremi]</span></p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+38548289245">048 289 245</a></li>
+          <li><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></li>
+          <li>Trg dr. Žarka Dolinara 1, Koprivnica</li>
+          <li>Trg bana Josipa Jelačića 17, Varaždin</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Transparentnost</h2>
+        <ul>
+          <li><a href="#">Pravo na pristup informacijama</a></li>
+          <li><a href="#">Službeni dokumenti</a></li>
+          <li><a href="#">Javna nabava</a></li>
+          <li><a href="#">Zaštita osobnih podataka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ostalo</h2>
+        <ul>
+          <li><a href="#">Izjava o pristupačnosti</a></li>
+          <li><a href="#">Politika kolačića</a></li>
+          <li><button class="linkbtn" type="button">Postavke kolačića</button></li>
+          <li><a href="#">Za medije</a></li>
+          <li><a href="#">Rad u REA Sjever</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <p>© 2026. Regionalna energetska agencija Sjever</p>
+      <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> <span class="ph">[kanali: provjeriti]</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){var b=document.getElementById('mnav-btn'),n=document.getElementById('mnav');if(!b)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.setAttribute('data-open',String(!o));});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus();}});})();
+(function(){
+  var svg=document.getElementById('kkz'); if(!svg) return;
+  var paths=[].slice.call(svg.querySelectorAll('path.m'));
+  var out=document.querySelector('#readout p');
+  var CAT={3:'3 ili više usluga i projekata',2:'2 usluge ili projekta',1:'1 usluga ili projekt',0:'još ne surađujemo'};
+  function show(p){out.textContent=p.getAttribute('data-n')+' · '+p.getAttribute('data-t')+' · '+CAT[p.getAttribute('data-c')];}
+  function clearSel(){paths.forEach(function(p){p.classList.remove('sel')});}
+  paths.forEach(function(p){p.addEventListener('mouseenter',function(){show(p)});});
+  var sel=document.getElementById('jls');
+  sel.addEventListener('change',function(){clearSel();var p=svg.querySelector('path[data-n="'+sel.value+'"]'); if(p){p.classList.add('sel');show(p);} else out.textContent='Odaberite grad ili općinu, ili pređite mišem preko karte.';});
+  var leg=document.getElementById('legend'); leg.hidden=false;
+  var btns=[].slice.call(leg.querySelectorAll('button'));
+  var caseBtn=document.getElementById('case-btn'); caseBtn.hidden=false;
+  function resetCase(){svg.removeAttribute('data-h');svg.querySelectorAll('.hl').forEach(function(p){p.classList.remove('hl')});caseBtn.setAttribute('aria-pressed','false');caseBtn.textContent='Prikaži na karti';}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')==='true';
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false')}); resetCase();
+    if(on){svg.removeAttribute('data-f');} else {b.setAttribute('aria-pressed','true');svg.setAttribute('data-f',b.getAttribute('data-f'));}
+  });});
+  var SEVEN=['Legrad','Đelekovec','Hlebine','Gola','Novigrad Podravski','Peteranec','Koprivnički Ivanec'];
+  caseBtn.addEventListener('click',function(){
+    if(caseBtn.getAttribute('aria-pressed')==='true'){resetCase();out.textContent='Odaberite grad ili općinu, ili pređite mišem preko karte.';return;}
+    svg.removeAttribute('data-f');btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    svg.querySelectorAll('path.m,text').forEach(function(p){if(SEVEN.indexOf(p.getAttribute('data-n'))>-1)p.classList.add('hl')});
+    svg.setAttribute('data-h','1');caseBtn.setAttribute('aria-pressed','true');caseBtn.textContent='Ukloni s karte';
+    out.textContent='Zajednički SECAP: '+SEVEN.join(', ');
+    document.querySelector('.map-fig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  });
+  var vb=document.getElementById('vireas-btn'),vn=document.getElementById('vireas-note');
+  vb.addEventListener('click',function(){var o=vb.getAttribute('aria-expanded')==='true';vb.setAttribute('aria-expanded',String(!o));vn.hidden=o;});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="hr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objedinjena javna nabava električne energije i prirodnog plina – REA Sjever</title>
+<meta name="description" content="Jedan postupak nabave struje i plina za više javnih naručitelja: koraci, rokovi za 2027., potrebni dokumenti i iskaz interesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* REA Sjever · smjer S3 · korisnički orijentiran, pristupačan, edukativan
+   Tokeni (kontrasti izračunati u OBRAZLOZENJE.md) */
+:root{
+  --plava:#02528A;        /* brand, 8,15:1 na bijeloj */
+  --plava-900:#013A63;    /* hover, tamne plohe */
+  --zelena:#7FBE41;       /* brand: samo plohe, fokus, velike brojke na plavoj */
+  --zelena-700:#3D6B17;   /* tekst statusa „otvoreno” */
+  --tinta:#14212B;        /* osnovni tekst */
+  --tinta-2:#44535F;      /* sekundarni tekst */
+  --rub:#77889A;          /* rubovi polja, 3,6:1 na bijeloj */
+  --crta:#D5DEE6;         /* ukrasne razdjelne crte */
+  --tint:#EEF4F9;         /* svijetloplava ploha iz brošure */
+  --tint-z:#EEF6E4;       /* svijetlozelena ploha */
+  --jantar-bg:#FFF3D6; --jantar:#7A4B00;
+  --crvena:#B3261E; --crvena-bg:#FCEBEA;
+  --font:"Hanken Grotesk","HK Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --radius:6px;
+  --mjera:68ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;font-family:var(--font);font-size:1.1875rem;line-height:1.58;color:var(--tinta);background:#fff;font-feature-settings:"tnum" 0}
+img,svg{max-width:100%}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.012em;margin:0 0 var(--s4);color:var(--plava);font-weight:700}
+h1{overflow-wrap:break-word;hyphens:manual;font-size:clamp(2.125rem,1.4rem + 2.6vw,3.25rem);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.625rem,1.25rem + 1.2vw,2.125rem)}
+h3{font-size:clamp(1.25rem,1.1rem + .45vw,1.4375rem);line-height:1.28}
+p{margin:0 0 var(--s4);max-width:var(--mjera)}
+ul,ol{margin:0 0 var(--s4);padding-left:1.25em}
+li{margin-bottom:var(--s2)}
+.lead{font-size:clamp(1.25rem,1.1rem + .5vw,1.4375rem);line-height:1.5;color:var(--tinta)}
+.mali{font-size:1rem;line-height:1.5;color:var(--tinta-2)}
+.nadnaslov{font-size:.9375rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plava);margin:0 0 var(--s3)}
+.wrap{max-width:1232px;margin:0 auto;padding:0 32px}
+@media (max-width:759px){.wrap{padding:0 20px}body{font-size:1.125rem}}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Poveznice i fokus. Fokus: zelena ploha + tamna crta ispod (≥ 3:1 prema svakoj pozadini) */
+a{color:var(--plava);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--plava-900);text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.gumb:focus-visible{
+  outline:3px solid transparent;background:var(--zelena)!important;color:var(--tinta)!important;
+  box-shadow:0 -2px var(--zelena),0 4px var(--tinta)!important;text-decoration:none}
+a:focus-visible *{color:var(--tinta)!important}
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:4px solid var(--zelena);outline-offset:0;box-shadow:inset 0 0 0 2px var(--tinta)}
+
+.preskoci{position:absolute;left:12px;top:-100px;background:var(--zelena);color:var(--tinta);padding:12px 16px;font-weight:700;z-index:10}
+.preskoci:focus{top:12px}
+
+/* Oznake u pripremi */
+.prip{display:inline-block;font-size:.875rem;font-weight:600;line-height:1.3;color:#5B4300;background:#FFF3D6;border:1px dashed #A57A1E;padding:1px 6px;border-radius:3px;vertical-align:.1em}
+
+/* Gumbi */
+.gumb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:var(--radius);
+  font:700 1.0625rem/1.2 var(--font);text-decoration:none;cursor:pointer;background:var(--plava);color:#fff;box-shadow:0 3px 0 var(--plava-900)}
+.gumb:hover{background:var(--plava-900);color:#fff}
+.gumb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--plava-900)}
+.gumb--drugi{background:#fff;color:var(--plava);box-shadow:inset 0 0 0 2px var(--plava)}
+.gumb--drugi:hover{background:var(--tint);color:var(--plava-900)}
+.gumb svg{width:20px;height:20px;flex:none}
+.strelica{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.strelica svg{width:18px;height:18px;flex:none;transition:transform .15s}
+.strelica:hover svg{transform:translateX(3px)}
+
+/* ZAGLAVLJE */
+.traka{background:var(--plava);color:#fff;font-size:.9375rem}
+.traka .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.traka p{margin:0;max-width:none}
+.traka a{color:#fff}
+.traka ul{display:flex;gap:4px 20px;list-style:none;margin:0;padding:0}
+.traka li{margin:0}
+.traka a{display:inline-block;padding:8px 2px}
+.zaglavlje{border-bottom:1px solid var(--crta);background:#fff}
+.zaglavlje__red{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0 14px}
+.logo{display:inline-block;line-height:0}
+.logo svg{width:168px;height:60px;display:block}
+.zaglavlje__alati{display:flex;align-items:center;gap:8px}
+.ikgumb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:52px;padding:6px 8px;
+  background:none;border:0;border-radius:var(--radius);color:var(--plava);font:600 .8125rem/1 var(--font);text-decoration:none;cursor:pointer}
+.ikgumb svg{width:24px;height:24px}
+.ikgumb:hover{background:var(--tint);color:var(--plava-900)}
+.pretraga-mala{display:flex;align-items:stretch;border:2px solid var(--rub);border-radius:var(--radius);overflow:hidden;background:#fff}
+.pretraga-mala:focus-within{border-color:var(--tinta)}
+.pretraga-mala input{border:0;font:inherit;font-size:1rem;padding:10px 12px;width:240px;min-height:44px}
+.pretraga-mala button{border:0;background:var(--plava);color:#fff;padding:0 14px;cursor:pointer;min-width:48px}
+.pretraga-mala button svg{width:20px;height:20px;display:block}
+.nav{padding:0 0 0}
+.nav__grupe{display:flex;gap:0;align-items:stretch}
+.nav__grupa{display:flex;align-items:center;gap:4px}
+.nav__grupa+.nav__grupa{margin-left:20px;padding-left:20px;border-left:1px solid var(--crta)}
+.nav__oznaka{font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin-right:6px;white-space:nowrap}
+.nav ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.nav li{margin:0}
+.nav a{display:block;padding:12px 10px 14px;font-weight:600;font-size:1.0625rem;color:var(--tinta);text-decoration:none;border-bottom:4px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--plava);border-bottom-color:var(--plava)}
+.nav a[aria-current]{color:var(--plava);border-bottom-color:var(--zelena)}
+.nav .uvjetno{font-weight:400;font-size:.8125rem;color:var(--tinta-2)}
+.samo-mob{display:none}
+@media (max-width:1079px){
+  .traka .info{display:none}
+  .traka .wrap{justify-content:flex-end}
+  .logo svg{width:132px;height:47px}
+  .zaglavlje__red{padding:10px 0}
+  .pretraga-mala{display:none}
+  .samo-mob{display:inline-flex}
+  .js .nav{display:none}
+  .js .nav.otvoren{display:block}
+  .nav{border-top:1px solid var(--crta);padding:8px 0 20px}
+  .nav__grupe{flex-direction:column}
+  .nav__grupa{flex-direction:column;align-items:stretch}
+  .nav__grupa+.nav__grupa{margin:16px 0 0;padding:16px 0 0;border-left:0;border-top:1px solid var(--crta)}
+  .nav__oznaka{margin:4px 0 4px}
+  .nav ul{flex-direction:column}
+  .nav a{padding:12px 0;font-size:1.125rem;border-bottom:1px solid var(--crta);border-left:0}
+  .nav a[aria-current]{border-bottom-color:var(--crta);box-shadow:inset 4px 0 0 var(--zelena);padding-left:12px}
+}
+@media (max-width:759px){.traka{font-size:.875rem}}
+
+/* Krušne mrvice */
+.mrvice{padding:16px 0 0;font-size:1rem}
+.mrvice ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.mrvice li{margin:0;display:flex;align-items:center}
+.mrvice li+li::before{content:"";width:7px;height:7px;border:solid var(--tinta-2);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 0 8px}
+.mrvice a{display:inline-block;padding:6px 0}
+@media (max-width:759px){.mrvice li:not(:last-child){display:none}.mrvice li:last-child::before{content:"";width:7px;height:7px;border:solid var(--tinta-2);border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 10px 0 4px}}
+
+/* SEKCIJE */
+.sekcija{padding:var(--s8) 0}
+.sekcija--tint{background:var(--tint)}
+.sekcija--crta{border-top:1px solid var(--crta)}
+.sekcija__glava{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:var(--s5)}
+.sekcija__glava h2{margin:0}
+.sekcija__glava p{margin:8px 0 0}
+@media (max-width:759px){.sekcija{padding:48px 0}}
+
+/* UVOD (hero) */
+.uvod{padding:56px 0 48px}
+.uvod__mreza{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.uvod h1{max-width:16ch;margin-bottom:var(--s5)}
+.uvod .lead{max-width:44ch}
+.uvod__osnivaci{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;padding:0;list-style:none;font-size:1rem;color:var(--tinta-2)}
+.uvod__osnivaci li{margin:0;display:flex;align-items:center;gap:8px}
+.uvod__osnivaci svg{width:18px;height:18px;color:var(--plava)}
+.pitaj{background:var(--tint);border-radius:10px;padding:28px 28px 24px;border-top:6px solid var(--plava)}
+.pitaj label{display:block;font-size:1.4375rem;font-weight:700;color:var(--plava);margin-bottom:4px;line-height:1.25}
+.pitaj .uputa{font-size:1rem;color:var(--tinta-2);margin:0 0 12px}
+.polje-pretrage{display:flex;border:2px solid var(--tinta);border-radius:var(--radius);background:#fff;overflow:hidden}
+.polje-pretrage input{flex:1;min-width:0;border:0;font:inherit;padding:12px 14px;min-height:52px}
+.polje-pretrage input:focus-visible{outline:4px solid var(--zelena);box-shadow:inset 0 0 0 2px var(--tinta)}
+.polje-pretrage button{border:0;background:var(--plava);color:#fff;font:700 1rem var(--font);padding:0 18px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.polje-pretrage button svg{width:20px;height:20px}
+.cesto{margin:20px 0 0}
+.cesto h3{font-size:1rem;color:var(--tinta);margin:0 0 6px;letter-spacing:0}
+.cesto ul{list-style:none;padding:0;margin:0}
+.cesto li{margin:0;border-top:1px solid #CFDCE7}
+.cesto li:last-child{border-bottom:1px solid #CFDCE7}
+.cesto a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;font-weight:600;text-decoration:none}
+.cesto a:hover span{text-decoration:underline;text-decoration-thickness:2px}
+.cesto svg{width:18px;height:18px;flex:none}
+@media (max-width:1079px){.uvod__mreza{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:759px){.uvod .nadnaslov{display:none}.uvod{padding:28px 0 32px}.uvod h1{margin-bottom:16px}.pitaj{padding:20px 18px}}
+
+/* TKO STE (ulazi po publici) */
+.publike{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;list-style:none;margin:0;padding:0}
+.publika{margin:0;border-top:4px solid var(--plava);padding:20px 0 4px}
+.publika--uvjetno{border-top-color:var(--rub)}
+.publika__glava{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.krug{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--plava);color:#fff}
+.krug svg{width:24px;height:24px}
+.publika--uvjetno .krug{background:#fff;color:var(--tinta-2);box-shadow:inset 0 0 0 2px var(--rub)}
+.publika h3{margin:2px 0 0;font-size:1.3125rem}
+.publika h3 a{text-decoration:none;color:var(--plava)}
+.publika h3 a:hover{text-decoration:underline}
+.zadaci{list-style:none;padding:0;margin:0 0 12px}
+.zadaci li{margin:0}
+.zadaci a{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:1.0625rem;line-height:1.4}
+.zadaci a::before{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg) translateY(-2px)}
+.publika .napomena{font-size:.9375rem;color:var(--tinta-2);margin:4px 0 0;padding-left:12px;border-left:3px solid var(--zelena)}
+@media (max-width:1079px){.publike{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}}
+@media (max-width:759px){.publike{grid-template-columns:1fr;gap:8px}.publika{padding-top:16px}}
+
+/* STATUS i ROKOVI */
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;font-weight:700;line-height:1;padding:6px 10px 6px 8px;border-radius:999px;white-space:nowrap}
+.status svg{width:16px;height:16px;flex:none}
+.status--otvoreno{background:var(--tint-z);color:var(--zelena-700);box-shadow:inset 0 0 0 1px #9CC47A}
+.status--najava{background:var(--jantar-bg);color:var(--jantar);box-shadow:inset 0 0 0 1px #D9B46A}
+.status--zatvoreno{background:#F0F2F4;color:#4A5560;box-shadow:inset 0 0 0 1px #B5BEC6}
+.status--provjera{background:#fff;color:var(--tinta-2);box-shadow:inset 0 0 0 1px var(--rub)}
+.rokovi{list-style:none;margin:0;padding:0;border-top:1px solid var(--crta)}
+.rok{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 32px;align-items:start;margin:0;padding:24px 0;border-bottom:1px solid var(--crta)}
+.rok__datum{font-weight:700;color:var(--plava);line-height:1.1}
+.rok__datum small{display:block;font-size:.875rem;font-weight:600;color:var(--tinta-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.rok__datum b{font-size:1.75rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rok h3{font-size:1.25rem;margin:10px 0 6px}
+.rok p{margin:0;font-size:1rem;color:var(--tinta-2)}
+.rok__radnja{align-self:center}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0 0;font-size:.9375rem;color:var(--tinta-2)}
+@media (max-width:759px){.rok{grid-template-columns:1fr;gap:4px;padding:20px 0}.rok__radnja{align-self:start;margin-top:8px}.rok__datum b{font-size:1.5rem}}
+
+/* USLUGE: 4 grupe iz brošure */
+.grupe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.grupa{padding:28px 0 12px;border-top:1px solid var(--crta)}
+.grupa__glava{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.broj{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--zelena);color:var(--tinta);font-weight:700;font-size:1.25rem}
+.grupa h3{margin:0}
+.usluge{list-style:none;padding:0;margin:0}
+.usluge li{margin:0;padding:10px 0 10px 54px}
+.usluge a{font-weight:700;font-size:1.125rem}
+.usluge p{margin:2px 0 0;font-size:1rem;color:var(--tinta-2)}
+.oznaka-placanja{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.875rem;font-weight:700;color:var(--zelena-700);background:var(--tint-z);padding:3px 8px;border-radius:3px}
+.oznaka-placanja svg{width:14px;height:14px}
+.pomoc-izbor{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:32px;padding:24px 28px;background:var(--tint);border-radius:10px}
+.pomoc-izbor .krug{width:56px;height:56px}
+.pomoc-izbor h3{margin:0 0 4px}
+.pomoc-izbor p{margin:0}
+@media (max-width:759px){.grupe{grid-template-columns:1fr}.usluge li{padding-left:0}.pomoc-izbor{grid-template-columns:1fr;padding:20px}}
+
+/* DOKAZ: plava traka (jezik brošure) */
+.dokaz{background:var(--plava);color:#fff;padding:var(--s8) 0}
+.dokaz h2{color:#fff}
+.dokaz .nadnaslov{color:#fff}
+.dokaz a{color:#fff}
+.brojke{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;margin:32px 0 0;padding:0}
+.brojke li{margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.brojka{display:block;font-size:clamp(3rem,2.4rem + 2vw,4.25rem);font-weight:700;line-height:1;color:var(--zelena);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.brojke p{margin:0;font-size:1.0625rem;line-height:1.45}
+.stanje{display:flex;flex-wrap:wrap;gap:4px 16px;margin:24px 0 0;font-size:.9375rem}
+.stanje p{margin:0}
+.primjer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:48px;padding:28px 32px;border:1px solid rgba(255,255,255,.4);border-radius:10px}
+.primjer__broj{font-size:6rem;line-height:.8;font-weight:700;color:var(--zelena)}
+.primjer h3{color:#fff;margin:0 0 6px}
+.primjer p{margin:0 0 8px}
+@media (max-width:1079px){.brojke{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){.dokaz{padding:48px 0}.brojke{gap:24px 20px}.primjer{grid-template-columns:1fr;gap:12px;padding:20px}.primjer__broj{font-size:4.5rem}}
+
+/* VODIČI */
+.vodici{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;list-style:none;margin:0;padding:0}
+.vodici li{margin:0;border-bottom:1px solid var(--crta)}
+.vodici a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;text-decoration:none}
+.vodici a:hover .vodic__naslov{text-decoration:underline;text-decoration-thickness:2px}
+.vodic__naslov{font-weight:700;font-size:1.125rem;line-height:1.35;color:var(--plava)}
+.vodic__za{grid-column:1;font-size:.9375rem;color:var(--tinta-2)}
+.vodici svg{grid-row:1 / span 2;grid-column:2;align-self:center;width:20px;height:20px;color:var(--plava)}
+@media (max-width:759px){.vodici{grid-template-columns:1fr}}
+
+/* ALATI, PROJEKTI, NOVOSTI: popisi s crtama, ne kartice */
+.popis{list-style:none;margin:0;padding:0;border-top:1px solid var(--crta)}
+.popis>li{margin:0;padding:22px 0;border-bottom:1px solid var(--crta);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 210px;gap:8px 32px;align-items:start}
+.popis h3{margin:0;font-size:1.25rem}
+.popis>li>.gumb{justify-self:end}
+@media (max-width:899px){.popis>li>.gumb{justify-self:start}}
+.popis p{margin:0;font-size:1rem}
+.popis .meta{font-size:.9375rem;color:var(--tinta-2);margin-top:4px}
+.ai{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:.8125rem;font-weight:700;letter-spacing:.04em;color:var(--plava);background:#fff;border:1.5px solid var(--plava);border-radius:3px;padding:2px 6px;vertical-align:.2em}
+.ai svg{width:13px;height:13px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:1rem}
+.dl dt{font-weight:700;color:var(--tinta)}
+.dl dd{margin:0;color:var(--tinta-2)}
+@media (max-width:899px){.popis>li{grid-template-columns:1fr;gap:8px}}
+
+.dva-stupca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+@media (max-width:899px){.dva-stupca{grid-template-columns:1fr;gap:48px}}
+.novosti{list-style:none;margin:0;padding:0;border-top:1px solid var(--crta)}
+.novosti li{margin:0;padding:16px 0;border-bottom:1px solid var(--crta)}
+.novosti time{display:block;font-size:.9375rem;color:var(--tinta-2);margin-bottom:2px}
+.novosti a{font-weight:700;font-size:1.0625rem;line-height:1.4}
+.vrsta{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);margin-left:8px}
+
+/* KONTAKT */
+.kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.kanali{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin:0}
+.kanal{margin:0}
+.kanal dt{font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);margin-bottom:4px}
+.kanal dd{margin:0;font-size:1.0625rem}
+.kanal .veliko{font-size:1.5rem;font-weight:700}
+@media (max-width:899px){.kontakt{grid-template-columns:1fr;gap:24px}}
+@media (max-width:480px){.kanali{grid-template-columns:1fr}}
+
+/* PODNOŽJE */
+.podnozje{background:var(--tint);border-top:6px solid var(--plava);padding:48px 0 32px;font-size:1rem}
+.podnozje__mreza{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2.6fr));gap:32px}
+.podnozje h2{font-size:1.0625rem;margin:0 0 10px;color:var(--tinta)}
+.podnozje ul{list-style:none;padding:0;margin:0}
+.podnozje li{margin:0}
+.podnozje li a{display:inline-block;padding:5px 0}
+.podnozje .logo svg{width:150px;height:54px;margin-bottom:12px}
+.podnozje__dno{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid #C9D6E2;color:var(--tinta-2)}
+.podnozje__dno p{margin:0}
+.postavke{background:none;border:0;padding:5px 0;font:inherit;color:var(--plava);text-decoration:underline;cursor:pointer}
+@media (max-width:899px){.podnozje__mreza{grid-template-columns:1fr 1fr}.podnozje__mreza>div:first-child{grid-column:1 / -1}}
+@media (max-width:480px){.podnozje__mreza{grid-template-columns:1fr}}
+
+/* ===== STRANICA USLUGE ===== */
+.usluga-uvod{padding:24px 0 40px}
+.usluga-uvod h1{max-width:22ch;font-size:clamp(2rem,1.4rem + 2vw,2.875rem)}
+.usluga-uvod .lead{max-width:52ch}
+.ukratko{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-top:32px;padding:28px 32px;background:var(--tint);border-left:8px solid var(--plava);border-radius:0 10px 10px 0}
+.ukratko h2{font-size:1.25rem;margin:0 0 12px;color:var(--tinta)}
+.ukratko dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}
+.ukratko dt{font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);margin-bottom:4px}
+.ukratko dd{margin:0;font-size:1.0625rem;line-height:1.4}
+.ukratko dd strong{color:var(--plava)}
+.ukratko__cta{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ukratko__cta .mali{margin:0}
+@media (max-width:1079px){.ukratko{grid-template-columns:1fr}.ukratko dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){.ukratko{padding:20px 18px;border-left-width:6px}.ukratko dl{grid-template-columns:1fr}}
+
+.sadrzaj-mreza{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start;padding-bottom:64px}
+.na-stranici{position:sticky;top:24px;font-size:1rem}
+.na-stranici h2{font-size:1rem;color:var(--tinta);margin:0 0 8px;letter-spacing:0}
+.na-stranici ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--crta)}
+.na-stranici li{margin:0}
+.na-stranici a{display:block;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;line-height:1.35}
+.na-stranici a:hover{border-left-color:var(--plava);text-decoration:underline}
+.na-stranici a[aria-current="true"]{border-left:4px solid var(--zelena);font-weight:700;color:var(--tinta)}
+.tekst{max-width:760px}
+.tekst section{padding-top:48px}
+.tekst section:first-child{padding-top:8px}
+.tekst h2{padding-top:0}
+@media (max-width:1079px){.sadrzaj-mreza{grid-template-columns:1fr;gap:16px}.na-stranici{position:static;background:var(--tint);padding:18px 20px;border-radius:8px}}
+
+.kvacice{list-style:none;padding:0;margin:0 0 16px}
+.kvacice li{position:relative;padding-left:36px;margin-bottom:12px}
+.kvacice li::before{content:"";position:absolute;left:4px;top:.45em;width:18px;height:10px;border:solid var(--zelena-700);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+
+/* Koraci: S3 potpisni element */
+.koraci{list-style:none;margin:0;padding:0;counter-reset:k}
+.korak{position:relative;margin:0;padding:0 0 32px 72px}
+.korak::before{counter-increment:k;content:counter(k);position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:var(--zelena);color:var(--tinta);font-weight:700;font-size:1.375rem;display:grid;place-items:center}
+.korak::after{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--crta)}
+.korak:last-child{padding-bottom:0}
+.korak:last-child::after{display:none}
+.korak h3{margin:6px 0 6px;font-size:1.25rem}
+.korak p{margin:0 0 8px;font-size:1.0625rem}
+.tko{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;font-weight:700;padding:3px 9px;border-radius:3px}
+.tko svg{width:14px;height:14px}
+.tko--vi{background:var(--tint);color:var(--plava);box-shadow:inset 0 0 0 1px #9DBBD3}
+.tko--mi{background:var(--plava);color:#fff}
+.tko--zajedno{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--rub)}
+
+.upozorenje{display:flex;gap:14px;padding:16px 18px;border-left:6px solid var(--jantar);background:var(--jantar-bg);margin:16px 0;font-size:1rem}
+.upozorenje svg{flex:none;width:22px;height:22px;color:var(--jantar);margin-top:2px}
+.upozorenje p{margin:0}
+
+table{border-collapse:collapse;width:100%;font-size:1.0625rem}
+caption{text-align:left;font-size:1rem;color:var(--tinta-2);padding-bottom:10px;caption-side:top}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--crta);vertical-align:top}
+thead th{font-size:.875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);border-bottom:2px solid var(--tinta)}
+td b{font-variant-numeric:tabular-nums}
+.tablica-omot{overflow-x:auto}
+@media (max-width:599px){
+  .tablica-slozena thead{display:none}
+  .tablica-slozena tr{display:block;padding:12px 0;border-bottom:1px solid var(--crta)}
+  .tablica-slozena td{display:grid;grid-template-columns:42% 1fr;gap:8px;border:0;padding:4px 0}
+  .tablica-slozena td::before{content:attr(data-o);font-weight:700;font-size:.9375rem;color:var(--tinta-2)}
+}
+
+details{border-top:1px solid var(--crta)}
+details:last-of-type{border-bottom:1px solid var(--crta)}
+summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:16px 0;font-weight:700;font-size:1.125rem;color:var(--plava)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--plava);
+  background:linear-gradient(var(--plava),var(--plava)) center/10px 2px no-repeat,linear-gradient(var(--plava),var(--plava)) center/2px 10px no-repeat}
+details[open] summary::before{background:linear-gradient(var(--plava),var(--plava)) center/10px 2px no-repeat}
+summary:hover{text-decoration:underline}
+details>div{padding:0 0 18px 36px}
+details>div p{font-size:1.0625rem}
+
+.filtar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:20px;background:var(--tint);border-radius:8px;margin:16px 0}
+.filtar .polje{margin:0}
+
+/* OBRAZAC */
+.obrazac-mreza{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+@media (max-width:1079px){.obrazac-mreza{grid-template-columns:1fr}}
+.polje{margin:0 0 24px}
+.polje>label,.polje legend{display:block;font-weight:700;font-size:1.125rem;margin-bottom:4px;color:var(--tinta)}
+.polje .uputa{display:block;font-size:1rem;color:var(--tinta-2);margin-bottom:8px}
+.polje .neob{font-weight:400;color:var(--tinta-2)}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:1.0625rem;color:var(--tinta);width:100%;max-width:460px;min-height:48px;padding:10px 12px;border:2px solid var(--rub);border-radius:4px;background:#fff}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314212B' stroke-width='2'/%3E%3C/svg%3E") right 14px center no-repeat;padding-right:40px}
+textarea{min-height:120px;max-width:640px}
+input:hover,select:hover,textarea:hover{border-color:var(--tinta)}
+input:disabled,select:disabled{background:#F0F2F4;border-color:#B5BEC6;color:#5E6A74;cursor:not-allowed}
+fieldset{border:0;margin:0;padding:0}
+.izbor{display:flex;flex-direction:column;gap:2px}
+.izbor label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:1.0625rem;cursor:pointer}
+.izbor input{width:26px;height:26px;margin:0;accent-color:var(--plava);flex:none}
+.izbor--red{flex-direction:row;flex-wrap:wrap;gap:4px 28px}
+.polje--greska{border-left:5px solid var(--crvena);padding-left:16px}
+.polje--greska input{border-color:var(--crvena)}
+.poruka-greske{display:flex;gap:8px;align-items:center;color:var(--crvena);font-weight:700;font-size:1rem;margin:0 0 8px}
+.poruka-greske svg{width:20px;height:20px;flex:none}
+.sazetak-gresaka{border:4px solid var(--crvena);padding:20px 24px;margin:0 0 32px;border-radius:4px}
+.sazetak-gresaka h3{color:var(--crvena);margin:0 0 8px;font-size:1.25rem}
+.sazetak-gresaka ul{margin:0;padding-left:1.1em}
+.sazetak-gresaka a{color:var(--crvena);font-weight:700}
+.privola{font-size:1rem;color:var(--tinta-2);max-width:60ch}
+.uz-obrazac{background:var(--tint);padding:24px;border-radius:8px;font-size:1rem}
+.uz-obrazac h3{font-size:1.125rem;color:var(--tinta)}
+.uz-obrazac dl{margin:0}
+.uz-obrazac dt{font-weight:700;margin-top:12px}
+.uz-obrazac dd{margin:0}
+.provjera{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:48px;padding:16px 0;border-top:1px solid var(--crta);border-bottom:1px solid var(--crta);font-size:1rem;color:var(--tinta-2)}
+.provjera p{margin:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid CanvasText}}
+@media print{.traka,.nav,.zaglavlje__alati,.pitaj,.podnozje{display:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="logo" viewBox="219.0 226.0 403.4 143.5"><path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 352.957031 280.007812 C 362.496094 289.546875 362.496094 305.011719 352.957031 314.550781 L 308.046875 359.460938 C 298.507812 369 283.042969 369 273.503906 359.460938 L 228.59375 314.550781 C 219.058594 305.011719 219.058594 289.546875 228.59375 280.007812 L 273.503906 235.097656 C 283.042969 225.558594 298.507812 225.558594 308.046875 235.097656 Z M 352.957031 280.007812 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 286.863281 349.375 L 288.769531 348.898438 C 288.910156 350.097656 289.753906 350.824219 291.003906 350.824219 C 292.082031 350.824219 292.773438 350.285156 292.773438 349.453125 C 292.773438 348.714844 292.21875 348.25 290.632812 347.621094 C 288.386719 346.742188 287.585938 345.929688 287.585938 344.480469 C 287.585938 342.710938 288.925781 341.527344 290.925781 341.527344 C 292.371094 341.527344 293.511719 342.1875 294.1875 343.402344 L 292.589844 344.390625 C 292.21875 343.664062 291.585938 343.234375 290.863281 343.234375 C 290.09375 343.234375 289.511719 343.742188 289.511719 344.390625 C 289.511719 345.019531 290.035156 345.433594 291.632812 346.066406 C 293.941406 346.941406 294.699219 347.742188 294.699219 349.28125 C 294.699219 351.207031 293.171875 352.53125 290.972656 352.53125 C 288.832031 352.53125 287.167969 351.253906 286.863281 349.375 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 295.035156 240 L 295.035156 250.726562 L 293.035156 250.726562 L 288.539062 243.308594 L 288.539062 250.726562 L 286.617188 250.726562 L 286.617188 240 L 288.601562 240 L 293.109375 247.386719 L 293.109375 240 Z M 295.035156 240 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 235.15625 290.71875 L 237.160156 290.71875 L 239.421875 298.507812 L 241.746094 291.335938 L 243.390625 291.335938 L 245.734375 298.507812 L 247.980469 290.71875 L 249.996094 290.71875 L 246.777344 301.449219 L 244.902344 301.449219 L 242.578125 294.382812 L 240.238281 301.449219 L 238.375 301.449219 Z M 235.15625 290.71875 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 335.640625 290.71875 L 342.78125 290.71875 L 342.78125 292.488281 L 337.5625 292.488281 L 337.5625 295.042969 L 342.414062 295.042969 L 342.414062 296.816406 L 337.5625 296.816406 L 337.5625 299.675781 L 342.78125 299.675781 L 342.78125 301.449219 L 335.640625 301.449219 Z M 335.640625 290.71875 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 314.199219 298.78125 C 314.199219 296.03125 312.652344 293.664062 310.417969 292.566406 L 310.421875 292.554688 C 309.597656 292.027344 309.027344 291.308594 308.863281 290.445312 C 308.785156 290.027344 308.804688 289.601562 308.914062 289.1875 C 308.910156 289.1875 308.90625 289.183594 308.898438 289.183594 C 308.976562 288.773438 309.023438 288.355469 309.023438 287.921875 C 309.023438 284.234375 306.082031 281.246094 302.457031 281.246094 C 301.722656 281.246094 301.019531 281.375 300.359375 281.605469 L 300.355469 281.585938 C 299.554688 281.753906 298.761719 281.695312 298.039062 281.355469 C 297.390625 281.054688 296.878906 280.5625 296.503906 279.945312 L 296.484375 279.941406 C 295.355469 277.953125 293.226562 276.613281 290.777344 276.613281 C 288.328125 276.613281 286.199219 277.953125 285.070312 279.941406 L 285.050781 279.945312 C 284.671875 280.5625 284.164062 281.054688 283.515625 281.355469 C 282.792969 281.695312 281.996094 281.753906 281.199219 281.585938 L 281.195312 281.605469 C 280.535156 281.375 279.832031 281.246094 279.097656 281.246094 C 275.472656 281.246094 272.53125 284.234375 272.53125 287.921875 C 272.53125 288.355469 272.578125 288.773438 272.65625 289.183594 C 272.648438 289.183594 272.644531 289.1875 272.636719 289.1875 C 272.746094 289.601562 272.765625 290.027344 272.6875 290.445312 C 272.523438 291.308594 271.957031 292.027344 271.128906 292.554688 L 271.136719 292.566406 C 268.902344 293.664062 267.355469 296.03125 267.355469 298.78125 C 267.355469 300.503906 267.964844 302.074219 268.964844 303.285156 C 268.640625 304.746094 268.921875 306.332031 269.878906 307.632812 C 271.640625 310.03125 275.007812 310.542969 277.402344 308.78125 C 277.402344 308.78125 281.65625 305.695312 286.09375 308.8125 C 289.527344 311.222656 285.539062 315.375 281.898438 317.128906 C 284.367188 316.554688 287.433594 316.207031 290.777344 316.207031 C 294.117188 316.207031 297.1875 316.554688 299.652344 317.128906 C 298.210938 316.433594 296.71875 315.359375 295.648438 314.164062 C 294.746094 313.289062 291.773438 309.605469 294.867188 301.335938 C 294.867188 301.335938 293.847656 305.539062 294.804688 309.410156 C 294.984375 309.203125 295.191406 309 295.460938 308.8125 C 299.898438 305.695312 304.148438 308.78125 304.148438 308.78125 C 306.542969 310.542969 309.914062 310.03125 311.675781 307.632812 C 312.632812 306.332031 312.910156 304.746094 312.585938 303.285156 C 313.589844 302.074219 314.199219 300.503906 314.199219 298.78125 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 255.316406 288.464844 L 268.441406 279.144531 L 264.726562 277.441406 C 265.636719 275.882812 266.660156 274.390625 267.839844 272.96875 C 269.648438 270.792969 271.765625 268.8125 274.132812 267.113281 C 278.863281 263.707031 284.636719 261.464844 290.777344 260.789062 C 284.648438 260.097656 278.15625 260.988281 272.15625 263.535156 C 269.15625 264.808594 266.28125 266.476562 263.628906 268.507812 C 261.46875 270.164062 259.449219 272.101562 257.644531 274.195312 L 253.804688 272.4375 Z M 255.316406 288.464844 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 270.9375 323.332031 C 269.378906 322.421875 267.886719 321.398438 266.464844 320.21875 C 264.289062 318.40625 262.308594 316.289062 260.613281 313.921875 C 257.207031 309.191406 254.960938 303.421875 254.285156 297.28125 C 253.597656 303.410156 254.484375 309.902344 257.035156 315.902344 C 258.304688 318.902344 259.972656 321.773438 262.007812 324.425781 C 263.660156 326.589844 265.597656 328.605469 267.691406 330.410156 L 265.933594 334.25 L 281.960938 332.742188 L 272.640625 319.617188 Z M 270.9375 323.332031 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 327.75 322.125 L 326.238281 306.097656 L 313.113281 315.414062 L 316.828125 317.117188 C 315.917969 318.679688 314.894531 320.167969 313.714844 321.589844 C 311.902344 323.769531 309.789062 325.746094 307.417969 327.445312 C 302.691406 330.851562 296.917969 333.097656 290.777344 333.769531 C 296.910156 334.460938 303.398438 333.574219 309.398438 331.023438 C 312.398438 329.753906 315.273438 328.082031 317.925781 326.050781 C 320.085938 324.398438 322.105469 322.460938 323.910156 320.363281 Z M 327.75 322.125 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 310.617188 271.226562 C 312.175781 272.140625 313.667969 273.164062 315.089844 274.34375 C 317.265625 276.152344 319.242188 278.269531 320.941406 280.636719 C 324.347656 285.367188 326.59375 291.140625 327.265625 297.28125 C 327.957031 291.148438 327.070312 284.660156 324.519531 278.660156 C 323.25 275.660156 321.582031 272.785156 319.546875 270.132812 C 317.894531 267.972656 315.957031 265.953125 313.859375 264.148438 L 315.621094 260.308594 L 299.59375 261.820312 L 308.914062 274.945312 Z M 310.617188 271.226562 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 296.164062 292.3125 L 301.628906 292.3125 L 273.476562 317.269531 L 286.027344 300.398438 L 281.261719 300.398438 L 308.078125 277.289062 Z M 296.164062 292.3125 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 243.214844 308.355469 L 241.460938 308.355469 C 245.726562 327.351562 260.703125 342.332031 279.699219 346.597656 L 279.699219 344.84375 C 261.648438 340.636719 247.417969 326.40625 243.214844 308.355469 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 279.699219 249.71875 L 279.699219 247.964844 C 260.703125 252.226562 245.722656 267.207031 241.460938 286.203125 L 243.214844 286.203125 C 247.417969 268.152344 261.648438 253.921875 279.699219 249.71875 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 301.851562 344.84375 L 301.851562 346.597656 C 320.851562 342.332031 335.828125 327.351562 340.09375 308.355469 L 338.339844 308.355469 C 334.136719 326.40625 319.902344 340.636719 301.851562 344.84375 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 338.339844 286.203125 L 340.09375 286.203125 C 335.828125 267.207031 320.847656 252.226562 301.851562 247.964844 L 301.851562 249.71875 C 319.902344 253.921875 334.136719 268.152344 338.339844 286.203125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 391.480469 251.488281 C 394.394531 251.488281 395.976562 250.695312 395.976562 248.25 C 395.976562 245.804688 394.394531 245.089844 391.480469 245.089844 L 388.210938 245.089844 L 388.210938 251.488281 Z M 397.378906 266.011719 L 391.375 255.621094 L 388.210938 255.621094 L 388.210938 266.011719 L 383.753906 266.011719 L 383.753906 240.953125 L 391.949219 240.953125 C 397.914062 240.953125 400.46875 243.683594 400.46875 248.179688 C 400.46875 251.773438 398.816406 254.074219 395.832031 255.082031 L 402.589844 266.011719 Z M 397.378906 266.011719 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 415.929688 255.332031 C 415.929688 252.960938 414.207031 251.523438 411.867188 251.523438 C 409.171875 251.523438 407.949219 253.5 407.769531 255.332031 Z M 419.957031 258.570312 L 407.804688 258.570312 C 407.984375 260.90625 409.421875 262.453125 412.226562 262.453125 C 413.808594 262.453125 415.246094 261.949219 416.46875 260.546875 L 419.453125 263.171875 C 417.511719 265.328125 415.175781 266.371094 412.191406 266.371094 C 406.082031 266.371094 403.492188 261.984375 403.492188 257.238281 C 403.492188 252.601562 406.007812 247.929688 411.90625 247.929688 C 417.40625 247.929688 420.066406 251.988281 420.066406 256.914062 C 420.066406 257.453125 420.03125 257.996094 419.957031 258.570312 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 427.222656 254.542969 C 427.222656 256.230469 428.230469 257.597656 430.242188 257.597656 C 432.21875 257.597656 433.191406 256.269531 433.191406 254.542969 C 433.191406 252.710938 432.074219 251.523438 430.242188 251.523438 C 428.40625 251.523438 427.222656 252.746094 427.222656 254.542969 M 434.339844 268.816406 C 434.339844 267.199219 431.105469 267.269531 428.011719 266.730469 L 426.503906 268.203125 C 426.46875 268.3125 426.46875 268.421875 426.46875 268.492188 C 426.46875 270 428.660156 270.46875 430.671875 270.46875 C 432.507812 270.46875 434.339844 270.039062 434.339844 268.816406 M 438.65625 268.421875 C 438.65625 272.125 435.277344 273.707031 430.492188 273.707031 C 425.210938 273.707031 422.191406 271.765625 422.191406 268.097656 C 422.191406 267.667969 422.226562 267.484375 422.261719 267.304688 L 424.777344 265.6875 C 423.554688 265.003906 422.691406 263.890625 422.691406 262.054688 C 422.691406 260.511719 423.304688 259.398438 424.347656 258.496094 C 423.449219 257.382812 422.90625 255.980469 422.90625 254.433594 C 422.90625 250.585938 426.214844 247.929688 430.171875 247.929688 C 431.714844 247.929688 433.15625 248.320312 434.339844 249.042969 L 437.035156 246.742188 L 439.300781 249.472656 L 436.75 251.558594 C 437.214844 252.457031 437.503906 253.5 437.503906 254.648438 C 437.503906 258.605469 434.195312 261.121094 430.316406 261.121094 C 429.089844 261.121094 427.941406 260.871094 426.898438 260.4375 C 426.574219 260.65625 426.394531 260.941406 426.394531 261.375 C 426.394531 264.789062 438.65625 261.515625 438.65625 268.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 442.109375 248.289062 L 446.421875 248.289062 L 446.421875 266.011719 L 442.109375 266.011719 Z M 442 240.953125 L 446.53125 240.953125 L 446.53125 244.945312 L 442 244.945312 Z M 442 240.953125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 463.320312 257.132812 C 463.320312 254.21875 462.027344 251.703125 458.753906 251.703125 C 455.484375 251.703125 454.191406 254.21875 454.191406 257.132812 C 454.191406 260.007812 455.484375 262.597656 458.753906 262.597656 C 462.027344 262.597656 463.320312 260.007812 463.320312 257.132812 M 449.875 257.132812 C 449.875 252.097656 453.253906 247.929688 458.753906 247.929688 C 464.21875 247.929688 467.636719 252.097656 467.636719 257.132812 C 467.636719 262.128906 464.21875 266.371094 458.753906 266.371094 C 453.253906 266.371094 449.875 262.128906 449.875 257.132812 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 487.015625 254.578125 L 487.015625 266.011719 L 482.703125 266.011719 L 482.703125 255.65625 C 482.703125 254.433594 482.703125 251.703125 479.429688 251.703125 C 475.402344 251.703125 475.402344 255.765625 475.402344 258.929688 L 475.402344 266.011719 L 471.089844 266.011719 L 471.089844 248.285156 L 475.402344 248.285156 L 475.402344 250.335938 C 476.660156 248.648438 478.605469 247.929688 480.757812 247.929688 C 484.75 247.929688 487.015625 250.371094 487.015625 254.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 501.792969 258.570312 L 497.945312 258.570312 C 496.472656 258.570312 495.609375 258.75 495.035156 259.179688 C 494.570312 259.503906 494.316406 260.007812 494.316406 260.65625 C 494.316406 261.914062 495.359375 262.703125 497.085938 262.703125 C 499.675781 262.703125 501.792969 260.871094 501.792969 258.570312 M 506.109375 254.832031 L 506.109375 266.011719 L 502.152344 266.011719 L 501.792969 263.710938 C 500.753906 265.363281 498.738281 266.371094 496.402344 266.371094 C 492.664062 266.371094 490 263.960938 490 260.582031 C 490 258.496094 490.9375 256.914062 492.664062 256.125 C 493.847656 255.585938 495.359375 255.332031 497.371094 255.332031 L 501.792969 255.332031 L 501.792969 254.832031 C 501.792969 252.890625 500.5 251.703125 498.449219 251.703125 C 496.652344 251.703125 494.960938 252.636719 493.667969 254.363281 L 490.542969 251.738281 C 492.664062 249.1875 495.285156 247.929688 498.523438 247.929688 C 503.195312 247.929688 506.109375 250.550781 506.109375 254.832031 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 510.460938 261.769531 L 510.460938 240.953125 L 514.773438 240.953125 L 514.773438 261.480469 C 514.773438 262.273438 515.242188 262.597656 516.03125 262.597656 C 516.429688 262.597656 516.898438 262.523438 517.398438 262.378906 L 517.398438 265.832031 C 516.429688 266.191406 515.457031 266.371094 514.632812 266.371094 C 512.222656 266.371094 510.460938 264.933594 510.460938 261.769531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 536.5625 254.578125 L 536.5625 266.011719 L 532.25 266.011719 L 532.25 255.65625 C 532.25 254.433594 532.25 251.703125 528.976562 251.703125 C 524.949219 251.703125 524.949219 255.765625 524.949219 258.929688 L 524.949219 266.011719 L 520.636719 266.011719 L 520.636719 248.285156 L 524.949219 248.285156 L 524.949219 250.335938 C 526.207031 248.648438 528.152344 247.929688 530.304688 247.929688 C 534.296875 247.929688 536.5625 250.371094 536.5625 254.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 551.34375 258.570312 L 547.496094 258.570312 C 546.019531 258.570312 545.160156 258.75 544.582031 259.179688 C 544.117188 259.503906 543.863281 260.007812 543.863281 260.65625 C 543.863281 261.914062 544.90625 262.703125 546.632812 262.703125 C 549.222656 262.703125 551.34375 260.871094 551.34375 258.570312 M 555.65625 254.832031 L 555.65625 266.011719 L 551.699219 266.011719 L 551.34375 263.710938 C 550.300781 265.363281 548.285156 266.371094 545.949219 266.371094 C 542.210938 266.371094 539.550781 263.960938 539.550781 260.582031 C 539.550781 258.496094 540.484375 256.914062 542.210938 256.125 C 543.398438 255.585938 544.90625 255.332031 546.917969 255.332031 L 551.34375 255.332031 L 551.34375 254.832031 C 551.34375 252.890625 550.046875 251.703125 547.996094 251.703125 C 546.203125 251.703125 544.511719 252.636719 543.21875 254.363281 L 540.089844 251.738281 C 542.210938 249.1875 544.832031 247.929688 548.070312 247.929688 C 552.746094 247.929688 555.65625 250.550781 555.65625 254.832031 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 394.070312 295.285156 C 394.070312 292.914062 392.34375 291.476562 390.007812 291.476562 C 387.308594 291.476562 386.089844 293.453125 385.90625 295.285156 Z M 398.09375 298.519531 L 385.945312 298.519531 C 386.125 300.859375 387.5625 302.402344 390.367188 302.402344 C 391.949219 302.402344 393.386719 301.898438 394.609375 300.496094 L 397.59375 303.125 C 395.652344 305.28125 393.3125 306.324219 390.332031 306.324219 C 384.21875 306.324219 381.628906 301.9375 381.628906 297.191406 C 381.628906 292.550781 384.144531 287.878906 390.042969 287.878906 C 395.542969 287.878906 398.203125 291.941406 398.203125 296.867188 C 398.203125 297.40625 398.167969 297.945312 398.09375 298.519531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 417.691406 294.53125 L 417.691406 305.964844 L 413.378906 305.964844 L 413.378906 295.609375 C 413.378906 294.386719 413.378906 291.65625 410.105469 291.65625 C 406.082031 291.65625 406.082031 295.714844 406.082031 298.878906 L 406.082031 305.964844 L 401.765625 305.964844 L 401.765625 288.238281 L 406.082031 288.238281 L 406.082031 290.289062 C 407.339844 288.597656 409.277344 287.878906 411.4375 287.878906 C 415.429688 287.878906 417.691406 290.324219 417.691406 294.53125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 433.296875 295.285156 C 433.296875 292.914062 431.574219 291.476562 429.234375 291.476562 C 426.539062 291.476562 425.316406 293.453125 425.136719 295.285156 Z M 437.324219 298.519531 L 425.171875 298.519531 C 425.351562 300.859375 426.789062 302.402344 429.59375 302.402344 C 431.175781 302.402344 432.613281 301.898438 433.835938 300.496094 L 436.820312 303.125 C 434.878906 305.28125 432.542969 306.324219 429.558594 306.324219 C 423.449219 306.324219 420.859375 301.9375 420.859375 297.191406 C 420.859375 292.550781 423.375 287.878906 429.269531 287.878906 C 434.773438 287.878906 437.433594 291.941406 437.433594 296.867188 C 437.433594 297.40625 437.394531 297.945312 437.324219 298.519531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 453.46875 288.886719 L 451.382812 292.695312 C 450.773438 292.300781 450.089844 292.085938 449.226562 292.085938 C 446.601562 292.085938 445.308594 293.703125 445.308594 297.046875 L 445.308594 305.964844 L 440.996094 305.964844 L 440.996094 288.238281 L 445.34375 288.238281 L 445.34375 291.257812 C 446.097656 289.066406 448.078125 287.878906 450.089844 287.878906 C 451.277344 287.878906 452.320312 288.167969 453.46875 288.886719 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 458.359375 294.496094 C 458.359375 296.183594 459.367188 297.550781 461.382812 297.550781 C 463.359375 297.550781 464.332031 296.21875 464.332031 294.496094 C 464.332031 292.660156 463.214844 291.476562 461.382812 291.476562 C 459.546875 291.476562 458.359375 292.695312 458.359375 294.496094 M 465.480469 308.765625 C 465.480469 307.148438 462.246094 307.222656 459.152344 306.679688 L 457.640625 308.15625 C 457.605469 308.261719 457.605469 308.375 457.605469 308.441406 C 457.605469 309.953125 459.800781 310.421875 461.8125 310.421875 C 463.644531 310.421875 465.480469 309.992188 465.480469 308.765625 M 469.792969 308.375 C 469.792969 312.074219 466.414062 313.65625 461.632812 313.65625 C 456.347656 313.65625 453.328125 311.714844 453.328125 308.046875 C 453.328125 307.617188 453.363281 307.4375 453.398438 307.257812 L 455.917969 305.640625 C 454.695312 304.957031 453.832031 303.839844 453.832031 302.007812 C 453.832031 300.460938 454.441406 299.347656 455.484375 298.449219 C 454.585938 297.335938 454.046875 295.933594 454.046875 294.386719 C 454.046875 290.539062 457.355469 287.878906 461.308594 287.878906 C 462.855469 287.878906 464.292969 288.273438 465.480469 288.992188 L 468.175781 286.691406 L 470.441406 289.425781 L 467.886719 291.511719 C 468.355469 292.410156 468.644531 293.453125 468.644531 294.601562 C 468.644531 298.554688 465.335938 301.074219 461.453125 301.074219 C 460.230469 301.074219 459.082031 300.820312 458.039062 300.390625 C 457.714844 300.605469 457.535156 300.894531 457.535156 301.324219 C 457.535156 304.742188 469.792969 301.46875 469.792969 308.375 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 484.210938 295.285156 C 484.210938 292.914062 482.488281 291.476562 480.152344 291.476562 C 477.453125 291.476562 476.230469 293.453125 476.050781 295.285156 Z M 488.242188 298.519531 L 476.085938 298.519531 C 476.265625 300.859375 477.707031 302.402344 480.507812 302.402344 C 482.09375 302.402344 483.527344 301.898438 484.753906 300.496094 L 487.734375 303.125 C 485.792969 305.28125 483.457031 306.324219 480.476562 306.324219 C 474.363281 306.324219 471.773438 301.9375 471.773438 297.191406 C 471.773438 292.550781 474.289062 287.878906 480.1875 287.878906 C 485.6875 287.878906 488.347656 291.941406 488.347656 296.867188 C 488.347656 297.40625 488.3125 297.945312 488.242188 298.519531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 496.941406 291.65625 L 496.941406 300.679688 C 496.941406 302.082031 497.804688 302.726562 499.207031 302.726562 C 499.820312 302.726562 500.574219 302.582031 501.363281 302.332031 L 501.363281 305.785156 C 500.285156 306.144531 499.207031 306.324219 498.128906 306.324219 C 495.144531 306.324219 492.628906 304.777344 492.628906 301 L 492.628906 291.65625 L 489.753906 291.65625 L 489.753906 288.238281 L 492.628906 288.238281 L 492.628906 284.105469 L 496.941406 280.902344 L 496.941406 288.238281 L 501.363281 288.238281 L 501.363281 291.65625 Z M 496.941406 291.65625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 503.664062 301.363281 L 507.117188 299.816406 C 507.585938 301.109375 508.519531 302.726562 510.890625 302.726562 C 512.90625 302.726562 513.769531 301.578125 513.769531 300.640625 C 513.769531 297.65625 504.636719 299.636719 504.636719 293.054688 C 504.636719 289.640625 507.726562 287.878906 511.144531 287.878906 C 514.199219 287.878906 516.535156 289.316406 517.867188 291.726562 L 514.523438 293.558594 C 513.914062 292.445312 512.941406 291.292969 511 291.292969 C 509.597656 291.292969 508.734375 291.976562 508.734375 292.804688 C 508.734375 295.5 518.011719 293.917969 518.011719 300.390625 C 518.011719 304.527344 514.453125 306.324219 511.105469 306.324219 C 507.371094 306.324219 504.527344 304.058594 503.664062 301.363281 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 521.679688 280.902344 L 525.992188 280.902344 L 525.992188 295.429688 L 532.5 288.238281 L 538.289062 288.238281 L 531.675781 295.105469 L 539.042969 305.964844 L 533.902344 305.964844 L 528.726562 297.765625 L 525.992188 300.785156 L 525.992188 305.964844 L 521.679688 305.964844 Z M 521.679688 280.902344 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 551.054688 298.519531 L 547.207031 298.519531 C 545.734375 298.519531 544.871094 298.703125 544.296875 299.132812 C 543.828125 299.457031 543.578125 299.957031 543.578125 300.605469 C 543.578125 301.867188 544.621094 302.65625 546.347656 302.65625 C 548.933594 302.65625 551.054688 300.820312 551.054688 298.519531 M 555.371094 294.78125 L 555.371094 305.964844 L 551.414062 305.964844 L 551.054688 303.660156 C 550.011719 305.316406 547.996094 306.324219 545.664062 306.324219 C 541.921875 306.324219 539.261719 303.914062 539.261719 300.535156 C 539.261719 298.449219 540.199219 296.867188 541.921875 296.078125 C 543.109375 295.535156 544.621094 295.285156 546.632812 295.285156 L 551.054688 295.285156 L 551.054688 294.78125 C 551.054688 292.839844 549.761719 291.65625 547.710938 291.65625 C 545.914062 291.65625 544.222656 292.589844 542.929688 294.316406 L 539.804688 291.691406 C 541.921875 289.136719 544.546875 287.878906 547.785156 287.878906 C 552.457031 287.878906 555.371094 290.503906 555.371094 294.78125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 393.242188 338.472656 L 389.394531 338.472656 C 387.921875 338.472656 387.058594 338.652344 386.484375 339.082031 C 386.015625 339.40625 385.765625 339.910156 385.765625 340.558594 C 385.765625 341.816406 386.808594 342.605469 388.53125 342.605469 C 391.121094 342.605469 393.242188 340.773438 393.242188 338.472656 M 397.558594 334.734375 L 397.558594 345.914062 L 393.601562 345.914062 L 393.242188 343.613281 C 392.199219 345.269531 390.1875 346.273438 387.851562 346.273438 C 384.109375 346.273438 381.449219 343.863281 381.449219 340.488281 C 381.449219 338.402344 382.386719 336.820312 384.109375 336.027344 C 385.296875 335.488281 386.808594 335.238281 388.820312 335.238281 L 393.242188 335.238281 L 393.242188 334.734375 C 393.242188 332.792969 391.949219 331.605469 389.898438 331.605469 C 388.101562 331.605469 386.410156 332.542969 385.117188 334.265625 L 381.988281 331.640625 C 384.109375 329.089844 386.734375 327.832031 389.972656 327.832031 C 394.644531 327.832031 397.558594 330.457031 397.558594 334.734375 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 405.613281 334.445312 C 405.613281 336.136719 406.617188 337.503906 408.632812 337.503906 C 410.609375 337.503906 411.582031 336.171875 411.582031 334.445312 C 411.582031 332.613281 410.464844 331.425781 408.632812 331.425781 C 406.800781 331.425781 405.613281 332.648438 405.613281 334.445312 M 412.730469 348.71875 C 412.730469 347.101562 409.496094 347.171875 406.402344 346.632812 L 404.894531 348.109375 C 404.855469 348.214844 404.855469 348.324219 404.855469 348.394531 C 404.855469 349.90625 407.050781 350.371094 409.0625 350.371094 C 410.898438 350.371094 412.730469 349.941406 412.730469 348.71875 M 417.046875 348.324219 C 417.046875 352.027344 413.667969 353.609375 408.882812 353.609375 C 403.597656 353.609375 400.578125 351.667969 400.578125 348 C 400.578125 347.570312 400.613281 347.386719 400.652344 347.207031 L 403.167969 345.589844 C 401.945312 344.910156 401.082031 343.792969 401.082031 341.957031 C 401.082031 340.414062 401.695312 339.300781 402.738281 338.402344 C 401.835938 337.289062 401.300781 335.882812 401.300781 334.339844 C 401.300781 330.492188 404.605469 327.832031 408.558594 327.832031 C 410.105469 327.832031 411.542969 328.226562 412.730469 328.945312 L 415.425781 326.644531 L 417.691406 329.375 L 415.140625 331.460938 C 415.609375 332.359375 415.894531 333.402344 415.894531 334.554688 C 415.894531 338.507812 412.585938 341.023438 408.703125 341.023438 C 407.484375 341.023438 406.332031 340.773438 405.289062 340.339844 C 404.964844 340.558594 404.785156 340.84375 404.785156 341.277344 C 404.785156 344.691406 417.046875 341.421875 417.046875 348.324219 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 431.464844 335.238281 C 431.464844 332.863281 429.738281 331.425781 427.402344 331.425781 C 424.703125 331.425781 423.484375 333.402344 423.304688 335.238281 Z M 435.492188 338.472656 L 423.339844 338.472656 C 423.519531 340.808594 424.957031 342.355469 427.761719 342.355469 C 429.34375 342.355469 430.78125 341.851562 432.003906 340.449219 L 434.988281 343.074219 C 433.046875 345.234375 430.707031 346.273438 427.726562 346.273438 C 421.613281 346.273438 419.027344 341.890625 419.027344 337.140625 C 419.027344 332.503906 421.542969 327.832031 427.4375 327.832031 C 432.9375 327.832031 435.597656 331.894531 435.597656 336.820312 C 435.597656 337.355469 435.5625 337.898438 435.492188 338.472656 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 455.085938 334.480469 L 455.085938 345.914062 L 450.773438 345.914062 L 450.773438 335.558594 C 450.773438 334.335938 450.773438 331.605469 447.5 331.605469 C 443.472656 331.605469 443.472656 335.667969 443.472656 338.832031 L 443.472656 345.914062 L 439.160156 345.914062 L 439.160156 328.191406 L 443.472656 328.191406 L 443.472656 330.238281 C 444.734375 328.550781 446.675781 327.832031 448.832031 327.832031 C 452.820312 327.832031 455.085938 330.277344 455.085938 334.480469 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 458.179688 337.105469 C 458.179688 332.433594 460.949219 327.832031 466.738281 327.832031 C 470.261719 327.832031 473.03125 329.519531 474.394531 333.042969 L 470.296875 334.660156 C 469.828125 332.792969 468.5 331.605469 466.738281 331.605469 C 463.753906 331.605469 462.605469 334.300781 462.605469 337.105469 C 462.605469 339.910156 463.71875 342.5 466.738281 342.5 C 468.464844 342.5 469.828125 341.347656 470.296875 339.515625 L 474.21875 341.023438 C 473.03125 344.332031 470.296875 346.273438 466.773438 346.273438 C 460.984375 346.273438 458.179688 341.78125 458.179688 337.105469 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 477.488281 328.191406 L 481.800781 328.191406 L 481.800781 345.914062 L 477.488281 345.914062 Z M 477.378906 320.855469 L 481.910156 320.855469 L 481.910156 324.847656 L 477.378906 324.847656 Z M 477.378906 320.855469 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 486.761719 320.855469 L 491.292969 320.855469 L 491.292969 324.847656 L 486.761719 324.847656 Z M 484.246094 353.070312 L 484.246094 349.617188 C 484.75 349.761719 485.21875 349.832031 485.613281 349.832031 C 486.40625 349.832031 486.875 349.511719 486.875 348.71875 L 486.875 328.191406 L 491.1875 328.191406 L 491.1875 349.007812 C 491.1875 352.171875 489.425781 353.609375 487.015625 353.609375 C 486.191406 353.609375 485.21875 353.429688 484.246094 353.070312 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 32.156372%, 53.726196%)" fill-opacity="1" d="M 506.394531 338.472656 L 502.550781 338.472656 C 501.074219 338.472656 500.210938 338.652344 499.636719 339.082031 C 499.167969 339.40625 498.917969 339.910156 498.917969 340.558594 C 498.917969 341.816406 499.960938 342.605469 501.683594 342.605469 C 504.273438 342.605469 506.394531 340.773438 506.394531 338.472656 M 510.710938 334.734375 L 510.710938 345.914062 L 506.753906 345.914062 L 506.394531 343.613281 C 505.351562 345.269531 503.339844 346.273438 501.003906 346.273438 C 497.261719 346.273438 494.605469 343.863281 494.605469 340.488281 C 494.605469 338.402344 495.539062 336.820312 497.261719 336.027344 C 498.449219 335.488281 499.960938 335.238281 501.972656 335.238281 L 506.394531 335.238281 L 506.394531 334.734375 C 506.394531 332.792969 505.101562 331.605469 503.050781 331.605469 C 501.253906 331.605469 499.566406 332.542969 498.269531 334.265625 L 495.140625 331.640625 C 497.261719 329.089844 499.886719 327.832031 503.125 327.832031 C 507.796875 327.832031 510.710938 330.457031 510.710938 334.734375 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 522.21875 338.832031 L 526.675781 337.71875 C 527 340.519531 528.976562 342.210938 531.890625 342.210938 C 534.40625 342.210938 536.023438 340.953125 536.023438 339.011719 C 536.023438 337.285156 534.730469 336.207031 531.027344 334.734375 C 525.777344 332.683594 523.90625 330.777344 523.90625 327.398438 C 523.90625 323.265625 527.035156 320.496094 531.710938 320.496094 C 535.089844 320.496094 537.75 322.042969 539.332031 324.882812 L 535.59375 327.183594 C 534.730469 325.496094 533.253906 324.488281 531.566406 324.488281 C 529.769531 324.488281 528.402344 325.675781 528.402344 327.183594 C 528.402344 328.660156 529.625 329.628906 533.363281 331.101562 C 538.757812 333.152344 540.515625 335.023438 540.515625 338.617188 C 540.515625 343.109375 536.957031 346.203125 531.816406 346.203125 C 526.820312 346.203125 522.9375 343.21875 522.21875 338.832031 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 543.933594 320.855469 L 548.464844 320.855469 L 548.464844 324.847656 L 543.933594 324.847656 Z M 541.417969 353.070312 L 541.417969 349.617188 C 541.921875 349.761719 542.386719 349.832031 542.785156 349.832031 C 543.574219 349.832031 544.042969 349.511719 544.042969 348.71875 L 544.042969 328.191406 L 548.355469 328.191406 L 548.355469 349.007812 C 548.355469 352.171875 546.597656 353.609375 544.1875 353.609375 C 543.359375 353.609375 542.386719 353.429688 541.417969 353.070312 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 564.394531 335.238281 C 564.394531 332.863281 562.664062 331.425781 560.328125 331.425781 C 557.632812 331.425781 556.410156 333.402344 556.230469 335.238281 Z M 568.417969 338.472656 L 556.265625 338.472656 C 556.445312 340.808594 557.882812 342.355469 560.691406 342.355469 C 562.273438 342.355469 563.710938 341.851562 564.929688 340.449219 L 567.914062 343.074219 C 565.976562 345.234375 563.636719 346.273438 560.652344 346.273438 C 554.542969 346.273438 551.953125 341.890625 551.953125 337.140625 C 551.953125 332.503906 554.46875 327.832031 560.367188 327.832031 C 565.867188 327.832031 568.527344 331.894531 568.527344 336.820312 C 568.527344 337.355469 568.492188 337.898438 568.417969 338.472656 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 569.390625 328.191406 L 574.101562 328.191406 L 578.378906 340.308594 L 582.730469 328.191406 L 587.402344 328.191406 L 580.179688 345.914062 L 576.617188 345.914062 Z M 569.390625 328.191406 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 600.167969 335.238281 C 600.167969 332.863281 598.441406 331.425781 596.105469 331.425781 C 593.410156 331.425781 592.1875 333.402344 592.007812 335.238281 Z M 604.195312 338.472656 L 592.042969 338.472656 C 592.222656 340.808594 593.660156 342.355469 596.464844 342.355469 C 598.046875 342.355469 599.484375 341.851562 600.707031 340.449219 L 603.691406 343.074219 C 601.75 345.234375 599.414062 346.273438 596.429688 346.273438 C 590.320312 346.273438 587.730469 341.890625 587.730469 337.140625 C 587.730469 332.503906 590.246094 327.832031 596.140625 327.832031 C 601.644531 327.832031 604.304688 331.894531 604.304688 336.820312 C 604.304688 337.355469 604.265625 337.898438 604.195312 338.472656 "/>
+<path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 620.339844 328.839844 L 618.253906 332.648438 C 617.644531 332.253906 616.960938 332.039062 616.097656 332.039062 C 613.472656 332.039062 612.179688 333.65625 612.179688 337 L 612.179688 345.914062 L 607.863281 345.914062 L 607.863281 328.191406 L 612.214844 328.191406 L 612.214844 331.210938 C 612.96875 329.019531 614.945312 327.832031 616.960938 327.832031 C 618.144531 327.832031 619.191406 328.117188 620.339844 328.839844 "/></symbol>
+<symbol id="i-strelica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-trazi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-izbornik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-zatvori" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-telefon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-munja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+<symbol id="i-zgrada" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M9 11h.01M15 11h.01"/></symbol>
+<symbol id="i-skola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+<symbol id="i-kuca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></symbol>
+<symbol id="i-tvrtka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-pitanje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17h.01"/></symbol>
+<symbol id="i-kvacica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-upoz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-korisnik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></symbol>
+</defs>
+</svg>
+
+<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+<div class="traka">
+  <div class="wrap">
+    <p class="info">Javna, neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice</p>
+    <ul>
+      <li><a href="#novosti">Novosti</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#en" lang="en" hreflang="en">English</a></li>
+    </ul>
+  </div>
+</div>
+<header class="zaglavlje">
+  <div class="wrap">
+    <div class="zaglavlje__red">
+      <a class="logo" href="naslovnica.html"><svg role="img" aria-label="Regionalna energetska agencija Sjever, naslovnica"><use href="#logo"/></svg></a>
+      <div class="zaglavlje__alati">
+        <form class="pretraga-mala" role="search" action="#pretraga">
+          <label class="vh" for="q-zag">Pretražite stranicu</label>
+          <input id="q-zag" type="search" name="q" placeholder="Pretražite stranicu">
+          <button type="submit"><svg aria-hidden="true"><use href="#i-trazi"/></svg><span class="vh">Traži</span></button>
+        </form>
+        <a class="ikgumb samo-mob" href="tel:+38548289245"><svg aria-hidden="true"><use href="#i-telefon"/></svg>Nazovite</a>
+        <a class="ikgumb samo-mob" href="naslovnica.html#pretraga"><svg aria-hidden="true"><use href="#i-trazi"/></svg>Pretraga</a>
+        <button class="ikgumb samo-mob" type="button" aria-expanded="false" aria-controls="glavni-izbornik" id="izbornik-gumb"><svg aria-hidden="true"><use href="#i-izbornik"/></svg><span>Izbornik</span></button>
+      </div>
+    </div>
+    <nav class="nav" id="glavni-izbornik" aria-label="Glavni izbornik">
+      <div class="nav__grupe">
+        <div class="nav__grupa">
+          <span class="nav__oznaka" id="nav-za">Za koga</span>
+          <ul aria-labelledby="nav-za">
+            <li><a href="#gradovi">Gradovi i općine</a></li>
+            <li><a href="#ustanove">Javne ustanove</a></li>
+            <li><a href="#gradani">Građani</a></li>
+            <li><a href="#poduzeca">Poduzeća <span class="uvjetno">(uvjetno)</span></a></li>
+          </ul>
+        </div>
+        <div class="nav__grupa">
+          <span class="nav__oznaka" id="nav-sto">Što nudimo</span>
+          <ul aria-labelledby="nav-sto">
+            <li><a href="naslovnica.html#usluge" aria-current="page">Usluge</a></li>
+            <li><a href="#projekti">Projekti</a></li>
+            <li><a href="#znanje">Znanje i alati</a></li>
+            <li><a href="#o-agenciji">O agenciji</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="sadrzaj" tabindex="-1">
+  <div class="wrap">
+    <nav class="mrvice" aria-label="Krušne mrvice">
+      <ol>
+        <li><a href="naslovnica.html">Naslovnica</a></li>
+        <li><a href="naslovnica.html#usluge">Usluge</a></li>
+        <li><a href="naslovnica.html#usluge">Nabava i potrošnja energije</a></li>
+      </ol>
+    </nav>
+
+    <div class="usluga-uvod">
+      <p class="nadnaslov">Usluga za općine, gradove, županije i javne ustanove</p>
+      <h1>Objedinjena javna nabava električne energije i prirodnog plina</h1>
+      <p class="lead">Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma. Umjesto da svaka općina, škola ili vrtić sami provode nabavu, agencija provodi jedan postupak za sve koji su pristupili.</p>
+
+      <section class="ukratko" aria-labelledby="h-ukratko">
+        <div>
+          <h2 id="h-ukratko">Ukratko</h2>
+          <dl>
+            <div><dt>Za koga</dt><dd>Općine, gradovi, županije i njihove javne ustanove u cijeloj Hrvatskoj</dd></div>
+            <div><dt>Model plaćanja</dt><dd><span class="prip">[sadržaj u pripremi]</span><br><span class="mali">potvrđuje nositelj usluge</span></dd></div>
+            <div><dt>Sljedeći rok</dt><dd><strong>15. 4. 2027.</strong> struja<br><strong>1. 6. 2027.</strong> plin <span class="prip">[PROVJERITI]</span></dd></div>
+            <div><dt>U nabavi već</dt><dd><strong>230+</strong> javnih naručitelja<br><span class="mali">stanje: prosinac 2026.</span></dd></div>
+          </dl>
+        </div>
+        <div class="ukratko__cta">
+          <a class="gumb" href="#iskaz-interesa">Iskažite interes<svg aria-hidden="true"><use href="#i-strelica"/></svg></a>
+          <p class="mali">Javljamo se u <span class="prip">[rok odgovora]</span></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap sadrzaj-mreza">
+    <nav class="na-stranici" aria-labelledby="h-nastr">
+      <h2 id="h-nastr">Na ovoj stranici</h2>
+      <ol>
+        <li><a href="#dobivate" aria-current="true">Što dobivate</a></li>
+        <li><a href="#koraci">Kako teče pristupanje</a></li>
+        <li><a href="#pripremiti">Što trebate pripremiti</a></li>
+        <li><a href="#rokovi">Rokovi za 2027.</a></li>
+        <li><a href="#ustanove">Za škole, vrtiće i druge ustanove</a></li>
+        <li><a href="#tko">Tko je već u nabavi</a></li>
+        <li><a href="#pitanja">Česta pitanja</a></li>
+        <li><a href="#iskaz-interesa">Iskaz interesa</a></li>
+      </ol>
+    </nav>
+
+    <div class="tekst">
+      <section id="dobivate" aria-labelledby="h-dob">
+        <h2 id="h-dob">Što dobivate</h2>
+        <ul class="kvacice">
+          <li>Pripremu dokumentacije za nadmetanje, zajedno za sve naručitelje.</li>
+          <li>Provedbu postupka javne nabave do okvirnog sporazuma s opskrbljivačem.</li>
+          <li>Komunikaciju s Državnom komisijom za kontrolu postupaka javne nabave ako netko uloži žalbu.</li>
+          <li>Pristup OJN platformi za praćenje vaše nabave. <span class="prip">[PROVJERITI]</span></li>
+        </ul>
+        <p class="mali">Ušteda i zakonska osnova: <span class="prip">[sadržaj u pripremi]</span>, s izvorom i datumom provjere.</p>
+      </section>
+
+      <section id="koraci" aria-labelledby="h-kor">
+        <h2 id="h-kor">Kako teče pristupanje</h2>
+        <p>Uz svaki korak piše tko ga radi. Trajanje koraka dopunjuje nositelj usluge.</p>
+        <ol class="koraci">
+          <li class="korak">
+            <h3>Pošaljite iskaz interesa</h3>
+            <p>Ispunite kratki obrazac na dnu stranice ili nas nazovite.</p>
+            <span class="tko tko--vi"><svg aria-hidden="true"><use href="#i-korisnik"/></svg>Radite vi</span>
+          </li>
+          <li class="korak">
+            <h3>Dostavite ovlaštenje i podatke o potrošnji</h3>
+            <p>Ovlaštenjem nam dopuštate da nabavu provedemo i u vaše ime.</p>
+            <span class="tko tko--vi"><svg aria-hidden="true"><use href="#i-korisnik"/></svg>Radite vi</span>
+          </li>
+          <li class="korak">
+            <h3>Pripremamo dokumentaciju za sve naručitelje</h3>
+            <p>Objedinjujemo podatke svih naručitelja u jednu dokumentaciju za nadmetanje.</p>
+            <span class="tko tko--mi"><svg aria-hidden="true"><use href="#i-kvacica"/></svg>Radi agencija</span>
+          </li>
+          <li class="korak">
+            <h3>Provodimo postupak javne nabave</h3>
+            <p>Ako netko uloži žalbu, komunikaciju s Državnom komisijom vodimo mi.</p>
+            <span class="tko tko--mi"><svg aria-hidden="true"><use href="#i-kvacica"/></svg>Radi agencija</span>
+          </li>
+          <li class="korak">
+            <h3>Okvirni sporazum i ugovor o opskrbi</h3>
+            <p>Nakon okvirnog sporazuma sklapate ugovor s odabranim opskrbljivačem.</p>
+            <span class="tko tko--zajedno"><svg aria-hidden="true"><use href="#i-korisnik"/></svg>Zajedno</span>
+          </li>
+        </ol>
+        <div class="upozorenje"><svg aria-hidden="true"><use href="#i-info"/></svg><p>Radni prikaz koraka prema brošuri i stranici objedinjenanabava.hr. Prije objave potvrđuje ga nositelj usluge. <span class="prip">[PROVJERITI]</span></p></div>
+      </section>
+
+      <section id="pripremiti" aria-labelledby="h-pri">
+        <h2 id="h-pri">Što trebate pripremiti</h2>
+        <ul class="kvacice">
+          <li>Potpisano ovlaštenje <span class="mali">(predložak: <span class="prip">[PROVJERITI smije li biti javan]</span>)</span></li>
+          <li>Postojeći ugovor o opskrbi, da znamo kada istječe</li>
+          <li>Noviji račun za struju ili plin <span class="prip">[PROVJERITI popis dokumenata]</span></li>
+        </ul>
+      </section>
+
+      <section id="rokovi" aria-labelledby="h-rok">
+        <h2 id="h-rok">Rokovi za 2027.</h2>
+        <div class="tablica-omot">
+          <table class="tablica-slozena">
+            <caption>Rokovi za pristupanje sljedećim postupcima. Stanje 17. 12. 2026. <span class="prip">[PROVJERITI]</span></caption>
+            <thead><tr><th scope="col">Energent</th><th scope="col">Rok za pristupanje</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td data-o="Energent">Električna energija</td><td data-o="Rok"><b>15. 4. 2027.</b></td><td data-o="Status"><span class="status status--otvoreno"><svg aria-hidden="true"><use href="#i-kvacica"/></svg>Otvoreno</span></td></tr>
+              <tr><td data-o="Energent">Prirodni plin</td><td data-o="Rok"><b>1. 6. 2027.</b></td><td data-o="Status"><span class="status status--najava"><svg aria-hidden="true"><use href="#i-sat"/></svg>Najavljeno</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mali">Što ako postojeći ugovor istječe kasnije: <span class="prip">[odgovor u pripremi]</span></p>
+      </section>
+
+      <section id="ustanove" aria-labelledby="h-ust">
+        <h2 id="h-ust">Za škole, vrtiće i druge ustanove</h2>
+        <p>Ustanove su većina naručitelja u objedinjenoj nabavi. Najčešće ih uputi osnivač, općina ili grad.</p>
+        <details>
+          <summary>Može li se ustanova uključiti sama, bez osnivača?</summary>
+          <div><p><span class="prip">[odgovor u pripremi]</span></p></div>
+        </details>
+        <details>
+          <summary>Što ako ustanova već ima ugovor s opskrbljivačem?</summary>
+          <div><p><span class="prip">[odgovor u pripremi]</span></p></div>
+        </details>
+        <details>
+          <summary>Tko odgovara ako netko uloži žalbu?</summary>
+          <div><p>Komunikaciju s Državnom komisijom za kontrolu postupaka javne nabave preuzima agencija. <span class="mali">Izvor: objedinjenanabava.hr</span></p></div>
+        </details>
+      </section>
+
+      <section id="tko" aria-labelledby="h-tko">
+        <h2 id="h-tko">Tko je već u nabavi</h2>
+        <p>U objedinjenoj nabavi struje i plina sudjeluje <strong>230+ javnih naručitelja</strong> <span class="mali">(stanje: prosinac 2026.)</span>. Provjerite tko je iz vaše županije.</p>
+        <form class="filtar" action="#tko">
+          <div class="polje"><label for="f-zup">Županija</label>
+            <select id="f-zup" name="zupanija" style="max-width:300px"><option>Sve županije</option><option>Koprivničko-križevačka</option><option>Varaždinska</option><option>Virovitičko-podravska</option><option>Ostale [popis u pripremi]</option></select></div>
+          <div class="polje"><label for="f-vrsta">Vrsta naručitelja</label>
+            <select id="f-vrsta" name="vrsta" style="max-width:260px"><option>Svi</option><option>Općina ili grad</option><option>Županija</option><option>Javna ustanova</option></select></div>
+          <button class="gumb gumb--drugi" type="submit">Prikaži</button>
+        </form>
+        <p class="mali" aria-live="polite">Popis naručitelja: <span class="prip">[sadržaj u pripremi, preuzima se iz evidencije OJN-a]</span></p>
+      </section>
+
+      <section id="pitanja" aria-labelledby="h-pit">
+        <h2 id="h-pit">Česta pitanja</h2>
+        <details>
+          <summary>Koliko usluga košta i tko je plaća?</summary>
+          <div><p><span class="prip">[odgovor u pripremi]</span></p></div>
+        </details>
+        <details>
+          <summary>Na koliko se godina sklapa okvirni sporazum?</summary>
+          <div><p><span class="prip">[odgovor u pripremi]</span></p></div>
+        </details>
+        <details>
+          <summary>Već smo u objedinjenoj nabavi. Moramo li se ponovno prijaviti?</summary>
+          <div><p><span class="prip">[odgovor u pripremi]</span></p></div>
+        </details>
+        <h3 style="margin-top:40px">Povezano</h3>
+        <ul class="novosti">
+          <li><a href="#">Vodič: kako se općina ili ustanova uključuje u objedinjenu nabavu</a></li>
+          <li><a href="#">OJN platforma za postojeće naručitelje</a></li>
+          <li><a href="#">Upravljanje i održavanje ISGE-a: praćenje potrošnje energije i vode</a></li>
+        </ul>
+      </section>
+
+      <section id="iskaz-interesa" aria-labelledby="h-isk">
+        <h2 id="h-isk">Iskažite interes za objedinjenu nabavu</h2>
+        <p>Javit ćemo vam se s koracima i rokovima za vašu općinu ili ustanovu. Polja su obavezna osim ako piše drugačije.</p>
+        <div class="obrazac-mreza">
+          <form id="obrazac" novalidate action="#iskaz-interesa">
+            <div class="sazetak-gresaka" id="sazetak" tabindex="-1" hidden role="alert" aria-labelledby="h-gr">
+              <h3 id="h-gr">Provjerite označena polja</h3>
+              <ul id="popis-gresaka"></ul>
+            </div>
+            <div class="polje">
+              <label for="usluga">Usluga</label>
+              <select id="usluga" name="usluga"><option selected>Objedinjena javna nabava struje i plina</option><option>Upravljanje i održavanje ISGE-a</option><option>Drugo</option></select>
+            </div>
+            <fieldset class="polje">
+              <legend>Za koga šaljete upit?</legend>
+              <div class="izbor">
+                <label><input type="radio" name="vrsta" value="opcina" checked> Općina ili grad</label>
+                <label><input type="radio" name="vrsta" value="zupanija"> Županija</label>
+                <label><input type="radio" name="vrsta" value="ustanova"> Škola, vrtić ili druga javna ustanova</label>
+                <label><input type="radio" name="vrsta" value="drugo"> Drugo</label>
+              </div>
+            </fieldset>
+            <div class="polje" id="p-naziv">
+              <label for="naziv">Naziv općine, grada ili ustanove</label>
+              <p class="poruka-greske" id="g-naziv" hidden><svg aria-hidden="true"><use href="#i-upoz"/></svg><span>Upišite naziv općine, grada ili ustanove</span></p>
+              <input id="naziv" name="naziv" type="text" autocomplete="organization">
+            </div>
+            <fieldset class="polje">
+              <legend>Što vas zanima?</legend>
+              <div class="izbor izbor--red">
+                <label><input type="checkbox" name="en" value="struja" checked> Električna energija</label>
+                <label><input type="checkbox" name="en" value="plin"> Prirodni plin</label>
+              </div>
+            </fieldset>
+            <div class="polje">
+              <label for="istek">Kada istječe postojeći ugovor? <span class="neob">(neobavezno)</span></label>
+              <span class="uputa" id="istek-u">Mjesec i godina, npr. 6/2027. Ako ne znate, ostavite prazno.</span>
+              <input id="istek" name="istek" type="text" inputmode="numeric" aria-describedby="istek-u" style="max-width:180px">
+            </div>
+            <div class="polje" id="p-ime">
+              <label for="ime">Ime i prezime</label>
+              <p class="poruka-greske" id="g-ime" hidden><svg aria-hidden="true"><use href="#i-upoz"/></svg><span>Upišite ime i prezime</span></p>
+              <input id="ime" name="ime" type="text" autocomplete="name">
+            </div>
+            <div class="polje" id="p-email">
+              <label for="email">E-pošta</label>
+              <p class="poruka-greske" id="g-email" hidden><svg aria-hidden="true"><use href="#i-upoz"/></svg><span>Upišite e-poštu u obliku ime@primjer.hr</span></p>
+              <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="polje">
+              <label for="tel">Telefon <span class="neob">(neobavezno)</span></label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" style="max-width:260px">
+            </div>
+            <p class="privola">Podatke koristimo samo za odgovor na ovaj upit. <a href="#">Kako obrađujemo osobne podatke</a></p>
+            <button class="gumb" type="submit">Pošaljite iskaz interesa</button>
+          </form>
+          <aside class="uz-obrazac" aria-labelledby="h-radije">
+            <h3 id="h-radije">Radije telefonom ili e-poštom?</h3>
+            <dl>
+              <dt>Telefon</dt><dd><a href="tel:+38548289245">048 289 245</a></dd>
+              <dt>E-pošta</dt><dd><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></dd>
+              <dt>Radno vrijeme</dt><dd><span class="prip">[sadržaj u pripremi]</span></dd>
+            </dl>
+            <p class="mali" style="margin-top:16px">Upit prosljeđujemo osobi koja vodi objedinjenu nabavu.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="provjera">
+        <p>Zadnja provjera sadržaja: <span class="prip">[datum]</span></p>
+        <p>Sadržaj potvrđuje: nositelj usluge objedinjene nabave</p>
+        <p><a href="#">Prijavite grešku na stranici</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="podnozje">
+  <div class="wrap">
+    <div class="podnozje__mreza">
+      <div>
+        <a class="logo" href="naslovnica.html"><svg role="img" aria-label="Regionalna energetska agencija Sjever, naslovnica"><use href="#logo"/></svg></a>
+        <p>Javna, neprofitna ustanova. Osnivači: Grad Koprivnica, Grad Varaždin i Grad Virovitica.</p>
+        <p><a href="tel:+38548289245">048 289 245</a> · <a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></p>
+      </div>
+      <div>
+        <h2>Uredi</h2>
+        <p>Koprivnica<br>Trg dr. Žarka Dolinara 1</p>
+        <p>Varaždin<br>Trg bana Josipa Jelačića 17</p>
+      </div>
+      <div>
+        <h2>Transparentnost</h2>
+        <ul>
+          <li><a href="#">Pravo na pristup informacijama</a></li>
+          <li><a href="#">Službeni dokumenti</a></li>
+          <li><a href="#">Javna nabava</a></li>
+          <li><a href="#">Zaštita osobnih podataka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Stranica</h2>
+        <ul>
+          <li><a href="#">Izjava o pristupačnosti</a></li>
+          <li><a href="#">Politika kolačića</a></li>
+          <li><button class="postavke" type="button">Postavke kolačića</button></li>
+          <li><a href="#">Za medije</a></li>
+          <li><a href="#">Rad u REA Sjever</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="podnozje__dno">
+      <p>© 2026. Regionalna energetska agencija Sjever</p>
+      <p>Članstva: <span class="prip">[sadržaj u pripremi]</span> · Društvene mreže: <a href="#">Facebook</a> · <a href="#">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.replace('no-js','js');
+(function(){
+  var b=document.getElementById('izbornik-gumb'),n=document.getElementById('glavni-izbornik');
+  if(!b||!n)return;
+  b.addEventListener('click',function(){
+    var o=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!o));n.classList.toggle('otvoren',!o);
+    b.querySelector('span').textContent=o?'Izbornik':'Zatvori';
+    b.querySelector('use').setAttribute('href',o?'#i-izbornik':'#i-zatvori');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus();}});
+  if(location.hash==='#izbornik-otvoren')b.click();
+})();
+
+(function(){
+  var f=document.getElementById('obrazac');if(!f)return;
+  var polja=[['naziv','Upišite naziv općine, grada ili ustanove'],['ime','Upišite ime i prezime'],['email','Upišite e-poštu u obliku ime@primjer.hr']];
+  function provjeri(){
+    var gr=[];
+    polja.forEach(function(p){
+      var el=document.getElementById(p[0]),ok=p[0]==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value):el.value.trim()!=='';
+      document.getElementById('p-'+p[0]).classList.toggle('polje--greska',!ok);
+      document.getElementById('g-'+p[0]).hidden=ok;
+      el.setAttribute('aria-invalid',String(!ok));
+      if(!ok){el.setAttribute('aria-describedby','g-'+p[0]);gr.push(p);}else el.removeAttribute('aria-describedby');
+    });
+    var s=document.getElementById('sazetak'),u=document.getElementById('popis-gresaka');
+    u.innerHTML=gr.map(function(p){return '<li><a href="#'+p[0]+'">'+p[1]+'</a></li>'}).join('');
+    s.hidden=!gr.length;return gr.length;
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();if(provjeri()){document.getElementById('sazetak').focus();}else{f.innerHTML='<div class="upozorenje" style="border-color:var(--zelena-700);background:var(--tint-z)"><p><strong>Hvala, iskaz interesa je zaprimljen.</strong> (Prototip: ništa nije poslano.)</p></div>';}});
+  if(/greske/.test(location.search)){provjeri();}
+  /* oznaka trenutnog odjeljka u „Na ovoj stranici” */
+  var veze=[].slice.call(document.querySelectorAll('.na-stranici a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){veze.forEach(function(a){a.removeAttribute('aria-current')});var a=document.querySelector('.na-stranici a[href="#'+e.target.id+'"]');if(a)a.setAttribute('aria-current','true');}})},{rootMargin:'-20% 0px -70% 0px'});
+    veze.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t);});
+  }
+})();
+
+</script>
+</body>
+</html>

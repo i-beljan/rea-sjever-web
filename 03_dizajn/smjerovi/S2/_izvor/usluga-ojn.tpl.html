@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objedinjena javna nabava električne energije i prirodnog plina · REA Sjever · S2 prototip</title>
+<meta name="description" content="Jedan postupak nabave struje i plina za više javnih naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i ustanove.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+/* ---------- usluga ---------- */
+.crumbs{padding-top:20px;font-size:15px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 0}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 10px;color:var(--ink-2)}
+.crumbs a{display:inline-flex;min-height:32px;align-items:center}
+.layout{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gut);padding-bottom:96px}
+.phead{grid-column:1/9;padding:32px 0 40px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.phead h1{font-size:52px;line-height:1.06;letter-spacing:-.025em;margin-top:14px;font-weight:700}
+.phead .lead{font-size:21px;line-height:1.5;margin-top:20px;max-width:34em}
+.phead .facts{display:flex;gap:40px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.key{grid-column:9/13;grid-row:1/span 3;align-self:start;position:sticky;top:104px;margin-top:32px;border-top:4px solid var(--blue);background:var(--bg-alt);padding:20px 24px 24px}
+.key h2{font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.key dl{margin:8px 0 20px}
+.key dl>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.key dt{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin-bottom:4px}
+.key dd{margin:0;font-size:17px;font-weight:550;line-height:1.4}
+.key .btn{width:100%;justify-content:center}
+.key .alt{margin-top:12px;font-size:15px;text-align:center}
+.content{grid-column:1/9}
+.toc{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:8px}
+.toc h2{font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:4px}
+.toc ol{display:flex;flex-wrap:wrap;gap:0 4px}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px 0 0;font-size:16px;font-weight:550}
+.toc li{display:flex;align-items:center}.toc li+li::before{content:"·";margin-right:10px;color:var(--ink-2)}
+.block{padding:56px 0 0}
+.block>h2{font-size:32px;margin-bottom:20px;display:flex;align-items:baseline;gap:14px}
+.block>h2 .n{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--green-700)}
+.block>p{max-width:40em}
+.block>p+p{margin-top:12px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks li svg{width:22px;height:22px;color:var(--green-700);margin-top:3px}
+/* swimlane */
+.lanes{display:grid;grid-template-columns:110px repeat(4,1fr);border-top:2px solid var(--ink);margin-top:8px}
+.lane-l{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);padding:16px 8px 16px 0;border-bottom:1px solid var(--line)}
+.cell{border-bottom:1px solid var(--line);border-left:1px dashed var(--line);padding:12px 10px;min-height:120px;position:relative}
+.step{background:#fff;border:2px solid var(--blue);border-radius:var(--r);padding:12px;height:100%}
+.step.us{border-color:var(--green-700);background:var(--green-50)}
+.step .k{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.step h3{font-size:17px;line-height:1.3;margin:4px 0}
+.step p{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.flow{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0}
+.flow span{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);padding-left:10px;border-left:1px dashed var(--line)}
+.lanes-note{margin-top:12px}
+.lanes-m{display:none}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);border-bottom:2px solid var(--ink)}
+td b{font-weight:650}
+caption{caption-side:bottom;text-align:left;padding-top:10px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;font-weight:650;font-size:18px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:24px;color:var(--blue);flex:none;width:24px;text-align:center}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 0 18px;max-width:40em}
+.filter{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--bg-alt);padding:16px;margin:20px 0 0;border:1px solid var(--line)}
+.filter label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+.filter select{width:100%;min-height:48px;border:2px solid var(--line-ui);border-radius:var(--r);font:inherit;font-size:16px;padding:0 10px;background:#fff;color:var(--ink)}
+.filter .btn{min-height:48px}
+.res-meta{display:flex;justify-content:space-between;margin:16px 0 4px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.rel li{padding:16px 20px 16px 0;border-right:1px solid var(--line);margin-right:20px}
+.rel li:last-child{border:0;margin:0}
+.rel a{font-weight:650;font-size:18px}
+.rel p{font-size:15px;color:var(--ink-2);margin-top:4px}
+.cta-band{background:var(--blue);padding:48px 0;--focus:#9FD16B}
+.cta-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:center}
+.cta-grid>div:first-child{grid-column:1/8}
+.cta-grid>div:last-child{grid-column:8/13;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cta-band h2{color:#fff;font-size:34px}
+.cta-band h2 em{font-style:normal;color:var(--green)}
+.cta-band p{color:#fff;margin-top:12px}
+.cta-band .btn{background:#fff;color:var(--blue);border-color:#fff}
+.cta-band .btn:hover{background:var(--blue-50)}
+.cta-band .chan a{color:#fff;font-weight:650;font-size:19px;display:inline-flex;min-height:40px;align-items:center}
+.checked{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:1100px){.phead h1{font-size:42px}}
+@media (max-width:900px){
+  .layout{display:flex;flex-direction:column;padding-bottom:64px}
+  .phead{padding:16px 0 24px}
+  .phead h1{font-size:32px;line-height:1.1}
+  .phead .lead{font-size:17px}
+  .phead .facts{gap:24px;margin-top:20px;padding-top:16px}
+  .key{position:static;margin:0 calc(var(--gut)*-1);padding:16px var(--gut) 20px}
+  .key dl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .key dl>div:nth-child(1),.key dl>div:nth-child(4){grid-column:1/-1}
+  .toc{margin-top:32px}
+  .block{padding-top:44px}
+  .block>h2{font-size:26px}
+  .lanes{display:none}
+  .lanes-m{display:block;border-top:2px solid var(--ink)}
+  .lanes-m li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .lanes-m .k{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700}
+  .lanes-m .us .k{background:var(--green-700)}
+  .lanes-m h3{font-size:18px}
+  .lanes-m p{font-size:15px;color:var(--ink-2)}
+  .block thead{display:none}
+  .block tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .block td{display:grid;grid-template-columns:130px 1fr;gap:8px;border:0;padding:4px 0}
+  .block td[colspan]{display:block}
+  .block td::before{content:attr(data-l);font-family:var(--mono);font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;padding-top:3px}
+  .filter{grid-template-columns:1fr;margin:20px calc(var(--gut)*-1) 0;border-left:0;border-right:0}
+  .rel{grid-template-columns:1fr}
+  .rel li{border-right:0;margin:0;border-bottom:1px solid var(--line)}
+  .cta-grid{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+  .cta-band h2{font-size:27px}
+}
+</style>
+</head>
+<body>
+{{HEADER}}
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li><a href="naslovnica.html">Naslovnica</a></li>
+      <li><a href="#">Usluge</a></li>
+      <li><span aria-current="page">Objedinjena javna nabava</span></li>
+    </ol>
+  </nav>
+
+  <div class="wrap layout">
+    <header class="phead">
+      <p class="meta eyebrow">Usluga · 01 Nabava i potrošnja energije</p>
+      <h1>Objedinjena javna nabava električne energije i prirodnog plina</h1>
+      <p class="lead">Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i njihove javne ustanove.</p>
+      <div class="facts">
+        <div class="data-pt"><span class="v num">230+</span><span class="l">javnih naručitelja u objedinjenoj nabavi struje i plina</span><span class="src">Stanje: prosinac 2026. · <a href="#">izvor</a></span></div>
+      </div>
+    </header>
+
+    <aside class="key" aria-labelledby="key-h">
+      <h2 id="key-h">Ukratko</h2>
+      <dl>
+        <div><dt>Za koga</dt><dd>Općine, gradovi, županije i javne ustanove u cijeloj Hrvatskoj</dd></div>
+        <div><dt>Model plaćanja</dt><dd><span class="pay">Plaćena usluga</span> <span class="ph">[provjeriti]</span></dd></div>
+        <div><dt>Trajanje</dt><dd><span class="ph">[u pripremi]</span></dd></div>
+        <div><dt>Sljedeći rok</dt><dd>Električna energija: <span class="ph">[datum u pripremi]</span><br><span class="st st-soon">Najavljen</span> <span class="ph">primjer</span></dd></div>
+      </dl>
+      <a class="btn btn-primary" href="#">Iskažite interes {{ARR}}</a>
+      <p class="alt">ili nazovite <a href="tel:+38548289245">048 289 245</a></p>
+    </aside>
+
+    <div class="content">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Na ovoj stranici</h2>
+        <ol>
+          <li><a href="#dobivate">Što dobivate</a></li>
+          <li><a href="#koraci">Kako teče</a></li>
+          <li><a href="#rokovi">Rokovi</a></li>
+          <li><a href="#pripremiti">Što pripremiti</a></li>
+          <li><a href="#ustanove">Za ustanove</a></li>
+          <li><a href="#reference">Tko je već u nabavi</a></li>
+        </ol>
+      </nav>
+
+      <section class="block" id="zasto" aria-labelledby="zasto-h">
+        <h2 id="zasto-h"><span class="n">01</span>Zašto zajednička nabava</h2>
+        <p>Javni naručitelji struju i plin nabavljaju postupkom javne nabave. Umjesto da svaka općina i ustanova provodi vlastiti postupak, mi provodimo jedan postupak za sve naručitelje koji se uključe.</p>
+        <p><span class="ph">[zakonska osnova, izvor i datum provjere: u pripremi]</span></p>
+      </section>
+
+      <section class="block" id="dobivate" aria-labelledby="dob-h">
+        <h2 id="dob-h"><span class="n">02</span>Što dobivate</h2>
+        <ul class="checks">
+          <li>{{CHK}}<span>Pripremu dokumentacije o nabavi za sve uključene naručitelje.</span></li>
+          <li>{{CHK}}<span>Jedan postupak javne nabave umjesto zasebnog postupka za svakog naručitelja.</span></li>
+          <li>{{CHK}}<span>Okvirni sporazum s odabranim opskrbljivačem.</span></li>
+          <li>{{CHK}}<span>Komunikaciju s Državnom komisijom za kontrolu postupaka javne nabave ako se uloži žalba. <span class="ph">[provjeriti]</span></span></li>
+          <li>{{CHK}}<span>Pristup OJN platformi za naručitelje. <span class="ph">[opseg provjeriti]</span></span></li>
+        </ul>
+      </section>
+
+      <section class="block" id="koraci" aria-labelledby="kor-h">
+        <h2 id="kor-h"><span class="n">03</span>Kako teče: tko što radi</h2>
+        <div class="lanes" role="img" aria-labelledby="kor-h" aria-describedby="lanes-desc">
+          <div class="lane-l">Vi</div>
+          <div class="cell"><div class="step us"><span class="k">1</span><h3>Iskaz interesa</h3><p>Obrazac ili poziv</p></div></div>
+          <div class="cell"><div class="step us"><span class="k">2</span><h3>Ovlaštenje i podaci</h3><p>Ovlaštenje, ugovor, račun</p></div></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="lane-l">REA Sjever</div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"><div class="step"><span class="k">3</span><h3>Postupak javne nabave</h3><p>Dokumentacija, objava, odabir</p></div></div>
+          <div class="cell"><div class="step"><span class="k">4</span><h3>Okvirni sporazum</h3><p>Zatim ugovori naručitelja</p></div></div>
+          <div class="flow" aria-hidden="true"><span>trajanje: [?]</span><span>trajanje: [?]</span><span>trajanje: [?]</span><span>trajanje: [?]</span></div>
+        </div>
+        <ol class="lanes-m" id="lanes-desc">
+          <li class="us"><span class="k">1</span><div><h3>Iskaz interesa</h3><p>Radite vi: obrazac ili poziv. Trajanje: [u pripremi]</p></div></li>
+          <li class="us"><span class="k">2</span><div><h3>Ovlaštenje i podaci</h3><p>Radite vi: ovlaštenje, postojeći ugovor, račun.</p></div></li>
+          <li><span class="k">3</span><div><h3>Postupak javne nabave</h3><p>Radi REA Sjever: dokumentacija, objava, odabir ponude.</p></div></li>
+          <li><span class="k">4</span><div><h3>Okvirni sporazum</h3><p>Radi REA Sjever; zatim naručitelji sklapaju ugovore.</p></div></li>
+        </ol>
+        <p class="meta lanes-note"><span class="ph">koraci i trajanje: provjeriti s nositeljem usluge</span></p>
+      </section>
+
+      <section class="block" id="rokovi" aria-labelledby="rok-h">
+        <h2 id="rok-h"><span class="n">04</span>Rokovi</h2>
+        <table class="rokovi">
+          <caption class="meta">Zadnja provjera: <span class="ph">[datum]</span> · Statusi su primjer prikaza dok nositelj usluge ne potvrdi rokove.</caption>
+          <thead><tr><th scope="col">Energent</th><th scope="col">Sljedeći postupak</th><th scope="col">Rok za iskaz interesa</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Energent"><b>Električna energija</b></td><td data-l="Postupak"><span class="ph">[razdoblje u pripremi]</span></td><td data-l="Rok"><span class="ph">[datum u pripremi]</span></td><td data-l="Status"><span class="st st-soon">Najavljen</span></td></tr>
+            <tr><td data-l="Energent"><b>Prirodni plin</b></td><td data-l="Postupak"><span class="ph">[razdoblje u pripremi]</span></td><td data-l="Rok"><span class="ph">[datum u pripremi]</span></td><td data-l="Status"><span class="st st-closed">Zatvoren</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" id="pripremiti" aria-labelledby="pri-h">
+        <h2 id="pri-h"><span class="n">05</span>Što trebate pripremiti</h2>
+        <ul class="checks">
+          <li>{{CHK}}<span><b>Ovlaštenje</b> za provedbu postupka u vaše ime. Predložak: <span class="ph">[u pripremi, provjeriti smije li biti javan]</span></span></li>
+          <li>{{CHK}}<span><b>Postojeći ugovor</b> o opskrbi, zbog datuma isteka.</span></li>
+          <li>{{CHK}}<span><b>Račun</b> za struju ili plin, zbog podataka o mjernim mjestima i potrošnji.</span></li>
+        </ul>
+        <p class="meta" style="margin-top:12px"><span class="ph">popis dokumenata: provjeriti aktualnost</span></p>
+      </section>
+
+      <section class="block" id="ustanove" aria-labelledby="ust-h">
+        <h2 id="ust-h"><span class="n">06</span>Za javne ustanove</h2>
+        <p>Škole, vrtići, bolnice i druge ustanove mogu se uključiti u objedinjenu nabavu. <span class="ph">[uvjeti u pripremi]</span></p>
+        <div class="faq" id="pitanja" style="margin-top:20px">
+          <details><summary>Može li se ustanova uključiti sama, bez osnivača?</summary><div class="ans"><span class="ph">[odgovor u pripremi]</span></div></details>
+          <details><summary>Što se događa s postojećim ugovorom o opskrbi?</summary><div class="ans"><span class="ph">[odgovor u pripremi]</span></div></details>
+          <details><summary>Tko odgovara ako netko uloži žalbu?</summary><div class="ans">Komunikaciju s Državnom komisijom za kontrolu postupaka javne nabave preuzima agencija. <span class="ph">[provjeriti]</span></div></details>
+          <details><summary>Kako pratim ugovor i potrošnju nakon postupka?</summary><div class="ans">Na OJN platformi za naručitelje. Za praćenje potrošnje u zgradama pogledajte i uslugu ISGE. <span class="ph">[provjeriti]</span></div></details>
+        </div>
+      </section>
+
+      <section class="block" id="reference" aria-labelledby="ref-h">
+        <h2 id="ref-h"><span class="n">07</span>Tko je već u nabavi</h2>
+        <p>U objedinjenoj nabavi struje i plina je <b class="num">230+</b> javnih naručitelja (stanje: prosinac 2026.). Pogledajte naručitelje iz svoje županije.</p>
+        <form class="filter" action="#" method="get" aria-label="Filtriraj naručitelje">
+          <div><label for="zup">Županija</label><select id="zup" name="zupanija"><option>Sve županije</option><option>Koprivničko-križevačka</option><option>Varaždinska</option><option>Virovitičko-podravska</option><option>ostale [popis u pripremi]</option></select></div>
+          <div><label for="en">Energent</label><select id="en" name="energent"><option>Struja i plin</option><option>Električna energija</option><option>Prirodni plin</option></select></div>
+          <button class="btn btn-secondary" type="submit">Prikaži</button>
+        </form>
+        <div class="res-meta"><p class="meta" aria-live="polite">Prikazano: <span class="ph">[broj]</span> naručitelja</p><p class="meta">Sortirano po nazivu</p></div>
+        <table>
+          <caption class="vh">Naručitelji u objedinjenoj nabavi</caption>
+          <thead><tr><th scope="col">Naručitelj</th><th scope="col">Županija</th><th scope="col">Energent</th><th scope="col">Od godine</th></tr></thead>
+          <tbody>
+            <tr><td colspan="4" data-l=""><span class="ph">[popis naručitelja u pripremi: izvor je popis nositelja usluge]</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" aria-labelledby="pov-h">
+        <h2 id="pov-h"><span class="n">08</span>Povezano</h2>
+        <ul class="rel">
+          <li><a href="#">Vodič: kako se općina ili ustanova uključuje u objedinjenu nabavu</a><p>Korak po korak, s dokumentima.</p></li>
+          <li><a href="#">Upravljanje i održavanje ISGE-a</a><p>Praćenje potrošnje energije i vode u javnim zgradama.</p></li>
+          <li><a href="#">OJN platforma</a> <span class="tag">za naručitelje</span><p>Ulaz za naručitelje koji su već u nabavi.</p></li>
+        </ul>
+      </section>
+
+      <p class="checked meta">Zadnja provjera sadržaja: <span class="ph">[datum]</span> · Sadržaj potvrđuje nositelj usluge.</p>
+    </div>
+  </div>
+
+  <section class="cta-band dark" aria-labelledby="cta-h">
+    <div class="wrap cta-grid">
+      <div>
+        <h2 id="cta-h">Uključite se u <em>sljedeći postupak.</em></h2>
+        <p>Pošaljite iskaz interesa. Obrazac već ima odabranu uslugu, a upit usmjeravamo osobi koja vodi objedinjenu nabavu.</p>
+      </div>
+      <div>
+        <a class="btn" href="#">Iskažite interes {{ARR}}</a>
+        <p class="chan"><a href="tel:+38548289245">048 289 245</a> · <a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script>
+{{JS_COMMON}}
+</script>
+</body>
+</html>

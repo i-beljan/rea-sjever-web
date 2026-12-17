@@ -1,0 +1,153 @@
+/* S2 · Moderan, tehnološki i inovativan · REA Sjever · prototip K3
+   Tokeni su ovdje; vrijednosti i kontrasti u OBRAZLOZENJE.md */
+:root{
+  --blue:#02528A;          /* brand, 8,15:1 na bijeloj */
+  --blue-deep:#013A63;     /* tamne plohe (alati, podnožje) */
+  --blue-50:#EEF4F9;
+  --blue-100:#D9E6F1;
+  --green:#7FBE41;         /* brand: samo plohe, grafike, veliki tekst na plavoj */
+  --green-700:#3D6B17;     /* zelena za tekst i oznake na bijeloj */
+  --green-50:#EFF6E7;
+  --green-200:#D3E8BC;
+  --ink:#10212F;
+  --ink-2:#4A5966;
+  --line:#D5DEE6;          /* dekorativne linije */
+  --line-ui:#71808D;       /* rubovi polja i kontrola, >= 3:1 */
+  --bg-alt:#F4F7FA;
+  --amber-700:#8A4B00;     /* status „najavljen” */
+  --focus:#02528A;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --wrap:1280px;--gut:24px;
+  --r:4px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;font-family:var(--font);font-size:18px;line-height:1.55;color:var(--ink);background:#fff;font-feature-settings:"tnum" 0}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.dark{--focus:#9FD16B;color:#fff}
+.dark a{color:#fff}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:650;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.dark h2,.dark h3{color:#fff}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--blue);color:#fff;padding:12px 16px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.meta{font-family:var(--mono);font-size:13px;line-height:1.4;letter-spacing:.02em;color:var(--ink-2)}
+.dark .meta{color:#C9D8E6}
+.ph{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(2,82,138,.06) 6px 12px);border:1px dashed var(--line-ui);padding:0 6px;border-radius:2px;color:var(--ink-2);font-size:.9em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dark .ph{color:#DCE7F1;border-color:#8FB0CB;background:none}
+
+/* ---------- zaglavlje ---------- */
+.util{background:var(--blue-deep);color:#fff;font-size:14px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
+.util a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
+.util a:hover{text-decoration:underline}
+.util ul{display:flex;gap:20px}
+.util .lang{font-family:var(--mono);font-size:13px;border:1px solid #8FB0CB;padding:0 8px;border-radius:2px}
+.util{--focus:#9FD16B}
+.site-head{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:32px;min-height:80px}
+.logo{display:block;width:196px;flex:none}
+.logo svg{width:100%;height:auto}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav ul{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:550;font-size:16px;border-radius:var(--r)}
+.nav a:hover{background:var(--blue-50);color:var(--blue)}
+.nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue);border-radius:0}
+.nav .grp-label{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
+.nav .sep{width:1px;height:28px;background:var(--line-ui);margin:0 12px}
+.m-actions{display:none;margin-left:auto;gap:4px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line-ui);background:#fff;color:var(--ink);border-radius:var(--r);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.icon-btn svg{width:20px;height:20px}
+.mnav{display:none}
+@media (max-width:1100px){
+  .nav,.util{display:none}
+  .m-actions{display:flex}
+  .head-row{min-height:64px;gap:12px}
+  .logo{width:150px}
+  .mnav{border-top:1px solid var(--line);background:#fff;padding:8px 0 24px}
+  .mnav[data-open="true"]{display:block}
+  .mnav h2{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:16px 0 4px}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
+  .mnav .mutil{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+  .mnav .mutil a{border:0;font-weight:500;font-size:16px;min-height:44px}
+}
+
+/* ---------- gumbi ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r);font:inherit;font-size:17px;font-weight:650;text-decoration:none;cursor:pointer;border:2px solid var(--blue);line-height:1.2}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn-secondary{background:#fff;color:var(--blue)}
+.btn-secondary:hover{background:var(--blue-50)}
+.dark .btn-primary{background:var(--green);border-color:var(--green);color:var(--ink)}
+.dark .btn-primary:hover{background:#94CB5E}
+.tlink{display:inline-flex;align-items:center;gap:6px;font-weight:650;min-height:44px}
+.tlink svg{width:18px;height:18px;transition:transform .15s}
+.tlink:hover svg{transform:translateX(3px)}
+
+/* ---------- oznake ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.02em}
+.tag svg{width:12px;height:12px}
+.tag-ai{color:var(--blue);background:var(--blue-50)}
+.dark .tag-ai{color:#fff;background:transparent;border-color:#9FD16B}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;white-space:nowrap}
+.st::before{content:"";width:10px;height:10px;flex:none}
+.st-open{color:var(--green-700)} .st-open::before{background:var(--green-700);border-radius:50%}
+.st-soon{color:var(--amber-700)} .st-soon::before{border:2px solid var(--amber-700);border-radius:50%}
+.st-closed{color:var(--ink-2)} .st-closed::before{background:var(--ink-2);clip-path:polygon(0 40%,100% 40%,100% 60%,0 60%)}
+.st-prep{color:var(--ink-2)} .st-prep::before{border:2px dashed var(--ink-2);border-radius:50%}
+.pay{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-700)}
+
+/* ---------- odjeljci ---------- */
+.sec{padding:var(--s9) 0}
+.sec-alt{background:var(--bg-alt)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:end;margin-bottom:var(--s7)}
+.sec-head .idx{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.sec-head .idx::after{content:"";flex:1;height:1px;background:var(--line)}
+.dark .sec-head .idx::after{background:#2D628C}
+.sec-head h2{grid-column:1/8;font-size:40px}
+.sec-head p{grid-column:8/13;color:var(--ink-2)}
+.dark .sec-head p{color:#DCE7F1}
+.data-pt{display:flex;flex-direction:column;gap:6px}
+.data-pt .v{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.data-pt .l{font-size:16px;line-height:1.4}
+.data-pt .src{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.data-pt .src a{color:inherit}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .sec{padding:64px 0}
+  .sec-head{display:block;margin-bottom:32px}
+  .sec-head h2{font-size:30px;margin-top:12px}
+  .sec-head p{margin-top:12px}
+  .data-pt .v{font-size:44px}
+}
+@media (max-width:420px){:root{--gut:18px}}
+@media (max-width:360px){.logo{width:108px}.m-actions{gap:2px}.icon-btn{min-width:40px;padding:0 8px}}
+
+/* ---------- podnožje ---------- */
+.foot{background:var(--blue-deep);color:#fff;padding:64px 0 32px;font-size:16px}
+.foot a{color:#fff}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot h2{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#C9D8E6;margin-bottom:12px}
+.foot li{margin:6px 0}
+.foot li a{display:inline-flex;min-height:32px;align-items:center}
+.foot .logo-w{width:210px;margin-bottom:20px}
+.foot .bottom{border-top:1px solid #2D628C;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#C9D8E6}
+.foot button.linkbtn{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;min-height:32px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ciljevi dodira >= 24 px za samostalne poveznice */
+.src a,.proj td a,.offices a,.foot .bottom a,.alt a,.rel a,.data-pt .src a{display:inline-block;padding:3px 0;min-height:24px}
+.src a{padding:4px 0}
