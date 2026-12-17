@@ -383,7 +383,7 @@
   </div>
 </header>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Izbornik">
+<div class="menu" id="menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Izbornik">
   <div class="menu-top">
     <a class="pill pill--green menu-cta" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <a class="menu-en" href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a>
@@ -705,7 +705,7 @@
   /* one loop for the page */
   const subs = new Set();
   let lenis = null;
-  if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+  if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9, stopInertiaOnNavigate: true });
   const loop = (t) => { lenis?.raf(t); subs.forEach((f) => f(t)); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
   function drive(section, render) {
@@ -724,7 +724,7 @@
     const el = document.querySelector(id); if (!el) return;
     e.preventDefault(); closeMenu();
     const row = el.matches('.rows > li') ? el : null;
-    if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: row ? -88 : 0 }); else el.scrollIntoView();
+    if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: -88 }); else el.scrollIntoView();
     if (row) {   // the chosen role row is marked briefly, so the visitor sees where they landed
       document.querySelectorAll('.rows > li.is-target').forEach((x) => x.classList.remove('is-target'));
       setTimeout(() => { row.classList.add('is-target'); setTimeout(() => row.classList.remove('is-target'), 2600); }, lenis ? 1100 : 0);
