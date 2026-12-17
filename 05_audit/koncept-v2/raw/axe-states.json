@@ -1,0 +1,224 @@
+{
+ "390": {
+  "pos": {
+   "mreza": [
+    0,
+    3882
+   ],
+   "ojn": [
+    6979.359375,
+    3207
+   ],
+   "vh": 844,
+   "docH": 15988,
+   "sw": 390,
+   "cw": 390
+  },
+  "states": {
+   "top": {
+    "scrollY": 0,
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 34
+     }
+    ],
+    "passes": 43
+   },
+   "mreza-40": {
+    "scrollY": 1215,
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 30
+     }
+    ],
+    "passes": 42
+   },
+   "ojn-40": {
+    "scrollY": 7925,
+    "violations": [
+     {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         "html"
+        ],
+        "html": "<html lang=\"hr\" class=\"js lenis\">",
+        "msg": "Page must have a level-one heading"
+       }
+      ]
+     }
+    ],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 30
+     }
+    ],
+    "passes": 41
+   },
+   "bottom": {
+    "scrollY": 15144,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         ".is-in[data-reveal=\"\"]:nth-child(1) > .eyebrow"
+        ],
+        "html": "<p class=\"eyebrow\">Kontakt</p>",
+        "msg": "Element has insufficient color contrast of 3.62 (foreground color: #7fbe41, background color: #02528a, font size: 8.6pt (11.52px), font weight: normal). Expected contrast ratio of 4.5:1"
+       }
+      ]
+     },
+     {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         "html"
+        ],
+        "html": "<html lang=\"hr\" class=\"js lenis\">",
+        "msg": "Page must have a level-one heading"
+       }
+      ]
+     }
+    ],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 31
+     }
+    ],
+    "passes": 42
+   }
+  },
+  "console": []
+ },
+ "1440": {
+  "pos": {
+   "mreza": [
+    0,
+    4140
+   ],
+   "ojn": [
+    6197.609375,
+    3420
+   ],
+   "vh": 900,
+   "docH": 13553,
+   "sw": 1440,
+   "cw": 1440
+  },
+  "states": {
+   "top": {
+    "scrollY": 0,
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 44
+     }
+    ],
+    "passes": 45
+   },
+   "mreza-40": {
+    "scrollY": 1296,
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 33
+     }
+    ],
+    "passes": 44
+   },
+   "ojn-40": {
+    "scrollY": 7206,
+    "violations": [
+     {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         "html"
+        ],
+        "html": "<html lang=\"hr\" class=\"js lenis\">",
+        "msg": "Page must have a level-one heading"
+       }
+      ]
+     }
+    ],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 39
+     }
+    ],
+    "passes": 43
+   },
+   "bottom": {
+    "scrollY": 12653,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         ".is-in[data-reveal=\"\"]:nth-child(1) > .eyebrow"
+        ],
+        "html": "<p class=\"eyebrow\">Kontakt</p>",
+        "msg": "Element has insufficient color contrast of 3.62 (foreground color: #7fbe41, background color: #02528a, font size: 8.6pt (11.52px), font weight: normal). Expected contrast ratio of 4.5:1"
+       }
+      ]
+     },
+     {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "nodes": 1,
+      "sample": [
+       {
+        "target": [
+         "html"
+        ],
+        "html": "<html lang=\"hr\" class=\"js lenis\">",
+        "msg": "Page must have a level-one heading"
+       }
+      ]
+     }
+    ],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "n": 40
+     }
+    ],
+    "passes": 44
+   }
+  },
+  "console": [
+   "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+ }
+}

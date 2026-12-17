@@ -154,40 +154,52 @@
   /* ---------------- second moment: 230+ naručitelja, jedan postupak ---------------- */
   .ojn { height: 380svh; background: var(--paper); }
   .ojn .stage__pin { display: flex; align-items: center; }
-  .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; width: 100%; }
+  .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5.5rem); align-items: center; width: 100%; }
   .ojn h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
   .ojn .lead { color: var(--muted); font-size: 1.05rem; max-width: 30rem; margin: 1.1rem 0 0; }
-  .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 9.5rem; border-top: 1px solid var(--text); padding-top: 1rem; }
+  .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 8.4rem; border-top: 1px solid var(--text); padding-top: 1rem; }
   .ojn__step .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
   .ojn__step .k b { color: var(--blue); }
   .ojn__step h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin-top: 0.5rem; line-height: 1.05; }
   .ojn__step p { margin: 0.6rem 0 0; color: var(--muted); max-width: 30rem; }
-  .ojn .steps i { background: var(--line); }
-  .ojn .steps i.on { background: var(--blue); }
   .ojn__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
-  .ojn__art svg { width: 100%; height: auto; max-height: 82svh; overflow: visible; }
-  .ojn .count { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--muted); }
-  .ojn .count tspan.n { font: 700 34px var(--font); letter-spacing: -0.03em; fill: var(--blue); }
-  .o-dot { fill: var(--blue); }
-  .o-ghost { fill: none; stroke: var(--blue); stroke-opacity: 0.18; stroke-width: 2; stroke-dasharray: 3 7; }
-  .o-leg { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; }
-  .o-node circle { fill: var(--paper); stroke: var(--blue); stroke-width: 2; transition: fill 0.3s; }
-  .o-node.on circle { fill: var(--blue); }
-  .o-node text { font: 700 15px var(--font); fill: var(--blue); text-anchor: middle; dominant-baseline: central; }
-  .o-node.on text { fill: #fff; }
-  .o-label { font: 600 15px var(--font); fill: var(--text); letter-spacing: -0.01em; }
-  .o-rider circle:first-child { fill: var(--green); opacity: 0.3; }
-  .o-rider circle:last-child { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  /* the figure: readout · field (grid → one line → five steps) · caption */
+  .o-read { display: flex; align-items: baseline; gap: 0.8rem; margin: 0 0 clamp(1rem, 2.4vw, 1.8rem); color: var(--blue); }
+  .o-read b { font-size: clamp(3rem, 5.4vw, 5rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .o-read span { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .o-field { position: relative; }
+  .o-read, .o-cap { padding-left: 10.4%; }   /* line up with the grid's first column and step 1 */
+  .o-field svg { width: 100%; height: auto; overflow: visible; }
+  .o-tile { fill: var(--paper-2); }
+  .o-cell { fill: var(--blue); }
+  .o-ink { stroke: var(--blue); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .o-rider { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgb(127 190 65 / 0.28); opacity: 0; pointer-events: none; z-index: 1; }
+  .o-steps { position: absolute; left: 0; right: 0; top: calc(50% - 16px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; z-index: 2; }
+  .o-steps li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.7rem; padding: 0 0.3rem; }
+  .o-steps .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); box-shadow: inset 0 0 0 2px rgb(11 30 45 / 0.28); font-weight: 700; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .o-steps .t { font-size: 0.92rem; font-weight: 500; line-height: 1.25; color: var(--muted); max-width: 9.5em; }
+  .o-steps li.done .n { background: var(--blue); box-shadow: none; color: #fff; }
+  .o-steps li.done .t { color: var(--text); }
+  .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
+  .o-steps li.on .t { color: var(--text); font-weight: 700; }
+  .o-cap { margin: clamp(1rem, 2.4vw, 1.6rem) 0 0; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; min-height: 1.2em; }
+  .o-cap i { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); flex: none; }
+  .js .o-steps { opacity: 0; }
   @media (max-width: 880px) {
     .ojn .stage__pin { align-items: flex-start; padding-top: 5.2rem; }
-    .ojn__grid { grid-template-columns: 1fr; gap: 0.4rem; }
+    .ojn__grid { grid-template-columns: 1fr; gap: 1.6rem; }
     .ojn .lead, .ojn__cta .pill--line { display: none; }
     .ojn h2 { font-size: 1.85rem; }
-    .ojn__step { margin-top: 0.8rem; min-height: 8.6rem; padding-top: 0.7rem; }
+    .ojn__step { margin-top: 0.8rem; min-height: 8.4rem; padding-top: 0.7rem; }
     .ojn__step h3 { font-size: 1.3rem; }
     .ojn__step p { font-size: 0.92rem; }
     .ojn__cta { margin-top: 0.6rem; }
-    .ojn__art svg { max-height: 42svh; }
+    .o-read { margin-bottom: 0.8rem; }
+    .o-read b { font-size: 2.6rem; }
+    .o-steps { top: calc(50% - 13px); }
+    .o-steps .n { width: 26px; height: 26px; font-size: 0.8rem; }
+    .o-steps .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .o-cap { margin-top: 0.9rem; font-size: 0.66rem; }
   }
 
   /* ---------------- paper sections ---------------- */
@@ -467,7 +479,7 @@
     </div>
   </section>
 
-  <!-- ======== SECOND MOMENT: 230+ naručitelja skupljaju se u jedan postupak ======== -->
+  <!-- ======== SECOND MOMENT: 230 naručitelja slažu se u jedan postupak, pa pet koraka do ugovora ======== -->
   <section class="stage ojn" id="ojn" aria-labelledby="ojn-h">
     <div class="stage__pin">
       <div class="wrap ojn__grid">
@@ -479,20 +491,32 @@
             <span class="k">Korak <b data-o-n>1</b> / 5</span>
             <h3 data-o-t>Ovlaštenje</h3>
             <p data-o-b>Naručitelj ovlašćuje REA Sjever kao središnje tijelo za javnu nabavu i dostavlja postojeći ugovor i račun.</p>
-            <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="ojn__cta">
             <a class="pill pill--green" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Uključite se u nabavu <span class="arr" aria-hidden="true">→</span></a>
             <a class="pill pill--line" href="https://objedinjenanabava.hr" rel="noopener">OJN platforma</a>
           </div>
         </div>
-        <div class="ojn__art" aria-hidden="true">
-          <svg viewBox="0 0 640 560" data-ojn>
-            <text class="count" x="0" y="34"><tspan class="n" data-o-count>0</tspan><tspan dx="10">naručitelja</tspan></text>
-            <g data-o-ghost></g><g data-o-legs></g><g data-o-dots></g><g data-o-nodes></g>
-            <g class="o-rider" data-o-rider opacity="0"><circle r="16"/><circle r="7"/></g>
-          </svg>
-        </div>
+        <figure class="ojn__art" style="margin:0">
+          <p class="o-read" aria-hidden="true"><b data-o-count>230+</b><span data-o-unit>naručitelja</span></p>
+          <div class="o-field">
+            <!-- 23 × 10 = 230 pločica, jedna po naručitelju; skripta ih slaže u jednu crtu postupka -->
+            <svg viewBox="0 0 805 274" aria-hidden="true" data-ojn>
+              <g data-o-tiles></g>
+              <g data-o-cells></g>
+              <line class="o-ink" x1="80.5" y1="137" x2="724.5" y2="137" data-o-ink />
+            </svg>
+            <span class="o-rider" aria-hidden="true" data-o-rider></span>
+            <ol class="o-steps" aria-label="Pet koraka objedinjene nabave" data-o-steps>
+              <li><span class="n" aria-hidden="true">1</span><span class="t">Ovlaštenje</span></li>
+              <li><span class="n" aria-hidden="true">2</span><span class="t">Analiza potrošnje</span></li>
+              <li><span class="n" aria-hidden="true">3</span><span class="t">Dokumentacija i postupak</span></li>
+              <li><span class="n" aria-hidden="true">4</span><span class="t">Okvirni sporazum</span></li>
+              <li><span class="n" aria-hidden="true">5</span><span class="t">Ugovori i stabilnija cijena</span></li>
+            </ol>
+          </div>
+          <figcaption class="o-cap" aria-hidden="true" data-o-cap><i></i>Jedna pločica · jedan naručitelj</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -828,11 +852,20 @@
   });
 
   /* ================= SECOND MOMENT: OJN ================= */
-  // 0.02–0.26  230 dots (one per buyer) gather into one point; the counter climbs to 230+
-  // 0.28–0.92  the joint procedure draws through five steps, a rider on the line
+  // One sentence: scrolling fills 230 tiles (one per buyer), squeezes them into one line,
+  // and that line becomes the five-step procedure.
+  // 0.03–0.25  tiles fill row by row, left to right; the counter climbs to 230+
+  // 0.25–0.31  hold the full grid
+  // 0.31–0.41  the ten rows close in on the middle row (one direction each half, no crossing)
+  // 0.41–0.47  the gaps close: one bar from step 1 to step 5; the bar recedes to a track
+  // 0.45–0.51  the five steps appear on the track; the counter reads “1 postupak”
+  // 0.51–0.93  the line inks itself step to step (travel, then hold on each step)
   const ojn = document.getElementById('ojn');
   const osvg = ojn.querySelector('[data-ojn]');
-  const NODES = [[70, 120], [560, 170], [110, 300], [540, 400], [300, 512]];
+  const COLS = 23, ROWS = 10, PITCH = 28, SQ = 22, VBW = 805, MID = 137;
+  const GX = (VBW - (COLS * PITCH - (PITCH - SQ))) / 2;   // grid centred in the field
+  const LX = VBW * 0.1, LW = VBW * 0.8;                     // track: step 1 (10 %) → step 5 (90 %)
+  const BAR = 4;
   const OSTEPS = [
     ['Ovlaštenje', 'Naručitelj ovlašćuje REA Sjever kao središnje tijelo za javnu nabavu i dostavlja postojeći ugovor i račun.'],
     ['Analiza potrošnje', 'Za svakog naručitelja analiziramo potrošnju struje i plina i određujemo količinu koju treba ugovoriti.'],
@@ -840,65 +873,67 @@
     ['Okvirni sporazum', 'Okvirni sporazum sklapa se s ekonomski najpovoljnijim ponuditeljem. Jedan postupak umjesto stotinu.'],
     ['Ugovori i stabilnija cijena', 'Slijede ugovori s odabranim opskrbljivačem. Zajednički nastup donosi povoljnije i stabilnije cijene i manji rizik nalaza revizije.'],
   ];
-  const LABEL_POS = [[70, 120, 'start', 36, 6], [560, 170, 'end', -30, 6], [110, 300, 'start', 30, 6], [540, 400, 'end', -30, 6], [300, 512, 'start', 30, 6]];
-  const legD = [];
-  for (let i = 0; i < 4; i++) {
-    const [x0, y0] = NODES[i], [x1, y1] = NODES[i + 1];
-    const my = (y0 + y1) / 2;
-    legD.push(`M${x0} ${y0} C ${x0 + (x1 - x0) * 0.55} ${y0 - 40}, ${x1 - (x1 - x0) * 0.1} ${my}, ${x1} ${y1}`);
+  const gTiles = osvg.querySelector('[data-o-tiles]'), gCells = osvg.querySelector('[data-o-cells]');
+  const rect = (cls, x, y) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('class', cls); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', SQ); r.setAttribute('height', SQ); r.setAttribute('rx', 4); return r; };
+  const cells = [];
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const r = Math.floor(i / COLS), c = i % COLS, x = GX + c * PITCH, y = r * PITCH;
+    gTiles.appendChild(rect('o-tile', x, y));
+    const el = rect('o-cell', x, y); el.setAttribute('fill-opacity', '0'); gCells.appendChild(el);
+    cells.push({ el, r, c, x, y });
   }
-  const gGhost = osvg.querySelector('[data-o-ghost]'), gLegs = osvg.querySelector('[data-o-legs]'), gDots = osvg.querySelector('[data-o-dots]'), gNodes = osvg.querySelector('[data-o-nodes]');
-  const legs = legD.map((d) => {
-    const g = document.createElementNS(NS, 'path'); g.setAttribute('d', d); g.setAttribute('class', 'o-ghost'); gGhost.appendChild(g);
-    const l = document.createElementNS(NS, 'path'); l.setAttribute('d', d); l.setAttribute('class', 'o-leg'); l.setAttribute('pathLength', '1'); l.setAttribute('stroke-dasharray', '1 1'); l.setAttribute('stroke-dashoffset', '1'); gLegs.appendChild(l); return l;
-  });
-  const nodes = NODES.map(([x, y], i) => {
-    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'o-node');
-    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 17);
-    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', y); t.textContent = i + 1;
-    const [lx, ly, an, ox, oy] = LABEL_POS[i];
-    const lab = document.createElementNS(NS, 'text'); lab.setAttribute('class', 'o-label'); lab.setAttribute('x', lx + ox); lab.setAttribute('y', ly + oy); lab.style.textAnchor = an; lab.style.dominantBaseline = 'auto'; lab.textContent = OSTEPS[i][0];
-    g.append(c, t, lab); gNodes.appendChild(g); return g;
-  });
-  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const dots = Array.from({ length: 230 }, (_, i) => {
-    const c = document.createElementNS(NS, 'circle');
-    const x = 30 + rnd() * 580, y = 70 + rnd() * 470;
-    c.setAttribute('r', (1.6 + rnd() * 1.6).toFixed(2)); c.setAttribute('class', 'o-dot'); gDots.appendChild(c);
-    return { c, x, y, d: rnd() * 0.12 };
-  });
-  const rider = osvg.querySelector('[data-o-rider]');
-  const oCount = osvg.querySelector('[data-o-count]');
+  const ink = osvg.querySelector('[data-o-ink]');
+  const rider = ojn.querySelector('[data-o-rider]');
+  const oList = ojn.querySelector('[data-o-steps]'), oItems = [...oList.children];
+  const oCount = ojn.querySelector('[data-o-count]'), oUnit = ojn.querySelector('[data-o-unit]'), oCap = ojn.querySelector('[data-o-cap]');
   const oN = ojn.querySelector('[data-o-n]'), oT = ojn.querySelector('[data-o-t]'), oB = ojn.querySelector('[data-o-b]');
-  const oBars = [...ojn.querySelectorAll('.steps i')];
-  let ocur = -1;
+  const CAPS = ['<i></i>Jedna pločica · jedan naručitelj', 'Jedan postupak · pet koraka do ugovora'];
+  let ocur = -1, ophase = -1, oread = '';
+  const LEG = [0.51, 0.93], TRAVEL = 0.62;               // each leg: 62 % travel, 38 % hold on the step
   drive(ojn, (p) => {
-    const [sx, sy] = NODES[0];
-    let arrived = 0;
-    for (const d of dots) {
-      const k = smooth(range(p, 0.02 + d.d, 0.14 + d.d));
-      if (k > 0.98) arrived++;
-      d.c.setAttribute('cx', lerp(d.x, sx, k).toFixed(1)); d.c.setAttribute('cy', lerp(d.y, sy, k).toFixed(1));
-      d.c.setAttribute('opacity', (1 - range(p, 0.24, 0.3)).toFixed(2));
+    // 1 · fill, row-major, one tile per buyer
+    const n = 230 * ease(range(p, 0.03, 0.25));
+    // 2 · rows close on the middle, 3 · gaps close into one bar
+    const sq = smooth(range(p, 0.31, 0.41));
+    const jn = smooth(range(p, 0.41, 0.47));
+    const h = lerp(SQ, BAR, jn), w = lerp(SQ, LW / COLS + 0.6, jn);
+    for (let i = 0; i < cells.length; i++) {
+      const cl = cells[i];
+      cl.el.setAttribute('fill-opacity', clamp(n - i).toFixed(2));
+      const y0 = lerp(cl.y, MID - SQ / 2, sq);
+      cl.el.setAttribute('y', (lerp(y0, MID - BAR / 2, jn)).toFixed(2));
+      cl.el.setAttribute('height', h.toFixed(2));
+      cl.el.setAttribute('x', lerp(cl.x, LX + cl.c * (LW / COLS) - 0.3, jn).toFixed(2));
+      cl.el.setAttribute('width', w.toFixed(2));
+      cl.el.setAttribute('rx', lerp(4, 0, jn).toFixed(2));
     }
-    const gathered = Math.round(lerp(0, 230, ease(range(p, 0.04, 0.26))));
-    oCount.textContent = gathered >= 230 ? '230+' : String(gathered);
-    const u = range(p, 0.28, 0.92) * 4;
-    let rx = sx, ry = sy;
-    legs.forEach((l, i) => {
-      const k = ease(clamp(u - i));
-      l.style.strokeDashoffset = String(1 - k);
-      if (u >= i && u <= i + 1) { const pt = l.getPointAtLength(l.getTotalLength() * k); rx = pt.x; ry = pt.y; }
-    });
-    if (u > 4) [rx, ry] = NODES[4];
-    rider.setAttribute('transform', `translate(${rx.toFixed(1)} ${ry.toFixed(1)})`);
-    rider.setAttribute('opacity', range(p, 0.2, 0.28).toFixed(2));
-    const step = p < 0.28 ? 0 : Math.min(4, Math.floor(u + 0.02) + (u >= 0.02 ? 0 : 0));
-    const st = p < 0.3 ? 0 : Math.min(4, 1 + Math.floor(clamp(u - 0.85, 0, 4)));
-    nodes.forEach((n, i) => n.classList.toggle('on', i <= st));
-    if (st !== ocur) {
-      ocur = st; oN.textContent = st + 1; oT.textContent = OSTEPS[st][0]; oB.textContent = OSTEPS[st][1];
-      oBars.forEach((b, i) => b.classList.toggle('on', i <= st));
+    gTiles.setAttribute('opacity', (1 - range(p, 0.31, 0.38)).toFixed(3));
+    // the bar recedes to a quiet track once the steps sit on it
+    gCells.setAttribute('opacity', lerp(1, 0.16, smooth(range(p, 0.46, 0.51))).toFixed(3));
+    oList.style.opacity = smooth(range(p, 0.45, 0.51)).toFixed(3);
+
+    // 4 · the procedure inks itself, step to step
+    const u = range(p, ...LEG) * 4;                       // 0 → 4 legs
+    const leg = Math.min(3, Math.floor(u)), f = u - leg;
+    const k = u >= 4 ? 4 : leg + smooth(clamp(f / TRAVEL));
+    const x = LX + (LW / 4) * k;
+    ink.setAttribute('x2', x.toFixed(2));
+    ink.style.opacity = p < LEG[0] ? '0' : '1';
+    rider.style.left = `${(x / VBW * 100).toFixed(3)}%`;
+    rider.style.top = `${(MID / 274 * 100).toFixed(3)}%`;
+    rider.style.opacity = String(range(p, 0.5, 0.53) * (k < 4 ? 1 : 1 - range(p, 0.93, 0.96)));
+    const reached = p < LEG[0] ? 0 : Math.min(4, Math.floor(k + 0.001));
+
+    // readout: count up, then one procedure
+    const read = p < 0.44 ? (n >= 229.5 ? '230+' : String(Math.round(n))) : '1';
+    if (read !== oread) { oread = read; oCount.textContent = read; oUnit.textContent = read === '1' ? 'zajednički postupak' : 'naručitelja'; }
+    const phase = p < 0.44 ? 0 : 1;
+    if (phase !== ophase) { ophase = phase; oCap.innerHTML = CAPS[phase]; }
+
+    if (reached !== ocur) {
+      ocur = reached;
+      oN.textContent = reached + 1; oT.textContent = OSTEPS[reached][0]; oB.textContent = OSTEPS[reached][1];
+      oItems.forEach((li, i) => { li.classList.toggle('done', i < reached); li.classList.toggle('on', i === reached); });
     }
   });
 
