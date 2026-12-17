@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+{{HEAD|Usluge · REA Sjever|Sve usluge REA Sjever na jednom mjestu: nabava energije, planski dokumenti, priprema projekata, podrška mještanima, savjetovanje građana i usluge za poduzeća. Filtar po tome za koga je usluga.}}
+</head>
+<body>
+{{HEADER}}
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li class="crumbs__parent"><a href="naslovnica.html">Naslovnica</a></li>
+      <li><span aria-current="page">Usluge</span></li>
+    </ol>
+  </nav>
+
+  <!-- T3a · Katalog usluga (I1-A3a; A6 K3): sve usluge u 4 grupe iz brošure + građani i poduzeća; filtar publike.
+       Retci se generiraju iz tipa Usluga (polja: grupa, publika, kratki opis). -->
+  <div class="wrap two-col page-head">
+    <header>
+      <p class="eyebrow">Što nudimo</p>
+      <h1>Usluge</h1>
+      <p class="lead">Sve što radimo, u četiri skupine iz naše brošure i jednoj za građane i poduzeća. Odaberite za koga tražite uslugu, a popis će se suziti.</p>
+    </header>
+    <div style="align-self:end">
+      <p class="meta">Ne znate koja vam usluga treba?</p>
+      <p class="mt-2"><a class="tlink" href="kontakt.html#upit">Opišite što planirate, upit usmjeravamo pravoj osobi {{I:ARR}}</a></p>
+      <p class="mt-2"><a class="tlink" href="reference.html">Reference po usluzi i županiji {{I:ARR}}</a></p>
+    </div>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="kat-h">
+    <div class="wrap">
+      <h2 id="kat-h" class="vh">Popis usluga</h2>
+      <form class="aud-form" action="usluge.html" method="get" data-aud-filter aria-label="Filtriraj usluge po publici">
+        <fieldset class="aud-filter">
+          <legend>Za koga tražite uslugu?</legend>
+          <div class="aud-filter__row">
+            <label class="chip chip--radio"><input type="radio" name="publika" value="" checked>Sve</label>
+            <label class="chip chip--radio"><input type="radio" name="publika" value="jls">Gradovi i općine</label>
+            <label class="chip chip--radio"><input type="radio" name="publika" value="ust">Javne ustanove</label>
+            <label class="chip chip--radio"><input type="radio" name="publika" value="gra">Građani</label>
+            <label class="chip chip--radio"><input type="radio" name="publika" value="pod">Poduzeća</label>
+            <button class="btn btn--secondary" type="submit">Prikaži</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="results-meta"><p class="meta" aria-live="polite" data-aud-count>Prikazano: {{SVC_N}} usluga</p><p class="meta">Za županije vrijede usluge za gradove i općine</p></div>
+
+      {{CATALOGUE}}
+
+      <div class="notice mt-7">{{I:INFO}}<div><p>Usluge bez vlastite stranice u prototipu imaju oznaku <span class="ph">[stranica usluge u pripremi]</span>. U produkciji svaka usluga ima stranicu po predlošku usluge (primjer: <a href="usluga-ojn.html">objedinjena javna nabava</a>).</p></div></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="pom-h">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="pom-h">Recite nam što planirate</h2>
+        <p class="mt-3 lead">Ne morate znati naziv usluge. Opišite što trebate, a upit ćemo uputiti osobi koja vodi tu uslugu.</p>
+        <p class="mt-5"><a class="btn" href="kontakt.html#upit">Pošaljite upit {{I:ARR}}</a></p>
+      </div>
+      <div>
+        <p class="channels"><a href="tel:+38548289245">048 289 245</a><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></p>
+        <p class="meta mt-4">Građanima Koprivnice, Varaždina i Virovitice savjet je besplatan. <a href="publika-gradani.html#gdje">Imam li pravo na besplatan savjet?</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+{{JS}}
+</body>
+</html>

@@ -57,7 +57,7 @@
   if (svg) {
     var paths = $$('path.m', svg), out = $('#readout p');
     var CAT = { 3: '3 ili više usluga i projekata', 2: '2 usluge ili projekta', 1: '1 usluga ili projekt', 0: 'još ne surađujemo' };
-    var HINT = 'Odaberite grad ili općinu, ili pređite mišem preko karte.';
+    var HINT = 'Odaberite grad ili općinu s popisa ili na karti.';
     var show = function (p) { out.textContent = p.getAttribute('data-n') + ' · ' + p.getAttribute('data-t') + ' · ' + CAT[p.getAttribute('data-c')]; };
     var clearSel = function () { paths.forEach(function (p) { p.classList.remove('sel'); }); };
     paths.forEach(function (p) { p.addEventListener('mouseenter', function () { show(p); }); });
@@ -180,5 +180,33 @@
     fold.addEventListener('input', label);
     place(true);
     if (mq) { var h = function () { if (mq.matches) fold.open = false; else fold.open = true; }; if (mq.addEventListener) mq.addEventListener('change', h); else mq.addListener(h); }
+  });
+
+  /* 11. Sklopivo ispod prijelomne točke (details[data-fold="899"]): karta na naslovnici (I1-A3a).
+         Bez JS-a details je otvoren; iznad točke uvijek otvoren, ispod sklopljen pri učitavanju. */
+  $$('details[data-fold]').forEach(function (fd) {
+    if (!window.matchMedia) return;
+    var q = matchMedia('(max-width: ' + fd.getAttribute('data-fold') + 'px)');
+    fd.open = !q.matches;
+    var h = function () { fd.open = !q.matches; };
+    if (q.addEventListener) q.addEventListener('change', h); else q.addListener(h);
+  });
+
+  /* 12. Filtar publike na katalogu usluga (.aud-filter): radio čipovi, GET ?publika= bez JS-a.
+         S JS-om: odmah filtrira retke [data-aud], skriva prazne grupe, broj u aria-live, gumb skriven. */
+  $$('form[data-aud-filter]').forEach(function (f) {
+    var rows = $$('[data-aud]'), out = $('[data-aud-count]'), btn = $('button[type=submit]', f);
+    if (btn) btn.hidden = true;
+    var LBL = { '': 'sve publike' };
+    $$('input[name=publika]', f).forEach(function (r) { LBL[r.value] = r.parentNode.textContent.trim().toLowerCase(); });
+    var m = /[?&]publika=([a-z]+)/.exec(location.search);
+    if (m) { var pre = $('input[name=publika][value="' + m[1] + '"]', f); if (pre) pre.checked = true; }
+    function apply() {
+      var v = (f.querySelector('input[name=publika]:checked') || {}).value || '', n = 0;
+      rows.forEach(function (r) { var ok = !v || r.getAttribute('data-aud').split(' ').indexOf(v) > -1; r.hidden = !ok; if (ok) n++; });
+      $$('[data-aud-group]').forEach(function (g) { g.hidden = !$$('[data-aud]', g).some(function (r) { return !r.hidden; }); });
+      if (out) out.textContent = 'Prikazano: ' + n + (n === 1 ? ' usluga' : (n > 1 && n < 5 ? ' usluge' : ' usluga')) + (v ? ' · ' + LBL[v] : '');
+    }
+    f.addEventListener('change', apply); apply();
   });
 })();

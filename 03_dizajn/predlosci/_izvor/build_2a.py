@@ -163,7 +163,10 @@ def news_items(items, h='h3'):
         kind = f'<span class="tag">{k}</span>'
         if pr:
             kind += f'<span class="meta">Projekt {pr}</span>'
-        href = 'vijest.html' if t.startswith('Održana završna konferencija projekta REDESIGN') else '#'
+        # Instance koje imaju predložak (I1-A3a: događaj i javni poziv); ostale vijesti nisu predložak prototipa
+        href = ('vijest.html' if t.startswith('Održana završna konferencija projekta REDESIGN') else
+                'dogadaj-radionica-visestambene.html' if t.startswith('Poziv na informativnu radionicu') else
+                'javni-poziv-enu-5-26.html' if t.startswith('Ostvarite do 600') else '#')
         out += (f'<li class="news-item"><p class="news-item__date meta"><time datetime="{d}">{hrdate(d)}</time></p>'
                 f'<p class="news-item__kind">{kind}</p><{h}><a href="{href}">{t}</a></{h}><p class="news-item__sum">{s}</p>{I["ARR"]}</li>')
     return out

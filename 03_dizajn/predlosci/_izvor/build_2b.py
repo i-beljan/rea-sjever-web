@@ -29,14 +29,16 @@ def en_head(title, desc):
 
 
 def en_header():
-    items = [('/en/about/', 'About us'), ('/en/expertise/', 'Expertise'), ('/en/projects/', 'Projects'),
-             ('/en/tools/', 'Tools'), ('/en/team/', 'Team'), ('/en/news/', 'News')]
-    nav = ''.join(f'<li class="nav__item"><a class="nav__link" href="#">{t}</a></li>' for _, t in items)
-    mnav = ''.join(f'<li><a href="#">{t} {I["ARR"]}</a></li>' for _, t in items)
+    # Prototip: About, Expertise, Team i Tools su odjeljci predloška en-o-nama.html; Projects i News odjeljci EN naslovnice
+    # (EN popis projekata i EN vijesti nisu zasebni predlošci; u produkciji /en/projects/ i /en/news/).
+    items = [('en-o-nama.html', 'About us'), ('en-o-nama.html#expertise', 'Expertise'), ('en-naslovnica.html#projects', 'Projects'),
+             ('en-o-nama.html#tools', 'Tools'), ('en-o-nama.html#team', 'Team'), ('en-naslovnica.html#news', 'News')]
+    nav = ''.join(f'<li class="nav__item"><a class="nav__link" href="{h}">{t}</a></li>' for h, t in items)
+    mnav = ''.join(f'<li><a href="{h}">{t} {I["ARR"]}</a></li>' for h, t in items)
     return f'''<div class="cookie" id="cookie" role="region" aria-labelledby="cookie-h" hidden>
   <div class="wrap cookie__grid">
     <div><h2 id="cookie-h">Cookies on this website</h2>
-      <p>Necessary cookies make the website work. We use analytics cookies only if you accept them. <a href="#">Cookie policy</a></p></div>
+      <p>Necessary cookies make the website work. We use analytics cookies only if you accept them. <a href="{B.LIVE['kolacici']}" hreflang="hr">Cookie policy (in Croatian)</a></p></div>
     <div class="cookie__act">
       <button class="btn btn--secondary" type="button" data-cookie="prihvati">Accept analytics</button>
       <button class="btn btn--secondary" type="button" data-cookie="odbij">Reject analytics</button>
@@ -97,16 +99,16 @@ def en_footer():
       <div>
         <h2>For partners</h2>
         <ul>
-          <li><a href="#">Projects</a></li>
-          <li><a href="#">Team</a></li>
-          <li><a href="#">News</a></li>
+          <li><a href="en-naslovnica.html#projects">Projects</a></li>
+          <li><a href="en-o-nama.html#team">Team</a></li>
+          <li><a href="en-naslovnica.html#news">News</a></li>
         </ul>
       </div>
       <div>
         <h2>Website</h2>
         <ul>
-          <li><a href="#">Accessibility statement</a></li>
-          <li><a href="#">Privacy and cookies</a></li>
+          <li><a href="izjava-o-pristupacnosti.html" hreflang="hr">Accessibility statement (in Croatian)</a></li>
+          <li><a href="{B.LIVE['gdpr']}" hreflang="hr">Privacy and cookies (in Croatian)</a></li>
           <li><button class="foot__linkbtn" type="button" data-cookie-open>Cookie settings</button></li>
           <li><a href="naslovnica.html" lang="hr" hreflang="hr">Hrvatski</a></li>
         </ul>
@@ -114,7 +116,7 @@ def en_footer():
     </div>
     <div class="foot__bottom">
       <p>© 2026 Regionalna energetska agencija Sjever</p>
-      <p><a href="#">LinkedIn</a> <span class="ph">[channels: to be confirmed]</span></p>
+      <p><a href="{B.LIVE['li']}">LinkedIn</a> · <a href="{B.LIVE['fb']}">Facebook</a> · <a href="{B.LIVE['yt']}">YouTube</a></p>
     </div>
   </div>
 </footer>'''
@@ -153,5 +155,5 @@ if __name__ == '__main__':
     build('pretraga.tpl.html', 'pretraga.html', '', 'pretraga', variant='rezultati')
     build('pretraga.tpl.html', 'pretraga-prazno.html', '', 'pretraga', variant='prazno')
     build('404.tpl.html', '404.html')
-    build('en-naslovnica.tpl.html', 'en-naslovnica.html', lang='en')
+    # en-naslovnica.html gradi build_i1.py (tablica projekata iz istog izvora kao HR, I1-A3a)
     build('izjava-o-pristupacnosti.tpl.html', 'izjava-o-pristupacnosti.html')

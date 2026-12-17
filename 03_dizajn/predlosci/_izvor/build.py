@@ -47,39 +47,83 @@ EU_STARS = ('<svg viewBox="0 0 30 30" aria-hidden="true">' + ''.join(
     for k in range(12)) + '</svg>')
 
 # ---------------------------------------------------------------- zajednički dijelovi
+# Usluge: (slug, naziv, opis, publike). Publike: jls = gradovi, općine i županije · ust = javne ustanove ·
+# gra = građani · pod = poduzeća. Poveznica se računa (svc_href): ako postoji predložak usluge, vodi na njega,
+# inače na redak usluge u katalogu usluge.html#<slug> (I1-A3a; A3b dodaje usluga-<slug>.tpl.html i poveznica se sama mijenja).
 SVC_GROUPS = [
     ('01', 'Nabava i potrošnja energije', 'BOLT', [
-        ('usluga-ojn.html', 'Objedinjena javna nabava električne energije i prirodnog plina', 'Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma.'),
-        ('#', 'Upravljanje i održavanje ISGE-a', 'Praćenje i analiza potrošnje energije i vode u javnim zgradama.')]),
+        ('ojn', 'Objedinjena javna nabava električne energije i prirodnog plina', 'Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma.', 'jls ust'),
+        ('isge', 'Upravljanje i održavanje ISGE-a', 'Praćenje i analiza potrošnje energije i vode u javnim zgradama.', 'jls ust')]),
     ('02', 'Planski dokumenti', 'DOC', [
-        ('#', 'Plan rasvjete i akcijski plan vanjske rasvjete', 'Usklađivanje s propisima i plan modernizacije.'),
-        ('#', 'Akcijski plan energetske učinkovitosti i godišnja izvješća', 'Planiranje mjera i praćenje provedbe.'),
-        ('#', 'SECAP', 'Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizije.')]),
+        ('plan-rasvjete', 'Plan rasvjete i akcijski plan vanjske rasvjete', 'Usklađivanje s propisima i plan modernizacije.', 'jls'),
+        ('akcijski-plan-energetske-ucinkovitosti', 'Akcijski plan energetske učinkovitosti i godišnja izvješća', 'Planiranje mjera i praćenje provedbe.', 'jls'),
+        ('secap', 'SECAP', 'Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizije.', 'jls')]),
     ('03', 'Priprema projekata', 'EUR', [
-        ('#', 'Klimatsko potvrđivanje', 'Procjena otpornosti infrastrukturnih projekata na klimatske promjene.'),
-        ('#', 'Strategija zelene urbane obnove', 'Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.'),
-        ('#', 'Priprema energetskih projekata', 'Stručne podloge za energetska ulaganja općine.')]),
+        ('klimatsko-potvrdivanje', 'Klimatsko potvrđivanje', 'Procjena otpornosti infrastrukturnih projekata na klimatske promjene.', 'jls ust pod'),
+        ('strategija-zelene-urbane-obnove', 'Strategija zelene urbane obnove', 'Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.', 'jls'),
+        ('priprema-energetskih-projekata', 'Priprema energetskih projekata', 'Stručne podloge za energetska ulaganja općine.', 'jls')]),
     ('04', 'Podrška mještanima', 'PPL', [
-        ('#', 'Lokalni programi energetske obnove kuća', 'Financijski instrumenti općine za obnovu obiteljskih kuća.'),
-        ('#', 'Energetsko savjetovanje mještana', 'Organizacija savjetovanja u vašoj općini.'),
-        ('#', 'PITAI – virtualni asistent općine', 'Odgovori mještanima 24/7/365.')]),
+        ('programi-obnove-kuca', 'Lokalni programi energetske obnove kuća', 'Financijski instrumenti općine za obnovu obiteljskih kuća.', 'jls'),
+        ('savjetovanje-mjestana', 'Energetsko savjetovanje mještana', 'Organizacija savjetovanja u vašoj općini.', 'jls'),
+        ('pitai', 'PITAI – virtualni asistent općine', 'Odgovori mještanima 24/7/365.', 'jls')]),
 ]
+# Usluge izvan 4 grupe (katalog usluge.html, skupina „Za građane i poduzeća”); izvor: postojeća stranica (ITERACIJA-1_PLAN, ADR-026)
+SVC_OTHER = [
+    ('savjetovanje-gradana', 'Besplatno energetsko savjetovanje građana', 'Savjet o obnovi kuće, zgrade i sunčanoj elektrani; besplatno za građane Koprivnice, Varaždina i Virovitice.', 'gra', 'publika-gradani.html#savjet'),
+    ('obnova-poslovnih-prostora', 'Priprema prijava za energetsku obnovu poslovnih prostora', 'Dokumentacija za prijavu na javne pozive za obnovu poslovnih zgrada.', 'pod', 'publika-poduzeca.html#obnova'),
+    ('suncane-elektrane-poslovni-krovovi', 'Sunčane elektrane na poslovnim krovovima', 'Priprema i prijava sunčane elektrane na krovu poslovne zgrade.', 'pod', 'publika-poduzeca.html#elektrane'),
+]
+AUD = {'jls': 'Gradovi i općine', 'ust': 'Javne ustanove', 'gra': 'Građani', 'pod': 'Poduzeća'}
+SVC_FIXED = {'ojn': 'usluga-ojn.html', 'pitai': 'alat-pitai.html'}
+
+def svc_href(slug, p=''):
+    if slug in SVC_FIXED:
+        return p + SVC_FIXED[slug]
+    for x in SVC_OTHER:
+        if x[0] == slug:
+            return p + x[4]
+    if os.path.exists(os.path.join(D, f'usluga-{slug}.tpl.html')):
+        return f'{p}usluga-{slug}.html'
+    return f'{p}usluge.html#{slug}'
+
+def svc_has_page(slug):
+    return slug in SVC_FIXED or os.path.exists(os.path.join(D, f'usluga-{slug}.tpl.html'))
+
+# Adrese ureda na karti (OpenStreetMap pretraga, bez kolačića trećih strana na našoj stranici)
+MAP_KC = 'https://www.openstreetmap.org/search?query=Trg%20dr.%20%C5%BDarka%20Dolinara%201%2C%20Koprivnica'
+MAP_VZ = 'https://www.openstreetmap.org/search?query=Trg%20bana%20Josipa%20Jela%C4%8Di%C4%87a%2017%2C%20Vara%C5%BEdin'
+# Postojeće stranice koje ostaju (isti URL, IA § 3.1) i nisu predložak prototipa: vode na rea-sjever.hr
+LIVE = {'gdpr': 'https://rea-sjever.hr/zastita-podataka-gdpr/', 'rad': 'https://rea-sjever.hr/rad-u-rea-sjever/',
+        'kolacici': 'https://rea-sjever.hr/politika-kolacica-eu/', 'fb': 'https://www.facebook.com/reanorth',
+        'li': 'https://www.linkedin.com/company/reanorth', 'yt': 'https://www.youtube.com/channel/UCjxBieOAkEScp7pe3uPkD_w',
+        'ojn-platforma': 'https://www.objedinjenanabava.hr/', 'upravno-vijece': 'https://rea-sjever.hr/upravno-vijece-i-osnivaci/', 'solarna-mapa': 'https://solarnamapa.hr/'}
 
 def mega(p):
     cols = ''
     for n, name, _, items in SVC_GROUPS:
-        li = ''.join(f'<li><a href="{p}{h if h != "#" else "#"}">{t}</a></li>' for h, t, _ in items)
+        li = ''.join(f'<li><a href="{svc_href(sl, p)}">{t}</a></li>' for sl, t, _, _ in items)
         cols += f'<section><h3><span class="meta">{n}</span>{name}</h3><ul>{li}</ul></section>'
     return (f'<div class="mega" id="mega-usluge" hidden><div class="mega__grid">{cols}</div>'
-            f'<p class="mega__foot"><a class="tlink" href="#">Sve usluge {I["ARR"]}</a>'
+            f'<p class="mega__foot"><a class="tlink" href="{p}usluge.html">Sve usluge, i za građane i poduzeća {I["ARR"]}</a>'
             f'<a class="tlink" href="{p}reference.html">Reference po županijama {I["ARR"]}</a>'
-            f'<a class="tlink" href="{p}kontakt.html">Ne znate koja vam usluga treba? Pošaljite upit {I["ARR"]}</a></p></div>')
+            f'<a class="tlink" href="{p}kontakt.html#upit">Ne znate koja vam usluga treba? Pošaljite upit {I["ARR"]}</a></p></div>')
+
+def mnav_services(p):
+    """Mobilni izbornik: Usluge kao <details> (radi bez JS-a); 4 grupe vidljive odmah nakon otvaranja,
+    svaka usluga je drugi dodir (A6 K3: usluga u ≤ 2 dodira)."""
+    groups = ''
+    for n, name, _, items in SVC_GROUPS:
+        li = ''.join(f'<li><a href="{svc_href(sl, p)}">{t}</a></li>' for sl, t, _, _ in items)
+        groups += f'<section class="mnav__grp" aria-labelledby="mg{n}"><h3 id="mg{n}"><span class="meta">{n}</span> {name}</h3><ul>{li}</ul></section>'
+    return groups
 
 def header(cur, p, ds, util_cur=''):
-    """cur: ključ aktivne stavke; p: prefiks do predložaka; ds: prefiks do design-systema."""
+    """cur: ključ aktivne stavke ('k' = stranica, 'k+' = podstranica); p: prefiks do predložaka; ds: prefiks do design-systema.
+    I1-A3a: 8 stavki u dvije skupine (Poduzeća vraćena, ADR-026); nijedan roditelj ne vodi na #."""
     ac = lambda k: ' aria-current="page"' if cur == k else (' aria-current="true"' if cur == k + '+' else '')
-    A = [('gio', f'{p}publika-gradovi-i-opcine.html', 'Gradovi i općine'), ('ust', f'{p}publika-javne-ustanove.html', 'Javne ustanove'), ('gra', f'{p}publika-gradani.html', 'Građani')]
-    B = [('usl', '#', 'Usluge'), ('pro', f'{p}projekti.html', 'Projekti'), ('zna', '#', 'Znanje i alati'), ('oag', '#', 'O agenciji')]
+    A = [('gio', f'{p}publika-gradovi-i-opcine.html', 'Gradovi i općine'), ('ust', f'{p}publika-javne-ustanove.html', 'Javne ustanove'),
+         ('gra', f'{p}publika-gradani.html', 'Građani'), ('pod', f'{p}publika-poduzeca.html', 'Poduzeća')]
+    B = [('usl', f'{p}usluge.html', 'Usluge'), ('pro', f'{p}projekti.html', 'Projekti'), ('zna', f'{p}alati.html', 'Znanje i alati'), ('oag', f'{p}o-agenciji.html', 'O agenciji')]
     uc = lambda k: ' aria-current="page"' if util_cur == k else ''
     ga = ''.join(f'<li class="nav__item"><a class="nav__link" href="{h}"{ac(k)}>{t}</a></li>' for k, h, t in A)
     gb = ''
@@ -91,11 +135,19 @@ def header(cur, p, ds, util_cur=''):
         else:
             gb += f'<li class="nav__item"><a class="nav__link" href="{h}"{ac(k)}>{t}</a></li>'
     ma = ''.join(f'<li><a href="{h}"{ac(k)}>{t} {I["ARR"]}</a></li>' for k, h, t in A)
-    mb = ''.join(f'<li><a href="{h}"{ac(k)}>{t} {I["ARR"]}</a></li>' for k, h, t in B)
+    mb = ''
+    for k, h, t in B:
+        if k == 'usl':
+            cls = ' class="is-current"' if cur in ('usl', 'usl+') else ''
+            mb += (f'<li class="mnav__sub"><details><summary{cls}><span>Usluge</span>{I["CHEV"]}</summary>'
+                   f'<div class="mnav__panel"><p><a class="mnav__all" href="{h}"{ac(k)}>Sve usluge: pregled i filtar po publici {I["ARR"]}</a></p>'
+                   f'{mnav_services(p)}</div></details></li>')
+        else:
+            mb += f'<li><a href="{h}"{ac(k)}>{t} {I["ARR"]}</a></li>'
     return f'''<div class="cookie" id="cookie" role="region" aria-labelledby="cookie-h" hidden>
   <div class="wrap cookie__grid">
     <div><h2 id="cookie-h">Kolačići na ovoj stranici</h2>
-      <p>Nužni kolačići omogućuju rad stranice. Analitičke kolačiće koristimo samo ako ih prihvatite. <a href="#">Politika kolačića</a></p></div>
+      <p>Nužni kolačići omogućuju rad stranice. Analitičke kolačiće koristimo samo ako ih prihvatite. <a href="{LIVE['kolacici']}">Politika kolačića</a></p></div>
     <div class="cookie__act">
       <button class="btn btn--secondary" type="button" data-cookie="prihvati">Prihvati analitičke</button>
       <button class="btn btn--secondary" type="button" data-cookie="odbij">Odbij analitičke</button>
@@ -131,9 +183,9 @@ def header(cur, p, ds, util_cur=''):
   </div>
   <nav class="mnav" id="mnav" aria-label="Glavni izbornik (mobitel)" data-open="false">
     <div class="wrap">
-      <h2>Za koga</h2><ul>{ma}</ul>
-      <h2>Što nudimo</h2><ul>{mb}</ul>
-      <p class="mnav__util"><a href="{p}novosti.html">Novosti</a><a href="{p}kontakt.html"{uc('kontakt')}>Kontakt</a><a href="{p}en-naslovnica.html" lang="en" hreflang="en">English</a></p>
+      <h2 id="mn-a">Za koga</h2><ul aria-labelledby="mn-a">{ma}</ul>
+      <h2 id="mn-b">Što nudimo</h2><ul aria-labelledby="mn-b">{mb}</ul>
+      <p class="mnav__util"><a href="{p}novosti.html">Novosti</a><a href="{p}kontakt.html"{uc('kontakt')}>Kontakt</a><a href="{p}za-medije.html">Za medije</a><a href="{p}en-naslovnica.html" lang="en" hreflang="en">English</a></p>
     </div>
   </nav>
 </header>'''
@@ -162,31 +214,40 @@ def footer(ds, p=''):
           <li><a href="{p}dokumenti.html?sekcija=zppi">Pravo na pristup informacijama</a></li>
           <li><a href="{p}dokumenti.html">Službeni dokumenti</a></li>
           <li><a href="{p}dokumenti.html?sekcija=javna-nabava">Javna nabava</a></li>
-          <li><a href="#">Zaštita osobnih podataka</a></li>
+          <li><a href="{LIVE['gdpr']}">Zaštita osobnih podataka</a></li>
         </ul>
       </div>
       <div>
         <h2>Stranica</h2>
         <ul>
           <li><a href="{p}izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></li>
-          <li><a href="#">Politika kolačića</a></li>
+          <li><a href="{LIVE['kolacici']}">Politika kolačića</a></li>
           <li><button class="foot__linkbtn" type="button" data-cookie-open>Postavke kolačića</button></li>
-          <li><a href="{p}novosti.html#med-h">Za medije</a></li>
-          <li><a href="#">Rad u REA Sjever</a></li>
+          <li><a href="{p}za-medije.html">Za medije</a></li>
+          <li><a href="{p}tim.html">Tim i stručnost</a></li>
+          <li><a href="{LIVE['rad']}">Rad u REA Sjever</a></li>
         </ul>
       </div>
     </div>
     <div class="foot__bottom">
       <p>© 2026. Regionalna energetska agencija Sjever</p>
-      <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> <span class="ph">[kanali: provjeriti]</span></p>
+      <p><a href="{LIVE['fb']}">Facebook</a> · <a href="{LIVE['li']}">LinkedIn</a> · <a href="{LIVE['yt']}">YouTube</a></p>
     </div>
   </div>
 </footer>'''
 
+def links(s, p=''):
+    """Zajedničke poveznice u izvoru: {{U:slug}} = stranica usluge (ili redak u katalogu), {{L:ključ}} = postojeća stranica / karta."""
+    s = re.sub(r'\{\{U:([a-z0-9-]+)\}\}', lambda m: svc_href(m.group(1), p), s)
+    L = dict(LIVE, **{'karta-kc': MAP_KC, 'karta-vz': MAP_VZ})
+    return re.sub(r'\{\{L:([a-z0-9-]+)\}\}', lambda m: L[m.group(1)], s)
+
 def finish(s):
     """Zajednička obrada svih predložaka (jedno mjesto, ne po predlošku):
     1) sadržaj ćelije s data-l ide u span.cell (druga linija ostaje u stupcu vrijednosti na mobitelu);
-    2) polja filtra idu u details.filter__fold (sklopljeno < 760 px; bez JS-a je otvoreno)."""
+    2) polja filtra idu u details.filter__fold (sklopljeno < 760 px; bez JS-a je otvoreno);
+    0) zajedničke poveznice {{U:…}} i {{L:…}} (ako ih builder nije već razriješio)."""
+    s = links(s)
     s = re.sub(r'(<t[hd][^>]*\sdata-l="[^"]*"[^>]*>)(.*?)(</t[hd]>)',
                lambda m: m.group(0) if m.group(2).startswith('<span class="cell">') else f'{m.group(1)}<span class="cell">{m.group(2)}</span>{m.group(3)}', s, flags=re.S)
     s = re.sub(r'(<form class="filter[^"]*"[^>]*>)(.*?)(</form>)',
@@ -206,19 +267,22 @@ def head(title, desc, ds, extra=''):
 <link rel="stylesheet" href="{ds}tokens.css">
 <link rel="stylesheet" href="{ds}komponente.css">{extra}'''
 
-def svc_groups(p, fact=True):
+def svc_groups(p, fact=True, aud=None):
+    """4 grupe usluga (naslovnica, stranice publike). aud: prikaži samo usluge te publike (npr. 'pod')."""
     out = ''
     for n, name, icn, items in SVC_GROUPS:
         li = ''
-        for h, t, desc in items:
-            href = p + h if h != '#' else '#'
+        for sl, t, desc, auds in items:
+            if aud and aud not in auds.split():
+                continue
             extra = ''
-            if fact and h == 'usluga-ojn.html':
+            if fact and sl == 'ojn':
                 extra = '<p class="svc__fact"><b class="num">230+</b> javnih naručitelja · stanje: prosinac 2026.</p>'
             ai = ' <span class="tag tag--ai">AI</span>' if t.startswith('PITAI') else ''
-            li += f'<li><a href="{href}">{t}</a>{ai}<p>{desc}</p>{extra}</li>'
-        out += (f'<section aria-labelledby="g{n}"><h3 id="g{n}"><span class="ic-circle">{I[icn]}</span>'
-                f'<span><span class="svc__n">{n}</span>{name}</span></h3><ul>{li}</ul></section>')
+            li += f'<li><a href="{svc_href(sl, p)}">{t}</a>{ai}<p>{desc}</p>{extra}</li>'
+        if li:
+            out += (f'<section aria-labelledby="g{n}"><h3 id="g{n}"><span class="ic-circle">{I[icn]}</span>'
+                    f'<span><span class="svc__n">{n}</span>{name}</span></h3><ul>{li}</ul></section>')
     return f'<div class="svc">{out}</div>'
 
 # ---------------------------------------------------------------- karta
@@ -257,6 +321,7 @@ def build(tpl, out_path, cur, p, ds):
     for k, v in rep.items():
         s = s.replace(k, v)
     s = re.sub(r'\{\{I:(\w+)\}\}', lambda m: I[m.group(1)], s)
+    s = links(s, p)
     s = finish(s)
     left = re.findall(r'\{\{[^}]+\}\}', s)
     assert not left, left

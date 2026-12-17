@@ -971,3 +971,120 @@ mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-
 .editor-note { margin-top: var(--sp-4); border: 1px dashed var(--c-ink-2); padding: var(--sp-3) var(--sp-4); font-size: .9375rem; max-width: var(--measure); }
 .editor-note summary { cursor: pointer; font-weight: var(--fw-semibold); min-height: 24px; }
 .editor-note ul { margin-top: var(--sp-2); padding-left: var(--sp-5); list-style: disc; }
+
+/* =====================================================================
+   ITERACIJA 1 · I1-A3a (17. 12. 2026.): struktura i popravci nakon procjene A6 (iteracija 0).
+   Odjeljci 59–65. Svaki: namjena · stanja · pristupačnost.
+   ===================================================================== */
+
+/* ---------- 59. Izbornik s 8 stavki (desktop 1100–1279) ----------
+   Namjena: „Poduzeća” vraćena kao 4. stavka skupine ZA KOGA (ADR-026). Ispod 1280 px oznake
+   skupina ostaju čitačima zaslona (aria-labelledby), a vizualno ih zamjenjuje okomita crta. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .nav__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .head-row { gap: var(--sp-4); }
+  .logo { width: 168px; }
+  .nav__link { padding: 0 8px; }
+}
+
+/* ---------- 60. Usluge u mobilnom izborniku (.mnav__sub) ----------
+   Namjena: svaka usluga u ≤ 2 dodira iz otvorenog izbornika (A6 K3): dodir na „Usluge”
+   otvara sve 4 grupe odjednom (bez ugniježđenih harmonika), drugi dodir je usluga.
+   Izvorni details/summary: radi bez JS-a, Enter/Space, stanje otvoreno najavljuje preglednik.
+   Stanja: zatvoreno, otvoreno (strelica okrenuta), fokus (prsten na cijelom retku), trenutna sekcija (plava crta).
+   Ciljevi: redak 48 px, usluga 44 px. */
+@media (max-width: 1099px) {
+  .mnav__sub summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--rule); color: var(--text); font-weight: var(--fw-semibold); font-size: 1.125rem; cursor: pointer; list-style: none; }
+  .mnav__sub summary::-webkit-details-marker { display: none; }
+  .mnav__sub summary svg { width: 20px; height: 20px; color: var(--c-blue); transition: transform var(--dur) var(--ease); }
+  .mnav__sub details[open] > summary svg { transform: rotate(180deg); }
+  .mnav__sub summary:focus-visible { outline: 3px solid var(--focus-inner); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--focus-outer); }
+  .mnav__sub summary.is-current { box-shadow: inset 4px 0 0 var(--c-blue); padding-left: var(--sp-3); color: var(--c-blue); }
+  .mnav__panel { border-left: 3px solid var(--c-green); margin: var(--sp-2) 0 var(--sp-3); padding: 0 0 var(--sp-2) var(--sp-4); }
+  .mnav .mnav__all { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: var(--fw-semibold); color: var(--c-blue); }
+  .mnav .mnav__all svg { width: 18px; height: 18px; }
+  .mnav__grp h3 { font-family: var(--font-mono); font-size: .75rem; font-weight: 400; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); margin: var(--sp-3) 0 2px; }
+  .mnav__grp h3 .meta { color: var(--c-green-700); font-weight: 600; }
+  .mnav .mnav__grp li a { display: flex; min-height: 44px; padding: 10px 0; font-size: 1rem; font-weight: var(--fw-medium); line-height: 1.35; color: var(--c-blue); border-bottom: 1px solid var(--rule); }
+  .mnav .mnav__grp li:last-child a { border-bottom: 0; }
+}
+
+/* ---------- 61. Katalog usluga (.svc-cat) i filtar publike (.aud-filter) ----------
+   Namjena: stranica „Usluge”: sve usluge u 4 grupe + skupina za građane i poduzeća, s publikom
+   uz svaku uslugu. Filtar je form GET (?publika=) s izvornim radio gumbima prikazanim kao čipovi:
+   radi bez JS-a (gumb „Prikaži”); s JS-om se popis filtrira odmah, gumb se skriva, broj usluga
+   ide u aria-live, prazne grupe se skrivaju (hidden).
+   Stanja čipa: zadano, hover, odabrano (debeli plavi rub + podebljano, ne samo boja), fokus (prsten na čipu). */
+.aud-form { background: var(--surface-2); padding: var(--sp-4); border: 1px solid var(--rule); }
+@media (max-width: 759px) { .aud-form { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; } }
+.aud-filter { border: 0; padding: 0; margin: 0; min-width: 0; }
+.aud-filter legend { font-weight: var(--fw-semibold); font-size: 1.0625rem; margin-bottom: var(--sp-2); padding: 0; }
+.aud-filter__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.chip--radio { position: relative; cursor: pointer; min-height: 44px; padding: 0 16px; }
+.chip--radio input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.chip--radio:has(input:checked) { border: 2px solid var(--c-blue); background: var(--c-blue-50); color: var(--c-blue); font-weight: var(--fw-bold); }
+.chip--radio:has(input:checked)::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+.chip--radio:has(input:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.svc-cat { margin-top: var(--sp-7); }
+.svc-cat > h2 { display: flex; align-items: center; gap: var(--sp-3); font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); color: var(--c-blue); margin-bottom: var(--sp-3); }
+.svc-cat > h2 .svc__n { display: inline; margin-right: 6px; }
+.svc-cat .table td, .svc-cat .table th { vertical-align: top; }
+.svc-cat .svc-cat__name a { font-weight: var(--fw-semibold); font-size: 1.0625rem; }
+.svc-cat .svc-cat__name p { color: var(--text-2); font-size: .9375rem; margin-top: 2px; font-weight: 400; }
+.svc-cat .aud { display: flex; flex-wrap: wrap; gap: 4px; }
+.svc-cat tr:target { background: var(--c-blue-50); box-shadow: inset 4px 0 0 var(--c-green); }
+@media (min-width: 760px) { .svc-cat .table { table-layout: fixed; } .svc-cat .table th:nth-child(1) { width: 56%; } .svc-cat .table th:nth-child(3) { width: 20%; } }
+
+/* ---------- 62. Karta sklopljena na mobitelu (details[data-fold]) ----------
+   Namjena: na mobitelu karta (≈ 2 ekrana) nije prvi sadržaj; odgovor „surađujete li s mojom općinom”
+   daje izbor s popisa i ispis u aria-live. Karta je u details: < 900 px sklopljena (komponente.js),
+   ≥ 900 px uvijek otvorena i bez sažetka; bez JS-a otvorena (ništa se ne gubi).
+   Isti uzorak smije se koristiti za druge velike ilustracije (data-fold="899"). */
+.fold__sum { display: none; }
+@media (max-width: 899px) {
+  .fold__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 48px; padding: 0 var(--sp-4); border: 1px solid var(--c-line-ui); border-radius: var(--radius-s); background: #fff; font-weight: var(--fw-semibold); color: var(--c-blue); cursor: pointer; list-style: none; }
+  .fold__sum::-webkit-details-marker { display: none; }
+  .fold__sum::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); flex: none; }
+  details[open] > .fold__sum::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  details[open] > .fold__sum { margin-bottom: var(--sp-3); }
+}
+.map__fold { grid-column: 1 / 9; min-width: 0; }
+.map__fold > .map__fig { height: 100%; }
+
+/* ---------- 63. Naslovnica na mobitelu: kraći sažetak (A6 S3) ----------
+   < 760 px: primjer razgovora PITAI i ulaz za postojeće naručitelje (OJN platforma) skriveni
+   su na naslovnici (cijeli su na stranicama Alati i usluge OJN); opisi usluga u grupama skraćeni na naziv.
+   Ništa što vodi do zadatka nije skriveno: svaka usluga i alat ostaju poveznica. */
+@media (max-width: 759px) {
+  .home-m-hide { display: none !important; }
+  .svc--home li p:not(.svc__fact) { display: none; }
+  .svc--home li { padding: var(--sp-2) 0; }
+  .tools--home .tool dl > dt:first-of-type, .tools--home .tool dl > dd:first-of-type { display: none; }
+}
+.aud-more { margin-top: var(--sp-3); font-size: var(--fs-small); color: var(--text-2); }
+.aud-more a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 2px 0; }
+
+/* ---------- 64. Osobe (.people) — Tim i stručnost, Za medije ----------
+   Namjena: partner i novinar biraju ljude, ne ustanovu (A6 V3). Bez fotografija (nema prava ni
+   potrebe): ime (H3), uloga, područje, kontakt. Stanja: zadano; s kontaktom; uloga u pripremi (.ph).
+   Pristupačnost: popis <ul>, ime je naslov (navigacija po naslovima), e-pošta i telefon kao poveznice ≥ 24 px. */
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); border-top: var(--rule-top); }
+.person { padding: var(--sp-4) 0 var(--sp-5); border-bottom: 1px solid var(--rule); }
+.person h3 { font-size: 1.25rem; }
+.person__role { margin-top: 4px; font-weight: var(--fw-medium); }
+.person__area { margin-top: var(--sp-2); font-size: .9375rem; color: var(--text-2); }
+.person__contact { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }
+.person__contact a { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 0; }
+.person--lead { border-top: 4px solid var(--c-green); background: var(--c-blue-50); padding: var(--sp-4) var(--sp-5) var(--sp-5); border-bottom: 0; }
+@media (max-width: 1099px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .people { grid-template-columns: 1fr; } }
+
+/* ---------- 65. Događaj (.event-when) i stanja prijave ----------
+   Namjena: predložak Događaj (radionica, webinar) s prijavom. Datum je velik i čitljiv (kao rok),
+   „Ukratko” ima jedan glavni gumb „Prijavite se” (sidro na obrazac na istoj stranici).
+   Stanja događaja (polje tipa Događaj): prijave otvorene · popunjeno (gumb se mijenja u
+   „Javite se za listu čekanja”) · prijave zatvorene · održano (gumb vodi na materijale).
+   Status se uvijek piše riječju uz oblik (kao statusi poziva). */
+.event-when { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: baseline; margin-top: var(--sp-4); }
+.event-when b { font-size: var(--fs-num-m); line-height: 1.05; color: var(--c-blue); font-variant-numeric: tabular-nums; }
+.agenda td:first-child, .agenda th:first-child { white-space: nowrap; }

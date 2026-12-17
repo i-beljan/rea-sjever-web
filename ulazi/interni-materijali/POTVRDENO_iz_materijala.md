@@ -42,3 +42,8 @@ Izvori: `REA_Sjever_brosura_v3.pdf` (2 str., za općine, gradove i javne ustanov
 ## Vizualni jezik materijala (za A3)
 
 Snimke: `brosura-str-1.png`, `brosura-str-2.png`, `pitai-list-1.png`. Plave trake preko cijele širine s bijelim tekstom, zelene brojke na plavoj, svijetloplave kartice usluga s ikonama u krugu, numerirane grupe usluga, koroplet karta suradnje, primjer iz prakse u plavom okviru s velikom zelenom brojkom, QR kodovi. Font HK Grotesk.
+
+## Potvrde naručitelja (17. 12. 2026. 10:18)
+
+- Stranica „Naš tim” smije prikazati imena i uloge kao na postojećoj rea-sjever.hr.
+- Kontakt za medije: **Nikola Terzić**, nikola.terzic@rea-sjever.hr.
