@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primjer: događaj s prijavom (prijave otvorene) · REA Sjever</title>
+<meta name="description" content="Primjer stanja događaja „prijave otvorene” s obrascem prijave. Nije stvarni događaj.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/komponente.css">
+</head>
+<body class="plain">
+<div class="cookie" id="cookie" role="region" aria-labelledby="cookie-h" hidden>
+  <div class="wrap cookie__grid">
+    <div><h2 id="cookie-h">Kolačići na ovoj stranici</h2>
+      <p>Nužni kolačići omogućuju rad stranice. Analitičke kolačiće koristimo samo ako ih prihvatite. <a href="https://rea-sjever.hr/politika-kolacica-eu/">Politika kolačića</a></p></div>
+    <div class="cookie__act">
+      <button class="btn btn--secondary" type="button" data-cookie="prihvati">Prihvati analitičke</button>
+      <button class="btn btn--secondary" type="button" data-cookie="odbij">Odbij analitičke</button>
+    </div>
+  </div>
+</div>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<div class="util">
+  <div class="wrap">
+    <p>Javna, neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice</p>
+    <nav aria-label="Pomoćni izbornik">
+      <ul>
+        <li><a href="novosti.html">Novosti</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="pretraga.html">Pretraga</a></li>
+        <li><a class="lang" href="en-naslovnica.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="naslovnica.html"><img src="../design-system/assets/logo-color.svg" width="196" height="70" alt="Regionalna energetska agencija Sjever, naslovnica"></a>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <div class="nav__group"><span class="nav__label" id="nl-a">Za koga</span><ul aria-labelledby="nl-a"><li class="nav__item"><a class="nav__link" href="publika-gradovi-i-opcine.html">Gradovi i općine</a></li><li class="nav__item"><a class="nav__link" href="publika-javne-ustanove.html">Javne ustanove</a></li><li class="nav__item"><a class="nav__link" href="publika-gradani.html">Građani</a></li><li class="nav__item"><a class="nav__link" href="publika-poduzeca.html">Poduzeća</a></li></ul></div>
+      <div class="nav__group"><span class="nav__label" id="nl-b">Što nudimo</span><ul aria-labelledby="nl-b"><li class="nav__item nav__item--mega"><a class="nav__link" href="usluge.html">Usluge</a><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-usluge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span class="vh">Prikaži usluge</span></button><div class="mega" id="mega-usluge" hidden><div class="mega__grid"><section><h3><span class="meta">01</span>Nabava i potrošnja energije</h3><ul><li><a href="usluga-ojn.html">Objedinjena javna nabava električne energije i prirodnog plina</a></li><li><a href="usluga-isge.html">Upravljanje i održavanje ISGE-a</a></li></ul></section><section><h3><span class="meta">02</span>Planski dokumenti</h3><ul><li><a href="usluga-plan-rasvjete.html">Plan rasvjete i akcijski plan vanjske rasvjete</a></li><li><a href="usluga-akcijski-plan-energetske-ucinkovitosti.html">Akcijski plan energetske učinkovitosti i godišnja izvješća</a></li><li><a href="usluga-secap.html">SECAP</a></li></ul></section><section><h3><span class="meta">03</span>Priprema projekata</h3><ul><li><a href="usluga-klimatsko-potvrdivanje.html">Klimatsko potvrđivanje</a></li><li><a href="usluga-strategija-zelene-urbane-obnove.html">Strategija zelene urbane obnove</a></li><li><a href="usluge.html#priprema-energetskih-projekata">Priprema energetskih projekata</a></li></ul></section><section><h3><span class="meta">04</span>Podrška mještanima</h3><ul><li><a href="usluge.html#programi-obnove-kuca">Lokalni programi energetske obnove kuća</a></li><li><a href="usluge.html#savjetovanje-mjestana">Energetsko savjetovanje mještana</a></li><li><a href="alat-pitai.html">PITAI – virtualni asistent općine</a></li></ul></section></div><p class="mega__foot"><a class="tlink" href="usluge.html">Sve usluge, i za građane i poduzeća <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="reference.html">Reference po županijama <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="kontakt.html#upit">Ne znate koja vam usluga treba? Pošaljite upit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></li><li class="nav__item"><a class="nav__link" href="projekti.html">Projekti</a></li><li class="nav__item"><a class="nav__link" href="alati.html" aria-current="true">Znanje i alati</a></li><li class="nav__item"><a class="nav__link" href="o-agenciji.html">O agenciji</a></li></ul></div>
+    </nav>
+    <div class="m-actions">
+      <a class="icon-btn" href="tel:+38548289245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Nazovite</a>
+      <a class="icon-btn" href="pretraga.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Pretraga</a>
+      <button class="icon-btn" type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Izbornik</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Glavni izbornik (mobitel)" data-open="false">
+    <div class="wrap">
+      <h2 id="mn-a">Za koga</h2><ul aria-labelledby="mn-a"><li><a href="publika-gradovi-i-opcine.html">Gradovi i općine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="publika-javne-ustanove.html">Javne ustanove <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="publika-gradani.html">Građani <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="publika-poduzeca.html">Poduzeća <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <h2 id="mn-b">Što nudimo</h2><ul aria-labelledby="mn-b"><li class="mnav__sub"><details><summary><span>Usluge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mnav__panel"><p><a class="mnav__all" href="usluge.html">Sve usluge: pregled i filtar po publici <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p><section class="mnav__grp" aria-labelledby="mg01"><h3 id="mg01"><span class="meta">01</span> Nabava i potrošnja energije</h3><ul><li><a href="usluga-ojn.html">Objedinjena javna nabava električne energije i prirodnog plina</a></li><li><a href="usluga-isge.html">Upravljanje i održavanje ISGE-a</a></li></ul></section><section class="mnav__grp" aria-labelledby="mg02"><h3 id="mg02"><span class="meta">02</span> Planski dokumenti</h3><ul><li><a href="usluga-plan-rasvjete.html">Plan rasvjete i akcijski plan vanjske rasvjete</a></li><li><a href="usluga-akcijski-plan-energetske-ucinkovitosti.html">Akcijski plan energetske učinkovitosti i godišnja izvješća</a></li><li><a href="usluga-secap.html">SECAP</a></li></ul></section><section class="mnav__grp" aria-labelledby="mg03"><h3 id="mg03"><span class="meta">03</span> Priprema projekata</h3><ul><li><a href="usluga-klimatsko-potvrdivanje.html">Klimatsko potvrđivanje</a></li><li><a href="usluga-strategija-zelene-urbane-obnove.html">Strategija zelene urbane obnove</a></li><li><a href="usluge.html#priprema-energetskih-projekata">Priprema energetskih projekata</a></li></ul></section><section class="mnav__grp" aria-labelledby="mg04"><h3 id="mg04"><span class="meta">04</span> Podrška mještanima</h3><ul><li><a href="usluge.html#programi-obnove-kuca">Lokalni programi energetske obnove kuća</a></li><li><a href="usluge.html#savjetovanje-mjestana">Energetsko savjetovanje mještana</a></li><li><a href="alat-pitai.html">PITAI – virtualni asistent općine</a></li></ul></section></div></details></li><li><a href="projekti.html">Projekti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="alati.html" aria-current="true">Znanje i alati <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="o-agenciji.html">O agenciji <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <p class="mnav__util"><a href="novosti.html">Novosti</a><a href="kontakt.html">Kontakt</a><a href="za-medije.html">Za medije</a><a href="en-naslovnica.html" lang="en" hreflang="en">English</a></p>
+    </div>
+  </nav>
+</header>
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li><a href="naslovnica.html">Naslovnica</a></li>
+      <li><a href="alati.html">Znanje i alati</a></li>
+      <li class="crumbs__parent"><a href="novosti.html?vrsta=dogadaj">Događaji</a></li>
+      <li><span aria-current="page">Radionica za suvlasnike</span></li>
+    </ol>
+  </nav>
+
+  <!-- T18 · Događaj (I1-A3b; K1). Izvor: 02_strategija/sadrzaj/dogadaj-radionica-visestambene-varazdin.md (vijest 1. 12. 2026., izmjena 16. 12. 2026.).
+       Dva stanja iz istog zapisa: ODRZAN (stvarno stanje 17. 12. 2026.; bez prijave, s materijalima i poveznicama na vodič i savjetovanje)
+       i NAJAVA (samo primjer: pokazuje stanje „prijave otvorene” i obrazac prijave; označen kao primjer, nije stvarni događaj).
+       build_i1.py iz ovog predloška gradi dogadaj-radionica-visestambene.html (održan) i dogadaj-primjer-prijave-otvorene.html (primjer). -->
+  <div class="wrap layout-aside">
+    <header class="page-head layout-aside__main">
+<p class="notice notice--warn" style="margin-bottom:var(--sp-4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg><span><b>Primjer stanja „prijave otvorene”.</b> Ovo nije stvarni događaj: radionica je održana 16. 12. 2026. Stranica pokazuje kako izgleda događaj s prijavom. <a href="dogadaj-radionica-visestambene.html">Stvarna stranica (održano)</a></span></p>
+      <p class="eyebrow">Događaj · radionica</p>
+      <h1>Financiranje energetske obnove višestambenih zgrada: pripremite svoju zgradu za nove mogućnosti financiranja</h1>
+
+<p class="lead">Za predstavnike suvlasnika i upravitelje višestambenih zgrada. Saznajte kakvi se krediti najavljuju za obnovu zgrada i što suvlasnici moraju pripremiti. Organiziramo je s Gradom Varaždinom.</p>
+      <p class="event-when"><b><span class="ph">[datum primjera]</span></b><span><span class="ph">[vrijeme]</span> · Gradska knjižnica Varaždin, Franjevački trg 4, 42000 Varaždin</span></p>
+    </header>
+
+    <aside class="layout-aside__side keybox keybox--sticky" aria-labelledby="key-h">
+      <h2 id="key-h">Ukratko</h2>
+      <dl>
+
+<div><dt>Prijave</dt><dd><span class="status status--open">Otvorene</span> <span class="ph">[rok prijave: PROVJERITI]</span></dd></div>
+        <div><dt>Za koga</dt><dd>Predstavnici suvlasnika, upravitelji višestambenih zgrada i zainteresirani građani</dd></div>
+        <div><dt>Cijena</dt><dd><span class="ph">[PROVJERITI: nije navedeno]</span></dd></div>
+        <div><dt>Mjesto</dt><dd>Gradska knjižnica Varaždin, Franjevački trg 4, Varaždin</dd></div>
+        <div><dt>Organizatori</dt><dd>REA Sjever u suradnji s Gradom Varaždinom</dd></div>
+      </dl>
+
+<a class="btn" href="#prijava">Prijavite se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="keybox__alt">ili nazovite <a href="tel:+38548289245">048 289 245</a></p>
+    </aside>
+
+    <div class="layout-aside__main">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Na ovoj stranici</h2>
+        <ol>
+          <li><a href="#saznati">O čemu se govorilo</a></li>
+
+          <li><a href="#dolazak">Mjesto</a></li>
+<li><a href="#prijava">Prijava</a></li>
+          <li><a href="#povezano">Povezano</a></li>
+        </ol>
+      </nav>
+
+      <section class="block" id="saznati" aria-labelledby="sa-h">
+        <h2 id="sa-h"><span class="n">01</span>O čemu se govorilo</h2>
+        <p>HBOR najavljuje da će 2027. pokrenuti novi kreditni program za energetsku obnovu višestambenih zgrada, uz potporu sredstava Europske unije. Program predviđa povoljne kredite i mogućnost otpisa dijela kredita nakon uspješne obnove i ispunjenja propisanih uvjeta. <a class="ext" href="https://www.hbor.hr/krediti-za-energetsku-obnovu-visestambenih-zgrada-objavljeni-uvjeti-buduceg-programa-kreditiranja-cija-je-provedba-planirana-za-2027-godinu/2842">Najava HBOR-a<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh"> (vanjska stranica)</span></a></p>
+        <ul class="checks mt-4">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Osnovne informacije o najavljenom HBOR-ovu programu i mogućnostima financiranja.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Koraci kojima suvlasnici i upravitelji mogu na vrijeme pripremiti zgradu za obnovu.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Važnost odluka suvlasnika, potrebne dokumentacije i planiranja ulaganja.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Krediti i uvjeti financiranja, koje su predstavili predstavnici financijskih institucija.</span></li>
+        </ul>
+        <p class="mt-4">Je li poziv za bespovratna sredstva otvoren? <a href="javni-pozivi.html?publika=suvlasnici">Status javnih poziva za višestambene zgrade</a></p>
+      </section>
+
+
+
+      <section class="block" id="dolazak" aria-labelledby="do-h">
+        <h2 id="do-h"><span class="n">02</span>Mjesto</h2>
+        <p>Gradska knjižnica Varaždin, Franjevački trg 4, 42000 Varaždin · <a href="https://www.openstreetmap.org/search?query=Trg%20bana%20Josipa%20Jela%C4%8Di%C4%87a%2017%2C%20Vara%C5%BEdin">Prikaži na karti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh"> (vanjska stranica)</span></a></p>
+<p class="mt-3">Pristupačnost dvorane za osobe u invalidskim kolicima: <span class="ph">[PROVJERITI]</span>. Ako trebate prilagodbu (na primjer veći tisak, tumač), napišite to u prijavi.</p>
+      </section>
+
+
+      <section class="block" id="prijava" aria-labelledby="pj-h">
+        <h2 id="pj-h"><span class="n">03</span>Prijava <span class="ph">[primjer stanja]</span></h2>
+        <p>Prijava traje minutu. Potvrdu i podsjetnik šaljemo e-poštom. Broj mjesta: <span class="ph">[PROVJERITI]</span>. Za stvarnu radionicu prijava je išla vanjskim obrascem (Google Forms), koji osobne podatke šalje trećoj strani: <span class="ph">[odluka naručitelja o vlastitom obrascu]</span>.</p>
+        <form class="mt-5" action="#prijava" method="post" novalidate data-validate>
+          <div class="error-summary" tabindex="-1" role="alert" aria-labelledby="es-h" hidden>
+            <h3 id="es-h">Provjerite označena polja</h3>
+            <ul></ul>
+          </div>
+          <div class="field"><label for="d-ime">Ime i prezime</label>
+            <p class="error-msg" id="d-ime-e" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Upišite ime i prezime</p>
+            <input class="input" id="d-ime" name="ime" type="text" autocomplete="name" aria-describedby="d-ime-e" data-err="Upišite ime i prezime"></div>
+          <div class="field"><label for="d-mail">E-pošta</label>
+            <span class="field__hint" id="d-mail-h">Na nju šaljemo potvrdu i podsjetnik dan prije.</span>
+            <p class="error-msg" id="d-mail-e" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Upišite e-poštu u obliku ime@primjer.hr</p>
+            <input class="input" id="d-mail" name="email" type="email" autocomplete="email" aria-describedby="d-mail-h d-mail-e" data-err="Upišite e-poštu u obliku ime@primjer.hr"></div>
+          <div class="field"><label for="d-tel">Telefon <span class="field__opt">(neobavezno)</span></label>
+            <input class="input input--s" id="d-tel" name="tel" type="tel" autocomplete="tel"></div>
+          <fieldset class="field"><legend>Dolazite kao</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="uloga" value="predstavnik" checked><span>Predstavnik suvlasnika</span></label>
+              <label class="choice"><input type="radio" name="uloga" value="upravitelj"><span>Upravitelj zgrade</span></label>
+              <label class="choice"><input type="radio" name="uloga" value="suvlasnik"><span>Suvlasnik</span></label>
+            </div></fieldset>
+          <div class="field"><label for="d-adr">Adresa zgrade <span class="field__opt">(neobavezno)</span></label>
+            <span class="field__hint" id="d-adr-h">Pomaže nam pripremiti odgovore za vašu zgradu.</span>
+            <input class="input" id="d-adr" name="adresa_zgrade" type="text" autocomplete="street-address" aria-describedby="d-adr-h"></div>
+          <div class="field"><label for="d-br">Koliko osoba dolazi?</label>
+            <select class="select input--s" id="d-br" name="broj"><option>1</option><option>2</option><option>3</option></select></div>
+          <div class="field"><label for="d-pril">Trebate li prilagodbu? <span class="field__opt">(neobavezno)</span></label>
+            <textarea class="textarea" id="d-pril" name="prilagodba" rows="2"></textarea></div>
+          <p class="form-privacy">Podatke koristimo samo za ovu radionicu i brišemo ih nakon nje. <span class="ph">[rok brisanja: PROVJERITI]</span> <a href="https://rea-sjever.hr/zastita-podataka-gdpr/">Kako obrađujemo osobne podatke</a></p>
+          <button class="btn" type="submit">Prijavite se</button>
+        </form>
+        <div class="confirm" tabindex="-1" hidden>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Prijava je zaprimljena</h3>
+          <p>Hvala. Potvrdu smo poslali e-poštom. Ako ne možete doći, javite nam na 048 289 245 da mjesto ustupimo drugima.</p>
+        </div>
+        <details class="editor-note">
+          <summary>Za urednika: stanja događaja (vidljivo samo u prototipu)</summary>
+          <ul>
+            <li><b>Prijave otvorene</b> (ova stranica, primjer): gumb „Prijavite se”, obrazac na stranici.</li>
+            <li><b>Popunjeno</b>: status „Popunjeno”, gumb „Javite se za listu čekanja”, isti obrazac s napomenom.</li>
+            <li><b>Prijave zatvorene</b>: status „Zatvoreno”, bez obrasca, telefon ostaje.</li>
+            <li><b>Održano</b> (stvarna stranica): status „Održano”, umjesto prijave odjeljak „Materijali”, poveznice na vodič i savjetovanje; događaj nestaje iz „Aktualno” na naslovnici.</li>
+          </ul>
+        </details>
+      </section>
+
+
+      <section class="block" id="povezano" aria-labelledby="pov-h">
+        <h2 id="pov-h"><span class="n">04</span>Povezano</h2>
+        <ul class="checks related">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><a href="vodic-visestambene.html">Vodič: kako pripremiti višestambenu zgradu za energetsku obnovu</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><a href="savjetovanje.html?tema=visestambena#zakazi">Besplatno savjetovanje za građane Koprivnice, Varaždina i Virovitice</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><a href="javni-pozivi.html?publika=suvlasnici">Status javnih poziva za višestambene zgrade</a></span></li>
+        </ul>
+      </section>
+      <p class="checked meta">Objavljeno: <time datetime="2026-12-01">1. 12. 2026.</time> · Zadnja provjera: 17. 12. 2026. · Izvor: vijest agencije „Poziv na informativnu radionicu”</p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img class="foot__logo" src="../design-system/assets/logo-white.svg" width="210" height="75" alt="Regionalna energetska agencija Sjever">
+        <p>Javna, neprofitna ustanova. Osnivači: Grad Koprivnica, Grad Varaždin i Grad Virovitica.</p>
+        <p class="meta" style="margin-top:12px;color:var(--c-blue-100t)">Članstva: <span class="ph">[sadržaj u pripremi]</span></p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+38548289245">048 289 245</a></li>
+          <li><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></li>
+          <li>Trg dr. Žarka Dolinara 1, Koprivnica</li>
+          <li>Trg bana Josipa Jelačića 17, Varaždin</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Transparentnost</h2>
+        <ul>
+          <li><a href="dokumenti.html?sekcija=zppi">Pravo na pristup informacijama</a></li>
+          <li><a href="dokumenti.html">Službeni dokumenti</a></li>
+          <li><a href="dokumenti.html?sekcija=javna-nabava">Javna nabava</a></li>
+          <li><a href="https://rea-sjever.hr/zastita-podataka-gdpr/">Zaštita osobnih podataka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Stranica</h2>
+        <ul>
+          <li><a href="izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></li>
+          <li><a href="https://rea-sjever.hr/politika-kolacica-eu/">Politika kolačića</a></li>
+          <li><button class="foot__linkbtn" type="button" data-cookie-open>Postavke kolačića</button></li>
+          <li><a href="za-medije.html">Za medije</a></li>
+          <li><a href="tim.html">Tim i stručnost</a></li>
+          <li><a href="https://rea-sjever.hr/rad-u-rea-sjever/">Rad u REA Sjever</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© 2026. Regionalna energetska agencija Sjever</p>
+      <p><a href="https://www.facebook.com/reanorth">Facebook</a> · <a href="https://www.linkedin.com/company/reanorth">LinkedIn</a> · <a href="https://www.youtube.com/channel/UCjxBieOAkEScp7pe3uPkD_w">YouTube</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../design-system/komponente.js" defer></script>
+</body>
+</html>

@@ -91,7 +91,7 @@ Globalno (ne urednik po stranici): zaglavlje, izbornik, panel Usluge (generira s
 
 ## 4. Predlošci: popis i stanje
 
-Stanje 17. 12. 2026. (F3 integracija + I1-A3a): **31 predložak**; 22 iz F3 gotova, 9 novih s gotovom strukturom i privremenim sadržajem (§ 4b), izgrađeni jednom skriptom `predlosci/_izvor/build_sve.py`, pregled za naručitelja je `predlosci/index.html`. Provjere (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka, na 1440 i 390 px.
+Stanje 17. 12. 2026. (F3 integracija + I1-A3a + I1-A3b): **40 predložaka** (+ `index` i `komponente`); 22 iz F3, 9 iz I1-A3a (struktura, § 4b) i 9 novih iz I1-A3b (šest usluga, savjetovanje, vodič za višestambene zgrade, primjer stanja događaja; § 4c). Sadržaj iz `02_strategija/sadrzaj/` unesen je u predloške I1-A3a; što nije potvrđeno ostaje vidljivo označeno `[PROVJERITI]`. Sve gradi jedna skripta `predlosci/_izvor/build_sve.py` (prije toga `gen_usluge.py`), pregled za naručitelja je `predlosci/index.html`. Provjere (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka, na 1440 i 390 px.
 
 | # | Predložak | Stanje | Datoteka / napomena |
 |---|---|---|---|
@@ -115,15 +115,18 @@ Stanje 17. 12. 2026. (F3 integracija + I1-A3a): **31 predložak**; 22 iz F3 goto
 | T16 | EN naslovnica | **gotov** | `en-naslovnica.html` |
 | T17 | Stranica teksta (izjava o pristupačnosti) | **gotov** | `izjava-o-pristupacnosti.html` |
 | T3a | Usluge: katalog s filtrom publike | **struktura (I1)** | `usluge.html` — 4 grupe + „Za građane i poduzeća”, 14 usluga; filtar `?publika=` |
-| T2 | Publika: Poduzeća | **struktura (I1)** | `publika-poduzeca.html` (ADR-026; sadržaj usluga A2 → A3b) |
-| T18 | Događaj s prijavom | **struktura (I1)** | `dogadaj-radionica-visestambene.html` (datum, program, mjesto `[u pripremi]`) |
-| T13a | Javni poziv: detalj | **struktura (I1)** | `javni-poziv-enu-5-26.html` (rok, uvjeti `[u pripremi]`) |
-| T19 | Tim i stručnost | **struktura (I1)** | `tim.html` (9 imena s rea-sjever.hr/tim/, uloge `[u pripremi]`, bez fotografija) |
-| T20 | Za medije | **struktura (I1)** | `za-medije.html` (imenovana osoba `[PROVJERITI]`) |
-| T21 | O agenciji (roditelj, brojke s definicijom) | **struktura (I1)** | `o-agenciji.html` |
-| T16a | EN About (expertise, team, tools, contact) | **struktura (I1)** | `en-o-nama.html` |
+| T2 | Publika: Poduzeća | **sadržaj (I1-A3b)** | `publika-poduzeca.html` (klimatsko potvrđivanje potvrđeno; druge dvije usluge samo naziv + `[PROVJERITI]`) |
+| T18 | Događaj: stanje „održano” | **sadržaj (I1-A3b)** | `dogadaj-radionica-visestambene.html` (radionica 16. 12. 2026.; bez prijave, materijali `[PROVJERITI]`) |
+| T18 | Događaj: stanje „prijave otvorene” | **primjer (I1-A3b)** | `dogadaj-primjer-prijave-otvorene.html` (obrazac prijave; označen kao primjer, nije stvarni događaj) |
+| T13a | Javni poziv: detalj | **sadržaj (I1-A3b)** | `javni-poziv-enu-5-26.html` (otvoreno od 17. 12. 2026.; rok i službena objava `[PROVJERITI na fzoeu.hr]`) |
+| T19 | Tim i stručnost | **sadržaj (I1-A3b)** | `tim.html` (11 osoba s ulogom i kontaktom, grupirano po području; bez fotografija) |
+| T20 | Za medije | **sadržaj (I1-A3b)** | `za-medije.html` (Nikola Terzić, nikola.terzic@rea-sjever.hr) |
+| T21 | O agenciji (roditelj, brojke s definicijom) | **sadržaj (I1-A3b)** | `o-agenciji.html` (brojke iz registra) |
+| T16a | EN About (expertise, team, tools, contact) | **sadržaj (I1-A3b)** | `en-o-nama.html` (10 područja, tim, brojke EN iz registra; lektura `[PROVJERITI]`) |
 | T16b | EN projekt | **struktura (I1)** | `en-projekt.html` (REDESIGN) |
-| T3 | Usluga: SECAP, klimatsko potvrđivanje | **A3b** | dodati `usluga-<slug>.tpl.html`; `build_i1.py` ga gradi, a sve poveznice na uslugu (izbornik, katalog, naslovnica) same se prebace s `usluge.html#<slug>` na stranicu |
+| T3 | Usluga: SECAP, plan rasvjete, AP EnU, ISGE, klimatsko potvrđivanje, strategija ZUO | **gotov (I1-A3b)** | `usluga-<slug>.html` (generira `gen_usluge.py`); sve poveznice na uslugu (izbornik, katalog, naslovnica) prebacile su se same |
+| T3b | Besplatno savjetovanje + tok „Zakažite savjetovanje” | **gotov (I1-A3b)** | `savjetovanje.html` (`?tema=`, `?grad=`) |
+| T9b | Vodič: obnova višestambene zgrade | **gotov (I1-A3b)** | `vodic-visestambene.html` |
 
 Poveznice koje su u prototipu još `#`: vidi § 4b (stanje nakon I1-A3a).
 
@@ -167,6 +170,25 @@ Provjere svih 31 predložaka + `index` i `komponente` (1440 i 390 px): axe 0 kr�
 | izjava-o-pristupacnosti | 1 | EN izjava (`/en/accessibility/`) nije predložak |
 
 Novi CSS (odjeljci 59–65) i JS (11 sklopivo ispod točke, 12 filtar publike) opisani su u `design-system/README.md` § 8a; živi primjeri `design-system/komponente.html#iteracija1`.
+
+## 4c. Iteracija 1, I1-A3b: sadržaj u predlošcima (17. 12. 2026.)
+
+Ulaz: `02_strategija/sadrzaj/*.md` (A2), odluke A0 (a)–(d). Izvor: `predlosci/_izvor/` (`gen_usluge.py` generira šest `usluga-<slug>.tpl.html`; `savjetovanje.tpl.html`, `vodic-visestambene.tpl.html`, stanja događaja u `dogadaj.tpl.html`; izmjene u postojećim `*.tpl.html` i `build_i1.py`).
+
+| Odluka / zahtjev | Provedba |
+|---|---|
+| Šest usluga prema predlošku `usluga-ojn` | Ukratko (jedan glavni gumb „Zatražite ponudu”), brojka samo ako je u registru (SECAP 23, klimatsko 50+), „Na ovoj stranici”, zakonska osnova i rokovi, što dobivate, reference, česta pitanja, povezano, zadnja provjera, CTA traka, obrazac upita s unaprijed odabranom uslugom. Prazni blokovi se ne prikazuju (ZUO nema Reference; nigdje nema „Dokumenti koje trebate”). |
+| „Kako teče” nije izmišljen | Jedan blok „Kako teče i što pripremiti” sa strukturom (tri koraka bez naslova) i oznakom `[PROVJERITI — čeka potvrdu nositelja usluge]`; bez oznake „tko radi”. |
+| AP EnU: propis | Vidljiva `.notice--warn`: zakonska osnova se provjerava (NN 155/25); stari zakon se ne navodi kao važeći. ISGE navodi NN 155/25 prema vijesti agencije; Pravilnik `[PROVJERITI]`. |
+| A0 (a) radionica 16. 12. 2026. održana | `dogadaj-radionica-visestambene.html` u stanju „održano” (`.status--closed` + riječ), bez obrasca; obavijest s poveznicama na vodič i savjetovanje; naslovnica „Aktualno” pokazuje održano + vodič. Obrazac prijave pokazuje `dogadaj-primjer-prijave-otvorene.html`, vidljivo označen kao primjer (isti predložak, stanje bira `build_i1.py`). Nova komponenta nije potrebna. |
+| A0 (b) Poduzeća | Klimatsko potvrđivanje: potvrđena usluga (primjeri imenovani uz `[PROVJERITI dopuštenje]`). Druge dvije usluge: samo naziv + `[PROVJERITI — čeka potvrdu nositelja usluge]`, bez opisa, modela plaćanja i ponude; isto u katalogu usluga. |
+| A0 (c) brojke | Samo iz `brojke-registar.md`, s tekstom za prikaz i datumom. Uklonjeno: „72 reference u 17 županija”, „+101 u 8 županija” (naslovnica sad: „101 gradova i općina diljem Hrvatske izvan Koprivničko-križevačke županije”). `reference.html` više ne prikazuje ukupan broj referenci ni broj županija („zapisa u filtru”). `o-agenciji.html#brojke` ima definicije iz registra (121 = 20 + 101; 8 županija se ne prikazuje, `[PROVJERITI]`). |
+| A0 (d) tim | `tim.html`: 11 osoba (ime, uloga, e-pošta, telefon), grupirano po području; područja koja nisu objavljena `[PROVJERITI]`. `za-medije.html`: Nikola Terzić, nikola.terzic@rea-sjever.hr, na prvom ekranu. EN: iste osobe iz istog izvora. |
+| K2 tok „Zakažite savjetovanje” | `savjetovanje.html`: tko ima pravo, teme, četiri koraka, obrazac (tema + mjesto + ime + e-pošta). Poruka „Savjet je za vas besplatan” za Koprivnicu, Varaždin i Viroviticu (`komponente.js` § 13, `aria-live`); bez JS-a statična uputa. Svi „Zakažite besplatno savjetovanje” vode ovamo s `?tema=`. Termin se dogovara nakon upita (bez kalendara). Rok odgovora, oblik i dokumenti `[PROVJERITI]`. |
+| K1 vodič višestambene zgrade | `vodic-visestambene.html`: status financiranja (Ministarstvo: zatvoreno; HBOR: najavljeno 2027.), koraci iz programa radionice, kako pomažemo. |
+| Javni pozivi | `javni-poziv-enu-5-26.html` i `javni-pozivi.html` prikazuju samo pozive iz sadržaja (EnU-5/26 otvoreno; HBOR najavljeno; Ministarstvo zatvoreno); izmišljeni primjeri poziva uklonjeni. |
+
+Otvorene stavke za naručitelja ostaju kao `[PROVJERITI]` na stranicama; popis je u `02_strategija/sadrzaj/SAZETAK-I1.md`.
 
 ## 4a. Nove komponente dijela 2 (odjeljci 44–58 u `komponente.css`)
 

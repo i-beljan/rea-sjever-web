@@ -210,4 +210,17 @@
     }
     f.addEventListener('change', apply); apply();
   });
+  /* 13. Zakažite savjetovanje (form[data-savjet], I1-A3b): ?tema= i ?grad= prepopuniju obrazac;
+         izbor mjesta ispisuje poruku u aria-live (grad osnivač: „Savjet je za vas besplatan”). Bez JS-a vrijedi statična uputa. */
+  $$('form[data-savjet]').forEach(function (f) {
+    var sel = $('select[name="tema"]', f), res = $$('[data-for]', f.parentNode);
+    var mt = /[?&]tema=([a-z0-9-]+)/.exec(location.search), mg = /[?&]grad=([A-Za-z%0-9]+)/.exec(location.search);
+    if (mt && sel) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === mt[1]) { sel.selectedIndex = i; break; } } }
+    if (mg) { var g = decodeURIComponent(mg[1]), r = $('input[name="mjesto"][value="' + g + '"]', f); if (r) r.checked = true; }
+    function upd() {
+      var v = (f.querySelector('input[name="mjesto"]:checked') || {}).value;
+      res.forEach(function (x) { x.hidden = x.getAttribute('data-for') !== (v === 'drugo' ? 'drugo' : (v ? 'osnivac' : '')); var s = $('[data-grad]', x); if (s && v && v !== 'drugo') s.textContent = v; });
+    }
+    f.addEventListener('change', upd); upd();
+  });
 })();

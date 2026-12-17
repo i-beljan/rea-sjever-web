@@ -69,9 +69,9 @@ SVC_GROUPS = [
 ]
 # Usluge izvan 4 grupe (katalog usluge.html, skupina „Za građane i poduzeća”); izvor: postojeća stranica (ITERACIJA-1_PLAN, ADR-026)
 SVC_OTHER = [
-    ('savjetovanje-gradana', 'Besplatno energetsko savjetovanje građana', 'Savjet o obnovi kuće, zgrade i sunčanoj elektrani; besplatno za građane Koprivnice, Varaždina i Virovitice.', 'gra', 'publika-gradani.html#savjet'),
-    ('obnova-poslovnih-prostora', 'Priprema prijava za energetsku obnovu poslovnih prostora', 'Dokumentacija za prijavu na javne pozive za obnovu poslovnih zgrada.', 'pod', 'publika-poduzeca.html#obnova'),
-    ('suncane-elektrane-poslovni-krovovi', 'Sunčane elektrane na poslovnim krovovima', 'Priprema i prijava sunčane elektrane na krovu poslovne zgrade.', 'pod', 'publika-poduzeca.html#elektrane'),
+    ('savjetovanje-gradana', 'Besplatno energetsko savjetovanje građana', 'Savjet o obnovi kuće, zgrade i sunčanoj elektrani; besplatno za građane Koprivnice, Varaždina i Virovitice.', 'gra', 'savjetovanje.html'),
+    ('obnova-poslovnih-prostora', 'Priprema prijave za energetsku obnovu poslovnih objekata', 'Naziv usluge s postojeće stranice agencije; opis nije objavljen.', 'pod', 'publika-poduzeca.html#obnova'),
+    ('suncane-elektrane-poslovni-krovovi', 'Sunčana elektrana na poslovnom objektu', 'Naziv usluge s postojeće stranice agencije; opis nije objavljen.', 'pod', 'publika-poduzeca.html#elektrane'),
 ]
 AUD = {'jls': 'Gradovi i općine', 'ust': 'Javne ustanove', 'gra': 'Građani', 'pod': 'Poduzeća'}
 SVC_FIXED = {'ojn': 'usluga-ojn.html', 'pitai': 'alat-pitai.html'}

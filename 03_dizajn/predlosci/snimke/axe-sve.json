@@ -169,15 +169,15 @@
   "file": "publika-poduzeca",
   "w": 1440,
   "violations": [],
-  "incomplete": []
+  "incomplete": [
+   "link-in-text-block"
+  ]
  },
  {
   "file": "dogadaj-radionica-visestambene",
   "w": 1440,
   "violations": [],
-  "incomplete": [
-   "color-contrast"
-  ]
+  "incomplete": []
  },
  {
   "file": "javni-poziv-enu-5-26",
@@ -217,6 +217,78 @@
   "violations": [],
   "incomplete": [
    "th-has-data-cells"
+  ]
+ },
+ {
+  "file": "usluga-secap",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-plan-rasvjete",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-akcijski-plan-energetske-ucinkovitosti",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-isge",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-klimatsko-potvrdivanje",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-strategija-zelene-urbane-obnove",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "savjetovanje",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic-visestambene",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "dogadaj-primjer-prijave-otvorene",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
   ]
  },
  {
@@ -397,15 +469,15 @@
   "file": "publika-poduzeca",
   "w": 390,
   "violations": [],
-  "incomplete": []
+  "incomplete": [
+   "link-in-text-block"
+  ]
  },
  {
   "file": "dogadaj-radionica-visestambene",
   "w": 390,
   "violations": [],
-  "incomplete": [
-   "color-contrast"
-  ]
+  "incomplete": []
  },
  {
   "file": "javni-poziv-enu-5-26",
@@ -445,6 +517,78 @@
   "violations": [],
   "incomplete": [
    "th-has-data-cells"
+  ]
+ },
+ {
+  "file": "usluga-secap",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-plan-rasvjete",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-akcijski-plan-energetske-ucinkovitosti",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-isge",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-klimatsko-potvrdivanje",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-strategija-zelene-urbane-obnove",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "savjetovanje",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic-visestambene",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "dogadaj-primjer-prijave-otvorene",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
   ]
  },
  {

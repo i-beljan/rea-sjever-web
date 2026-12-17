@@ -6,7 +6,10 @@ const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const ROOT = path.resolve(__dirname, '..'); const OUT = path.join(ROOT, 'snimke');
 const PAGES = ['naslovnica', 'publika-gradovi-i-opcine', 'publika-javne-ustanove', 'publika-gradani', 'usluga-ojn', 'vodic', 'reference', 'referenca-secap-sredisnja-podravina', 'projekti', 'projekt', 'novosti', 'vijest', 'dokumenti', 'kontakt', 'alati', 'alat-pitai', 'javni-pozivi', 'pretraga', 'pretraga-prazno', '404', 'en-naslovnica', 'izjava-o-pristupacnosti',
   // iteracija 1 (I1-A3a)
-  'usluge', 'publika-poduzeca', 'dogadaj-radionica-visestambene', 'javni-poziv-enu-5-26', 'tim', 'za-medije', 'o-agenciji', 'en-o-nama', 'en-projekt'];
+  'usluge', 'publika-poduzeca', 'dogadaj-radionica-visestambene', 'javni-poziv-enu-5-26', 'tim', 'za-medije', 'o-agenciji', 'en-o-nama', 'en-projekt',
+  // iteracija 1 (I1-A3b)
+  'usluga-secap', 'usluga-plan-rasvjete', 'usluga-akcijski-plan-energetske-ucinkovitosti', 'usluga-isge', 'usluga-klimatsko-potvrdivanje', 'usluga-strategija-zelene-urbane-obnove',
+  'savjetovanje', 'vodic-visestambene', 'dogadaj-primjer-prijave-otvorene'];
 const EXTRA = [['index', ROOT], ['komponente', path.join(ROOT, '..', 'design-system')]];
 const url = (f, dir = ROOT, q = '') => 'file://' + path.join(dir, f + '.html') + q;
 const ready = async p => { await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200); };
@@ -121,6 +124,27 @@ function checks() {
       await c.close();
     }
   }
+  { // I1-A3b: tok „Zakažite savjetovanje”, obrazac usluge, stanja događaja
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+    await p.goto(url('savjetovanje', ROOT, '?tema=visestambena&grad=Vara%C5%BEdin'), { waitUntil: 'networkidle' }); await ready(p);
+    extra.savjetovanjePrepopunjeno = await p.evaluate(() => ({ tema: document.querySelector('#s-tema').value, mjesto: (document.querySelector('input[name=mjesto]:checked') || {}).value,
+      porukaBesplatno: !document.querySelector('[data-for=osnivac]').hidden && /besplatan/i.test(document.querySelector('[data-for=osnivac]').textContent), gradUPoruci: document.querySelector('[data-grad]').textContent }));
+    await p.click('label.choice:has(input[value=drugo])'); await p.waitForTimeout(80);
+    extra.savjetovanjeDrugo = await p.evaluate(() => ({ osnivacSkriven: document.querySelector('[data-for=osnivac]').hidden, drugoVidljivo: !document.querySelector('[data-for=drugo]').hidden }));
+    await p.goto(url('savjetovanje'), { waitUntil: 'networkidle' });
+    await p.click('#zakazi button[type=submit]'); await p.waitForTimeout(150);
+    extra.savjetovanjeGreske = { errors: await p.evaluate(() => document.querySelectorAll('#zakazi .field--error').length), focus: await p.evaluate(() => document.activeElement.className) };
+    await p.fill('#s-ime', 'Primjer Korisnik'); await p.fill('#s-mail', 'primjer@example.com'); await p.selectOption('#s-tema', 'ostalo'); await p.click('#zakazi button[type=submit]'); await p.waitForTimeout(150);
+    extra.savjetovanjePotvrda = await p.evaluate(() => !document.querySelector('#zakazi .confirm').hidden);
+    await p.goto(url('usluga-secap'), { waitUntil: 'networkidle' });
+    await p.click('#iskaz button[type=submit]'); await p.waitForTimeout(150);
+    extra.uslugaGreske = { errors: await p.evaluate(() => document.querySelectorAll('#iskaz .field--error').length), uslugaOdabrana: await p.inputValue('#i-usluga') };
+    await p.goto(url('dogadaj-radionica-visestambene'), { waitUntil: 'networkidle' });
+    extra.dogadajOdrzan = await p.evaluate(() => ({ status: [...document.querySelectorAll('.status')].map(x => x.textContent.trim()), obrazac: !!document.querySelector('form'), prijavaGumb: [...document.querySelectorAll('a.btn')].map(a => a.textContent.trim()) }));
+    await p.goto(url('dogadaj-primjer-prijave-otvorene'), { waitUntil: 'networkidle' });
+    extra.dogadajPrimjer = await p.evaluate(() => ({ status: [...document.querySelectorAll('.status')].map(x => x.textContent.trim()), obrazac: !!document.querySelector('form'), oznakaPrimjera: /Primjer stanja/.test(document.body.textContent) }));
+    await ctx.close();
+  }
   { // poveznice: ostalo '#'
     const ctx = await b.newContext(); const p = await ctx.newPage();
     const left = {}; const broken = [];
@@ -141,7 +165,7 @@ function checks() {
     overflow: report.filter(r => r.overflow || r.overflowX).map(r => r.page + '@' + r.width),
     jsErrors: errors,
   };
-  fs.writeFileSync(path.join(OUT, 'provjere-sve.json'), JSON.stringify({ datum: '2026-12-17', iteracija: 'I1-A3a', summary, extra, report, errors }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'provjere-sve.json'), JSON.stringify({ datum: '2026-12-17', iteracija: 'I1-A3b', summary, extra, report, errors }, null, 1));
   fs.writeFileSync(path.join(OUT, 'axe-sve.json'), JSON.stringify(axe, null, 1));
   console.log(JSON.stringify({ summary, extra }, null, 1));
   axe.filter(a => a.violations.length).forEach(a => console.log('AXE', a.file, a.w, JSON.stringify(a.violations)));

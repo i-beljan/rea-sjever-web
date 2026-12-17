@@ -1,8 +1,8 @@
 {
  "datum": "2026-12-17",
- "iteracija": "I1-A3a",
+ "iteracija": "I1-A3b",
  "summary": {
-  "pages": 33,
+  "pages": 42,
   "axeViolations": 0,
   "notOneH1": [],
   "smallTargets": [],
@@ -25,18 +25,18 @@
   },
   "kontaktPrepopunjeno": "pitai",
   "naslovnica390": {
-   "visinaPx": 8417,
-   "ekrana": 9.97,
+   "visinaPx": 8471,
+   "ekrana": 10.04,
    "kartaOtvorena": false
   },
   "mnavUsluge": [
    "usluga-ojn.html",
-   "usluge.html#isge",
-   "usluge.html#plan-rasvjete",
-   "usluge.html#akcijski-plan-energetske-ucinkovitosti",
-   "usluge.html#secap",
-   "usluge.html#klimatsko-potvrdivanje",
-   "usluge.html#strategija-zelene-urbane-obnove",
+   "usluga-isge.html",
+   "usluga-plan-rasvjete.html",
+   "usluga-akcijski-plan-energetske-ucinkovitosti.html",
+   "usluga-secap.html",
+   "usluga-klimatsko-potvrdivanje.html",
+   "usluga-strategija-zelene-urbane-obnove.html",
    "usluge.html#priprema-energetskih-projekata",
    "usluge.html#programi-obnove-kuca",
    "usluge.html#savjetovanje-mjestana",
@@ -69,12 +69,47 @@
    "sirina": 1440,
    "jedanRed": true
   },
+  "savjetovanjePrepopunjeno": {
+   "tema": "visestambena",
+   "mjesto": "Varaždin",
+   "porukaBesplatno": true,
+   "gradUPoruci": "Varaždin"
+  },
+  "savjetovanjeDrugo": {
+   "osnivacSkriven": true,
+   "drugoVidljivo": true
+  },
+  "savjetovanjeGreske": {
+   "errors": 3,
+   "focus": "error-summary"
+  },
+  "savjetovanjePotvrda": true,
+  "uslugaGreske": {
+   "errors": 3,
+   "uslugaOdabrana": "secap"
+  },
+  "dogadajOdrzan": {
+   "status": [
+    "Održano"
+   ],
+   "obrazac": false,
+   "prijavaGumb": [
+    "Pročitajte vodič za suvlasnike"
+   ]
+  },
+  "dogadajPrimjer": {
+   "status": [
+    "Otvorene"
+   ],
+   "obrazac": true,
+   "oznakaPrimjera": true
+  },
   "hashLinks": {
    "404": 0,
    "naslovnica": 3,
    "publika-gradovi-i-opcine": 0,
    "publika-javne-ustanove": 0,
-   "publika-gradani": 1,
+   "publika-gradani": 0,
    "usluga-ojn": 0,
    "vodic": 2,
    "reference": 0,
@@ -87,7 +122,7 @@
    "kontakt": 0,
    "alati": 0,
    "alat-pitai": 0,
-   "javni-pozivi": 2,
+   "javni-pozivi": 0,
    "pretraga": 0,
    "pretraga-prazno": 0,
    "en-naslovnica": 4,
@@ -101,6 +136,15 @@
    "o-agenciji": 0,
    "en-o-nama": 0,
    "en-projekt": 0,
+   "usluga-secap": 0,
+   "usluga-plan-rasvjete": 0,
+   "usluga-akcijski-plan-energetske-ucinkovitosti": 0,
+   "usluga-isge": 0,
+   "usluga-klimatsko-potvrdivanje": 0,
+   "usluga-strategija-zelene-urbane-obnove": 0,
+   "savjetovanje": 0,
+   "vodic-visestambene": 0,
+   "dogadaj-primjer-prijave-otvorene": 0,
    "index": 0,
    "komponente": 0
   },
@@ -429,6 +473,87 @@
    "filterFolds": []
   },
   {
+   "page": "usluga-secap",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-plan-rasvjete",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-akcijski-plan-energetske-ucinkovitosti",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-isge",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-klimatsko-potvrdivanje",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-strategija-zelene-urbane-obnove",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "savjetovanje",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "vodic-visestambene",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dogadaj-primjer-prijave-otvorene",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
    "page": "index",
    "width": 1440,
    "h1": 1,
@@ -774,6 +899,87 @@
    "filterFolds": []
   },
   {
+   "page": "usluga-secap",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-plan-rasvjete",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-akcijski-plan-energetske-ucinkovitosti",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-isge",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-klimatsko-potvrdivanje",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-strategija-zelene-urbane-obnove",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "savjetovanje",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "vodic-visestambene",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dogadaj-primjer-prijave-otvorene",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
    "page": "index",
    "width": 390,
    "h1": 1,
@@ -979,6 +1185,60 @@
   },
   {
    "page": "en-projekt",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-secap",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-plan-rasvjete",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-akcijski-plan-energetske-ucinkovitosti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-isge",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-klimatsko-potvrdivanje",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-strategija-zelene-urbane-obnove",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "savjetovanje",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "vodic-visestambene",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "dogadaj-primjer-prijave-otvorene",
    "width": 320,
    "overflow": false,
    "culprits": []

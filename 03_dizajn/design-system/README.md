@@ -24,7 +24,7 @@ Svaka tvrdnja na stranici ima **brojku s datumom stanja i izvorom**, **korak s o
 
 Redoslijed učitavanja: `tokens.css` → `komponente.css` → (na kraju `<body>`, `defer`) `komponente.js`. U `<head>` ide jedna linija `document.documentElement.classList.add('js')` (bez nje mobilni izbornik bljesne otvoren).
 
-Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I -B build_sve.py` gradi svih 31 predložak i `index.html`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
+Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I -B build_sve.py` gradi svih 40 predložaka (`gen_usluge.py` prije toga generira šest usluga) i `index.html`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
 
 ## 3. Boje i kontrasti
 

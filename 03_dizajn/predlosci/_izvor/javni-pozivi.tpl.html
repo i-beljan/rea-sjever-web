@@ -43,8 +43,8 @@
         <div class="field"><label for="f-st">Status</label><select class="select" id="f-st" name="status"><option value="">Svi statusi</option><option value="otvoreno">Otvoreno</option><option value="najavljeno">Najavljeno</option><option value="zatvoreno">Zatvoreno</option></select></div>
         <button class="btn btn--secondary" type="submit">Prikaži</button>
       </form>
-      <div class="results-meta"><p class="meta" aria-live="polite">Prikazano: 5 poziva</p><p class="meta">Poredano: otvoreni prvi, zatim po roku</p></div>
-      <div class="notice mt-4">{{I:INFO}}<div><p><span class="ph">Pozivi i statusi na ovoj stranici su primjer prikaza. Podatke unosi i provjerava savjetnik za građane, odnosno vlasnik zapisa.</span></p></div></div>
+      <div class="results-meta"><p class="meta" aria-live="polite">Prikazano: 3 poziva</p><p class="meta">Poredano: otvoreni prvi, zatim najavljeni, zatim zatvoreni</p></div>
+      <div class="notice mt-4">{{I:INFO}}<div><p>Popis obuhvaća pozive koje agencija trenutačno prati za građane i suvlasnike. Stanje: 17. 12. 2026. <span class="ph">[popis poziva za općine i javne ustanove: PROVJERITI s nositeljem usluge]</span></p></div></div>
 
       <section class="rgroup mt-6" aria-labelledby="g-open">
         <h2 id="g-open"><span class="status status--open">Otvoreno</span> Prijave su u tijeku <span class="meta">1 poziv</span></h2>
@@ -52,47 +52,35 @@
           <li class="call">
             <h3><a href="javni-poziv-enu-5-26.html">Sufinanciranje već ugrađenih sunčanih elektrana na kućama (EnU-5/26)</a></h3>
             <span class="status status--open">Otvoreno</span>
-            <p class="call__meta"><span>Za: vlasnike obiteljskih kuća</span><span>Davatelj: Fond za zaštitu okoliša i energetsku učinkovitost</span><span>Rok: <span class="ph">[datum]</span></span><span><a class="ext" href="https://www.fzoeu.hr/">Službena objava{{I:EXTL}}</a></span></p>
-            <p class="call__text">Kako pomažemo: besplatan savjet za građane Koprivnice, Varaždina i Virovitice. <a href="publika-gradani.html#savjet">Zakažite savjetovanje</a></p>
-            <p class="call__text meta">Zadnja provjera: <span class="ph">[datum]</span></p>
+            <p class="call__meta"><span>Za: vlasnike obiteljskih kuća</span><span>Davatelj: Fond za zaštitu okoliša i energetsku učinkovitost</span><span>Otvoreno od: 17. 12. 2026. u 9:00</span><span>Rok: do kraja godine ili do iskorištenja sredstava</span><span><a class="ext" href="https://www.fzoeu.hr/hr/natjecaj/7539?nid=279">Službena objava{{I:EXTL}}</a></span></p>
+            <p class="call__text">Kako pomažemo: pregled dokumentacije za prijavu. <a href="savjetovanje.html?tema=suncana-elektrana#zakazi">Zakažite pregled dokumentacije</a></p>
+            <p class="call__text meta">Zadnja provjera: 17. 12. 2026. prema vijesti agencije <span class="ph">[PROVJERITI na fzoeu.hr]</span></p>
           </li>
         </ul>
       </section>
 
       <section class="rgroup" aria-labelledby="g-soon">
-        <h2 id="g-soon"><span class="status status--soon">Najavljeno</span> Prijave još nisu otvorene <span class="meta">2 poziva</span></h2>
+        <h2 id="g-soon"><span class="status status--soon">Najavljeno</span> Prijave još nisu otvorene <span class="meta">1 poziv</span></h2>
         <ul class="call-list">
           <li class="call">
-            <h3>Energetska obnova obiteljskih kuća</h3>
+            <h3>HBOR: kreditni program za energetsku obnovu višestambenih zgrada</h3>
             <span class="status status--soon">Najavljeno</span>
-            <p class="call__meta"><span>Za: vlasnike obiteljskih kuća</span><span>Davatelj: <span class="ph">[u pripremi]</span></span><span>Otvaranje: <span class="ph">[datum]</span></span><span><a class="ext" href="#">Službena najava{{I:EXTL}}</a></span></p>
-            <p class="call__text">Kako pomažemo: <a href="vodic.html">vodič korak po korak</a> i besplatan savjet za građane gradova osnivača.</p>
-            <div class="notice notice--warn">{{I:WARN}}<div><p><b>Podatak možda nije aktualan.</b> Zadnju provjeru napravili smo prije više od 14 dana (<span class="ph">[datum]</span>). Provjerite službenu objavu ili nas nazovite na 048 289 245.</p></div></div>
-          </li>
-          <li class="call">
-            <h3>Energetska obnova zgrada javnog sektora</h3>
-            <span class="status status--soon">Najavljeno</span>
-            <p class="call__meta"><span>Za: općine, gradove i javne ustanove</span><span>Davatelj: <span class="ph">[u pripremi]</span></span><span>Otvaranje: <span class="ph">[datum]</span></span><span><a class="ext" href="#">Službena najava{{I:EXTL}}</a></span></p>
-            <p class="call__text">Kako pomažemo: priprema projekata i stručne podloge, plaća naručitelj. <a href="publika-gradovi-i-opcine.html">Za gradove i općine</a></p>
-            <p class="call__text meta">Zadnja provjera: <span class="ph">[datum]</span></p>
+            <p class="call__meta"><span>Za: suvlasnike višestambenih zgrada</span><span>Davatelj: HBOR</span><span>Planirana provedba: 2027.</span><span><a class="ext" href="https://www.hbor.hr/krediti-za-energetsku-obnovu-visestambenih-zgrada-objavljeni-uvjeti-buduceg-programa-kreditiranja-cija-je-provedba-planirana-za-2027-godinu/2842">Najava HBOR-a{{I:EXTL}}</a></span></p>
+            <p class="call__text">Povoljni krediti uz potporu sredstava EU, s mogućnošću otpisa dijela kredita nakon uspješne obnove. Kako pomažemo: <a href="vodic-visestambene.html">vodič za suvlasnike</a> i <a href="savjetovanje.html?tema=visestambena#zakazi">besplatno savjetovanje</a> za građane gradova osnivača.</p>
+            <p class="call__text meta">Zadnja provjera: 17. 12. 2026.</p>
           </li>
         </ul>
       </section>
 
       <section class="rgroup" aria-labelledby="g-closed">
-        <h2 id="g-closed"><span class="status status--closed">Zatvoreno</span> Prijave su završile <span class="meta">2 poziva</span></h2>
+        <h2 id="g-closed"><span class="status status--closed">Zatvoreno</span> Prijave su završile <span class="meta">1 poziv</span></h2>
         <ul class="call-list">
           <li class="call">
-            <h3>Obnova višestambenih zgrada</h3>
+            <h3>Obnova višestambenih zgrada: bespovratna sredstva Ministarstva</h3>
             <span class="status status--closed">Zatvoreno</span>
-            <p class="call__meta"><span>Za: suvlasnike višestambenih zgrada</span><span>Sljedeći poziv: <span class="ph">[nije najavljen]</span></span></p>
-            <p class="call__text">Poziv nije otvoren. Pripremite se za sljedeći: <a href="dogadaj-radionica-visestambene.html">informativna radionica za suvlasnike u Varaždinu</a> ili <a href="kontakt.html?usluga=savjetovanje#upit">zakažite savjetovanje</a>.</p>
-          </li>
-          <li class="call">
-            <h3><span class="ph">[naziv zatvorenog poziva za općine]</span></h3>
-            <span class="status status--closed">Zatvoreno</span>
-            <p class="call__meta"><span>Za: općine i gradove</span><span>Rok je bio: <span class="ph">[datum]</span></span></p>
-            <p class="call__text meta">Zatvoreni pozivi ostaju na popisu 6 mjeseci, zatim prelaze u arhivu. <span class="ph">[PROVJERITI pravilo]</span></p>
+            <p class="call__meta"><span>Za: suvlasnike višestambenih zgrada</span><span>Zadnji poziv: travanj – kolovoz 2022.</span><span>Sljedeći poziv: nije poznat</span><span><a class="ext" href="https://mpgi.gov.hr/poziv-na-dodjelu-bespovratnih-sredstava-energetska-obnova-visestambenih-zgrada/14464">Poziv iz 2022.{{I:EXTL}}</a></span></p>
+            <p class="call__text">Poziv nije otvoren. Pripremite se za sljedeći: <a href="vodic-visestambene.html">vodič za suvlasnike</a>, <a href="dogadaj-radionica-visestambene.html">radionica u Varaždinu (održana 16. 12. 2026.)</a> ili <a href="savjetovanje.html?tema=visestambena#zakazi">zakažite savjetovanje</a>.</p>
+            <p class="call__text meta">Stanje prema stranici agencije iz siječnja 2024. <span class="ph">[PROVJERITI je li se od tada nešto promijenilo]</span></p>
           </li>
         </ul>
       </section>
