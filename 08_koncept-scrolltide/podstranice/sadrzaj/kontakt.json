@@ -1,0 +1,90 @@
+{
+ "slug": "kontakt",
+ "url_postojeca": "https://rea-sjever.hr/kontakt/",
+ "naslov": "Kontakt",
+ "nadnaslov": "Javite nam se",
+ "lead": "Pitanje o natječaju za sufinanciranje, energetskim uštedama ili sunčanoj elektrani? Projekt koji vaša općina ili grad planira? Pišite, nazovite ili dođite u ured. Upit prosljeđujemo osobi koja vodi temu.",
+ "uredi": [
+  {
+   "naziv": "Ured Koprivnica",
+   "adresa": [
+    "Trg dr. Žarka Dolinara 1",
+    "48000 Koprivnica"
+   ],
+   "tel": [
+    "048 289 245",
+    "048 289 242"
+   ],
+   "email": "info@rea-sjever.hr",
+   "radno_vrijeme": null
+  },
+  {
+   "naziv": "Ured Varaždin",
+   "adresa": [
+    "Trg bana Josipa Jelačića 17",
+    "42000 Varaždin"
+   ],
+   "tel": [
+    "099 524 9816"
+   ],
+   "email": null,
+   "radno_vrijeme": null
+  }
+ ],
+ "kontakti": [
+  {
+   "za": "Opći upiti i usluge za gradove, općine i javne ustanove",
+   "ime": null,
+   "email": "info@rea-sjever.hr",
+   "tel": "048 289 245"
+  },
+  {
+   "za": "Objedinjena nabava struje i plina",
+   "ime": null,
+   "email": "ojn@rea-sjever.hr",
+   "tel": null
+  },
+  {
+   "za": "PITAI – virtualni asistent općine",
+   "ime": "Denis Premec",
+   "email": "denis.premec@rea-sjever.hr",
+   "tel": null
+  },
+  {
+   "za": "Građani: obnova kuće, višestambene zgrade, sunčana elektrana",
+   "ime": null,
+   "email": "info@rea-sjever.hr",
+   "tel": "048 289 245"
+  }
+ ],
+ "mediji": {
+  "ime": "Nikola Terzić",
+  "email": "nikola.terzic@rea-sjever.hr"
+ },
+ "pitanja": [
+  {
+   "p": "Je li savjetovanje za građane besplatno?",
+   "o": "Za građane Koprivnice, Varaždina i Virovitice savjetovanje o energetskoj obnovi obiteljskih kuća je besplatno. Ako ste iz drugog grada ili općine, javite nam se i reći ćemo vam kako vam možemo pomoći."
+  },
+  {
+   "p": "Radite li i izvan sjeverne Hrvatske?",
+   "o": "Da. Najviše radimo u sjevernoj Hrvatskoj, ali surađujemo sa 121 gradom i općinom diljem države (stanje prosinac 2026.)."
+  },
+  {
+   "p": "Kako se uključiti u objedinjenu nabavu struje i plina?",
+   "o": "Pišite na ojn@rea-sjever.hr. Opis usluge i potrebne dokumente nađite na objedinjenanabava.hr."
+  },
+  {
+   "p": "Gdje su planovi rada, izvješća i dokumenti Upravnog vijeća?",
+   "o": "Na stranici Službeni dokumenti i na stranici Upravno vijeće i osnivači."
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/kontakt/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/kontakt.txt",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/o-nama.txt (besplatno savjetovanje za građane gradova osnivača; rad izvan sjeverne Hrvatske)",
+  "08_koncept-scrolltide/podstranice/izvor-web/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.txt (ojn@rea-sjever.hr)",
+  "ulazi/interni-materijali/POTVRDENO_iz_materijala.md (PITAI: Denis Premec; mediji: Nikola Terzić)",
+  "02_strategija/sadrzaj/brojke-registar.md (121)"
+ ]
+}

@@ -80,13 +80,13 @@ SUB_CSS = r"""
   /* koraci: crta se ispisuje dok skrolate, korak po korak */
   .steps-sec { background: var(--paper-2); }
   .tl { position: relative; list-style: none; margin: 0; padding: 0 0 0 4rem; max-width: 46rem; }
-  .tl::before, .tl .ink { content: ''; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; border-radius: 2px; }
+  .tl::before, .tl::after { content: ''; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; border-radius: 2px; }
   .tl::before { background: rgb(11 30 45 / 0.16); }
-  .tl .ink { background: var(--blue); transform-origin: top; transform: scaleY(var(--p, 1)); }
-  .js .tl .ink { --p: 0; }
+  .tl::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--p, 1)); }
+  .js .tl { --p: 0; }
   .tl li { position: relative; padding: 0 0 2.4rem; }
   .tl li:last-child { padding-bottom: 0; }
-  .tl .n { position: absolute; left: -4rem; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); box-shadow: inset 0 0 0 2px rgb(11 30 45 / 0.28); font-weight: 700; font-size: 0.9rem; color: var(--muted); transition: background 0.3s, color 0.3s, box-shadow 0.3s; font-variant-numeric: tabular-nums; }
+  .tl .n { position: absolute; z-index: 1; left: -4rem; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); box-shadow: inset 0 0 0 2px rgb(11 30 45 / 0.28); font-weight: 700; font-size: 0.9rem; color: var(--muted); transition: background 0.3s, color 0.3s, box-shadow 0.3s; font-variant-numeric: tabular-nums; }
   .tl li.done .n, html:not(.js) .tl .n { background: var(--blue); color: #fff; box-shadow: none; }
   .tl li.on .n { background: var(--green); color: var(--ink); box-shadow: 0 0 0 6px rgb(127 190 65 / 0.25); }
   .tl h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.1; letter-spacing: -0.03em; padding-top: 0.1rem; }
@@ -166,11 +166,11 @@ def nav(active):
       <li><a href="index.html#za-koga">Za koga radimo</a></li>
       <li><a href="usluge.html"{cur('usluge')}>Usluge</a></li>
       <li><a href="{OJN}.html"{cur(OJN)}>Nabava energije</a></li>
-      <li><a href="index.html#projekti">Projekti</a></li>
-      <li><a href="index.html#novosti">Novosti</a></li>
+      <li><a href="projekti.html"{cur('projekti')}>Projekti</a></li>
+      <li><a href="novosti.html"{cur('novosti')}>Novosti</a></li>
       <li class="sep" aria-hidden="true"></li>
-      <li><a href="https://rea-sjever.hr/o-nama/">O nama</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="o-nama.html"{cur('o-nama')}>O nama</a></li>
+      <li><a href="kontakt.html"{cur('kontakt')}>Kontakt</a></li>
       <li><a href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></li>
     </ul>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
@@ -184,19 +184,20 @@ def nav(active):
     <button class="close" type="button">Zatvori</button>
   </div>
   <span class="grp">Za koga</span>
-  <a href="index.html#za-gradove">Gradovi i općine</a>
-  <a href="index.html#za-ustanove">Javne ustanove</a>
-  <a href="index.html#za-gradane">Građani</a>
-  <a href="index.html#za-poduzeca">Poduzeća</a>
+  <a href="gradovi-i-opcine.html"{cur('gradovi-i-opcine')}>Gradovi i općine</a>
+  <a href="javne-ustanove.html"{cur('javne-ustanove')}>Javne ustanove</a>
+  <a href="gradani.html"{cur('gradani')}>Građani</a>
+  <a href="poduzeca.html"{cur('poduzeca')}>Poduzeća</a>
   <span class="grp">Što nudimo</span>
   <a href="usluge.html"{cur('usluge')}>Usluge</a>
   <a href="{OJN}.html"{cur(OJN)}>Objedinjena nabava struje i plina</a>
   <a href="index.html#alati">Alati</a>
-  <a href="index.html#projekti">Projekti</a>
-  <a href="index.html#novosti">Novosti</a>
+  <a href="projekti.html"{cur('projekti')}>Projekti</a>
+  <a href="novosti.html"{cur('novosti')}>Novosti</a>
   <span class="grp">Agencija</span>
-  <a href="https://rea-sjever.hr/o-nama/">O nama</a>
-  <a href="#kontakt">Kontakt</a>
+  <a href="o-nama.html"{cur('o-nama')}>O nama</a>
+  <a href="tim.html"{cur('tim')}>Tim</a>
+  <a href="kontakt.html"{cur('kontakt')}>Kontakt</a>
 </div>'''
 
 def contact(subject, heading_html, lead, persons=None, svc=None):
@@ -229,7 +230,7 @@ FOOTER = between(SRC, '<footer>', '</footer>') + '</footer>'
 JS_TL = r"""
   /* koraci: crta i čvorovi prate skrol (bez prikvačivanja) */
   document.querySelectorAll('[data-tl]').forEach((ol) => {
-    const ink = ol.querySelector('.ink'), items = [...ol.querySelectorAll('li')];
+    const ink = ol, items = [...ol.querySelectorAll('li')];
     const set = (p) => {
       ink.style.setProperty('--p', p.toFixed(4));
       const r = ol.getBoundingClientRect(), y = r.top + p * r.height;
@@ -251,7 +252,7 @@ def page(slug, title, desc, body, active, jsonld, extra_js=''):
     head = head.replace('<link rel="canonical" href="https://rea-sjever.hr/" />', f'<link rel="canonical" href="{url}" />').replace('<meta property="og:url" content="https://rea-sjever.hr/" />', f'<meta property="og:url" content="{url}" />')
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/') + '</script>', head, flags=re.S)
     head = head.replace('{{FAVICON}}', B.favicon)
-    return f'''{head}<style>{CSS}{SUB_CSS}</style>
+    return f'''{head}<style>{CSS}{SUB_CSS}{MORE_CSS}</style>
 </head>
 <body>
 {B.symbol}
@@ -329,7 +330,7 @@ def service(d):
         parts.append(f'''  <section class="s steps-sec" aria-labelledby="koraci-h">
     <div class="wrap steps-grid">
       <div class="stick" data-reveal><p class="eyebrow">Kako radimo</p><h2 id="koraci-h">{e(k["naslov"])}</h2>{f"<p>{e(k.get('uvod'))}</p>" if k.get('uvod') else ''}</div>
-      <ol class="tl" data-tl aria-label="{e(k['naslov'])}"><span class="ink" aria-hidden="true"></span>{lis}</ol>
+      <ol class="tl" data-tl aria-label="{e(k['naslov'])}">{lis}</ol>
     </div>
   </section>''')
     r = d.get('reference')
@@ -347,7 +348,7 @@ def service(d):
             blocks.append(f'<p class="refs-k">{e(g.get("k"))} · {len(st)}</p><div class="refs">{ul}</div>{more}')
         parts.append(f'''  <section class="s" id="reference" aria-labelledby="ref-h"{' style="padding-top:0"' if not (k and k.get('stavke')) or slug == OJN else ''}>
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">{e(r["naslov"])}</h2></div><p data-reveal style="--i:1" class="refs-count" aria-label="{total} na popisu">{total}<span class="sr-only"> na popisu</span></p></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">{e(r["naslov"])}</h2></div><p data-reveal style="--i:1" class="refs-count">{total}<span class="sr-only"> na popisu</span></p></div>
       <div data-reveal>{"".join(blocks)}</div>
       {f'<p class="refs-note">{e(r.get("napomena"))}</p>' if r.get('napomena') else ''}
     </div>
@@ -377,7 +378,7 @@ def service(d):
         ld_crumbs([("Naslovnica", ""), ("Usluge", "usluge/"), (d['naslov'], f'{slug}/')], slug)]}
     if d.get('pitanja'):
         ld['@graph'].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['p'], "acceptedAnswer": {"@type": "Answer", "text": q['o']}} for q in d['pitanja']]})
-    return page(slug, f'{d["naslov"]} · REA Sjever', desc, '\n'.join(parts), slug, ld, JS_OJN if slug == OJN else '')
+    return page(slug, f'{d["naslov"]} · Usluge · REA Sjever', desc, '\n'.join(parts), slug, ld, JS_OJN if slug == OJN else '')
 
 # ---------- pregled usluga ----------
 def usluge(o):
@@ -421,10 +422,421 @@ def usluge(o):
 {contact("Upit o uslugama", 'Niste sigurni koja vam usluga treba? <span class="g">Pitajte nas</span>.', 'Opišite što vaša općina, grad ili ustanova planira. Predložit ćemo kako to zajedno pripremiti.')}'''
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": o['naslov'], "url": 'https://rea-sjever.hr/usluge/', "about": org()},
-        ld_crumbs([("Naslovnica", ""), ("Usluge", "usluge/")], 'usluge')]}
+        ld_crumbs([("Naslovnica", ""), ("Usluge", "usluge/")], 'usluge')] + ([{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['p'], "acceptedAnswer": {"@type": "Answer", "text": q['o']}} for q in o['pitanja']]}] if o.get('pitanja') else [])}
     desc = o.get('lead') or ''
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     return page('usluge', 'Usluge · REA Sjever', desc, body, 'usluge', ld)
+
+# ---------- ostale stranice (A2: publike, projekti, novosti, o nama, tim, kontakt) ----------
+def load(name):
+    p = SAD / f'{name}.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+PUBLIKE = ['gradovi-i-opcine', 'javne-ustanove', 'gradani', 'poduzeca']
+publike = {s: load(s) for s in PUBLIKE if load(s)}
+PROJ = ['cross-ev', 'redesign', 'e-water', 'indigenum', 'geobuilding', 'baunow', 'i-proder', 'our-cee', 'procuramed', 'ruralmed-mobility']
+projekti_d = load('projekti')
+projekt_d = {s: load(f'projekt-{s}') for s in PROJ if load(f'projekt-{s}')}
+novosti_d, onama_d, tim_d, kontakt_d = load('novosti'), load('o-nama'), load('tim'), load('kontakt')
+
+def href(x):
+    if not x: return '#'
+    if x.startswith(('http', '#', 'mailto:', 'tel:')): return x
+    x = x.strip('/')
+    return f'{x}.html' if not x.endswith('.html') else x
+
+def desc_of(t):
+    t = t or ''
+    return t if len(t) <= 158 else t[:155].rsplit(' ', 1)[0] + '…'
+
+def hero(cr, d, facts='', cta=True, faq=False):
+    return f'''  <section class="sub-hero">
+    <div class="wrap sub-hero__grid">
+      <div>
+        {crumbs(cr)}
+        <p class="eyebrow">{e(d.get("nadnaslov"))}</p>
+        <h1>{e(d["naslov"])}</h1>
+        <p class="lead">{e(d.get("lead"))}</p>
+        {('<div class="cta"><a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>' + ('<a class="pill pill--line" href="#pitanja">Česta pitanja</a>' if faq else '') + '</div>') if cta else ''}
+      </div>
+      {f'<aside class="facts" aria-label="Ukratko">{facts}</aside>' if facts else ''}
+    </div>
+  </section>'''
+
+def stat_facts(brojke):
+    brojke = [b for b in (brojke or []) if b.get('v')]
+    if not brojke: return ''
+    first, rest = brojke[0], brojke[1:]
+    h = f'<div class="big"><b>{e(first["v"])}</b><span>{e(first.get("t"))}</span></div>'
+    if rest: h += '<div class="minis">' + ''.join(f'<div><b>{e(b["v"])}</b><span>{e(b.get("t"))}</span></div>' for b in rest) + '</div>'
+    return h
+
+def faq_sec(qs, title='Što nas najčešće pitaju.', top0=True):
+    if not qs: return ''
+    items = ''.join(f'<details><summary>{e(q["p"])}</summary><div class="a"><p>{e(q["o"])}</p></div></details>' for q in qs)
+    return f'''  <section class="s" id="pitanja" aria-labelledby="pitanja-h"{' style="padding-top:0"' if top0 else ''}>
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Česta pitanja</p><h2 id="pitanja-h">{e(title)}</h2></div>
+      <div class="faq" data-reveal style="--i:1">{items}</div>
+    </div>
+  </section>'''
+
+def rel_sec(slugs, title='Usluge za vas.', eyebrow='Povezane usluge'):
+    rel = [s for s in (slugs or []) if s in pages]
+    if not rel: return ''
+    cards = ''.join(f'<a href="{s}.html" data-reveal style="--i:{i % 3}"><span class="k">{e(pages[s].get("grupa"))}</span><b>{e(short(s))}</b></a>' for i, s in enumerate(rel))
+    return f'''  <section class="s" aria-labelledby="rel-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">{e(eyebrow)}</p><h2 id="rel-h">{e(title)}</h2></div><a class="pill pill--line" href="usluge.html" data-reveal style="--i:1">Sve usluge <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="rel">{cards}</div>
+    </div>
+  </section>'''
+
+def ld_page(name, url_slug, cr, typ='WebPage', faqs=None):
+    g = [{"@type": typ, "name": name, "url": f'https://rea-sjever.hr/{url_slug}/', "about": org()}, ld_crumbs(cr, url_slug)]
+    if faqs: g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['p'], "acceptedAnswer": {"@type": "Answer", "text": q['o']}} for q in faqs]})
+    return {"@context": "https://schema.org", "@graph": g}
+
+def publika(d):
+    s = d['slug']
+    cr = [("Naslovnica", "index.html"), ("Za koga radimo", "index.html#za-koga"), (d['naslov'], None)]
+    first = ('#obveze', 'Zakonske obveze') if (d.get('obveze') or {}).get('redovi') else ('#zadaci', 'Česti zadaci')
+    h = hero(cr, d, stat_facts(d.get('brojke')), cta=False)
+    h = h.replace('<p class="lead">' + e(d.get('lead')) + '</p>', '<p class="lead">' + e(d.get('lead')) + f'</p>\n        <div class="cta"><a class="pill pill--green" href="{first[0]}">{first[1]} <span class="arr" aria-hidden="true">↓</span></a><a class="pill pill--line" href="#kontakt">Pošaljite upit</a></div>', 1)
+    parts = [h]
+    ob = d.get('obveze')
+    if ob and ob.get('redovi'):
+        rows = ''
+        for r in ob['redovi']:
+            us = f'<a href="{r["usluga"]}.html">{e(short(r["usluga"]))} →</a>' if r.get('usluga') in pages else '—'
+            rows += f'<tr><td data-l="Dokument"><b>{e(r["dokument"])}</b></td><td data-l="Tko mora">{e(r.get("tko"))}</td><td data-l="Učestalost">{e(r.get("ucestalost"))}</td><td data-l="Propis">{e(r.get("propis"))}</td><td class="u" data-l="Naša usluga">{us}</td></tr>'
+        parts.append(f'''  <section class="s steps-sec" id="obveze" aria-labelledby="ob-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Zakonske obveze</p><h2 id="ob-h">{e(ob["naslov"])}</h2></div>{f'<p data-reveal style="--i:1">{e(ob.get("uvod"))}</p>' if ob.get('uvod') else '<span></span>'}</div>
+      <div class="scroll-x" data-reveal><table class="ptable obt"><thead><tr><th scope="col">Dokument</th><th scope="col">Tko mora</th><th scope="col">Učestalost</th><th scope="col">Propis</th><th scope="col">Naša usluga</th></tr></thead><tbody>{rows}</tbody></table></div>
+      {f'<p class="refs-note">{e(ob.get("napomena"))}</p>' if ob.get('napomena') else ''}
+    </div>
+  </section>''')
+    if d.get('zadaci'):
+        cards = ''
+        for i, z in enumerate(d['zadaci']):
+            tag = f'<em class="tag">{e(z["oznaka"])}</em>' if z.get('oznaka') else ''
+            ext = ' rel="noopener"' if href(z.get('poveznica')).startswith('http') else ''
+            cards += f'<li data-reveal style="--i:{i % 3}"><a href="{e(href(z.get("poveznica")))}"{ext}>{tag}<b>{e(z["naslov"])}</b><span>{e(z.get("opis"))}</span><i class="arr" aria-hidden="true">→</i></a></li>'
+        parts.append(f'''  <section class="s" id="zadaci" aria-labelledby="zad-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Česti zadaci</p><h2 id="zad-h">S čime vam najčešće pomažemo.</h2></div><span></span></div>
+      <ul class="tasks-grid">{cards}</ul>
+    </div>
+  </section>''')
+    pr = d.get('primjer')
+    if pr and pr.get('naslov'):
+        parts.append(f'''  <section class="s band dark" aria-labelledby="pr-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Iz prakse</p><h2 id="pr-h">{e(pr["naslov"])}</h2></div>
+      <div data-reveal style="--i:1"><p class="band-p">{e(pr.get("tekst"))}</p>{f'<a class="pill pill--green" href="{e(href(pr["poveznica"]))}">Više <span class="arr" aria-hidden="true">→</span></a>' if pr.get('poveznica') else ''}</div>
+    </div>
+  </section>''')
+    ubs = d.get('usluge_bez_stranice') or []
+    for gi, gid in enumerate(dict.fromkeys(u['id'] for u in ubs)):
+        items = [u for u in ubs if u['id'] == gid]
+        lis = ''
+        for u in items:
+            if u.get('poveznica'):
+                lis += f'<li><a href="{e(href(u["poveznica"]))}" rel="noopener"><b>{e(u["naziv"])}</b><span>{e(u.get("opis"))}</span><i class="arr" aria-hidden="true">↗</i></a></li>'
+            else:
+                lis += f'<li><div class="x"><b>{e(u["naziv"])}</b><span>{e(u.get("opis"))}</span><em class="tag">Na upit</em></div></li>'
+        parts.append(f'''  <section class="s" id="{e(gid)}" aria-labelledby="{e(gid)}-h"{' style="padding-top:0"' if gi else ''}>
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Još nudimo</p><h2 id="{e(gid)}-h">{e(items[0].get("grupa"))}</h2></div>
+      <ul class="svc-list" data-reveal style="--i:1">{lis}</ul>
+    </div>
+  </section>''')
+    if d.get('alati'):
+        lis = ''.join(f'<li><b><a href="{e(a["url"])}" rel="noopener">{e(a["naziv"])}</a></b><span>{e(a.get("opis"))}</span></li>' for a in d['alati'])
+        parts.append(f'''  <section class="s" aria-labelledby="al-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Alati</p><h2 id="al-h">Isprobajte sami.</h2></div>
+      <ul class="toollist" data-reveal style="--i:1">{lis}</ul>
+    </div>
+  </section>''')
+    parts.append(rel_sec(d.get('usluge')))
+    parts.append(faq_sec(d.get('pitanja')))
+    k = d.get('kontakt') or {}
+    svc = {'email': k['email_ojn'], 'napomena': k.get('napomena')} if k.get('email_ojn') else None
+    parts.append(contact(f'Upit: {d["naslov"]}', 'Recite nam što <span class="g">planirate</span>.', 'Upit prosljeđujemo osobi koja vodi uslugu. Javit ćemo vam se s prijedlogom sljedećeg koraka.', [d.get('nositelj')], svc))
+    return page(s, f'{d["naslov"]} · REA Sjever', desc_of(d.get('lead')), '\n'.join(p for p in parts if p), s,
+                ld_page(d['naslov'], s, [("Naslovnica", ""), (d['naslov'], f'{s}/')], faqs=d.get('pitanja')))
+
+def projekti(d):
+    cr = [("Naslovnica", "index.html"), ("Projekti", None)]
+    parts = [hero(cr, d, stat_facts(d.get('brojke')), cta=False)]
+    def ptab(lst):
+        rows = ''
+        for p in lst:
+            name = f'<a href="projekt-{p["slug"]}.html">{e(p["naziv"])}</a>' if p.get('slug') in projekt_d else e(p['naziv'])
+            role = p.get('uloga') or ''
+            rows += f'<tr><td data-l="Projekt"><b>{name}</b><span>{e(p.get("sazetak") or p.get("puni_naziv"))}</span></td><td data-l="Program">{e(p.get("program"))}</td><td data-l="Trajanje">{e(p.get("trajanje"))}</td><td data-l="Uloga"><span class="role{" lead" if role.lower().startswith("vode") else ""}">{e(role)}</span></td></tr>'
+        return f'<table class="ptable" data-reveal><thead><tr><th scope="col">Projekt</th><th scope="col">Program</th><th scope="col">Trajanje</th><th scope="col">Uloga REA Sjever</th></tr></thead><tbody>{rows}</tbody></table>'
+    akt = d.get('aktualni') or []
+    tij = [p for p in akt if (p.get('status') or 'U tijeku') != 'Završen']
+    zav = [p for p in akt if p.get('status') == 'Završen']
+    parts.append(f'''  <section class="s" id="aktualni" aria-labelledby="akt-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">U provedbi</p><h2 id="akt-h">Projekti u tijeku</h2></div><p class="refs-count" data-reveal style="--i:1">{len(tij)}<span class="sr-only"> projekata</span></p></div>
+      {ptab(tij)}
+    </div>
+  </section>''')
+    if zav:
+        parts.append(f'''  <section class="s" id="zavrseni" aria-labelledby="zav-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Nedavno završeni</p><h2 id="zav-h">Završeni 2026.</h2></div><p data-reveal style="--i:1">{e(d.get("aktualni_napomena") or "")}</p></div>
+      {ptab(zav)}
+    </div>
+  </section>''')
+    prov = d.get('provedeni') or []
+    if prov:
+        lis = ''
+        for p in prov:
+            meta = ' · '.join(x for x in [p.get('program'), p.get('razdoblje')] if x)
+            nm = f'<a href="{e(p["url"])}" rel="noopener">{e(p["naziv"])}</a>' if p.get('url') else e(p['naziv'])
+            lis += f'<li><b>{nm}</b>{f"<span>{e(meta)}</span>" if meta else ""}{f"<span>{e(p.get(chr(115)+chr(97)+chr(122)+chr(101)+chr(116)+chr(97)+chr(107)))}</span>" if p.get("sazetak") else ""}</li>'
+        parts.append(f'''  <section class="s" id="provedeni" aria-labelledby="prov-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Arhiva</p><h2 id="prov-h">Provedeni projekti</h2></div><p class="refs-count" data-reveal style="--i:1">{len(prov)}<span class="sr-only"> projekata</span></p></div>
+      <ul class="plist" data-reveal>{lis}</ul>
+    </div>
+  </section>''')
+    parts.append(contact('Projektna suradnja', 'Tražite partnera za <span class="g">projekt</span>?', 'Pišite nam kratko o ideji i programu. Javit ćemo se s prijedlogom.'))
+    return page('projekti', 'Projekti · REA Sjever', desc_of(d.get('lead')), '\n'.join(parts), 'projekti',
+                ld_page(d['naslov'], 'projekti', [("Naslovnica", ""), ("Projekti", 'projekti/')], 'CollectionPage'))
+
+def projekt(d):
+    s = d['slug']
+    cr = [("Naslovnica", "index.html"), ("Projekti", "projekti.html"), (d['naziv'], None)]
+    facts = '<dl>' + ''.join(f'<div><dt>{e(m["k"])}</dt><dd>{e(m["v"])}</dd></div>' for m in (d.get('meta') or []) if m.get('v')) + '</dl>' if d.get('meta') else ''
+    hd = dict(d); hd['naslov'] = d['naziv']
+    if d.get('puni_naziv') and not d.get('lead'): hd['lead'] = d['puni_naziv']
+    parts = [hero(cr, hd, facts, cta=False)]
+    c = d.get('cilj')
+    if c and c.get('odlomci'):
+        parts.append(f'''  <section class="s" aria-labelledby="cilj-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Cilj projekta</p><h2 id="cilj-h">{e(c.get("naslov"))}</h2></div>
+      <div class="prose" data-reveal style="--i:1">{"".join(f"<p>{e(p)}</p>" for p in c["odlomci"])}</div>
+    </div>
+  </section>''')
+    a = d.get('aktivnosti')
+    if a and a.get('stavke'):
+        lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(x["t"])}</h3><p>{e(x.get("d"))}</p></li>' for i, x in enumerate(a['stavke']))
+        parts.append(f'''  <section class="s" aria-labelledby="akt-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Što radimo</p><h2 id="akt-h">{e(a.get("naslov"))}</h2></div><span></span></div>
+      <ol class="dl-rows">{lis}</ol>
+    </div>
+  </section>''')
+    if d.get('rezultati'):
+        lis = ''.join(f'<li>{e(x)}</li>' for x in d['rezultati'])
+        parts.append(f'''  <section class="s steps-sec" aria-labelledby="rez-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Rezultati</p><h2 id="rez-h">Što ostaje nakon projekta.</h2></div>
+      <ul class="checks" data-reveal style="--i:1">{lis}</ul>
+    </div>
+  </section>''')
+    if d.get('partneri'):
+        lis = ''.join(f'<li><b>{e(p["naziv"])}</b>{f"<span>{e(p.get(chr(100)+chr(114)+chr(122)+chr(97)+chr(118)+chr(97)))}</span>" if p.get("drzava") else ""}</li>' for p in d['partneri'])
+        parts.append(f'''  <section class="s" aria-labelledby="par-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Partneri</p><h2 id="par-h">S kim radimo.</h2></div><p class="refs-count" data-reveal style="--i:1">{len(d["partneri"])}<span class="sr-only"> partnera</span></p></div>
+      <ul class="plist cols" data-reveal>{lis}</ul>
+    </div>
+  </section>''')
+    if d.get('poveznice'):
+        links = ''.join(f'<a class="pill pill--line" href="{e(l["url"])}" rel="noopener">{e(l["naziv"])} <span class="arr" aria-hidden="true">↗</span></a>' for l in d['poveznice'])
+        parts.append(f'  <section class="s" style="padding-top:0"><div class="wrap"><div class="links-row" data-reveal>{links}</div></div></section>')
+    others = [x for x in PROJ if x in projekt_d and x != s][:3]
+    if others:
+        cards = ''.join(f'<a href="projekt-{x}.html" data-reveal style="--i:{i}"><span class="k">{e((projekt_d[x].get("meta") or [{}])[0].get("v", "Projekt"))}</span><b>{e(projekt_d[x]["naziv"])}</b></a>' for i, x in enumerate(others))
+        parts.append(f'''  <section class="s" aria-labelledby="dr-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="rel">{cards}</div>
+    </div>
+  </section>''')
+    parts.append(contact(f'Projekt {d["naziv"]}', f'Pitanje o projektu <span class="g">{e(d["naziv"])}</span>?', 'Pišite nam. Upit prosljeđujemo voditelju projekta.'))
+    return page(f'projekti/aktualni-projekti/{s}', f'{d["naziv"]} · Projekti · REA Sjever', desc_of(d.get('lead') or d.get('puni_naziv')), '\n'.join(parts), 'projekti',
+                ld_page(d['naziv'], f'projekti/aktualni-projekti/{s}', [("Naslovnica", ""), ("Projekti", 'projekti/'), (d['naziv'], f'projekti/aktualni-projekti/{s}/')]))
+
+MJ = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca']
+def hr_date(iso):
+    try:
+        y, m, dd = iso.split('-'); return f'{int(dd)}. {int(m)}. {y}.'
+    except Exception: return iso or ''
+
+def novosti(d):
+    cr = [("Naslovnica", "index.html"), ("Novosti", None)]
+    cards = ''.join(f'<a href="{e(n["url"])}" rel="noopener" data-reveal style="--i:{i % 3}"><time datetime="{e(n.get("datum"))}">{e(hr_date(n.get("datum")))}{f" · {e(n.get(chr(111)+chr(122)+chr(110)+chr(97)+chr(107)+chr(97)))}" if n.get("oznaka") else ""}</time><h3>{e(n["naslov"])}</h3><p>{e(n.get("sazetak"))}</p><span class="ext">Pročitajte na rea-sjever.hr ↗</span></a>' for i, n in enumerate(d.get('stavke') or []))
+    body = hero(cr, d, cta=False) + f'''
+  <section class="s" aria-labelledby="nv-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="nv-h">Najnovije vijesti</h2>
+      <div class="news news--all">{cards}</div>
+      <p class="refs-note">U konceptu vijesti vode na izvorne članke na sadašnjoj stranici.</p>
+    </div>
+  </section>
+''' + contact('Upit', 'Imate <span class="g">pitanje</span>?', 'Pišite nam. Za medije: Nikola Terzić, nikola.terzic@rea-sjever.hr.')
+    return page('novosti', 'Novosti · REA Sjever', desc_of(d.get('lead')), body, 'novosti',
+                ld_page(d['naslov'], 'novosti', [("Naslovnica", ""), ("Novosti", 'novosti/')], 'CollectionPage'))
+
+def onama(d):
+    cr = [("Naslovnica", "index.html"), ("O nama", None)]
+    parts = [hero(cr, d, stat_facts(d.get('brojke')), cta=False)]
+    if d.get('odlomci'):
+        parts.append(f'''  <section class="s" aria-labelledby="tko-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Tko smo</p><h2 id="tko-h">Javna ustanova triju gradova.</h2></div>
+      <div class="prose" data-reveal style="--i:1">{"".join(f"<p>{e(p)}</p>" for p in d["odlomci"])}</div>
+    </div>
+  </section>''')
+    if d.get('vrijednosti'):
+        lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(v if isinstance(v, str) else v.get("t"))}</h3><p>{"" if isinstance(v, str) else e(v.get("d"))}</p></li>' for i, v in enumerate(d['vrijednosti']))
+        parts.append(f'  <section class="s" style="padding-top:0" aria-labelledby="vr-h"><div class="wrap"><div class="s-head"><div data-reveal><p class="eyebrow">Kako radimo</p><h2 id="vr-h">Naše vrijednosti</h2></div><span></span></div><ol class="dl-rows">{lis}</ol></div></section>')
+    cols = []
+    if d.get('osnivaci'):
+        cols.append('<div data-reveal><p class="refs-k">Osnivači</p><ul class="plist">' + ''.join(f'<li><b>{e(o if isinstance(o, str) else o.get("naziv"))}</b></li>' for o in d['osnivaci']) + '</ul></div>')
+    if d.get('ravnatelj') and d['ravnatelj'].get('ime'):
+        cols.append(f'<div data-reveal style="--i:1"><p class="refs-k">Ravnatelj</p><ul class="plist"><li><b>{e(d["ravnatelj"]["ime"])}</b><span>{e(d["ravnatelj"].get("uloga"))}</span></li></ul></div>')
+    if d.get('upravno_vijece'):
+        cols.append('<div data-reveal style="--i:2"><p class="refs-k">Upravno vijeće</p><ul class="plist">' + ''.join(f'<li><b>{e(u["ime"])}</b><span>{e(u.get("uloga"))}</span></li>' for u in d['upravno_vijece']) + '</ul></div>')
+    if cols:
+        parts.append(f'''  <section class="s steps-sec" aria-labelledby="up-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Upravljanje</p><h2 id="up-h">Osnivači i upravljanje</h2></div><a class="pill pill--line" href="tim.html" data-reveal style="--i:1">Naš tim <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="cols3">{"".join(cols)}</div>
+    </div>
+  </section>''')
+    if d.get('dokumenti'):
+        lis = ''.join(f'<li><a href="{e(x["url"])}" rel="noopener"><b>{e(x["naziv"])}</b><i class="arr" aria-hidden="true">↗</i></a></li>' for x in d['dokumenti'])
+        parts.append(f'''  <section class="s" aria-labelledby="dok-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Dokumenti</p><h2 id="dok-h">Službeni dokumenti i informacije</h2></div>
+      <ul class="svc-list" data-reveal style="--i:1">{lis}</ul>
+    </div>
+  </section>''')
+    parts.append(contact('Upit', 'Recite nam što vaša općina ili grad <span class="g">planira</span>.', 'Predložit ćemo kako to zajedno pripremiti.'))
+    return page('o-nama', 'O nama · REA Sjever', desc_of(d.get('lead')), '\n'.join(parts), 'o-nama',
+                ld_page(d['naslov'], 'o-nama', [("Naslovnica", ""), ("O nama", 'o-nama/')], 'AboutPage'))
+
+def initials(n):
+    w = [x for x in re.split(r'\s+', n.strip()) if x]
+    return (w[0][0] + (w[-1][0] if len(w) > 1 else '')).upper()
+
+def tim(d):
+    cr = [("Naslovnica", "index.html"), ("O nama", "o-nama.html"), ("Tim", None)]
+    cards = ''
+    for i, c in enumerate(d.get('clanovi') or []):
+        links = ''.join([f'<a href="mailto:{e(c["email"])}">{e(c["email"])}</a>' if c.get('email') else '',
+                         f'<a href="tel:{e(re.sub(r"[^0-9+]", "", c["tel"]))}">{e(c["tel"])}</a>' if c.get('tel') else ''])
+        pod = f'<p class="pod">{e(", ".join(c["podrucja"]))}</p>' if c.get('podrucja') else ''
+        cards += f'<li data-reveal style="--i:{i % 3}"><span class="av" aria-hidden="true">{e(initials(c["ime"]))}</span><b>{e(c["ime"])}</b><span class="ul">{e(c.get("uloga"))}</span>{pod}<div class="ct">{links}</div></li>'
+    z = d.get('zaposljavanje') or {}
+    body = hero(cr, d, cta=False) + f'''
+  <section class="s" aria-label="Članovi tima">
+    <div class="wrap">
+      <ul class="people">{cards}</ul>
+      <p class="refs-note">U konceptu su fotografije zamijenjene inicijalima.</p>
+    </div>
+  </section>
+''' + (f'''  <section class="s band dark" aria-labelledby="zap-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Zapošljavanje</p><h2 id="zap-h">Rad u REA Sjever</h2></div>
+      <div data-reveal style="--i:1"><p class="band-p">{e(z.get("tekst"))}</p>{f'<a class="pill pill--green" href="{e(z["url"])}" rel="noopener">Otvoreni natječaji <span class="arr" aria-hidden="true">↗</span></a>' if z.get('url') else ''}</div>
+    </div>
+  </section>
+''' if z.get('tekst') else '') + contact('Upit', 'Ne znate kome se <span class="g">javiti</span>?', 'Pišite na opću adresu. Upit prosljeđujemo osobi koja vodi uslugu.')
+    return page('tim', 'Tim · REA Sjever', desc_of(d.get('lead')), body, 'o-nama',
+                ld_page(d['naslov'], 'tim', [("Naslovnica", ""), ("O nama", 'o-nama/'), ("Tim", 'tim/')]))
+
+def kontakt(d):
+    cr = [("Naslovnica", "index.html"), ("Kontakt", None)]
+    offices = ''
+    for i, u in enumerate(d.get('uredi') or []):
+        tels = ''.join(f'<a href="tel:{e(re.sub(r"[^0-9+]", "", t))}">{e(t)}</a>' for t in (u.get('tel') or []))
+        offices += f'<div class="office-card" data-reveal style="--i:{i}"><p class="refs-k">{e(u["naziv"])}</p><address>{"<br />".join(e(x) for x in (u.get("adresa") or []))}</address>{tels}{f"<a href={chr(34)}mailto:{e(u[chr(101)+chr(109)+chr(97)+chr(105)+chr(108)])}{chr(34)}>{e(u[chr(101)+chr(109)+chr(97)+chr(105)+chr(108)])}</a>" if u.get("email") else ""}{f"<p class={chr(34)}rv{chr(34)}>{e(u.get(chr(114)+chr(97)+chr(100)+chr(110)+chr(111)+chr(95)+chr(118)+chr(114)+chr(105)+chr(106)+chr(101)+chr(109)+chr(101)))}</p>" if u.get("radno_vrijeme") else ""}</div>'
+    rows = ''
+    for k in d.get('kontakti') or []:
+        rows += f'<tr><td data-l="Za"><b>{e(k.get("za"))}</b></td><td data-l="Osoba">{e(k.get("ime") or "")}</td><td data-l="E-pošta"><a href="mailto:{e(k.get("email"))}">{e(k.get("email"))}</a></td><td>{e(k.get("tel") or "")}</td></tr>'
+    m = d.get('mediji') or {}
+    body = hero(cr, d, cta=False) + f'''
+  <section class="s" id="kontakt" aria-labelledby="ur-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Uredi</p><h2 id="ur-h">Dođite ili nazovite.</h2></div><a class="pill pill--green" href="mailto:info@rea-sjever.hr" data-reveal style="--i:1">info@rea-sjever.hr <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="offices">{offices}</div>
+    </div>
+  </section>
+''' + (f'''  <section class="s" aria-labelledby="kt-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Po uslugama</p><h2 id="kt-h">Izravni kontakti</h2></div>{f'<p data-reveal style="--i:1">Za medije: {e(m.get("ime"))}, <a href="mailto:{e(m.get("email"))}">{e(m.get("email"))}</a></p>' if m.get('email') else '<span></span>'}</div>
+      <table class="ptable" data-reveal><thead><tr><th scope="col">Za</th><th scope="col">Osoba</th><th scope="col">E-pošta</th><th scope="col">Telefon</th></tr></thead><tbody>{rows}</tbody></table>
+    </div>
+  </section>
+''' if rows else '') + faq_sec(d.get('pitanja')) + '''  <section class="contact dark" aria-hidden="true"><div class="wordbox"><span class="wordmark" data-fit>REA <span class="g">Sjever</span></span></div></section>'''
+    return page('kontakt', 'Kontakt · REA Sjever', desc_of(d.get('lead')), body, 'kontakt',
+                ld_page(d['naslov'], 'kontakt', [("Naslovnica", ""), ("Kontakt", 'kontakt/')], 'ContactPage', d.get('pitanja')))
+
+MORE_CSS = r"""
+  .facts .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .facts .minis div { padding: 0.9rem 0; border-bottom: 1px solid var(--line-dark); }
+  .facts .minis b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; letter-spacing: -0.04em; color: var(--green); }
+  .facts .minis span { display: block; margin-top: 0.3rem; font-size: 0.88rem; color: var(--on-dark-2); padding-right: 0.8rem; }
+  .tasks-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .tasks-grid a { position: relative; display: flex; flex-direction: column; gap: 0.6rem; height: 100%; min-height: 11rem; background: var(--paper-2); border-radius: 24px; padding: 1.5rem 1.5rem 3.2rem; text-decoration: none; transition: background 0.25s; }
+  .tasks-grid a:hover, .tasks-grid a:focus-visible { background: #dcd7ca; }
+  .tasks-grid b { font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue); }
+  .tasks-grid span { color: var(--muted); font-size: 0.95rem; }
+  .tasks-grid .tag { align-self: flex-start; font-style: normal; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--blue); color: #fff; border-radius: 4px; padding: 0.22rem 0.5rem; }
+  .tasks-grid .arr { position: absolute; left: 1.5rem; bottom: 1.2rem; font-style: normal; color: var(--blue); font-size: 1.3rem; transition: transform 0.25s var(--ease); }
+  .tasks-grid a:hover .arr { transform: translateX(6px); }
+  @media (max-width: 960px) { .tasks-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .tasks-grid { grid-template-columns: 1fr; } .tasks-grid a { min-height: 0; } }
+  .obt td.u a { color: var(--blue); font-weight: 600; text-decoration: none; } .obt td.u a:hover { text-decoration: underline; }
+  .band { background: var(--blue); color: #fff; }
+  .band .eyebrow { color: #cfe6b6; }
+  .band h2 { font-size: clamp(2rem, 3.8vw, 3.3rem); line-height: 1.02; }
+  .band-p { color: #d7e4ee; font-size: 1.12rem; margin: 0 0 1.6rem; max-width: 36rem; }
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .plist li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .plist b { display: block; font-weight: 600; letter-spacing: -0.015em; }
+  .plist b a { text-decoration: none; color: var(--blue); } .plist b a:hover { text-decoration: underline; }
+  .plist span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+  .plist.cols { columns: 3 15rem; column-gap: clamp(1.5rem, 4vw, 3.5rem); border-top: 0; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+  @media (max-width: 860px) { .cols3 { grid-template-columns: 1fr; } }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { position: relative; padding: 0.9rem 0 0.9rem 2.2rem; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
+  .links-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .news--all { row-gap: clamp(2.5rem, 5vw, 4rem); }
+  .news .ext { margin-top: 1rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .people li { background: var(--paper-2); border-radius: 24px; padding: 1.6rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .people .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .people b { font-size: 1.3rem; letter-spacing: -0.025em; }
+  .people .ul { color: var(--muted); }
+  .people .pod { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--text); }
+  .people .ct { margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.92rem; }
+  .people .ct a { color: var(--blue); text-decoration: none; overflow-wrap: anywhere; } .people .ct a:hover { text-decoration: underline; }
+  @media (max-width: 960px) { .people { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .people { grid-template-columns: 1fr; } }
+  .offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .office-card { background: var(--paper-2); border-radius: 28px; padding: clamp(1.5rem, 3vw, 2.4rem); }
+  .office-card address { font-style: normal; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.3; letter-spacing: -0.025em; font-weight: 600; margin-bottom: 1rem; }
+  .office-card a { display: block; color: var(--blue); text-decoration: none; padding: 0.15rem 0; } .office-card a:hover { text-decoration: underline; }
+  .office-card .rv { color: var(--muted); margin: 0.8rem 0 0; font-size: 0.95rem; }
+  @media (max-width: 760px) { .offices { grid-template-columns: 1fr; } }
+  .scroll-x { overflow-x: auto; }
+  @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
+  .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+"""
 
 # ---------- naslovnica u paketu: poveznice na nove stranice ----------
 home = (HERE / 'index.html').read_text(encoding='utf-8')
@@ -437,14 +849,43 @@ if overview:
     (OUT / 'usluge.html').write_text(usluge(overview), encoding='utf-8')
 for s, d in pages.items():
     (OUT / f'{s}.html').write_text(service(d), encoding='utf-8')
+for s, d in publike.items():
+    (OUT / f'{s}.html').write_text(publika(d), encoding='utf-8')
+if projekti_d: (OUT / 'projekti.html').write_text(projekti(projekti_d), encoding='utf-8')
+for s, d in projekt_d.items():
+    (OUT / f'projekt-{s}.html').write_text(projekt(d), encoding='utf-8')
+if novosti_d: (OUT / 'novosti.html').write_text(novosti(novosti_d), encoding='utf-8')
+if onama_d: (OUT / 'o-nama.html').write_text(onama(onama_d), encoding='utf-8')
+if tim_d: (OUT / 'tim.html').write_text(tim(tim_d), encoding='utf-8')
+if kontakt_d: (OUT / 'kontakt.html').write_text(kontakt(kontakt_d), encoding='utf-8')
+
+# ---------- poveznice na postojeću stranicu → lokalne stranice, gdje postoje ----------
+LOCAL = {'https://rea-sjever.hr/projekti/': 'projekti.html', 'https://rea-sjever.hr/vijesti/': 'novosti.html', 'https://rea-sjever.hr/novosti/': 'novosti.html',
+         'https://rea-sjever.hr/o-nama/': 'o-nama.html', 'https://rea-sjever.hr/tim/': 'tim.html', 'https://rea-sjever.hr/kontakt/': 'kontakt.html'}
+for x in PROJ: LOCAL[f'https://rea-sjever.hr/projekti/aktualni-projekti/{x}/'] = f'projekt-{x}.html'
+for f in OUT.glob('*.html'):
+    t = f.read_text(encoding='utf-8'); t0 = t
+    for u, loc in LOCAL.items():
+        if (OUT / loc).exists(): t = re.sub(r'(<a\b[^>]*?\shref=")' + re.escape(u) + '"', lambda m: m.group(1) + loc + '"', t)
+    t = re.sub(r'href="[^"]*" data-planned="/([a-z-]+)/"', lambda m: f'href="{m.group(1)}.html"' if (OUT / f'{m.group(1)}.html').exists() else m.group(0), t)
+    if t != t0: f.write_text(t, encoding='utf-8')
+
+# naslovnica u paketu: gumbi u uvodu vode ravno na stranice skupina
+hp = OUT / 'index.html'; t = hp.read_text(encoding='utf-8')
+m = re.search(r'<ul class="who".*?</ul>', t, re.S)
+if m:
+    blk = m.group(0)
+    for a_, b_ in (('#za-gradove', 'gradovi-i-opcine'), ('#za-ustanove', 'javne-ustanove'), ('#za-gradane', 'gradani'), ('#za-poduzeca', 'poduzeca')):
+        if (OUT / f'{b_}.html').exists(): blk = blk.replace(f'href="{a_}"', f'href="{b_}.html"')
+    hp.write_text(t.replace(m.group(0), blk), encoding='utf-8')
 
 # ---------- oznaka koncepta (paket za interni pregled) ----------
 SEARCH = ('Koncept nove web stranice Regionalne energetske agencije Sjever za interni pregled: naslovnica, pregled usluga i sedam stranica usluga. '
           'Posjetitelj skrola kroz kartu suradnje i animiranu shemu objedinjene nabave te otvara stranice usluga. '
           'Plava i zelena boja agencije, tamni uvod i svijetle sekcije. Redizajn institucionalne web stranice.')
-BADGE = ('<p style="position:fixed;left:12px;bottom:12px;z-index:45;margin:0;padding:6px 10px;border-radius:999px;'
+BADGE = ('<aside aria-label="Napomena"><p style="position:fixed;right:10px;bottom:10px;opacity:.88;z-index:45;margin:0;padding:6px 10px;border-radius:999px;'
          'background:#041a2c;color:#cfe6b6;font:500 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;'
-         'text-transform:uppercase;box-shadow:0 4px 16px rgb(0 0 0/.25);pointer-events:none">Koncept · interni pregled</p>')
+         'text-transform:uppercase;box-shadow:0 4px 16px rgb(0 0 0/.25);pointer-events:none">Koncept · interni pregled</p></aside>')
 for f in OUT.glob('*.html'):
     t = f.read_text(encoding='utf-8')
     if 'claude:search' not in t:

@@ -1,0 +1,104 @@
+{
+ "slug": "gradani",
+ "tip": "publika",
+ "naslov": "Za građane",
+ "nadnaslov": "Za koga radimo",
+ "lead": "Građanima Koprivnice, Varaždina i Virovitice besplatno savjetujemo o obnovi obiteljske kuće i višestambene zgrade, sunčanoj elektrani na krovu i prijavi na javne pozive za sufinanciranje.",
+ "zadaci": [
+  {
+   "naslov": "Poziv EnU-5/26: 600 €/kW za već ugrađenu sunčanu elektranu",
+   "opis": "Za elektrane na obiteljskim kućama ugrađene od 1. 9. 2025. do 21. 7. 2026., najviše 50 % troška. Pomažemo pregledati dokumentaciju za prijavu.",
+   "poveznica": "https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/",
+   "oznaka": "Rok 31. 12. 2026. ili do iskorištenja sredstava"
+  },
+  {
+   "naslov": "Zakažite besplatno savjetovanje",
+   "opis": "Za građane Koprivnice, Varaždina i Virovitice. Nazovite 048 289 245 ili pošaljite upit.",
+   "poveznica": "https://rea-sjever.hr/kontakt/",
+   "oznaka": null
+  },
+  {
+   "naslov": "Obnova obiteljske kuće",
+   "opis": "Pomažemo prikupiti dokumentaciju za javni poziv Fonda za zaštitu okoliša i energetsku učinkovitost.",
+   "poveznica": "https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/",
+   "oznaka": null
+  },
+  {
+   "naslov": "Obnova višestambene zgrade",
+   "opis": "Poziv za bespovratna sredstva nije otvoren. HBOR za 2027. planira kredite za obnovu zgrada s mogućnošću otpisa dijela glavnice.",
+   "poveznica": "https://rea-sjever.hr/energetska-obnova-visestambenih-zgrada/",
+   "oznaka": "HBOR: planirano za 2027."
+  },
+  {
+   "naslov": "Sunčana elektrana na krovu kuće",
+   "opis": "Razmišljate o sunčanoj elektrani? Javite nam se ili dođite u ured; savjetujemo i o pozivima za sufinanciranje.",
+   "poveznica": "https://rea-sjever.hr/kontakt/",
+   "oznaka": null
+  },
+  {
+   "naslov": "Provjerite solarni potencijal krova",
+   "opis": "Mapa solarnog potencijala pokriva Varaždin, Koprivnicu, Vinkovce, Općinu Legrad i Opatiju.",
+   "poveznica": "https://solarnamapa.hr",
+   "oznaka": null
+  }
+ ],
+ "obveze": null,
+ "brojke": [],
+ "primjer": {
+  "naslov": "Radionica za suvlasnike višestambenih zgrada",
+  "tekst": "S Gradom Varaždinom održali smo 16. 12. 2026. radionicu o financiranju energetske obnove višestambenih zgrada: o HBOR-ovu programu najavljenom za 2027., odlukama suvlasnika, dokumentaciji i planiranju ulaganja.",
+  "poveznica": "https://rea-sjever.hr/vijesti/poziv-na-informativnu-radionicu/"
+ },
+ "alati": [
+  {
+   "naziv": "VIREAS",
+   "opis": "AI asistent za pitanja o energetskoj obnovi. Može pogriješiti; za odluku razgovarajte s nama.",
+   "url": "https://vireas.rea-sjever.hr"
+  },
+  {
+   "naziv": "Mapa solarnog potencijala",
+   "opis": "Interaktivna procjena potencijala za sunčanu elektranu na objektima u Varaždinu, Koprivnici, Vinkovcima, Legradu i Opatiji.",
+   "url": "https://solarnamapa.hr"
+  }
+ ],
+ "usluge": [],
+ "pitanja": [
+  {
+   "p": "Tko ima pravo na besplatan savjet?",
+   "o": "Građani Koprivnice, Varaždina i Virovitice, naših gradova osnivača. Ako živite drugdje, javite nam se i reći ćemo vam možemo li pomoći i pod kojim uvjetima."
+  },
+  {
+   "p": "Mogu li se na EnU-5/26 prijaviti ako elektranu tek planiram?",
+   "o": "Ne. Poziv je za elektrane ugrađene od 1. 9. 2025. do 21. 7. 2026. i puštene u pogon od 2. 12. 2025. do 31. 12. 2026. Ne sufinanciraju se zamjena ni proširenje postojeće elektrane."
+  },
+  {
+   "p": "Kako se prijaviti na EnU-5/26?",
+   "o": "Samo elektronički, u sustavu eFZOEU (fondovi.gov.hr), uz NIAS vjerodajnicu značajne razine sigurnosti. Prijave se obrađuju redom zaprimanja. Prijavu podnosite sami, a mi vam pomažemo pregledati dokumentaciju."
+  },
+  {
+   "p": "Je li otvoren poziv za obnovu višestambenih zgrada?",
+   "o": "Nije. Zadnji poziv za bespovratna sredstva bio je 2022. HBOR za 2027. planira kredite za energetsku obnovu višestambenih zgrada, uz mogućnost otpisa dijela glavnice nakon uspješne obnove."
+  }
+ ],
+ "nositelj": null,
+ "kontakt": {
+  "email": "info@rea-sjever.hr",
+  "tel": "048 289 245",
+  "napomena": "Uredi: Trg dr. Žarka Dolinara 1, Koprivnica i Trg bana Josipa Jelačića 17, Varaždin."
+ },
+ "izvori": [
+  "https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/",
+  "https://rea-sjever.hr/energetska-obnova-visestambenih-zgrada/",
+  "https://rea-sjever.hr/kontakt/ (teme savjetovanja, uredi)",
+  "https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/",
+  "https://www.fzoeu.hr/hr/natjecaj/7539?nid=279 i tekst poziva JP FNE- EnU-5-26.pdf (trajanje: do isteka kalendarske godine ili do iskorištenja sredstava)",
+  "https://www.hbor.hr/krediti-za-energetsku-obnovu-visestambenih-zgrada-objavljeni-uvjeti-buduceg-programa-kreditiranja-cija-je-provedba-planirana-za-2027-godinu/2842",
+  "https://rea-sjever.hr/vijesti/poziv-na-informativnu-radionicu/",
+  "https://solarnamapa.hr (© REA Sjever 2022)",
+  "08_koncept-scrolltide/izvor.html (#za-koga, #alati)"
+ ],
+ "otvoreno": [
+  "Je li pregled dokumentacije za EnU-5/26 besplatan za građane gradova osnivača?",
+  "Nudite li još sunčanu elektranu „ključ u ruke” (glavni projekt, izbor izvođača, nadzor) sa stranice iz 2024.?"
+ ]
+}

@@ -1,0 +1,25 @@
+Naziv projekta
+INDIGENUM - Inovativna digitalna rješenja za povećanje energetske učinkovitosti na prekograničnom području
+Sažetak projekta
+Cilj projekta je povećati učinkovitosti javne uprave promicanjem pravne i administrativne suradnje te suradnje između građana, aktera civilnog društva i institucija, osobito s ciljem rješavanja pravnih i drugih prepreka u pograničnim regijama.
+Očekivana promjena koju provedba projekta nastoji postići je digitalizacija javnih usluga na prekograničnom području kroz razvoj i implementaciju AI rješenja kojim će lokalna javna tijela biti u mogućnosti unaprijediti ili razviti usluge prema građanima na području energetske učinkovitosti, ali i unaprijediti vlastite kapacitete za bržu i kvalitetniju pripremu i provedbu projekata s tog područja.
+Vodeći partner projekta
+Međimurska energetska agencija (MENEA)
+Ostali partneri projekta
+Regionalna energetska agencija Sjever (REA Sjever)
+Lokalna energetska agentura Spodnje Podravje (LEASP)
+Lokalna energetska agencija za Pomurje (LEAP)
+Sveučilište u Zagrebu Fakultet organizacije i informatike (UNIZG FOI)
+Rezultati projekta
+Razvoj i testiranje AI rješenja prilagođenog lokalnim javnim tijelima u dvije države u svrhu digitalizacije javnih usluga u domeni energetike
+Povećati kapacitete javnih službenika na području primjene inovativnih digitalnih rješenja i energetske učinkovitosti, kroz treninge i radionice
+Izrada Akcijskog plana za uvođenje AI rješenja u lokalnim javnim tijelima, na području energetske učinkovitosti, s mogućnošću korištenja u drugim područjima i djelatnostima koje pokrivaju lokalna javna tijela
+Povećanje interakcije između građana i lokalnih javnih tijela putem inovativnih digitalnih rješenja, AI chatbota
+Akronim:
+INDIGENUM
+Program sufinanciranja:
+INTERREG program Slovenija – Hrvatska 2021 – 2027
+Trajanje projekta:
+ožujak 2026 – veljača 2028
+Natrag na projekte
+ [/projekti/]

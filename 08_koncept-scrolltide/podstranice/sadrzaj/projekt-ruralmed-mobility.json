@@ -1,0 +1,132 @@
+{
+ "slug": "ruralmed-mobility",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/ruralmed-mobility/",
+ "naziv": "RuralMED Mobility",
+ "puni_naziv": "Razvoj e-mobilnosti u ruralnim i udaljenim područjima Mediterana",
+ "nadnaslov": "Završen projekt · Interreg Euro-MED",
+ "lead": "Infrastruktura za električna vozila u ruralnim područjima bez komercijalnog interesa. U Koprivničko-križevačkoj županiji projekt je donio punionice u četiri općine.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Euro-MED"
+  },
+  {
+   "k": "Trajanje",
+   "v": "siječanj 2024. – rujan 2026."
+  },
+  {
+   "k": "Status",
+   "v": "Završen"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Consortium Extremadura Energy Agency – AGENEX"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "RuralMED Mobility poboljšava infrastrukturu za električna vozila u ruralnim područjima bez komercijalnog interesa. Projekt pomaže lokalnim vlastima da razviju prilagođena zajednička rješenja održive mobilnosti.",
+   "Ulaganja u punionice, unajmljena električna vozila i alate za praćenje trebaju povećati broj putovanja električnim vozilima i multimodalnim rješenjima, smanjiti emisije CO2 i bolje povezati stanovnike s javnim uslugama."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Punionice",
+    "d": "U četiri hrvatske pilot-općine."
+   },
+   {
+    "t": "Jačanje kapaciteta",
+    "d": "Više od 20 organizacija sudjeluje u prekograničnoj suradnji."
+   },
+   {
+    "t": "Strategije i akcijski planovi",
+    "d": "Dvije zajedničke strategije i dva akcijska plana."
+   },
+   {
+    "t": "Zajedničko rješenje",
+    "d": "Za održivu mobilnost u pilot-regijama."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Consortium Extremadura Energy Agency – AGENEX",
+   "drzava": "Španjolska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Regional Ministry for Infrastructure, Transport and Housing",
+   "drzava": "Španjolska"
+  },
+  {
+   "naziv": "Koprivničko-križevačka županija",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Regional Energy and Environment Agency from North Alentejo",
+   "drzava": "Portugal"
+  },
+  {
+   "naziv": "Intermunicipal Community of Alto Alentejo",
+   "drzava": "Portugal"
+  },
+  {
+   "naziv": "BSC, Business Support Centre Kranj",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "Stara Zagora Regional Economic Development Agency",
+   "drzava": "Bugarska"
+  },
+  {
+   "naziv": "Razvojna agencija Unsko-sanskog kantona",
+   "drzava": "Bosna i Hercegovina"
+  },
+  {
+   "naziv": "Consortium Oltrepò Mantovano",
+   "drzava": "Italija"
+  },
+  {
+   "naziv": "Centre for Research and Technology Hellas",
+   "drzava": "Grčka"
+  },
+  {
+   "naziv": "Regional Development Fund of Western Macedonia",
+   "drzava": "Grčka"
+  },
+  {
+   "naziv": "International Centre for Numerical Methods in Engineering",
+   "drzava": "Španjolska"
+  }
+ ],
+ "rezultati": [
+  "U općinama Gola, Kalnik, Ferdinandovac i Gornja Rijeka postavljene su AC punionice snage do 11 kW. To je pilot-ulaganje Koprivničko-križevačke županije; REA Sjever pružila je tehničku i administrativnu podršku u javnoj nabavi i ugradnji (vijest 12. 3. 2026.).",
+  "Za predstavnike javne uprave u Varaždinu održan je trening o elektromobilnosti (vijest 25. 2. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Punionice u četiri općine, 12. 3. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-opcinama-gola-kalnik-ferdinandovac-i-gornja-rijeka-postavljene-punionice-za-elektricna-vozila/"
+  },
+  {
+   "naziv": "Završni događaj u Španjolskoj i Portugalu, 19. 6. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-i-koprivnicko-krizevacka-zupanija-u-spanjolskoj-i-portugalu-sudjelovale-na-zavrsnom-dogadaju-projekta-ruralmed-mobility/"
+  },
+  {
+   "naziv": "Trening o elektromobilnosti u Varaždinu, 25. 2. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/za-predstavnike-javne-uprave-u-varazdinu-odrzan-trening-na-temu-elektromobilnosti-i-peti-sastanak-lokalnih-dionika-projekta-ruralmed-mobility/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/ruralmed-mobility/",
+  "https://rea-sjever.hr/vijesti/u-opcinama-gola-kalnik-ferdinandovac-i-gornja-rijeka-postavljene-punionice-za-elektricna-vozila/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_ruralmed-mobility.txt"
+ ]
+}

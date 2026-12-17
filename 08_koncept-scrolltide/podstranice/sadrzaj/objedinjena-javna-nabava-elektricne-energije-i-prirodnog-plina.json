@@ -231,7 +231,7 @@
     ]
    }
   ],
-  "napomena": "Popis gradova, općina i županija preuzet je s dosadašnje stranice usluge. Brojka 230+ obuhvaća i ustanove i druge javne naručitelje koji ovdje nisu navedeni pojedinačno."
+  "napomena": "Ovdje su gradovi, općine i županije. Ukupno smo objedinjenu nabavu proveli za više od 230 naručitelja: uz njih i za škole, vrtiće, ustanove i druge javne naručitelje koji ovdje nisu navedeni pojedinačno."
  },
  "pitanja": [
   {
@@ -262,7 +262,7 @@
  "nositelj": null,
  "kontakt_usluge": {
   "email": "ojn@rea-sjever.hr",
-  "napomena": "Za uključivanje u postupak objedinjene nabave (adresa s dosadašnje stranice usluge)."
+  "napomena": "Za uključivanje u postupak objedinjene nabave."
  },
  "izvori": [
   "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",

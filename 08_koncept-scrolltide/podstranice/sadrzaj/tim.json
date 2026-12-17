@@ -1,0 +1,114 @@
+{
+ "slug": "tim",
+ "url_postojeca": "https://rea-sjever.hr/tim/",
+ "naslov": "Naš tim",
+ "nadnaslov": "Tim",
+ "lead": "Stručnjaci za građevinu, strojarstvo, elektrotehniku, elektromobilnost, opskrbu električnom energijom i javnu nabavu. Nađite osobu za svoje pitanje ili pišite na info@rea-sjever.hr, a upit ćemo proslijediti.",
+ "clanovi": [
+  {
+   "ime": "Ivan Šimić",
+   "uloga": "Ravnatelj agencije",
+   "email": "ivan.simic@rea-sjever.hr",
+   "tel": "048 289 242",
+   "podrucja": []
+  },
+  {
+   "ime": "Maja Mandić",
+   "uloga": "Voditelj financija i općih poslova",
+   "email": "maja.mandic@rea-sjever.hr",
+   "tel": "048 289 242",
+   "podrucja": []
+  },
+  {
+   "ime": "Denis Premec",
+   "uloga": "Voditelj ključnih projekata",
+   "email": "denis.premec@rea-sjever.hr",
+   "tel": "048 289 241",
+   "podrucja": [
+    "PITAI – virtualni asistent općine",
+    "BauNOW"
+   ]
+  },
+  {
+   "ime": "Damir Mandić",
+   "uloga": "Voditelj razvoja poslovanja",
+   "email": "damir.mandic@rea-sjever.hr",
+   "tel": "099 524 9816",
+   "podrucja": [
+    "Klimatsko potvrđivanje",
+    "Strategija zelene urbane obnove"
+   ]
+  },
+  {
+   "ime": "Zvonimir Perko",
+   "uloga": "Stariji voditelj projekata",
+   "email": "zvonimir.perko@rea-sjever.hr",
+   "tel": "099 503 3677",
+   "podrucja": [
+    "SECAP",
+    "Plan rasvjete",
+    "Akcijski plan energetske učinkovitosti",
+    "ISGE"
+   ]
+  },
+  {
+   "ime": "Zoran Begić",
+   "uloga": "Voditelj projekata",
+   "email": "zoran.begic@rea-sjever.hr",
+   "tel": "048 289 241",
+   "podrucja": []
+  },
+  {
+   "ime": "Ilija Beljan",
+   "uloga": "Mlađi voditelj projekata",
+   "email": "ilija.beljan@rea-sjever.hr",
+   "tel": "099 411 9778",
+   "podrucja": []
+  },
+  {
+   "ime": "Matej Viljevac",
+   "uloga": "Mlađi voditelj projekata",
+   "email": "matej.viljevac@rea-sjever.hr",
+   "tel": "099 671 6973",
+   "podrucja": [
+    "Klimatsko potvrđivanje",
+    "Strategija zelene urbane obnove",
+    "REDESIGN"
+   ]
+  },
+  {
+   "ime": "Nikola Terzić",
+   "uloga": "Stručni suradnik za komunikaciju",
+   "email": "nikola.terzic@rea-sjever.hr",
+   "tel": "048 289 245",
+   "podrucja": [
+    "Komunikacija i mediji"
+   ]
+  },
+  {
+   "ime": "Maja Knežević",
+   "uloga": "Viši stručni suradnik za financije i opće poslove",
+   "email": "maja.knezevic@rea-sjever.hr",
+   "tel": "048 289 242",
+   "podrucja": []
+  },
+  {
+   "ime": "Ilija Stipić",
+   "uloga": "Energetski savjetnik",
+   "email": "ilija.stipic@rea-sjever.hr",
+   "tel": "048 289 240",
+   "podrucja": []
+  }
+ ],
+ "zaposljavanje": {
+  "tekst": "Želite raditi na projektima obnovljivih izvora energije i energetske učinkovitosti? Natječaje za radna mjesta objavljujemo na stranici Rad u REA Sjever.",
+  "url": "https://rea-sjever.hr/rad-u-rea-sjever/"
+ },
+ "izvori": [
+  "https://rea-sjever.hr/tim/ (imena, funkcije, e-adrese i telefoni u slikama kartica; pročitano 17. 12. 2026.)",
+  "02_strategija/sadrzaj/tim.md",
+  "područja rada: kontakti za ponudu na stranicama usluga (rea-sjever.hr), letak PITAI, vijesti 8. 6. 2026. (BauNOW) i 11. 12. 2026. (REDESIGN)",
+  "ulazi/interni-materijali/POTVRDENO_iz_materijala.md (potvrda naručitelja 17. 12. 2026.: imena i uloge kao na postojećoj stranici; kontakt za medije)",
+  "https://rea-sjever.hr/rad-u-rea-sjever/"
+ ]
+}

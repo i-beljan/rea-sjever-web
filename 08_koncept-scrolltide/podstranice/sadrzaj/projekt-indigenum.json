@@ -1,0 +1,99 @@
+{
+ "slug": "indigenum",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/indigenum/",
+ "naziv": "INDIGENUM",
+ "puni_naziv": "Inovativna digitalna rješenja za povećanje energetske učinkovitosti na prekograničnom području",
+ "nadnaslov": "Projekt u tijeku · Interreg Slovenija – Hrvatska",
+ "lead": "Digitalizacija javnih usluga u pograničnom području Hrvatske i Slovenije: AI rješenje za lokalna javna tijela i njihove građane.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Slovenija – Hrvatska 2021. – 2027."
+  },
+  {
+   "k": "Trajanje",
+   "v": "ožujak 2026. – veljača 2028."
+  },
+  {
+   "k": "Status",
+   "v": "U tijeku"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Međimurska energetska agencija – MENEA"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "INDIGENUM jača učinkovitost javne uprave kroz pravnu i administrativnu suradnju te suradnju građana, civilnog društva i institucija, osobito radi uklanjanja pravnih i drugih prepreka u pograničnim regijama.",
+   "Projekt razvija i uvodi AI rješenje kojim lokalna javna tijela poboljšavaju ili razvijaju usluge građanima u području energetske učinkovitosti. Isto rješenje im pomaže da brže i kvalitetnije pripremaju i provode projekte."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "AI rješenje za lokalna javna tijela",
+    "d": "Razvoj i testiranje u Hrvatskoj i Sloveniji, za digitalizaciju javnih usluga u energetici."
+   },
+   {
+    "t": "Treninzi i radionice",
+    "d": "Za javne službenike, o digitalnim rješenjima i energetskoj učinkovitosti."
+   },
+   {
+    "t": "Akcijski plan",
+    "d": "Plan uvođenja AI rješenja u lokalnim javnim tijelima, primjenjiv i u drugim područjima njihova rada."
+   },
+   {
+    "t": "AI chatbot za građane",
+    "d": "Više komunikacije građana i lokalnih javnih tijela."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Međimurska energetska agencija – MENEA",
+   "drzava": "Hrvatska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Lokalna energetska agentura Spodnje Podravje – LEASP",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "Lokalna energetska agencija za Pomurje – LEAP",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "Sveučilište u Zagrebu Fakultet organizacije i informatike",
+   "drzava": "Hrvatska"
+  }
+ ],
+ "rezultati": [
+  "Tematski događaj o primjeni umjetne inteligencije u radu gradova i općina održan je 11. 6. 2026. u Čakovcu (vijest 12. 6. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Drugi sastanak partnera u Čakovcu, 8. 10. 2026.",
+   "url": "https://rea-sjever.hr/nekategorizirano-hr/u-cakovcu-odrzan-2-sastanak-partnera-projekta-indigenum/"
+  },
+  {
+   "naziv": "Tematski događaj o umjetnoj inteligenciji, 12. 6. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-indigenum-odrzan-tematski-dogadaj-o-primjeni-umjetne-inteligencije-u-jedinicama-lokalne-samouprave/"
+  },
+  {
+   "naziv": "Početna konferencija u Ptuju, 24. 4. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-ptuju-odrzana-pocetna-konferencija-i-projektni-sastanak-partnera-projekta-indigenum/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/indigenum/",
+  "https://rea-sjever.hr/vijesti/u-sklopu-projekta-indigenum-odrzan-tematski-dogadaj-o-primjeni-umjetne-inteligencije-u-jedinicama-lokalne-samouprave/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_indigenum.txt"
+ ]
+}

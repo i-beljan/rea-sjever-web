@@ -1,0 +1,257 @@
+{
+ "slug": "gradovi-i-opcine",
+ "tip": "publika",
+ "naslov": "Za gradove i općine",
+ "nadnaslov": "Za koga radimo",
+ "lead": "Zakonske obveze, nabava struje i plina, planski dokumenti, priprema projekata za EU sredstva i podrška mještanima na jednom mjestu. Radimo s gradovima, općinama i županijama u cijeloj Hrvatskoj.",
+ "zadaci": [
+  {
+   "naslov": "Što grad ili općina mora po zakonu",
+   "opis": "ISGE, plan rasvjete, akcijski plan energetske učinkovitosti i SECAP: tko mora, koliko često i po kojem propisu.",
+   "poveznica": "#obveze",
+   "oznaka": null
+  },
+  {
+   "naslov": "Nabava struje i plina u jednom postupku",
+   "opis": "Kao središnje tijelo za javnu nabavu provodimo postupak za više naručitelja, od analize potrošnje do okvirnog sporazuma.",
+   "poveznica": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+   "oznaka": null
+  },
+  {
+   "naslov": "Mjesečni unos potrošnje u ISGE",
+   "opis": "Vodimo ISGE umjesto vas: od revizije mjernih mjesta do godišnjeg izvješća.",
+   "poveznica": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+   "oznaka": null
+  },
+  {
+   "naslov": "Akcijski plan energetske učinkovitosti i godišnje izvješće",
+   "opis": "Obveza županija i velikih gradova (više od 35.000 stanovnika): plan na tri godine i izvješće o provedbi svake godine.",
+   "poveznica": "akcijski-plan-energetske-ucinkovitosti",
+   "oznaka": "Plan se donosi do 31. 12."
+  },
+  {
+   "naslov": "SECAP: izrada, izvješća i revizija",
+   "opis": "SECAP ili sličan plan uvjet je za prijavu na EUCF, a sve je češće preduvjet i za pozive Fonda za zaštitu okoliša i energetsku učinkovitost.",
+   "poveznica": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
+   "oznaka": null
+  },
+  {
+   "naslov": "EUCF: do 60.000 eura za investicijski koncept",
+   "opis": "Uvjet za prijavu je SECAP ili sličan plan s ciljevima smanjenja emisija. Gradovi i općine mogu se prijaviti sami ili u skupini do tri.",
+   "poveznica": "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
+   "oznaka": "Rok 21. 12. 2026. u 17:00"
+  },
+  {
+   "naslov": "Projekt za EU sredstva",
+   "opis": "Klimatsko potvrđivanje, strategija zelene urbane obnove i stručne podloge za energetska ulaganja.",
+   "poveznica": "klimatsko-potvrdivanje",
+   "oznaka": null
+  },
+  {
+   "naslov": "Podrška mještanima",
+   "opis": "Lokalni programi energetske obnove kuća, savjetovanje mještana u općini i PITAI, virtualni asistent općine.",
+   "poveznica": "#podrska-mjestanima",
+   "oznaka": null
+  }
+ ],
+ "obveze": {
+  "naslov": "Zakonske obveze na jednom mjestu",
+  "uvod": "Dokumenti i obveze u energetici i zaštiti klime koje se odnose na gradove, općine i županije, s propisom i našom uslugom.",
+  "redovi": [
+   {
+    "dokument": "Unos potrošnje u ISGE",
+    "tko": "Javna tijela: gradovi, općine, županije i njihovi proračunski i izvanproračunski korisnici",
+    "ucestalost": "Potrošnja energije i vode u zgradama najmanje jednom mjesečno; vozila i podaci o zgradama najmanje jednom godišnje",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 17.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Odluka o imenovanju osobe odgovorne za sustavno gospodarenje energijom",
+    "tko": "Svako javno tijelo",
+    "ucestalost": "Odlukom javnog tijela",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 18.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Daljinsko očitanje potrošnje, povezano s ISGE-om",
+    "tko": "Javna tijela, za mjerna mjesta s godišnjim troškom energije i vode od 100.000 eura ili više",
+    "ucestalost": "Rok 31. 12. 2026.",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 18. st. 4.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Smanjenje krajnje potrošnje energije za najmanje 1,9 % godišnje",
+    "tko": "Javna tijela. U gradovima i općinama s 5.000 do 49.999 stanovnika od 2027., s manje od 5.000 stanovnika od 2030.",
+    "ucestalost": "Svake godine, u odnosu na 2021.",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25); prijelazni rokovi u čl. 74.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Akcijski plan energetske učinkovitosti",
+    "tko": "Županije i veliki gradovi (više od 35.000 stanovnika); ostali gradovi i općine mogu ga donijeti",
+    "ucestalost": "Za tri godine; donosi se do 31. 12. tekuće godine, uz savjetovanje od najmanje 30 dana; ministarstvu se dostavlja u 15 dana",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 14.",
+    "usluga": "akcijski-plan-energetske-ucinkovitosti"
+   },
+   {
+    "dokument": "Godišnje izvješće o provedbi akcijskog plana",
+    "tko": "Županije i veliki gradovi koji imaju akcijski plan",
+    "ucestalost": "Svake godine, za prethodnu godinu",
+    "propis": "Pravilnik o sustavu za praćenje, mjerenje i verifikaciju ušteda energije (NN 98/21), čl. 9.",
+    "usluga": "akcijski-plan-energetske-ucinkovitosti"
+   },
+   {
+    "dokument": "Plan rasvjete",
+    "tko": "Svi gradovi i općine (donosi ga predstavničko tijelo)",
+    "ucestalost": "Uz savjetovanje s javnošću; ministarstvu se dostavlja u 15 dana od donošenja",
+    "propis": "Zakon o zaštiti od svjetlosnog onečišćenja (NN 14/19), čl. 12. – 13.",
+    "usluga": "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"
+   },
+   {
+    "dokument": "Akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete",
+    "tko": "Svi gradovi i općine",
+    "ucestalost": "Za pet godina, na temelju plana rasvjete",
+    "propis": "Zakon o zaštiti od svjetlosnog onečišćenja (NN 14/19), čl. 12. – 13.; pravilnik (NN 22/23)",
+    "usluga": "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"
+   },
+   {
+    "dokument": "Zamjena energetski neučinkovite javne rasvjete",
+    "tko": "Javna tijela",
+    "ucestalost": "Rok 31. 12. 2035.; planira se u akcijskom planu",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 22.",
+    "usluga": "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"
+   },
+   {
+    "dokument": "SECAP",
+    "tko": "Potpisnici Sporazuma gradonačelnika (pristupanje je dobrovoljno)",
+    "ucestalost": "Izrada u dvije godine od odluke o pristupanju; izvješće svake dvije godine; revizija nakon četiri godine",
+    "propis": "Sporazum gradonačelnika za klimu i energiju (nije zakonska obveza)",
+    "usluga": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+   },
+   {
+    "dokument": "Klimatsko potvrđivanje (procjena otpornosti na klimatske promjene)",
+    "tko": "Nositelji većine infrastrukturnih projekata iz EU fondova 2021. – 2027.",
+    "ucestalost": "Uz prijavu projekta",
+    "propis": "Tehničke smjernice Europske komisije (2021/C 373/01) i uvjeti fondova",
+    "usluga": "klimatsko-potvrdivanje"
+   }
+  ],
+  "napomena": "Sažetak propisa, stanje 17. 12. 2026. Mjerodavan je tekst propisa u Narodnim novinama. Do donošenja novih provedbenih propisa vrijede Pravilnik o sustavnom gospodarenju energijom u javnom sektoru (NN 18/15, 6/16) i Pravilnik o sustavu za praćenje, mjerenje i verifikaciju ušteda energije (NN 98/21)."
+ },
+ "brojke": [
+  {
+   "v": "121",
+   "t": "grad i općina s kojima surađujemo"
+  },
+  {
+   "v": "20 od 25",
+   "t": "gradova i općina Koprivničko-križevačke županije surađuje s nama"
+  },
+  {
+   "v": "230+",
+   "t": "javnih naručitelja u objedinjenoj nabavi struje i plina"
+  },
+  {
+   "v": "23",
+   "t": "grada i općine obuhvaćena SECAP-om"
+  }
+ ],
+ "brojke_stanje": "prosinac 2026., izvor: REA Sjever",
+ "primjer": {
+  "naslov": "Sedam općina, jedan SECAP",
+  "tekst": "Zajednički SECAP za sedam općina središnje Podravine: Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec. Jedan dokument umjesto sedam, a SECAP je sve češće preduvjet za prijavu projekata, npr. na EUCF.",
+  "poveznica": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+ },
+ "usluge_bez_stranice": [
+  {
+   "id": "podrska-mjestanima",
+   "grupa": "Podrška mještanima",
+   "naziv": "Lokalni programi energetske obnove kuća",
+   "opis": "Financijski instrumenti općine za obnovu obiteljskih kuća.",
+   "poveznica": null
+  },
+  {
+   "id": "podrska-mjestanima",
+   "grupa": "Podrška mještanima",
+   "naziv": "Energetsko savjetovanje mještana",
+   "opis": "Organizacija savjetovanja u vašoj općini.",
+   "poveznica": null
+  },
+  {
+   "id": "podrska-mjestanima",
+   "grupa": "Podrška mještanima",
+   "naziv": "PITAI: virtualni asistent općine",
+   "opis": "Odgovara mještanima 24/7/365 iz javnih dokumenata općine, jednostavnim jezikom i uz izvor. Radi na hrvatskom, mađarskom i engleskom, a općina ga sama ažurira. Uvođenje u tri koraka: odabir dokumenata, učitavanje i provjera, pokretanje i edukacija administratora.",
+   "poveznica": "https://pitai.opcinalegrad.hr"
+  },
+  {
+   "id": "eu-sredstva",
+   "grupa": "Priprema projekata",
+   "naziv": "Priprema energetskih projekata",
+   "opis": "Stručne podloge za energetska ulaganja općine.",
+   "poveznica": null
+  }
+ ],
+ "alati": [
+  {
+   "naziv": "PITAI Legrad",
+   "opis": "Primjer virtualnog asistenta općine: odgovara iz javnih dokumenata Općine Legrad i navodi izvor.",
+   "url": "https://pitai.opcinalegrad.hr"
+  },
+  {
+   "naziv": "OJN platforma",
+   "opis": "Stranica objedinjene nabave struje i plina: opis usluge, reference i kontakt.",
+   "url": "https://www.objedinjenanabava.hr/"
+  }
+ ],
+ "usluge": [
+  "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+  "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+  "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete",
+  "akcijski-plan-energetske-ucinkovitosti",
+  "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
+  "klimatsko-potvrdivanje",
+  "strategija-zelene-urbane-obnove"
+ ],
+ "pitanja": [
+  {
+   "p": "Radite li samo u sjevernoj Hrvatskoj?",
+   "o": "Ne. Surađujemo sa 121 gradom i općinom: s 20 u Koprivničko-križevačkoj županiji i sa 101 diljem Hrvatske. Objedinjenu nabavu provodimo za naručitelje iz cijele Hrvatske."
+  },
+  {
+   "p": "Je li SECAP zakonska obveza?",
+   "o": "Nije. SECAP izrađuju potpisnici Sporazuma gradonačelnika, kojem se pristupa dobrovoljno. Ipak je sve češće preduvjet za prijavu projekata, npr. na EUCF."
+  },
+  {
+   "p": "Može li više općina nastupiti zajedno?",
+   "o": "Može. Sedam općina središnje Podravine ima zajednički SECAP, objedinjena nabava okuplja više naručitelja u jedan postupak, a na EUCF se može prijaviti skupina do tri susjedna grada ili općine."
+  },
+  {
+   "p": "Koje obveze ima općina s manje od 35.000 stanovnika?",
+   "o": "Uglavnom iste kao veći gradovi: ISGE, plan rasvjete i akcijski plan vanjske rasvjete te zamjenu neučinkovite javne rasvjete do 2035. Akcijski plan energetske učinkovitosti nije obvezan, ali ga može donijeti. Obveza smanjenja potrošnje od 1,9 % počinje 2027. ili 2030., ovisno o broju stanovnika."
+  },
+  {
+   "p": "Kome se javiti?",
+   "o": "Pišite na info@rea-sjever.hr ili nazovite 048 289 245. Upit prosljeđujemo osobi koja vodi uslugu."
+  }
+ ],
+ "nositelj": null,
+ "kontakt": {
+  "email": "info@rea-sjever.hr",
+  "tel": "048 289 245",
+  "napomena": "Upit prosljeđujemo osobi koja vodi uslugu."
+ },
+ "izvori": [
+  "08_koncept-scrolltide/izvor.html (#za-koga, #usluge, praksa SECAP)",
+  "ulazi/interni-materijali/POTVRDENO_iz_materijala.md (brošura i PITAI letak, prosinac 2026.)",
+  "02_strategija/sadrzaj/brojke-registar.md",
+  "08_koncept-scrolltide/podstranice/sadrzaj/*.json (usluge, provjereni propisi)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_12_155_2318.html (ZEU: čl. 10. t. 16, čl. 14, 17, 18, 22)",
+  "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
+  "ulazi/interni-materijali/navodi-narucitelja.md (opći kontakt za općine)"
+ ],
+ "otvoreno": [
+  "Smijemo li uz usluge navesti tko ih plaća (grad ili općina koja naruči) i vrijedi li to i za gradove osnivače?",
+  "Dobivaju li „Priprema energetskih projekata” i „Lokalni programi obnove kuća” vlastiti opis? Sada imaju samo jednu rečenicu iz brošure."
+ ]
+}

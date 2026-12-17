@@ -1,0 +1,130 @@
+{
+ "slug": "baunow",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/baunow/",
+ "naziv": "BauNOW",
+ "puni_naziv": "Investing in Green and Just Transition for a New Sustainable Business as Usual Economy",
+ "nadnaslov": "Završen projekt · Interreg Euro-MED",
+ "lead": "Novi načini financiranja zelene i pravedne tranzicije za lokalne samouprave. U Hrvatskoj su ih isprobali Općina Legrad i REA Sjever.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Euro-MED"
+  },
+  {
+   "k": "Trajanje",
+   "v": "siječanj 2024. – rujan 2026."
+  },
+  {
+   "k": "Status",
+   "v": "Završen"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Geodetski institut Slovenije"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "BauNOW jača sposobnost lokalnih samouprava i privatnih dionika da osmisle i provedu nove načine financiranja zelene i pravedne tranzicije (engl. green and just transition, GJT) prema klimatski neutralnim i otpornim zajednicama.",
+   "Projekt razvija integrirane alate i modele financiranja koje javni i privatni sektor mogu prihvatiti kao novi standard poslovanja (engl. business as usual)."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "GJT nadzorna aplikacija",
+    "d": "Pregled postojećih i budućih projekata zelene tranzicije u pilot-regijama sedam zemalja, za praćenje projekata kroz cijeli životni ciklus."
+   },
+   {
+    "t": "Analiza pilot-regija",
+    "d": "Hrvatski dio obuhvaća potencijal obnovljivih izvora u Općini Legrad, posebno sunčeve i geotermalne energije."
+   },
+   {
+    "t": "Mapa solarnog potencijala Općine Legrad",
+    "d": "Svatko može procijeniti snagu sunčane elektrane na svojem krovu i dobiti upute za pripremu projekta."
+   },
+   {
+    "t": "Novi model financiranja",
+    "d": "Pilot-projekt revolving fonda ili mikrokreditiranja za energetsku obnovu i obnovljive izvore."
+   },
+   {
+    "t": "Virtualni pomoćnik za građane",
+    "d": "Pilot-projekt AI pomoćnika kao javnog servisa za obnovu kuća i stambenih zgrada i obnovljive izvore."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Geodetski institut Slovenije",
+   "drzava": "Slovenija",
+   "vodeci": true
+  },
+  {
+   "naziv": "Iskriva, Institut za razvoj lokalnih potencijala",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "Općina Legrad",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Kyoto Club",
+   "drzava": "Italija"
+  },
+  {
+   "naziv": "Geres",
+   "drzava": "Francuska"
+  },
+  {
+   "naziv": "Razvojna agencija Unsko-sanskog kantona",
+   "drzava": "Bosna i Hercegovina"
+  },
+  {
+   "naziv": "Grad Cazin",
+   "drzava": "Bosna i Hercegovina"
+  },
+  {
+   "naziv": "Sveučilište Donja Gorica",
+   "drzava": "Crna Gora"
+  },
+  {
+   "naziv": "Agronomsko sveučilište u Tirani",
+   "drzava": "Albanija"
+  }
+ ],
+ "rezultati": [
+  "REA Sjever razvila je VIREAS, virtualnog pomoćnika koji građanima jasno odgovara o energetskoj obnovi. Dostupan je na vireas.rea-sjever.hr, na računalu i mobitelu, bez instalacije (vijest 17. 3. 2026.).",
+  "Općina Legrad izradila je mapu solarnog potencijala krovova svih zgrada u općini (vijest 17. 3. 2026.).",
+  "Na Energetskom danu u Rijeci 2. 6. 2026. predstavljeni su instrument mikrofinanciranja obnove za mještane Općine Legrad, VIREAS, općinski AI alat i GJT Dashboard (vijest 8. 6. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "VIREAS – virtualni pomoćnik",
+   "url": "https://vireas.rea-sjever.hr"
+  },
+  {
+   "naziv": "Rezultati na Energetskom danu u Rijeci, 8. 6. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/"
+  },
+  {
+   "naziv": "Završni sastanak u Rimu, 27. 5. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-rimu-odrzan-zavrsni-sastanak-projekta-baunow/"
+  },
+  {
+   "naziv": "Video o pilot-ulaganjima, 17. 3. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/projekt-baunow-u-videu-predstavio-provedene-pilot-investicije/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/baunow/",
+  "https://rea-sjever.hr/vijesti/projekt-baunow-u-videu-predstavio-provedene-pilot-investicije/",
+  "https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_baunow.txt"
+ ]
+}

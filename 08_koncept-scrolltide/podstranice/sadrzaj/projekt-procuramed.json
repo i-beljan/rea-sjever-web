@@ -1,0 +1,113 @@
+{
+ "slug": "procuramed",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/procuramed/",
+ "naziv": "ProcuraMED",
+ "puni_naziv": "Innovative and Green Procurement towards sustainable economy in MED area",
+ "nadnaslov": "Završen projekt · Interreg Euro-MED",
+ "lead": "Strateška javna nabava kao pokretač zelenih inovacija: kako javni naručitelji mogu kupovati inovativna i održiva rješenja.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Euro-MED"
+  },
+  {
+   "k": "Trajanje",
+   "v": "siječanj 2024. – ožujak 2026."
+  },
+  {
+   "k": "Status",
+   "v": "Završen"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Općina Narni"
+  },
+  {
+   "k": "Proračun",
+   "v": "999.992,00 € ukupno, od toga 799.993,60 € sufinanciranje iz programa Interreg"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "ProcuraMED podupire prijelaz na konkurentno, inovativno i održivo gospodarstvo u Sredozemlju. Javni naručitelji kroz stratešku nabavu kupuju inovativna rješenja malih i srednjih poduzeća s manjim utjecajem na okoliš.",
+   "Projekt ubrzava prijenos zelenih inovacija kroz zelenu javnu nabavu i nabavu inovativnih rješenja. Javni naručitelji, poduzeća, istraživačke institucije i sektorske agencije razvijaju vještine i usvajaju alate razvijene u projektu."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Platforma za stratešku nabavu",
+    "d": "Za javne naručitelje i gospodarske subjekte u euro-mediteranskom području."
+   },
+   {
+    "t": "Euro-MED koalicija",
+    "d": "Koalicija za inovativno i održivo gospodarstvo kroz zelenu nabavu i nabavu inovacija."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Općina Narni",
+   "drzava": "Italija",
+   "vodeci": true
+  },
+  {
+   "naziv": "Sveučilište u Patrasu",
+   "drzava": "Grčka"
+  },
+  {
+   "naziv": "Terre di Siena Lab",
+   "drzava": "Italija"
+  },
+  {
+   "naziv": "IrRADIARE",
+   "drzava": "Portugal"
+  },
+  {
+   "naziv": "Stručna služba za razvoj i međunarodne projekte Zeničko-dobojskog kantona",
+   "drzava": "Bosna i Hercegovina"
+  },
+  {
+   "naziv": "BSC, Poslovno podporni center Kranj",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "MedCities",
+   "drzava": "Španjolska"
+  },
+  {
+   "naziv": "Stratagem Energy",
+   "drzava": "Cipar"
+  }
+ ],
+ "rezultati": [
+  "REA Sjever održala je trening za javne naručitelje o zelenoj javnoj nabavi i nabavi inovacija (vijest 3. 4. 2025.).",
+  "Euro-MED koalicija za stratešku nabavu, osnovana kroz projekt, predstavljena je na kongresu Smart City Expo World Congress u Barceloni. Korisnici projekta bili su i gradovi Varaždin, Koprivnica i Virovitica (vijest 24. 11. 2025.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Mrežna stranica projekta",
+   "url": "https://procuramed.interreg-euro-med.eu/"
+  },
+  {
+   "naziv": "Euro-MED koalicija predstavljena u Barceloni, 24. 11. 2025.",
+   "url": "https://rea-sjever.hr/vijesti/u-barceloni-na-smart-city-expo-world-congressu-predstavljena-euro-med-koalicija-o-strateskoj-nabavi-u-cijem-osnivanju-sudjeluje-rea-sjever-kroz-projekt-procuramed/"
+  },
+  {
+   "naziv": "Trening o zelenoj javnoj nabavi i nabavi inovacija, 3. 4. 2025.",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-trening-za-javne-narucitelje-na-temu-zelene-javne-nabave-i-javne-nabave-inovacija/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/procuramed/",
+  "https://keep.eu/projects/29231/ (partnerstvo REA Sjever)",
+  "https://rea-sjever.hr/vijesti/u-barceloni-na-smart-city-expo-world-congressu-predstavljena-euro-med-koalicija-o-strateskoj-nabavi-u-cijem-osnivanju-sudjeluje-rea-sjever-kroz-projekt-procuramed/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_procuramed.txt"
+ ]
+}

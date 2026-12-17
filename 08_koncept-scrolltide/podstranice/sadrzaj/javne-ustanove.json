@@ -1,0 +1,150 @@
+{
+ "slug": "javne-ustanove",
+ "tip": "publika",
+ "naslov": "Za javne ustanove",
+ "nadnaslov": "Za koga radimo",
+ "lead": "Škole, vrtići, bolnice i druge javne ustanove mogu se uključiti u objedinjenu nabavu struje i plina. Ovdje su i obveze ustanova u ISGE-u te procjena otpornosti na klimatske promjene za projekte iz EU fondova.",
+ "zadaci": [
+  {
+   "naslov": "Uključite ustanovu u objedinjenu nabavu",
+   "opis": "Jedan postupak za više naručitelja; vaša ustanova zatim sklapa svoj ugovor s opskrbljivačem na temelju okvirnog sporazuma.",
+   "poveznica": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+   "oznaka": null
+  },
+  {
+   "naslov": "Pripremite tri dokumenta",
+   "opis": "Ovlaštenje središnjem tijelu za javnu nabavu, postojeći ugovor s opskrbljivačem i račun za posljednji mjesec.",
+   "poveznica": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+   "oznaka": null
+  },
+  {
+   "naslov": "Unosite potrošnju u ISGE svaki mjesec",
+   "opis": "Ustanove koje se financiraju iz državnog ili lokalnog proračuna javna su tijela i moraju unositi potrošnju energije i vode u zgradama.",
+   "poveznica": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+   "oznaka": null
+  },
+  {
+   "naslov": "Imenujte osobu odgovornu za gospodarenje energijom",
+   "opis": "Javno tijelo imenuje je odlukom i odgovara za točnost podataka u ISGE-u.",
+   "poveznica": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+   "oznaka": null
+  },
+  {
+   "naslov": "Klimatsko potvrđivanje za obnovu ili gradnju",
+   "opis": "Procjena otpornosti na klimatske promjene, obvezna za većinu infrastrukturnih projekata iz EU fondova 2021. – 2027.",
+   "poveznica": "klimatsko-potvrdivanje",
+   "oznaka": null
+  }
+ ],
+ "obveze": {
+  "naslov": "Obveze ustanove kao javnog tijela",
+  "uvod": "Zakon o energetskoj učinkovitosti javnim tijelima smatra i proračunske i izvanproračunske korisnike državnog proračuna i proračuna gradova, općina i županija.",
+  "redovi": [
+   {
+    "dokument": "Unos potrošnje u ISGE",
+    "tko": "Javna tijela: gradovi, općine, županije i njihovi proračunski i izvanproračunski korisnici",
+    "ucestalost": "Potrošnja energije i vode u zgradama najmanje jednom mjesečno; vozila i podaci o zgradama najmanje jednom godišnje",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 17.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Odluka o imenovanju osobe odgovorne za sustavno gospodarenje energijom",
+    "tko": "Svako javno tijelo",
+    "ucestalost": "Odlukom javnog tijela",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 18.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Daljinsko očitanje potrošnje, povezano s ISGE-om",
+    "tko": "Javna tijela, za mjerna mjesta s godišnjim troškom energije i vode od 100.000 eura ili više",
+    "ucestalost": "Rok 31. 12. 2026.",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 18. st. 4.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Smanjenje krajnje potrošnje energije za najmanje 1,9 % godišnje",
+    "tko": "Javna tijela. U gradovima i općinama s 5.000 do 49.999 stanovnika od 2027., s manje od 5.000 stanovnika od 2030.",
+    "ucestalost": "Svake godine, u odnosu na 2021.",
+    "propis": "Zakon o energetskoj učinkovitosti (NN 155/25); prijelazni rokovi u čl. 74.",
+    "usluga": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"
+   },
+   {
+    "dokument": "Klimatsko potvrđivanje (procjena otpornosti na klimatske promjene)",
+    "tko": "Nositelji većine infrastrukturnih projekata iz EU fondova 2021. – 2027.",
+    "ucestalost": "Uz prijavu projekta",
+    "propis": "Tehničke smjernice Europske komisije (2021/C 373/01) i uvjeti fondova",
+    "usluga": "klimatsko-potvrdivanje"
+   }
+  ],
+  "napomena": "Sažetak propisa, stanje 17. 12. 2026. Mjerodavan je tekst propisa u Narodnim novinama (ZEU NN 155/25, čl. 10. t. 16: definicija javnih tijela)."
+ },
+ "brojke": [
+  {
+   "v": "230+",
+   "t": "javnih naručitelja u objedinjenoj nabavi struje i plina"
+  },
+  {
+   "v": "50+",
+   "t": "dokumenata klimatskog potvrđivanja"
+  }
+ ],
+ "brojke_stanje": "prosinac 2026., izvor: REA Sjever",
+ "primjer": {
+  "naslov": "Škole, knjižnica i kazalište",
+  "tekst": "Procjenu otpornosti na klimatske promjene izradili smo, među ostalim, za rekonstrukciju i dogradnju III. i VII. osnovne škole Varaždin, izgradnju Glazbene škole Jan Vlašimsky u Virovitici te rekonstrukciju Gradske knjižnice i čitaonice i Kazališta Virovitica.",
+  "poveznica": "klimatsko-potvrdivanje"
+ },
+ "alati": [
+  {
+   "naziv": "OJN platforma",
+   "opis": "Stranica objedinjene nabave struje i plina: opis usluge, reference i kontakt.",
+   "url": "https://www.objedinjenanabava.hr/"
+  }
+ ],
+ "usluge": [
+  "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+  "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+  "klimatsko-potvrdivanje"
+ ],
+ "pitanja": [
+  {
+   "p": "Može li se uključiti ustanova s malom potrošnjom?",
+   "o": "Može. U objedinjenu nabavu uključuju se i naručitelji čija godišnja potrošnja podliježe jednostavnoj nabavi, a ne samo javnoj nabavi."
+  },
+  {
+   "p": "Tko sklapa ugovor s opskrbljivačem?",
+   "o": "Vaša ustanova, na temelju okvirnog sporazuma koji REA Sjever sklapa kao središnje tijelo za javnu nabavu."
+  },
+  {
+   "p": "Tko odgovara ako netko uloži žalbu?",
+   "o": "Mi. Odgovornost u žalbenom postupku preuzimamo mi i komuniciramo s Državnom komisijom za kontrolu postupaka javne nabave u zakonskim rokovima."
+  },
+  {
+   "p": "Mora li ustanova unositi potrošnju u ISGE?",
+   "o": "Da, ako je javno tijelo: pravna osoba bez industrijskog ili komercijalnog karaktera koja se u cijelosti financira iz državnog proračuna ili proračuna grada, općine ili županije. Potrošnju energije i vode u zgradama unosi najmanje jednom mjesečno."
+  },
+  {
+   "p": "Treba li nam klimatsko potvrđivanje za obnovu zgrade?",
+   "o": "Za većinu infrastrukturnih projekata financiranih iz EU fondova 2021. – 2027. treba. Ako niste sigurni, javite nam se i provjerit ćemo spada li vaš projekt pod obvezu."
+  }
+ ],
+ "nositelj": null,
+ "kontakt": {
+  "email": "info@rea-sjever.hr",
+  "tel": "048 289 245",
+  "email_ojn": "ojn@rea-sjever.hr",
+  "napomena": "Za uključivanje u objedinjenu nabavu pišite na ojn@rea-sjever.hr."
+ },
+ "izvori": [
+  "08_koncept-scrolltide/podstranice/sadrzaj/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.json",
+  "08_koncept-scrolltide/podstranice/sadrzaj/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge.json",
+  "08_koncept-scrolltide/podstranice/sadrzaj/klimatsko-potvrdivanje.json (reference: zgradarstvo)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_12_155_2318.html (ZEU čl. 10. t. 16, čl. 17, 18)",
+  "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+  "02_strategija/sadrzaj/brojke-registar.md"
+ ],
+ "otvoreno": [
+  "Vodite li ISGE i za ustanove (proračunske korisnike) ili samo za gradove, općine i županije?",
+  "Može li se ustanova uključiti u objedinjenu nabavu sama, bez osnivača?"
+ ]
+}

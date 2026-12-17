@@ -1,0 +1,94 @@
+{
+ "slug": "redesign",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/redesign/",
+ "naziv": "REDESIGN",
+ "puni_naziv": "Harmonized renovation methodology for the worst-performing public buildings in CEE region",
+ "nadnaslov": "Projekt u tijeku · EUKI",
+ "lead": "Projekt vodimo mi. Pomažemo gradovima i državama da obnove javne zgrade s najlošijim energetskim svojstvima i pripreme se za minimalne standarde energetskih svojstava (MEPS).",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "EUKI – Europska klimatska inicijativa"
+  },
+  {
+   "k": "Trajanje",
+   "v": "ožujak 2025. – prosinac 2026."
+  },
+  {
+   "k": "Status",
+   "v": "U tijeku"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Vodeći partner"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "REDESIGN je usmjeren na energetsku obnovu javnih zgrada s najlošijim energetskim svojstvima (engl. Worst Performing Public Buildings, WPPB) u srednjoj i istočnoj Europi. Projekt olakšava uvođenje minimalnih standarda energetskih svojstava (engl. Minimum Energy Performance Standards, MEPS) koje te zgrade moraju ispuniti.",
+   "Tako se najlošije zgrade postupno uklanjaju iz fonda, a fond zgrada u partnerskim državama stalno se poboljšava. Za to su potrebni jači institucionalni kapaciteti i MEPS najprije na nacionalnoj, a zatim i na lokalnoj razini."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "MEPS u zakonodavstvu",
+    "d": "Donositelji odluka uče kako minimalne standarde iz revidirane Direktive o energetskim svojstvima zgrada (EPBD) prenijeti u nacionalno zakonodavstvo."
+   },
+   {
+    "t": "Alati za lokalne vlasti",
+    "d": "Stručna rješenja koja gradovima i općinama pomažu ispuniti zahtjeve MEPS-a i smanjiti broj najlošijih javnih zgrada."
+   },
+   {
+    "t": "Treninzi",
+    "d": "Za zaposlenike javne uprave i stručnjake za obnovu zgrada."
+   },
+   {
+    "t": "Podizanje svijesti",
+    "d": "O potencijalu obnove najlošijih javnih zgrada za dekarbonizaciju zgradarstva."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Center for Energy Efficiency – EnEffect",
+   "drzava": "Bugarska"
+  },
+  {
+   "naziv": "Energy Policy Group – EPG",
+   "drzava": "Rumunjska"
+  }
+ ],
+ "rezultati": [
+  "Izrađeni su lokalni planovi obnove i putovnice za obnovu zgrada (završna konferencija, vijest 11. 12. 2026.).",
+  "Forum energetske obnove „Inspiracija za gradove i općine” održan je u Virovitici (vijest 7. 7. 2026.).",
+  "Drugi trening o energetskoj obnovi javnih zgrada za javnu upravu održan je 26. 10. 2026. u Sisku (vijest 28. 10. 2026.).",
+  "Online webinar „Bioklimatski dizajn i osiguranje kvalitete izvedbe” održan je 3. 11. 2026. (vijest 10. 11. 2026.).",
+  "Završna konferencija održana je 9. 12. 2026. u Zagrebu (vijest 11. 12. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Završna konferencija u Zagrebu, 11. 12. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/"
+  },
+  {
+   "naziv": "Webinar o bioklimatskom dizajnu, 10. 11. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-odrzan-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/"
+  },
+  {
+   "naziv": "Trening u Sisku, 28. 10. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-sisku-odrzan-drugi-trening-o-energetskoj-obnovi-zgrada-javne-namjene/"
+  },
+  {
+   "naziv": "Forum energetske obnove u Virovitici, 7. 7. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-virovitici-odrzan-forum-energetske-obnove-inspiracija-za-gradove-i-opcine/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/redesign/",
+  "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_redesign.txt"
+ ]
+}

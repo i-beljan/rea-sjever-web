@@ -1,0 +1,97 @@
+{
+ "slug": "i-proder",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/i-proder/",
+ "naziv": "I-PRODER",
+ "puni_naziv": "Izazovi za sprječavanje i suzbijanje energetskog siromaštva",
+ "nadnaslov": "Završen projekt · Interreg Slovenija – Hrvatska",
+ "lead": "Kako gradovi i općine u pograničnom području Hrvatske i Slovenije mogu prepoznati i smanjiti energetsko siromaštvo kućanstava.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Slovenija – Hrvatska 2021. – 2027."
+  },
+  {
+   "k": "Trajanje",
+   "v": "travanj 2024. – ožujak 2026."
+  },
+  {
+   "k": "Status",
+   "v": "Završen"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Međimurska energetska agencija – MENEA"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "I-PRODER jača znanje i kompetencije donositelja odluka i potiče ih na djelovanje protiv energetskog siromaštva u kućanstvima.",
+   "Mjere se temelje na preporukama iz usporedne analize stanja i na energetskim pregledima kućanstava."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Energetski pregledi",
+    "d": "U energetski siromašnim kućanstvima."
+   },
+   {
+    "t": "Model tehničke pomoći",
+    "d": "Pilot-model za gradove i općine u borbi protiv energetskog siromaštva."
+   },
+   {
+    "t": "Akcijski plan",
+    "d": "Sprječavanje i suzbijanje energetskog siromaštva, s preporukama za donositelje odluka."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Međimurska energetska agencija – MENEA",
+   "drzava": "Hrvatska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Lokalna energetska agentura Spodnje Podravje",
+   "drzava": "Slovenija"
+  },
+  {
+   "naziv": "Lokalna energetska agencija za Pomurje",
+   "drzava": "Slovenija"
+  }
+ ],
+ "rezultati": [
+  "Model tehničke pomoći za gradove i općine testirali su Grad Varaždin i Općina Dornava (Slovenija). Model se pokazao praktičnim i primjenjivim, a dopunjen je novim mogućnostima financiranja i dodatnim ranjivim skupinama (vijest 23. 3. 2026.).",
+  "Izrađen je dokument „Definiranje dionika i odgovornosti” (vijest 31. 3. 2026.).",
+  "Izrađeni su Prekogranični model suradnje i izvješće o njegovu testiranju u Međimurskoj i Varaždinskoj županiji te slovenskim regijama Podravje i Pomurje (vijest 1. 7. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Dva dokumenta o suradnji dionika, 1. 7. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-razvijena-dva-dokumenta-usmjerena-na-poticanje-suradnje-dionika-povezanih-s-energetskim-siromastvom-u-pogranicnom-podrucju-hrvatske-i-slovenije/"
+  },
+  {
+   "naziv": "Definiranje dionika i odgovornosti, 31. 3. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-okviru-projekta-i-proder-izraden-dokument-definiranje-dionika-i-odgovornosti/"
+  },
+  {
+   "naziv": "Testiranje modela tehničke pomoći, 23. 3. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/"
+  },
+  {
+   "naziv": "Regionalni događaj u Varaždinu, 23. 2. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-varazdinu-odrzan-regionalni-dogadaj-projekta-i-proder/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/i-proder/",
+  "https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_i-proder.txt"
+ ]
+}

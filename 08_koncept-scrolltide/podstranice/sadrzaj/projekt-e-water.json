@@ -1,0 +1,85 @@
+{
+ "slug": "e-water",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/e-water/",
+ "naziv": "E-WATER",
+ "puni_naziv": "Decarbonization of public buildings by means of electrification with special regard to application of groundwater heat pump systems",
+ "nadnaslov": "Projekt u tijeku · Interreg Mađarska – Hrvatska",
+ "lead": "Dekarbonizacija javnih zgrada elektrifikacijom, s naglaskom na dizalice topline voda-voda. Pilot-sustav dobiva i Dječji vrtić Aleja u Varaždinu.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Mađarska – Hrvatska 2021. – 2027."
+  },
+  {
+   "k": "Trajanje",
+   "v": "svibanj 2026. – travanj 2028."
+  },
+  {
+   "k": "Status",
+   "v": "U tijeku"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Grad Mohač"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "E-WATER smanjuje ugljični otisak i emisije stakleničkih plinova javnih zgrada poticanjem njihove elektrifikacije. Projekt promiče zajedničko korištenje geotermalne i sunčeve energije, uz mjere energetske učinkovitosti.",
+   "Naglasak je na dizalicama topline voda-voda. Pogranično područje Mađarske i Hrvatske bogato je podzemnim vodama Drave i Dunava, a ta se tehnologija ondje još rijetko primjenjuje."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Analiza i dobra praksa",
+    "d": "Zajednička analiza i primjeri dobre prakse elektrifikacije javnih zgrada."
+   },
+   {
+    "t": "Metodologija i akcijski planovi",
+    "d": "Prekogranični metodološki okvir i lokalni akcijski planovi za Grad Mohač i Grad Varaždin."
+   },
+   {
+    "t": "Pilot-ulaganje u Varaždinu",
+    "d": "Dizalica topline voda-voda sa sunčanom elektranom na zgradi Dječjeg vrtića Aleja."
+   },
+   {
+    "t": "Pilot-ulaganje u Mohaču",
+    "d": "Sustav dizalice topline u kompleksu bivše tvornice svile (Silk Factory Cultural Quarter)."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Grad Mohač",
+   "drzava": "Mađarska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Grad Varaždin",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Regionalna razvojna agencija CROST",
+   "drzava": "Mađarska"
+  }
+ ],
+ "rezultati": [],
+ "poveznice": [
+  {
+   "naziv": "Početni sastanak partnera u Mohaču, 29. 5. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-mohacu-odrzan-pocetni-sastanak-partnera-projekta-e-water/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/e-water/",
+  "https://rea-sjever.hr/vijesti/u-mohacu-odrzan-pocetni-sastanak-partnera-projekta-e-water/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_e-water.txt"
+ ]
+}

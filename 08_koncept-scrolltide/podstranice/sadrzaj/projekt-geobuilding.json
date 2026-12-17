@@ -1,0 +1,115 @@
+{
+ "slug": "geobuilding",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/",
+ "naziv": "GeoBuilding",
+ "puni_naziv": "Fostering ground source geothermal energy based energy refurbishments in the border area",
+ "nadnaslov": "Projekt u tijeku · Interreg Mađarska – Hrvatska",
+ "lead": "Plitka geotermalna energija za grijanje i hlađenje javnih zgrada u pograničnom području Hrvatske i Mađarske.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Mađarska – Hrvatska 2021. – 2027."
+  },
+  {
+   "k": "Trajanje",
+   "v": "rujan 2025. – kolovoz 2029."
+  },
+  {
+   "k": "Status",
+   "v": "U tijeku"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Sveučilište u Pečuhu"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "GeoBuilding potiče održivo korištenje geotermalne energije iz plitkih podzemnih izvora u pograničnom području Hrvatske i Mađarske. Cilj je bolja energetska obnova javnih zgrada i uravnoteženiji energetski miks.",
+   "Projekt lokalnim zajednicama daje dokumentaciju, informacijski sustav i pokazne geotermalne sustave na tri lokacije. Konferencije, radionice i seminari približavaju geotermalna rješenja za grijanje i hlađenje dionicima u regiji."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Metodološki dokument",
+    "d": "Lokacije s najvećim geotermalnim potencijalom i smjernice za planiranje ulaganja."
+   },
+   {
+    "t": "Virtualni one-stop-shop (vOSS)",
+    "d": "Platforma temeljena na umjetnoj inteligenciji s tehničkim, pravnim i financijskim informacijama o geotermalnim ulaganjima."
+   },
+   {
+    "t": "Dokumentacija i studije",
+    "d": "Pripremna dokumentacija za 16 javnih zgrada (8 u Hrvatskoj i 8 u Mađarskoj) i četiri studije izvodljivosti s analizom troškova i koristi za postojeće termalne izvore."
+   },
+   {
+    "t": "Pilot-ulaganja",
+    "d": "Geotermalno grijanje i hlađenje na tri javne zgrade (dvije u Hrvatskoj, jedna u Mađarskoj), uz mjere energetske obnove."
+   },
+   {
+    "t": "Informiranje",
+    "d": "Za gradove, općine i druge dionike o geotermalnim rješenjima u obnovi javnih zgrada."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Sveučilište u Pečuhu",
+   "drzava": "Mađarska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Grad Koprivnica",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Međimurska energetska agencija",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "IMRO-DDKK Nonprofit Kft.",
+   "drzava": "Mađarska"
+  },
+  {
+   "naziv": "Agencija za regionalni razvoj Virovitičko-podravske županije – VIDRA",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Međimurska županija",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Energetski institut Hrvoje Požar",
+   "drzava": "Hrvatska"
+  }
+ ],
+ "rezultati": [
+  "Radionica za učenike srednjih škola iz Hrvatske i Mađarske o obnovi zgrada uz plitku geotermalnu energiju održana je 4. 11. 2026. u Koprivnici (vijest 10. 11. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Radionica za učenike srednjih škola, 10. 11. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/geobuilding-projekt-ucenici-srednjih-skola-iz-madarske-i-hrvatske-sudjelovali-naradionici-o-energetskoj-obnovi-zgrada-primjenom-geotermalne-energije/"
+  },
+  {
+   "naziv": "Četvrti sastanak partnera u Svetom Martinu na Muri, 10. 7. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-svetom-martinu-na-muri-odrzan-cetvrti-sastanak-partnera-projekta-geobuilding/"
+  },
+  {
+   "naziv": "Početna konferencija u Pečuhu, 11. 12. 2025.",
+   "url": "https://rea-sjever.hr/vijesti/u-pecuhu-odrzana-pocetna-konferencija-projekta-geobuilding/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/",
+  "https://rea-sjever.hr/vijesti/geobuilding-projekt-ucenici-srednjih-skola-iz-madarske-i-hrvatske-sudjelovali-naradionici-o-energetskoj-obnovi-zgrada-primjenom-geotermalne-energije/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_geobuilding.txt"
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "slug": "our-cee",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/our-cee/",
+ "naziv": "OUR-CEE",
+ "puni_naziv": "Overcoming Underperforming Renovations in Central and Eastern Europe",
+ "nadnaslov": "Završen projekt · EUKI",
+ "lead": "Obnovljene javne zgrade često troše više energije nego što je projektirano. OUR-CEE je istražio zašto i kako to izbjeći.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "EUKI – Europska klimatska inicijativa"
+  },
+  {
+   "k": "Trajanje",
+   "v": "prosinac 2023. – ožujak 2026."
+  },
+  {
+   "k": "Status",
+   "v": "Završen"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Partner"
+  },
+  {
+   "k": "Vodeći partner",
+   "v": "Energy Policy Group – EPG"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "OUR-CEE je usmjeren na uspješnije i kvalitetnije energetske obnove javnih zgrada u srednjoj i istočnoj Europi. Projekt istražuje zašto se projektirane i stvarne uštede nakon obnove razlikuju i jača javne institucije za učinkovitiju provedbu obnova.",
+   "Smjernice za obnovu, uključujući financiranje, i razmjena znanja među partnerskim zemljama pridonose uspješnijim dubinskim obnovama i ciljevima energetske učinkovitosti EU-a."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Studija stanja",
+    "d": "Energetske obnove javnih zgrada u Hrvatskoj, Bugarskoj, Poljskoj i Rumunjskoj: zašto ne postižu puni potencijal ušteda."
+   },
+   {
+    "t": "Smjernice za obnovu zgrada",
+    "d": "Plan obnove korak po korak za odabrane javne zgrade, s mjerama po koracima, prema klimatskoj neutralnosti do 2050."
+   },
+   {
+    "t": "Treninzi i radionice",
+    "d": "Za javnu upravu i stručnjake za energetsku obnovu."
+   },
+   {
+    "t": "Smjernice za prevladavanje slabih obnova",
+    "d": "Za veću svijest o obnovama koje ne ostvaruju puni potencijal ušteda i o potrebi dubinske obnove."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Energy Policy Group – EPG",
+   "drzava": "Rumunjska",
+   "vodeci": true
+  },
+  {
+   "naziv": "Association of Municipalities Polish Network „Energie Cités” – PNEC",
+   "drzava": "Poljska"
+  },
+  {
+   "naziv": "Center for Energy Efficiency – EnEffect",
+   "drzava": "Bugarska"
+  }
+ ],
+ "rezultati": [
+  "Priručnik o odstupanju stvarnih od projektiranih energetskih svojstava zgrada objavljen je na hrvatskom jeziku.",
+  "Na završnoj konferenciji u Bukureštu 6. 11. 2026. predstavljeni su nalazi: potrošnja obnovljenih javnih zgrada često je i do 30 % veća od projektirane. Uzroci su formalno izrađeni energetski pregledi, nabava samo po najnižoj cijeni, slab nadzor radova i izostanak praćenja potrošnje nakon obnove (vijest 11. 11. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Priručnik: odstupanje stvarnih od projektiranih energetskih svojstava zgrada (PDF)",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2026/04/HR-Bridging-the-energy-performance-gap_Guidelines.pdf"
+  },
+  {
+   "naziv": "Završna konferencija u Bukureštu, 11. 11. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-na-zavrsnoj-konferenciji-projekta-our-cee-u-bukurestu/"
+  },
+  {
+   "naziv": "Mrežna stranica projekta",
+   "url": "https://our-cee.eu"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/our-cee/",
+  "https://rea-sjever.hr/vijesti/rea-sjever-na-zavrsnoj-konferenciji-projekta-our-cee-u-bukurestu/",
+  "https://rea-sjever.hr/strucni-dokumenti/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_our-cee.txt"
+ ]
+}

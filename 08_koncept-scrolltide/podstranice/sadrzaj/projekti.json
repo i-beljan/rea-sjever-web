@@ -1,0 +1,252 @@
+{
+ "slug": "projekti",
+ "url_postojeca": "https://rea-sjever.hr/projekti/",
+ "naslov": "Projekti",
+ "nadnaslov": "EU projekti",
+ "lead": "U EU projektima s partnerima iz Hrvatske i drugih europskih zemalja razvijamo i isprobavamo rješenja za gradove, općine i građane: od obnove javnih zgrada i geotermalne energije do e-mobilnosti i alata umjetne inteligencije.",
+ "brojke": [
+  {
+   "v": "5",
+   "t": "projekata u tijeku"
+  },
+  {
+   "v": "2",
+   "t": "projekta vodimo kao vodeći partner: CROSS-EV i REDESIGN"
+  },
+  {
+   "v": "22",
+   "t": "završena projekta od 2016. do 2026."
+  }
+ ],
+ "aktualni_napomena": "Aktualni i nedavno završeni projekti. Status je izračunat iz objavljenog trajanja (stanje 17. 12. 2026.).",
+ "aktualni": [
+  {
+   "slug": "cross-ev",
+   "naziv": "CROSS-EV",
+   "puni_naziv": "Development of CROSS-border EV charging infrastructure for rural/remote areas outside of commercial interest",
+   "program": "Interreg Mađarska – Hrvatska",
+   "trajanje": "svibanj 2026. – travanj 2028.",
+   "uloga": "Vodeći partner",
+   "status": "U tijeku",
+   "sazetak": "Pet punionica za električna vozila u ruralnim područjima Virovitičko-podravske županije i mađarske županije Somogy te smjernice za gradove i općine."
+  },
+  {
+   "slug": "redesign",
+   "naziv": "REDESIGN",
+   "puni_naziv": "Harmonized renovation methodology for the worst-performing public buildings in CEE region",
+   "program": "EUKI",
+   "trajanje": "ožujak 2025. – prosinac 2026.",
+   "uloga": "Vodeći partner",
+   "status": "U tijeku",
+   "sazetak": "Obnova javnih zgrada s najlošijim energetskim svojstvima i priprema za minimalne standarde energetskih svojstava (MEPS)."
+  },
+  {
+   "slug": "e-water",
+   "naziv": "E-WATER",
+   "puni_naziv": "Decarbonization of public buildings by means of electrification with special regard to application of groundwater heat pump systems",
+   "program": "Interreg Mađarska – Hrvatska",
+   "trajanje": "svibanj 2026. – travanj 2028.",
+   "uloga": "Partner",
+   "status": "U tijeku",
+   "sazetak": "Dizalice topline voda-voda za javne zgrade, s pilot-ulaganjima u Mohaču i Dječjem vrtiću Aleja u Varaždinu."
+  },
+  {
+   "slug": "indigenum",
+   "naziv": "INDIGENUM",
+   "puni_naziv": "Inovativna digitalna rješenja za povećanje energetske učinkovitosti na prekograničnom području",
+   "program": "Interreg Slovenija – Hrvatska",
+   "trajanje": "ožujak 2026. – veljača 2028.",
+   "uloga": "Partner",
+   "status": "U tijeku",
+   "sazetak": "AI rješenje kojim lokalna javna tijela poboljšavaju usluge građanima u području energetske učinkovitosti."
+  },
+  {
+   "slug": "geobuilding",
+   "naziv": "GeoBuilding",
+   "puni_naziv": "Fostering ground source geothermal energy based energy refurbishments in the border area",
+   "program": "Interreg Mađarska – Hrvatska",
+   "trajanje": "rujan 2025. – kolovoz 2029.",
+   "uloga": "Partner",
+   "status": "U tijeku",
+   "sazetak": "Plitka geotermalna energija u obnovi javnih zgrada: karta lokacija, dokumentacija za 16 zgrada i tri pokazna sustava grijanja i hlađenja."
+  },
+  {
+   "slug": "baunow",
+   "naziv": "BauNOW",
+   "puni_naziv": "Investing in Green and Just Transition for a New Sustainable Business as Usual Economy",
+   "program": "Interreg Euro-MED",
+   "trajanje": "siječanj 2024. – rujan 2026.",
+   "uloga": "Partner",
+   "status": "Završen",
+   "sazetak": "Novi modeli financiranja zelene i pravedne tranzicije: mikrofinanciranje u Općini Legrad i virtualni pomoćnik VIREAS za građane."
+  },
+  {
+   "slug": "ruralmed-mobility",
+   "naziv": "RuralMED Mobility",
+   "puni_naziv": "Razvoj e-mobilnosti u ruralnim i udaljenim područjima Mediterana",
+   "program": "Interreg Euro-MED",
+   "trajanje": "siječanj 2024. – rujan 2026.",
+   "uloga": "Partner",
+   "status": "Završen",
+   "sazetak": "E-mobilnost u ruralnim područjima: punionice u četiri općine Koprivničko-križevačke županije."
+  },
+  {
+   "slug": "our-cee",
+   "naziv": "OUR-CEE",
+   "puni_naziv": "Overcoming Underperforming Renovations in Central and Eastern Europe",
+   "program": "EUKI",
+   "trajanje": "prosinac 2023. – ožujak 2026.",
+   "uloga": "Partner",
+   "status": "Završen",
+   "sazetak": "Zašto obnovljene javne zgrade troše više energije od projektiranog i kako to izbjeći."
+  },
+  {
+   "slug": "i-proder",
+   "naziv": "I-PRODER",
+   "puni_naziv": "Izazovi za sprječavanje i suzbijanje energetskog siromaštva",
+   "program": "Interreg Slovenija – Hrvatska",
+   "trajanje": "travanj 2024. – ožujak 2026.",
+   "uloga": "Partner",
+   "status": "Završen",
+   "sazetak": "Energetski pregledi kućanstava, model tehničke pomoći i akcijski plan za suzbijanje energetskog siromaštva u pograničnom području."
+  },
+  {
+   "slug": "procuramed",
+   "naziv": "ProcuraMED",
+   "puni_naziv": "Innovative and Green Procurement towards sustainable economy in MED area",
+   "program": "Interreg Euro-MED",
+   "trajanje": "siječanj 2024. – ožujak 2026.",
+   "uloga": "Partner",
+   "status": "Završen",
+   "sazetak": "Zelena javna nabava i nabava inovacija u Sredozemlju: platforma i Euro-MED koalicija za stratešku nabavu."
+  }
+ ],
+ "provedeni": [
+  {
+   "naziv": "CRO skills RELOAD",
+   "sazetak": "Usvajanje nZEB standarda i održive gradnje kao poluge za dekarbonizaciju; ponovno pokretanje Nacionalne kvalifikacijske platforme i smjernica u zgradarstvu.",
+   "program": "LIFE",
+   "razdoblje": "studeni 2022. – travanj 2024.",
+   "url": "https://rea-sjever.hr/projekti/cro-skills-reload-ponovno-pokretanje-nacionalne-kvalifikacijske-platforme-i-nacionalnih-smjernica-na-podrucju-zgradarstva/"
+  },
+  {
+   "naziv": "nZEB Ready",
+   "sazetak": "Poticanje tržišnih subjekata na gradnju zgrada gotovo nulte energije (nZEB).",
+   "program": "Horizon 2020",
+   "razdoblje": "rujan 2021. – kolovoz 2024.",
+   "url": "https://rea-sjever.hr/projekti/nzeb-ready-enhancing-market-readiness-for-nzeb-implementation/"
+  },
+  {
+   "naziv": "European City Calculator",
+   "sazetak": "Nadogradnja alata EU Calculator kojim gradovi i općine planiraju ublažavanje i prilagodbu klimatskim promjenama na putu prema klimatskoj neutralnosti.",
+   "program": "Horizon 2020",
+   "razdoblje": "rujan 2021. – kolovoz 2024.",
+   "url": "https://rea-sjever.hr/projekti/european-city-calculator-prospective-modelling-tool-supporting-public-authorities-in-reaching-climate-neutrality/"
+  },
+  {
+   "naziv": "Solar Roofs for Green Virovitica",
+   "sazetak": "Sedam pilot-projekata fotonaponskih elektrana na javnim zgradama Grada Virovitice, ukupne snage 700 kW.",
+   "program": "EGP (EEA Grants)",
+   "razdoblje": "lipanj 2022. – travanj 2024.",
+   "url": "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/"
+  },
+  {
+   "naziv": "One Sun Connecting North and South",
+   "sazetak": "Više električne energije iz sunca i jača suradnja hrvatskih i norveških organizacija.",
+   "program": "EGP (EEA Grants)",
+   "razdoblje": "lipanj 2022. – travanj 2024.",
+   "url": "https://rea-sjever.hr/projekti/one-sun-connecting-north-and-south/"
+  },
+  {
+   "naziv": "Climate Action Zlatibor",
+   "sazetak": "Osnivanje Centra kompetencija za održivu energiju i prijenos dobre prakse iz Hrvatske.",
+   "program": "EUKI",
+   "razdoblje": "listopad 2020. – siječanj 2023.",
+   "url": "https://rea-sjever.hr/projekti/climate-action-zlatibor-2/"
+  },
+  {
+   "naziv": "Social Green – nastavak",
+   "sazetak": "Politike pomoći građanima u riziku od energetskog siromaštva, otpornije na krize poput pandemije COVID-19.",
+   "program": "Interreg Europe",
+   "razdoblje": "listopad 2021. – rujan 2022.",
+   "url": "https://rea-sjever.hr/projekti/social-green-nastavak/"
+  },
+  {
+   "naziv": "Prominent PLUS",
+   "sazetak": "Prijenos iskustva iz javne nabave inovacija u projektu Prominent MED na nove sredozemne zemlje i regije.",
+   "program": "Interreg MED",
+   "razdoblje": "lipanj 2021. – lipanj 2022.",
+   "url": "https://rea-sjever.hr/projekti/prominent-plus/"
+  },
+  {
+   "naziv": "COMPOSE Plus",
+   "sazetak": "Prijenos metodologije i alata projekta COMPOSE na partnere bez iskustva u projektima energetske učinkovitosti i obnovljivih izvora.",
+   "program": "Interreg MED",
+   "razdoblje": "ožujak 2021. – lipanj 2022.",
+   "url": "https://rea-sjever.hr/projekti/compose-plus/"
+  },
+  {
+   "naziv": "EduFootprint Plus",
+   "sazetak": "Primjena alata projekta EduFootprint i pojednostavljene analize životnog ciklusa u strategijama obnove javnih zgrada.",
+   "program": "Interreg MED",
+   "razdoblje": "ožujak 2021. – lipanj 2022.",
+   "url": "https://rea-sjever.hr/projekti/edufootprint-plus/"
+  },
+  {
+   "naziv": "Green AURA",
+   "sazetak": "Podizanje svijesti građana o klimatskim promjenama i energetskoj učinkovitosti uz pomoć proširene stvarnosti (AR).",
+   "program": "Interreg Mađarska – Hrvatska",
+   "razdoblje": "siječanj 2021. – kolovoz 2022.",
+   "url": "https://rea-sjever.hr/projekti/green-aura/"
+  },
+  {
+   "naziv": "REACT",
+   "sazetak": "Nova europska kvalifikacija: tehničar za energetsku učinkovitost u zgradarstvu (EEEBT), razina 4 Europskog kvalifikacijskog okvira.",
+   "program": "Erasmus+",
+   "razdoblje": "rujan 2019. – prosinac 2021.",
+   "url": "https://rea-sjever.hr/projekti/react/"
+  },
+  {
+   "naziv": "C-Track 50",
+   "sazetak": "Podrška lokalnim i regionalnim vlastima u izradi, financiranju i provedbi SECAP-a prema klimatskoj otpornosti i ugljičnoj neutralnosti do 2050.",
+   "program": "Horizon 2020",
+   "razdoblje": "ožujak 2018. – kolovoz 2021.",
+   "url": "https://rea-sjever.hr/projekti/c-track-50/"
+  },
+  {
+   "naziv": "BOOSTEE-CE",
+   "sazetak": "Pametno upravljanje energijom u javnim zgradama gradova srednje Europe i poticanje obnovljivih izvora.",
+   "program": "Interreg Central Europe",
+   "razdoblje": "lipanj 2017. – svibanj 2020.",
+   "url": "https://rea-sjever.hr/projekti/boostee-ce/"
+  },
+  {
+   "naziv": "Prominent MED",
+   "sazetak": "Postupak javne nabave inovacija za male općine u Portugalu, Španjolskoj, Italiji i Hrvatskoj, za energetsku obnovu javnih zgrada.",
+   "program": "Interreg MED",
+   "razdoblje": "studeni 2016. – srpanj 2020.",
+   "url": "https://rea-sjever.hr/projekti/prominent-med/"
+  },
+  {
+   "naziv": "COMPOSE",
+   "sazetak": "Više obnovljivih izvora energije u ruralnim područjima uz alat COMPOSE za planiranje provedbe projekata.",
+   "program": "Interreg MED",
+   "razdoblje": "studeni 2016. – listopad 2019.",
+   "url": "https://rea-sjever.hr/projekti/compose/"
+  },
+  {
+   "naziv": "Social Green",
+   "sazetak": "Stambena deprivacija i energetska učinkovitost u socijalnom stanovanju, radi manjih emisija CO2.",
+   "program": "Interreg Europe",
+   "razdoblje": "travanj 2016. – ožujak 2021.",
+   "url": "https://rea-sjever.hr/projekti/social-green/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekti.txt",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/category_projekti_provedeni-projekti.txt",
+  "03_dizajn/predlosci/_izvor/build_2a.py (PROJ: program i trajanje provedenih projekata, prepisano sa stranica projekata)",
+  "https://programme2014-20.interreg-central.eu/Content.Node/BOOSTEE-CE.html (BOOSTEE-CE: program i trajanje)"
+ ]
+}

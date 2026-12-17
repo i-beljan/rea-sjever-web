@@ -1,0 +1,98 @@
+{
+ "slug": "cross-ev",
+ "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/cross-ev/",
+ "naziv": "CROSS-EV",
+ "puni_naziv": "Development of CROSS-border EV charging infrastructure for rural/remote areas outside of commercial interest",
+ "nadnaslov": "Projekt u tijeku · Interreg Mađarska – Hrvatska",
+ "lead": "Projekt vodimo mi. Gradimo punionice za električna vozila ondje gdje ih komercijalni operateri ne postavljaju: u ruralnim i slabije pokrivenim područjima uz hrvatsko-mađarsku granicu.",
+ "meta": [
+  {
+   "k": "Program",
+   "v": "Interreg Mađarska – Hrvatska 2021. – 2027."
+  },
+  {
+   "k": "Trajanje",
+   "v": "svibanj 2026. – travanj 2028."
+  },
+  {
+   "k": "Status",
+   "v": "U tijeku"
+  },
+  {
+   "k": "Uloga REA Sjever",
+   "v": "Vodeći partner"
+  }
+ ],
+ "cilj": {
+  "naslov": "Cilj projekta",
+  "odlomci": [
+   "CROSS-EV razvija infrastrukturu za punjenje električnih vozila u ruralnim i slabije pokrivenim područjima Virovitičko-podravske županije i mađarske županije Somogy. Projekt predviđa pet punionica na lokacijama odabranima prema prometnom značenju i turističkom potencijalu.",
+   "Punionice lokalnom stanovništvu olakšavaju prijelaz na e-mobilnost, a regionalnom gospodarstvu donose turiste koji putuju električnim vozilima."
+  ]
+ },
+ "aktivnosti": {
+  "naslov": "Što projekt donosi",
+  "stavke": [
+   {
+    "t": "Prekogranična analiza",
+    "d": "Zajednička analiza infrastrukture za punjenje električnih vozila u ruralnom pograničnom području."
+   },
+   {
+    "t": "Pet punionica",
+    "d": "Tri u Virovitičko-podravskoj županiji i dvije u županiji Somogy."
+   },
+   {
+    "t": "Tematski EV forum",
+    "d": "Događaj o prednostima električnih vozila."
+   },
+   {
+    "t": "Smjernice i preporuke",
+    "d": "Tri smjernice za mapiranje lokacija punionica, namijenjene gradovima i općinama, i preporuke za lokalne, regionalne i nacionalne kreatore politika."
+   }
+  ]
+ },
+ "partneri": [
+  {
+   "naziv": "Regionalna razvojna agencija CROST",
+   "drzava": "Mađarska"
+  },
+  {
+   "naziv": "Općina Vizvár",
+   "drzava": "Mađarska"
+  },
+  {
+   "naziv": "Općina Gyékényes",
+   "drzava": "Mađarska"
+  },
+  {
+   "naziv": "Agencija za regionalni razvoj Virovitičko-podravske županije – VIDRA",
+   "drzava": "Hrvatska"
+  },
+  {
+   "naziv": "Virovitičko-podravska županija",
+   "drzava": "Hrvatska"
+  }
+ ],
+ "rezultati": [
+  "Prvi nalazi zajedničke analize za Hrvatsku: javne punionice u zbroju imaju dovoljno snage na razini države, ali ruralna područja ostaju slabije pokrivena. Analiza se dovršava do kraja studenoga 2026. i podloga je za radionice i smjernice (vijest 17. 11. 2026.)."
+ ],
+ "poveznice": [
+  {
+   "naziv": "Drugi sastanak partnera u Koprivnici, 17. 11. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev/"
+  },
+  {
+   "naziv": "Prvi sastanak partnera i početni događaj u Gyékényesu, 31. 7. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-gyekenyesu-odrzan-prvi-sastanak-partnera-i-pocetni-dogadaj-projekta-cross-ev/"
+  },
+  {
+   "naziv": "Studijski posjet agenciji AustriaTech, 6. 7. 2026.",
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-cross-ev-rea-sjever-je-sudjelovala-u-studijskom-posjetu-agenciji-austriatech/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/projekti/aktualni-projekti/cross-ev/",
+  "https://rea-sjever.hr/vijesti/u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_cross-ev.txt"
+ ]
+}

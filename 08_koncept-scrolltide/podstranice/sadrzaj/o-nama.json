@@ -1,0 +1,137 @@
+{
+ "slug": "o-nama",
+ "url_postojeca": "https://rea-sjever.hr/o-nama/",
+ "naslov": "O nama",
+ "nadnaslov": "Regionalna energetska agencija Sjever",
+ "lead": "Javna neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice. Od 2009. gradovima, općinama, javnim ustanovama, poduzećima i građanima pomažemo u energetskoj tranziciji.",
+ "odlomci": [
+  "Regionalna energetska agencija Sjever (REA Sjever) osnovana je 2009. u sklopu programa Intelligent Energy Europe. Osnivači su gradovi Koprivnica, Varaždin i Virovitica, a uredi su u Koprivnici i Varaždinu.",
+  "Radimo ponajviše u sjevernoj Hrvatskoj, a prema potrebi i u drugim dijelovima države. Surađujemo s gradovima, općinama, županijama, javnim ustanovama, malim i srednjim poduzećima i građanima.",
+  "U timu su stručnjaci za građevinu, strojarstvo, elektrotehniku, elektromobilnost, opskrbu električnom energijom i javnu nabavu. Gradovima i općinama nudimo objedinjenu nabavu struje i plina, vođenje ISGE-a, planske dokumente, klimatsko potvrđivanje i pripremu projekata.",
+  "Građanima gradova osnivača besplatno savjetujemo o energetskoj obnovi obiteljskih kuća.",
+  "U EU projektima razvijamo i isprobavamo nova rješenja. Za javnu nabavu inovacija REA Sjever i Grad Koprivnica dobili su europsku nagradu Procura+, a u Koprivnici smo uspostavili prvi hrvatski živući laboratorij (Living Lab) za javnu rasvjetu i pametna gradska rješenja.",
+  "REA Sjever podupire Sporazum gradonačelnika. Članica je Europskog udruženja regija i energetskih agencija FEDARENE, mreže Energy Cities i Hrvatskog savjeta za zelenu gradnju."
+ ],
+ "brojke": [
+  {
+   "v": "2009.",
+   "t": "godina osnivanja"
+  },
+  {
+   "v": "121",
+   "t": "grad i općina s kojima surađujemo"
+  },
+  {
+   "v": "230+",
+   "t": "javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina"
+  },
+  {
+   "v": "23",
+   "t": "grada i općine obuhvaćena SECAP-om"
+  },
+  {
+   "v": "50+",
+   "t": "dokumenata klimatskog potvrđivanja"
+  }
+ ],
+ "brojke_stanje": "prosinac 2026.",
+ "osnivaci": [
+  {
+   "naziv": "Grad Koprivnica",
+   "url": "https://koprivnica.hr/"
+  },
+  {
+   "naziv": "Grad Varaždin",
+   "url": "https://varazdin.hr/"
+  },
+  {
+   "naziv": "Grad Virovitica",
+   "url": "https://virovitica.hr/"
+  }
+ ],
+ "upravno_vijece": [
+  {
+   "ime": "Andrija Tkalec",
+   "uloga": "član, Grad Koprivnica"
+  },
+  {
+   "ime": "Sandra Sinjeri",
+   "uloga": "članica, Grad Koprivnica"
+  },
+  {
+   "ime": "Goran Perišić",
+   "uloga": "član, Grad Koprivnica"
+  },
+  {
+   "ime": "Marijan Vratarić",
+   "uloga": "član, Grad Varaždin"
+  },
+  {
+   "ime": "Nikola Stočko",
+   "uloga": "član, Grad Varaždin"
+  },
+  {
+   "ime": "Dražen Betlemović",
+   "uloga": "član, Grad Virovitica"
+  },
+  {
+   "ime": "Damir Marenić",
+   "uloga": "član, Grad Virovitica"
+  }
+ ],
+ "ravnatelj": {
+  "ime": "Ivan Šimić",
+  "uloga": "ravnatelj"
+ },
+ "vrijednosti": [
+  "Uporni",
+  "Dosljedni",
+  "Pouzdani"
+ ],
+ "dokumenti": [
+  {
+   "naziv": "Statut (pročišćeni tekst)",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2022/02/REA-Sjever-Statut-procisceni.pdf"
+  },
+  {
+   "naziv": "Sporazum o osnivanju",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2022/02/Sporazum-o-osnivanju.pdf"
+  },
+  {
+   "naziv": "Plan rada i financijski plan za 2026.",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2025/12/Plan-rada-i-financijski-plan-REA-Sjever-za-2026.pdf"
+  },
+  {
+   "naziv": "Godišnje izvješće o radu s financijskim izvještajima za 2025.",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf"
+  },
+  {
+   "naziv": "Javnost rada Upravnog vijeća",
+   "url": "https://rea-sjever.hr/wp-content/uploads/2026/01/JAVNOST-RADA.pdf"
+  },
+  {
+   "naziv": "Sjednice Upravnog vijeća: pozivi i zapisnici",
+   "url": "https://rea-sjever.hr/upravno-vijece-i-osnivaci/"
+  },
+  {
+   "naziv": "Svi službeni dokumenti",
+   "url": "https://rea-sjever.hr/sluzbeni-dokumenti/"
+  },
+  {
+   "naziv": "Javna nabava agencije",
+   "url": "https://rea-sjever.hr/javna-nabava/"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/o-nama/",
+  "https://rea-sjever.hr/upravno-vijece-i-osnivaci/",
+  "https://rea-sjever.hr/tim/",
+  "https://rea-sjever.hr/sluzbeni-dokumenti/",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/o-nama.txt",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/upravno-vijece-i-osnivaci.txt",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/osnivaci.txt",
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/sluzbeni-dokumenti.txt",
+  "02_strategija/sadrzaj/brojke-registar.md",
+  "ulazi/interni-materijali/POTVRDENO_iz_materijala.md"
+ ]
+}
