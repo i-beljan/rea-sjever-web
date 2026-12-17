@@ -33,3 +33,9 @@
 | Migracija: izgubljeni URL-ovi, PDF-ovi, arhiva javne nabave | srednja | visok | Inventar (1e), URL mapa, 301 preusmjerenja |
 | Scroll animacija kao ukras bez svrhe | srednja | srednji | ADR-003; A6 procjenjuje korisnost bez vizualnih efekata |
 | Trošak modela (Opus u više paralelnih agenata) | srednja | srednji | Raspodjela iz PLAN § 1; najviše 5 paralelno; sažeci umjesto sirovih podataka |
+
+## Odgovori naručitelja (17. 12. 2026. 09:12)
+
+- U4: sadržaj objavljuje **1 zaposlenik** agencije, radi u WordPressu.
+- U5: WordPress održava vanjska firma **Kosinus**. Stranica je „hostana na Cloudflareu” — vjerojatno Cloudflare kao DNS/CDN/proxy ispred poslužitelja (WordPress se ne može izvršavati na samom Cloudflare Pagesu) `[PROVJERITI s Kosinusom: gdje je izvorni poslužitelj, PHP verzija]`. **Kopija baze zasad nije dostupna** → razvoj na čistoj instalaciji s uvozom sadržaja preko javnog REST API-ja (dokazano u spikeu), a završna migracija s Kosinusom.
+- U10: upiti iz obrazaca idu na **info@rea-sjever.hr**.

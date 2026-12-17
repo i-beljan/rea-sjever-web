@@ -1,0 +1,153 @@
+/* REA Sjever · design system · ponašanje komponenata (v1.0)
+   Progresivno poboljšanje: sve radi bez ovog skripta (izbornik otvoren, filtri
+   i obrasci kao GET/POST, karta s tablicom). Skript dodaje samo udobnost.
+   Bez biblioteka; ~4 KB nesažeto. */
+(function () {
+  'use strict';
+  var d = document;
+  d.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c) { return (c || d).querySelector(s); }
+  function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
+
+  /* 1. Mobilni izbornik (disclosure): aria-expanded, Esc zatvara i vraća fokus */
+  var mb = $('#mnav-btn'), mn = $('#mnav');
+  if (mb && mn) {
+    mb.addEventListener('click', function (e) {
+      e.preventDefault();
+      var o = mb.getAttribute('aria-expanded') === 'true';
+      mb.setAttribute('aria-expanded', String(!o));
+      mn.setAttribute('data-open', String(!o));
+    });
+  }
+
+  /* 2. Podizbornik „Usluge” (poveznica + zaseban gumb za otvaranje) */
+  $$('.nav__toggle').forEach(function (t) {
+    var p = d.getElementById(t.getAttribute('aria-controls'));
+    if (!p) return;
+    t.addEventListener('click', function () {
+      var o = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!o)); p.hidden = o;
+    });
+    d.addEventListener('click', function (e) {
+      if (!p.hidden && !p.contains(e.target) && e.target !== t && !t.contains(e.target)) { t.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+    });
+    p.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !p.contains(e.relatedTarget) && e.relatedTarget !== t) { t.setAttribute('aria-expanded', 'false'); p.hidden = true; }
+    });
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    $$('.nav__toggle[aria-expanded="true"]').forEach(function (t) { t.click(); t.focus(); });
+    if (mb && mb.getAttribute('aria-expanded') === 'true') { mb.click(); mb.focus(); }
+  });
+
+  /* 3. VIREAS i drugi AI asistenti: ništa se ne učitava prije klika */
+  $$('[data-ai-launch]').forEach(function (b) {
+    var n = d.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function () {
+      var o = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!o)); if (n) n.hidden = o;
+      /* U produkciji: ovdje se tek dinamički učitava skripta asistenta. */
+    });
+  });
+
+  /* 4. Karta suradnje: izbor JLS-a, isticanje razreda, primjer „7 općina” */
+  var svg = d.getElementById('kkz');
+  if (svg) {
+    var paths = $$('path.m', svg), out = $('#readout p');
+    var CAT = { 3: '3 ili više usluga i projekata', 2: '2 usluge ili projekta', 1: '1 usluga ili projekt', 0: 'još ne surađujemo' };
+    var HINT = 'Odaberite grad ili općinu, ili pređite mišem preko karte.';
+    var show = function (p) { out.textContent = p.getAttribute('data-n') + ' · ' + p.getAttribute('data-t') + ' · ' + CAT[p.getAttribute('data-c')]; };
+    var clearSel = function () { paths.forEach(function (p) { p.classList.remove('sel'); }); };
+    paths.forEach(function (p) { p.addEventListener('mouseenter', function () { show(p); }); });
+    var sel = $('#jls');
+    if (sel) sel.addEventListener('change', function () {
+      clearSel(); var p = svg.querySelector('path[data-n="' + sel.value + '"]');
+      if (p) { p.classList.add('sel'); show(p); } else out.textContent = HINT;
+    });
+    var leg = $('#legend'); if (leg) leg.hidden = false;
+    var btns = leg ? $$('button', leg) : [];
+    var cb = $('#case-btn'); if (cb) cb.hidden = false;
+    var resetCase = function () {
+      svg.removeAttribute('data-h'); $$('.hl', svg).forEach(function (p) { p.classList.remove('hl'); });
+      if (cb) { cb.setAttribute('aria-pressed', 'false'); cb.textContent = 'Prikaži na karti'; }
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') === 'true';
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); resetCase();
+        if (on) svg.removeAttribute('data-f'); else { b.setAttribute('aria-pressed', 'true'); svg.setAttribute('data-f', b.getAttribute('data-f')); }
+      });
+    });
+    var SEVEN = ['Legrad', 'Đelekovec', 'Hlebine', 'Gola', 'Novigrad Podravski', 'Peteranec', 'Koprivnički Ivanec'];
+    if (cb) cb.addEventListener('click', function () {
+      if (cb.getAttribute('aria-pressed') === 'true') { resetCase(); out.textContent = HINT; return; }
+      svg.removeAttribute('data-f'); btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      $$('path.m,text', svg).forEach(function (p) { if (SEVEN.indexOf(p.getAttribute('data-n')) > -1) p.classList.add('hl'); });
+      svg.setAttribute('data-h', '1'); cb.setAttribute('aria-pressed', 'true'); cb.textContent = 'Ukloni s karte';
+      out.textContent = 'Zajednički SECAP: ' + SEVEN.join(', ');
+      $('.map__fig').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+
+  /* 5. Obrazac: provjera pri slanju, greška uz polje + sažetak s poveznicama.
+        Poruke su u data-err na polju. Fokus ide na sažetak. */
+  $$('form[data-validate]').forEach(function (f) {
+    var sum = $('.error-summary', f);
+    f.addEventListener('submit', function (e) {
+      var errs = [];
+      $$('[data-err]', f).forEach(function (inp) {
+        var wrap = inp.closest('.field'), msg = $('.error-msg', wrap), bad = false;
+        if (inp.type === 'email') bad = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value.trim());
+        else bad = !inp.value.trim();
+        wrap.classList.toggle('field--error', bad);
+        if (msg) { msg.hidden = !bad; }
+        if (bad) { inp.setAttribute('aria-invalid', 'true'); errs.push({ id: inp.id, t: inp.getAttribute('data-err') }); }
+        else inp.removeAttribute('aria-invalid');
+      });
+      if (errs.length) {
+        e.preventDefault();
+        if (sum) {
+          $('ul', sum).innerHTML = errs.map(function (x) { return '<li><a href="#' + x.id + '">' + x.t + '</a></li>'; }).join('');
+          sum.hidden = false; sum.focus();
+        }
+      } else {
+        e.preventDefault(); /* prototip: nema slanja */
+        var ok = $('.confirm', f.parentNode); if (ok) { f.hidden = true; ok.hidden = false; ok.focus(); }
+      }
+    });
+  });
+
+  /* 6. „Gdje živite?” — rezultat bez ponovnog učitavanja (aria-live) */
+  $$('form.where').forEach(function (f) {
+    var res = $$('[data-for]', f.parentNode), btn = $('button[type=submit]', f);
+    if (btn) btn.hidden = true;
+    var upd = function () {
+      var v = (f.querySelector('input:checked') || {}).value;
+      res.forEach(function (r) { r.hidden = r.getAttribute('data-for') !== (v === 'drugo' ? 'drugo' : (v ? 'osnivac' : '')); });
+      res.forEach(function (r) { var s = $('[data-grad]', r); if (s && v && v !== 'drugo') s.textContent = v; });
+    };
+    f.addEventListener('change', upd); upd();
+  });
+
+  /* 7. Obavijest o kolačićima: prikaz samo uz ?kolacici (prototip) */
+  var ck = $('#cookie');
+  if (ck) {
+    if (/kolacici/.test(location.search)) ck.hidden = false;
+    $$('[data-cookie]', ck).forEach(function (b) { b.addEventListener('click', function () { ck.hidden = true; }); });
+  }
+  $$('[data-cookie-open]').forEach(function (b) { b.addEventListener('click', function () { if (ck) { ck.hidden = false; ck.scrollIntoView(); var h = $('h2', ck); if (h) { h.tabIndex = -1; h.focus(); } } }); });
+
+  /* 8. „Na ovoj stranici”: oznaka trenutnog odjeljka (samo okomita inačica) */
+  var toc = $('.toc--side');
+  if (toc && 'IntersectionObserver' in window) {
+    var links = $$('a[href^="#"]', toc);
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (x.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + x.target.id)); });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
+  }
+})();

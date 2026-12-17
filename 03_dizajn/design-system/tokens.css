@@ -1,0 +1,167 @@
+/* =====================================================================
+   REA Sjever · design system · TOKENI · v1.0 (F3 sinteza, 17. 12. 2026.)
+   Vodeća ideja: „Provjerljivo” — svaka tvrdnja ima brojku s datumom,
+   korak s nositeljem ili rok sa statusom. Osnova S2, trake S1, koraci S3.
+
+   Pravila (sažetak; cijela pravila u README.md):
+   - Zelena #7FBE41 NIKAD nije tekst na bijelom (2,25 : 1).
+     Na plavoj #02528A samo velike brojke/naslovi (≥ 24 px ili ≥ 18,66 px
+     podebljano; 3,63 : 1) i netekstualni elementi.
+   - Mali tekst na plavoj: --c-green-300 (5,37 : 1) ili --c-blue-100t (6,40 : 1).
+   - Zeleni tekst na svijetloj podlozi: --c-green-700 (6,34 : 1).
+   - Status, greška i odabir nikad samo bojom (uvijek oblik/ikona + riječ).
+   Kontrasti su izračunati skriptom predlosci/_izvor/kontrasti.py.
+   ===================================================================== */
+
+:root {
+  /* ---------- Boje: brand ---------- */
+  --c-blue: #02528A;        /* Pantone 2945 C · bijela na plavoj 8,15 : 1 */
+  --c-blue-900: #013A63;    /* tamne plohe (alati, podnožje, pomoćna traka), hover · 11,75 : 1 */
+  --c-blue-100: #D9E6F1;    /* ukrasne plohe, istaknuti redak tablice */
+  --c-blue-100t: #D7E6F2;   /* sekundarni TEKST na plavoj (6,40) i plavoj 900 (9,23) */
+  --c-blue-50: #EEF4F9;     /* svijetloplava ploha iz brošure (Ukratko, plohe pomoći) */
+  --c-green: #7FBE41;       /* Pantone 376 C · plohe, grafike, fokus, velike brojke na plavoj */
+  --c-green-300: #B9DD94;   /* mali tekst na plavoj (5,37) — nadnaslovi u trakama */
+  --c-green-200: #D3E8BC;   /* karta razred 1, rub odgovora */
+  --c-green-50: #EFF6E7;    /* ploha oznake plaćanja i statusa Otvoreno */
+  --c-green-700: #3D6B17;   /* zeleni TEKST na svijetlom (6,34 na bijeloj) */
+  --c-green-900: #2F5A10;   /* karta razred 3+ (3,61 uz razred 2) */
+
+  /* ---------- Boje: neutralne ---------- */
+  --c-ink: #10212F;         /* osnovni tekst · 16,40 : 1 */
+  --c-ink-2: #4A5966;       /* sekundarni tekst, metapodaci · 7,21 : 1 */
+  --c-line-ui: #71808D;     /* rubovi kontrola (polja, odabir) · 4,06 : 1 (≥ 3) */
+  --c-line: #D5DEE6;        /* ukrasne razdjelne crte — ne nose značenje */
+  --c-bg: #FFFFFF;
+  --c-bg-alt: #F4F7FA;      /* naizmjenični odjeljci */
+  --c-grey-50: #EEF1F4;     /* status Zatvoreno, onemogućeno */
+
+  /* ---------- Boje: stanja ---------- */
+  --c-amber-700: #7A4B00;   /* status Najavljeno · 6,72 na --c-amber-50 */
+  --c-amber-50: #FFF3D6;
+  --c-red-700: #B3261E;     /* greška · 6,54 : 1 */
+  --c-red-50: #FCEBEA;
+  --c-ph-ink: #5B4300;      /* oznaka [u pripremi] · 8,47 : 1 (samo do objave) */
+  --c-ph-line: #A57A1E;
+
+  /* ---------- Boje: karta suradnje (razredi) ---------- */
+  --c-map-3: #2F5A10;       /* 3 ili više usluga i projekata */
+  --c-map-2: #7FBE41;       /* 2 usluge ili projekta */
+  --c-map-1: #D3E8BC;       /* 1 usluga ili projekt (+ šrafura #7FBE41) */
+  --c-map-0: #E4E9EE;       /* još ne surađujemo */
+
+  /* ---------- Semantičke boje (koristiti ove u komponentama) ---------- */
+  --text: var(--c-ink);
+  --text-2: var(--c-ink-2);
+  --heading: var(--c-ink);
+  --link: var(--c-blue);
+  --link-hover: var(--c-blue-900);
+  --surface: var(--c-bg);
+  --surface-2: var(--c-bg-alt);
+  --rule: var(--c-line);
+  --rule-strong: var(--c-ink);      /* crta iznad popisa/tablica (2 px) */
+  --control-border: var(--c-line-ui);
+
+  /* Fokus: dvobojni prsten — unutarnji (tamni/bijeli) + vanjski zeleni.
+     Barem jedna boja ima ≥ 3 : 1 prema svakoj podlozi u sustavu. */
+  --focus-inner: var(--c-ink);
+  --focus-outer: var(--c-green);
+
+  /* ---------- Tipografija ---------- */
+  --font-sans: "Hanken Grotesk", "HK Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Ljestvica (mobitel 390 → desktop 1440, fluidno). Prored u zagradi. */
+  --fs-display: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);  /* 36 → 60 (1,06) H1 naslovnice */
+  --fs-h1: clamp(2rem, 1.5rem + 2vw, 3.25rem);              /* 32 → 52 (1,08) H1 podstranica */
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.35vw, 2.5rem);        /* 26 → 40 (1,15) */
+  --fs-h3: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);         /* 20 → 24 (1,3) */
+  --fs-h4: 1.125rem;                                        /* 18 (1,35) */
+  --fs-lead: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem);    /* 18 → 21 (1,5) */
+  --fs-body: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);   /* 17 → 18 (1,55) */
+  --fs-body-plain: clamp(1.125rem, 1.09rem + .15vw, 1.1875rem); /* 18 → 19 (1,6) stranice za građane */
+  --fs-small: 1rem;                                         /* 16 (1,45) */
+  --fs-meta: .84375rem;                                     /* 13,5 mono: stanje, izvor, oznake */
+  --fs-num-xl: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);         /* 56 → 96 istaknuta brojka (primjer „7”) */
+  --fs-num-l: clamp(2.5rem, 2rem + 2vw, 3.5rem);            /* 40 → 56 brojke u traci */
+  --fs-num-m: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);        /* 28 → 36 */
+
+  --lh-tight: 1.08;
+  --lh-head: 1.18;
+  --lh-body: 1.55;
+  --lh-plain: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 550;
+  --fw-semibold: 650;
+  --fw-bold: 700;
+  --tracking-tight: -.02em;
+  --tracking-caps: .08em;
+  --measure: 68ch;          /* najveća širina retka teksta */
+
+  /* ---------- Razmaci (osnova 4 px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-y: clamp(56px, 40px + 4vw, 96px);   /* razmak odjeljaka 56 → 96 */
+
+  /* ---------- Mreža ---------- */
+  --wrap: 1280px;           /* najveća širina sadržaja */
+  --gutter: 24px;           /* razmak stupaca; 18 px ispod 480 */
+  --page-pad: 24px;         /* bočni rub; 18 px ispod 480 */
+  --cols: 12;
+
+  /* ---------- Oblik ---------- */
+  --radius-xs: 2px;         /* oznake */
+  --radius-s: 4px;          /* gumbi, polja */
+  --radius-m: 8px;          /* plohe (Ukratko, PITAI primjer) */
+  --radius-pill: 999px;     /* statusi, česti upiti */
+  --border-1: 1px;
+  --border-2: 2px;
+  --rule-top: 2px solid var(--rule-strong);   /* početak popisa/tablice */
+  --accent-top: 4px solid var(--c-blue);      /* početak istaknute plohe */
+
+  /* Sjene: sustav je ravan. Jedina sjena: otvoreni padajući panel. */
+  --shadow-panel: 0 8px 24px rgba(16, 33, 47, .14), 0 1px 0 rgba(16, 33, 47, .08);
+
+  /* ---------- Dimenzije interakcije ---------- */
+  --target-min: 24px;       /* WCAG 2.5.8 minimum (samostalne poveznice) */
+  --target: 44px;           /* glavne radnje, izbornik, filtri */
+  --control-h: 48px;        /* polja i gumbi */
+  --header-h: 80px;         /* zaglavlje desktop; 64 px ispod 1100 */
+
+  /* ---------- Slojevi ---------- */
+  --z-base: 0;
+  --z-sticky: 20;           /* ljepljivi „Ukratko”, sadržaj stranice */
+  --z-header: 50;
+  --z-menu: 60;             /* padajući panel Usluge, mobilni izbornik */
+  --z-cookie: 80;
+  --z-skip: 100;
+
+  /* ---------- Pokret ---------- */
+  --dur-fast: 120ms;
+  --dur: 160ms;
+  --ease: cubic-bezier(.2, .6, .2, 1);
+}
+
+/* Prijelomne točke (CSS varijable ne rade u @media; vrijednosti su ugovor):
+   --bp-sm: 480px   jedan stupac, gutter 18 px
+   --bp-md: 760px   dva stupca, tablice se slažu u retke ispod ove širine
+   --bp-lg: 1100px  puni izbornik; ispod je mobilni izbornik
+   --bp-xl: 1280px  najveća širina sadržaja */
+@media (max-width: 479px) {
+  :root { --gutter: 18px; --page-pad: 18px; }
+}
+@media (max-width: 1099px) {
+  :root { --header-h: 64px; }
+}
+
+/* Smanjeno kretanje: sve prijelaze gasimo, ništa se ne pomiče samo. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}
