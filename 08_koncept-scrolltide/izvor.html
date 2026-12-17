@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>REA Sjever · Stručni partner općina i gradova za energiju i klimu</title>
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="{{FAVICON}}" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GovernmentOrganization","name":"Regionalna energetska agencija Sjever","alternateName":"REA Sjever","url":"https://rea-sjever.hr/","email":"info@rea-sjever.hr","telephone":"+38548289245","address":{"@type":"PostalAddress","streetAddress":"Trg dr. Žarka Dolinara 1","postalCode":"48000","addressLocality":"Koprivnica","addressCountry":"HR"},"location":[{"@type":"Place","name":"Ured Varaždin","address":{"@type":"PostalAddress","streetAddress":"Trg bana Josipa Jelačića 17","postalCode":"42000","addressLocality":"Varaždin","addressCountry":"HR"}}],"areaServed":{"@type":"Country","name":"Hrvatska"}}</script>
 <style>
-  /* Lenis 1.3.11 (MIT), ugrađen pri izradi */
+  /* Lenis 1.3.31 (MIT), ugrađen pri izradi */
   {{LENIS_CSS}}
 {{FONTS}}
   html, body { background: #041a2c; }
@@ -226,7 +226,9 @@
   /* ---------------- paper sections ---------------- */
   main { background: var(--paper); }
   section.s { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
-  .s-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.2rem, 4vw, 3.5rem); }
+  .s-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem); align-items: end; gap: 1.2rem clamp(2rem, 5vw, 5rem); margin-bottom: clamp(2.2rem, 4vw, 3.5rem); }
+  .s-head > :last-child { justify-self: end; }
+  @media (max-width: 860px) { .s-head { grid-template-columns: 1fr; } .s-head > :last-child { justify-self: start; } }
   .s-head p { max-width: 28rem; color: var(--muted); margin: 0; font-size: 1.05rem; }
 
   .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
@@ -248,7 +250,7 @@
   @media (max-width: 860px) { .row { grid-template-columns: 2.4rem 1fr; gap: 0.6rem 1rem; padding: 1.4rem 0; } .row p { grid-column: 2; } }
 
   .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .group { background: var(--paper-2); border-radius: 28px; padding: clamp(1.5rem, 3vw, 2.4rem); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6); }
+  .group { display: flex; flex-direction: column; background: var(--paper-2); border-radius: 28px; padding: clamp(1.5rem, 3vw, 2.4rem); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6); }
   .group header { display: flex; align-items: baseline; gap: 0.9rem; }
   .group .gn { font-family: var(--mono); font-size: 0.8rem; color: var(--green-ink); letter-spacing: 0.08em; }
   .group h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05; }
@@ -261,6 +263,8 @@
   .group a.svc b::after { content: '→'; display: inline-block; margin-left: 0.3em; transition: transform 0.2s var(--ease); }
   .group a.svc:hover b, .group a.svc:focus-visible b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
   .group a.svc:hover b::after { transform: translateX(4px); }
+  .group .more { margin-top: auto; padding-top: 1.2rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); text-decoration: none; }
+  .group .more:hover, .group .more:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
   .group .tag { display: inline-block; margin-left: 0.4rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--blue); color: #fff; vertical-align: 2px; }
   @media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
 
@@ -352,6 +356,38 @@
   html:not(.js) .o-steps .t { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; max-width: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
   html:not(.js) .o-steps .d { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; display: block; color: var(--muted); font-size: 0.95rem; }
 
+
+  /* smanjeni pokret: nema prikvačenih scena. Karta je odmah obojana, brojke su ispisane, nabava je popis od pet koraka */
+  .rm .mreza { height: auto; }
+  .rm .mreza .stage__pin { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding: 8rem var(--pad) clamp(3.5rem, 6vw, 5rem); }
+  .rm .mreza .lift, .rm .mreza .copy { display: contents; }
+  .rm .hero { grid-column: 1; grid-row: 1; }
+  .rm .mapbox { position: relative; grid-column: 2; grid-row: 1 / span 2; right: auto; top: auto; width: 100%; max-width: 640px; justify-self: end; transform: none; }
+  .rm .panel { position: static; grid-column: 1; grid-row: 2; transform: none; opacity: 1; pointer-events: auto; align-self: start; }
+  .rm .panel .steps { display: none; }
+  .rm .stats { position: static; grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); opacity: 1; pointer-events: auto; padding: 0; }
+  .rm .cue, .rm .hud, .rm .apron { display: none; }
+  .rm .ojn { height: auto; }
+  .rm .ojn .stage__pin { position: relative; height: auto; overflow: visible; padding-block: clamp(4.5rem, 10vw, 8.5rem); align-items: start; }
+  .rm .ojn__grid { align-items: start; }
+  .rm .ojn__step, .rm .o-cap, .rm .o-field svg, .rm .o-rider { display: none; }
+  .rm .o-read { padding-left: 0; }
+  .rm .o-steps { position: static; display: block; opacity: 1; }
+  .rm .o-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0.15rem 1rem; text-align: left; align-items: start; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .rm .o-steps .n { grid-row: span 2; background: var(--blue); color: #fff; box-shadow: none; }
+  .rm .o-steps .t, .rm .o-steps .d { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; max-width: none; }
+  .rm .o-steps .t { color: var(--text); font-weight: 700; font-size: 1.05rem; }
+  .rm .o-steps .d { display: block; color: var(--muted); font-size: 0.95rem; }
+  .rm .nav, .rm .rows > li { transition: none; }
+  @media (max-width: 880px) {
+    .rm .mreza .stage__pin { grid-template-columns: 1fr; padding-top: 6.5rem; }
+    .rm .hero, .rm .mapbox, .rm .panel, .rm .stats { grid-column: 1; grid-row: auto; }
+    .rm .hero { order: -1; }
+    .rm .mapbox { left: auto; bottom: auto; width: min(100%, 420px); justify-self: center; transform: none; }
+    .rm .panel { top: auto; }
+    .rm .stats { grid-template-columns: 1fr 1fr; }
+    .rm .ojn .lead { display: block; } .rm .ojn__cta .pill--line { display: inline-flex; }
+  }
   .js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -482,7 +518,7 @@
       </div>
       <ul class="rows">
         <!-- Naslov retka vodi na stranicu uloge. Dok nove stranice uloga (IA: data-planned) ne postoje, vodi na najbližu postojeću stranicu. -->
-        <li id="za-gradove" data-reveal><div class="row"><span class="n" aria-hidden="true">01</span><div><h3><a href="https://rea-sjever.hr/usluge/" data-planned="/gradovi-i-opcine/">Gradovi i općine<span class="arr" aria-hidden="true">→</span></a></h3><ul class="tasks" aria-label="Česti zadaci: gradovi i općine"><li><a href="#usluge">Što općina mora po zakonu</a></li><li><a href="#ojn">Nabava struje i plina</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Projekt za EU sredstva</a></li></ul></div><p>Zakonske obveze, planski dokumenti, nabava energije i priprema projekata za gradove i općine u cijeloj Hrvatskoj.</p></div></li>
+        <li id="za-gradove" data-reveal><div class="row"><span class="n" aria-hidden="true">01</span><div><h3><a href="https://rea-sjever.hr/usluge/" data-planned="/gradovi-i-opcine/">Gradovi i općine<span class="arr" aria-hidden="true">→</span></a></h3><ul class="tasks" aria-label="Česti zadaci: gradovi i općine"><li><a href="#usluge">Zakonske obveze i planski dokumenti</a></li><li><a href="#ojn">Nabava struje i plina</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Projekt za EU sredstva</a></li></ul></div><p>Zakonske obveze, planski dokumenti, nabava energije i priprema projekata za gradove i općine u cijeloj Hrvatskoj.</p></div></li>
         <li id="za-ustanove" data-reveal style="--i:1"><div class="row"><span class="n" aria-hidden="true">02</span><div><h3><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/" data-planned="/javne-ustanove/">Javne ustanove<span class="arr" aria-hidden="true">→</span></a></h3><ul class="tasks" aria-label="Česti zadaci: javne ustanove"><li><a href="#ojn">Uključite se u objedinjenu nabavu</a></li><li><a href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/">Praćenje potrošnje (ISGE)</a></li></ul></div><p>Javni i sektorski naručitelji mogu se uključiti u objedinjenu nabavu struje i plina.</p></div></li>
         <li id="za-gradane" data-reveal style="--i:2"><div class="row"><span class="n" aria-hidden="true">03</span><div><h3><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/" data-planned="/gradani/">Građani<span class="arr" aria-hidden="true">→</span></a></h3><ul class="tasks" aria-label="Česti zadaci: građani"><li><a href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/">Poziv EnU-5/26: 600 €/kW za već ugrađenu sunčanu elektranu</a></li><li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Obnova obiteljske kuće</a></li><li><a href="https://rea-sjever.hr/energetska-obnova-visestambenih-zgrada/">Višestambene zgrade</a></li></ul></div><p>Besplatno savjetovanje o obnovi obiteljskih kuća i pozivima za sufinanciranje za građane Koprivnice, Varaždina i Virovitice.</p></div></li>
         <li id="za-poduzeca" data-reveal style="--i:3"><div class="row"><span class="n" aria-hidden="true">04</span><div><h3><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/" data-planned="/poduzeca/">Poduzeća<span class="arr" aria-hidden="true">→</span></a></h3><ul class="tasks" aria-label="Česti zadaci: poduzeća"><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Klimatsko potvrđivanje projekata</a></li></ul></div><p>Procjena otpornosti projekta na klimatske promjene, obvezna za većinu infrastrukturnih projekata iz EU fondova 2021.–2027.</p></div></li>
@@ -501,16 +537,17 @@
         <article class="group" data-reveal>
           <header><span class="gn">01</span><h3>Nabava i potrošnja energije</h3></header>
           <ul>
-            <li><a class="svc" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/"><b>Objedinjena javna nabava električne energije i prirodnog plina</b><span>Jedan postupak za više naručitelja — od dokumentacije do okvirnog sporazuma.</span></a></li>
-            <li><a class="svc" href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/"><b>Upravljanje i održavanje ISGE-a</b><span>Praćenje i analiza potrošnje energije i vode u javnim zgradama.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/"><b>Objedinjena javna nabava električne energije i prirodnog plina</b><span>Jedan postupak za više naručitelja: od dokumentacije do okvirnog sporazuma.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/"><b>Upravljanje i održavanje ISGE-a</b><span>Obvezni sustav za praćenje potrošnje energije i vode u javnim zgradama.</span></a></li>
           </ul>
+          <a class="more" href="#ojn">Objedinjena nabava u pet koraka ↓</a>
         </article>
         <article class="group" data-reveal style="--i:1">
           <header><span class="gn">02</span><h3>Planski dokumenti</h3></header>
           <ul>
-            <li><a class="svc" href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/"><b>Plan rasvjete i akcijski plan vanjske rasvjete</b><span>Usklađivanje s propisima i plan modernizacije.</span></a></li>
-            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/"><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b><span>Planiranje mjera i praćenje provedbe.</span></a></li>
-            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/"><b>SECAP</b><span>Izrada, izvješća o provedbi i revizije akcijskog plana energetski i klimatski održivog razvitka.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/"><b>Plan rasvjete i akcijski plan vanjske rasvjete</b><span>Dokumenti koje gradovi i općine moraju donijeti prema Zakonu o zaštiti od svjetlosnog onečišćenja.</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/"><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b><span>Trogodišnji plan i godišnja izvješća koje moraju izraditi županije i veliki gradovi (više od 35.000 stanovnika).</span></a></li>
+            <li><a class="svc" href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/"><b>SECAP</b><span>Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizija. Sve češće je preduvjet za prijavu na EUCF i pozive Fonda.</span></a></li>
           </ul>
         </article>
         <article class="group" data-reveal>
@@ -724,7 +761,8 @@
     const el = document.querySelector(id); if (!el) return;
     e.preventDefault(); closeMenu();
     const row = el.matches('.rows > li') ? el : null;
-    if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: -88 }); else el.scrollIntoView();
+    const off = el.classList.contains('stage') && !reduced ? 0 : -88;   // pinned scenes fill the screen from their top edge
+    if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: off }); else scrollTo(0, el.getBoundingClientRect().top + scrollY + off);
     if (row) {   // the chosen role row is marked briefly, so the visitor sees where they landed
       document.querySelectorAll('.rows > li.is-target').forEach((x) => x.classList.remove('is-target'));
       setTimeout(() => { row.classList.add('is-target'); setTimeout(() => row.classList.remove('is-target'), 2600); }, lenis ? 1100 : 0);
@@ -734,7 +772,7 @@
 
   /* nav hides while scrolling down, returns on the way up */
   const nav = document.querySelector('.nav'); let lastY = scrollY;
-  subs.add(() => { const y = scrollY; if (Math.abs(y - lastY) < 6) return; nav.classList.toggle('is-hidden', y > lastY && y > 160 && !document.activeElement?.closest('.nav')); lastY = y; });
+  if (!reduced) subs.add(() => { const y = scrollY; if (Math.abs(y - lastY) < 6) return; nav.classList.toggle('is-hidden', y > lastY && y > 160 && !document.activeElement?.closest('.nav')); lastY = y; });
   nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 
   /* menu */
@@ -870,7 +908,15 @@
   let cur = -1;
   const mobile = () => innerWidth <= 880;
 
-  drive(stage, (p) => {
+  if (reduced) {
+    munis.forEach((m) => { if (m.c) m.el.style.fill = `rgb(127 190 65 / ${ALPHA[m.c]})`; });
+    camera(0); pulse.setAttribute('opacity', '0'); mapbox.style.opacity = '1';
+    elE.textContent = 'S nama već rade · Koprivničko-križevačka županija';
+    elCount.textContent = '20'; elOf.textContent = '/ 25';
+    elT.textContent = 'gradova i općina u županiji';
+    elB.textContent = 'Još 101 grad i općina diljem Hrvatske, ukupno 121. Gradovi osnivači: Koprivnica, Varaždin i Virovitica.';
+    show(panel, 1); show(stats, 1); panel.setAttribute('aria-hidden', 'true'); // isti podaci su u sr-only bloku
+  } else drive(stage, (p) => {
     // fills
     let filled = 0;
     for (const m of munis) {
@@ -956,7 +1002,7 @@
   const CAPS = ['<i></i>Jedna pločica · jedan naručitelj', 'Jedan postupak · pet koraka do ugovora'];
   let ocur = -1, ophase = -1, oread = '';
   const LEG = [0.51, 0.93], TRAVEL = 0.62;               // each leg: 62 % travel, 38 % hold on the step
-  drive(ojn, (p) => {
+  if (!reduced) drive(ojn, (p) => {
     // 1 · fill, row-major, one tile per buyer
     const n = 230 * ease(range(p, 0.03, 0.25));
     // 2 · rows close on the middle, 3 · gaps close into one bar
