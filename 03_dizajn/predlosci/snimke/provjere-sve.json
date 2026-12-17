@@ -1,0 +1,729 @@
+{
+ "datum": "2026-12-17",
+ "summary": {
+  "pages": 24,
+  "axeViolations": 0,
+  "notOneH1": [],
+  "smallTargets": [],
+  "overflow": [],
+  "jsErrors": []
+ },
+ "extra": {
+  "filtar390": {
+   "closedInitially": true,
+   "opensOnClick": true,
+   "countAfterSelect": "· 1 odabrano"
+  },
+  "filtar390BezJS": {
+   "open": true,
+   "fieldsVisible": true
+  },
+  "kontaktGreske": {
+   "errors": 4,
+   "focus": "error-summary"
+  },
+  "kontaktPrepopunjeno": "pitai",
+  "hashLinks": {
+   "404": 25,
+   "naslovnica": 60,
+   "publika-gradovi-i-opcine": 46,
+   "publika-javne-ustanove": 29,
+   "publika-gradani": 29,
+   "usluga-ojn": 30,
+   "vodic": 27,
+   "reference": 26,
+   "referenca-secap-sredisnja-podravina": 29,
+   "projekti": 39,
+   "projekt": 36,
+   "novosti": 35,
+   "vijest": 27,
+   "dokumenti": 26,
+   "kontakt": 28,
+   "alati": 26,
+   "alat-pitai": 26,
+   "javni-pozivi": 26,
+   "pretraga": 24,
+   "pretraga-prazno": 25,
+   "en-naslovnica": 28,
+   "izjava-o-pristupacnosti": 24,
+   "index": 0,
+   "komponente": 23
+  },
+  "brokenLinks": []
+ },
+ "report": [
+  {
+   "page": "naslovnica",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "publika-javne-ustanove",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-gradani",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "vodic",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "reference",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "projekti",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "projekt",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "novosti",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "vijest",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dokumenti",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "kontakt",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "alati",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "alat-pitai",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "javni-pozivi",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "pretraga",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "pretraga-prazno",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "404",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-naslovnica",
+   "width": 1440,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "izjava-o-pristupacnosti",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "index",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "komponente",
+   "width": 1440,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": true,
+     "sumVisible": false,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "naslovnica",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "publika-javne-ustanove",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "publika-gradani",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "vodic",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "reference",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "projekti",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "projekt",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "novosti",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "vijest",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "dokumenti",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "kontakt",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "alati",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "alat-pitai",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "javni-pozivi",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "pretraga",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "pretraga-prazno",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "404",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "en-naslovnica",
+   "width": 390,
+   "h1": 1,
+   "lang": "en",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "izjava-o-pristupacnosti",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "index",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": []
+  },
+  {
+   "page": "komponente",
+   "width": 390,
+   "h1": 1,
+   "lang": "hr",
+   "overflowX": false,
+   "smallTargets": [],
+   "filterFolds": [
+    {
+     "open": false,
+     "sumVisible": true,
+     "count": "· 0 odabrano"
+    }
+   ]
+  },
+  {
+   "page": "naslovnica",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-gradovi-i-opcine",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-javne-ustanove",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "publika-gradani",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "usluga-ojn",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "vodic",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "reference",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "projekti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "projekt",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "novosti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "vijest",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "dokumenti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "kontakt",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "alati",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "alat-pitai",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "javni-pozivi",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "pretraga",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "pretraga-prazno",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "404",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "en-naslovnica",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "izjava-o-pristupacnosti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "index",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "komponente",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  }
+ ],
+ "errors": []
+}

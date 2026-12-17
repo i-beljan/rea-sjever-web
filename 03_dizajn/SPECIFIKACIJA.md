@@ -91,27 +91,31 @@ Globalno (ne urednik po stranici): zaglavlje, izbornik, panel Usluge (generira s
 
 ## 4. Predlošci: popis i stanje
 
+Stanje 17. 12. 2026. (F3 integracija): **svih 22 predložaka su gotovi**, izgrađeni jednom skriptom `predlosci/_izvor/build_sve.py`, pregled za naručitelja je `predlosci/index.html`. Provjere (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka, na 1440 i 390 px.
+
 | # | Predložak | Stanje | Datoteka / napomena |
 |---|---|---|---|
-| T1 | Naslovnica | **gotov (dio 1)** | `predlosci/naslovnica.html` |
-| T2 | Stranica publike: Gradovi i općine | **gotov (dio 1)** | `predlosci/publika-gradovi-i-opcine.html` |
-| T2 | Stranica publike: Građani | **gotov (dio 1)** | `predlosci/publika-gradani.html` (S3 jezik, `body.plain`) |
-| T2 | Stranica publike: Javne ustanove | dio 2 | isti predložak kao Gradovi i općine; zadaci iz `sadrzajni-koncept.md` § 3 |
-| T3 | Usluga (primjer OJN) | **gotov (dio 1)** | `predlosci/usluga-ojn.html` |
-| T4 | Reference: popis | dio 2 | `.filter` (usluga × županija × godina) + `.table--stack` + `.pager`; bez JS-a |
-| T5 | Studija slučaja | dio 2 | `.page-head` + `.case` + `.stat` + `.checks` + CTA „Trebate isto?” |
-| T6 | Projekti: popis | dio 2 | `.filter` (tema, program, status, uloga) + tablica |
-| T7 | Projekt | dio 2 | `.keybox` (program, trajanje, status, uloga) + `.eu-label` + ostvareno/planirano odvojeno |
-| T8 | Novosti: popis i vijest | dio 2 | `.news`/tablica + `.filter`; vijest bez slike je normalan slučaj |
-| T9 | Vodič | **gotov (dio 1)** | `predlosci/vodic.html` |
-| T10 | Generički popis s filtrima | dio 2 | isti uzorak kao T4; dokument: vrsta, godina, format i veličina (`.dl-link`) |
-| T11 | Kontakt i obrazac | dio 2 | obrazac je gotov kao komponenta (na T3); stranica kontakta: obrazac + `.form-aside` + uredi |
-| T12 | Alati: popis i stranica alata (PITAI) | dio 2 | `.tool` + `.chat` (statični primjer) + `.keybox` |
-| T13 | Status javnih poziva | dio 2 | `.call-list` (gotova komponenta) + filtar publike |
-| T14 | Rezultati pretrage | dio 2 | `.finder` + rezultati grupirani po tipu + prazan rezultat |
-| T15 | 404 | dio 2 | poruka + `.finder` + `.audiences` + kontakt |
-| T16 | EN naslovnica | dio 2 | `lang="en"`; isti sustav; `.idcard` na engleskom; napomena da je EN sadržaj za partnere |
-| T17 | Stranica teksta | dio 2 | `.layout-toc` + `.prose` + `.table` + `.dl-link` |
+| T1 | Naslovnica | **gotov** | `predlosci/naslovnica.html` |
+| T2 | Publika: Gradovi i općine | **gotov** | `publika-gradovi-i-opcine.html` |
+| T2 | Publika: Javne ustanove | **gotov** | `publika-javne-ustanove.html` (model plaćanja i odgovori `[PROVJERITI]`) |
+| T2 | Publika: Građani | **gotov** | `publika-gradani.html` (`body.plain`) |
+| T3 | Usluga (primjer OJN) | **gotov** | `usluga-ojn.html` |
+| T4 | Reference: popis | **gotov** | `reference.html` (godina `[u pripremi]`, filtar po godini onemogućen) |
+| T5 | Studija slučaja | **gotov** | `referenca-secap-sredisnja-podravina.html` |
+| T6 | Projekti: popis | **gotov** | `projekti.html` (status se računa iz datuma) |
+| T7 | Projekt | **gotov** | `projekt.html` (REDESIGN; ostvareno / planirano; oznaka financiranja kao izbor) |
+| T8 | Novosti: popis i vijest | **gotov** | `novosti.html`, `vijest.html` |
+| T9 | Vodič | **gotov** | `vodic.html` |
+| T10 | Službeni dokumenti | **gotov** | `dokumenti.html` |
+| T11 | Kontakt i obrazac | **gotov** | `kontakt.html` (upiti idu na info@rea-sjever.hr) |
+| T12 | Alati: popis i alat (PITAI) | **gotov** | `alati.html`, `alat-pitai.html` |
+| T13 | Status javnih poziva | **gotov** | `javni-pozivi.html` |
+| T14 | Rezultati pretrage | **gotov** | `pretraga.html`, `pretraga-prazno.html` |
+| T15 | 404 | **gotov** | `404.html` (poslužitelj vraća HTTP 404 i `noindex`) |
+| T16 | EN naslovnica | **gotov** | `en-naslovnica.html` |
+| T17 | Stranica teksta (izjava o pristupačnosti) | **gotov** | `izjava-o-pristupacnosti.html` |
+
+Poveznice koje su u prototipu još `#` (stranice koje nisu predložak ili nemaju sadržaj): roditeljske stranice izbornika „Usluge”, „Znanje i alati”, „O agenciji”; ostale stranice usluga osim OJN-a; politika kolačića; zaštita osobnih podataka; Rad u REA Sjever; društvene mreže `[PROVJERITI]`; stranice projekta izvan REDESIGN-a. Sve ostale poveznice u zaglavlju i podnožju su stvarne (prenesene u `build.py`).
 
 Redoslijed blokova u gotovim predlošcima:
 - **T1:** uvod + Za koga radimo + Što trebate riješiti? → traka brojki (plava) → 01 Aktualno → 02 Usluge (4 grupe) → 03 Karta suradnje + Iz prakse → 04 Alati (tamno) → 05 Projekti → 06 Novosti → 07 Tko stoji iza agencije (Agencija ukratko) + 08 Kontakt → podnožje.
@@ -121,6 +125,25 @@ Redoslijed blokova u gotovim predlošcima:
 - **T9:** uvod + kratki odgovor + zadnja provjera → Na ovoj stranici (lijevo, ljepljivo) | Za koga vrijedi → Status poziva → Koraci → Dokumenti → Česte pogreške → Želite pomoć? → Izvori → zadnja provjera.
 
 Put prioriteta 1 [Č, prototip]: naslovnica → OJN (1 klik: Za koga radimo, česti upiti, Aktualno, Usluge, izbornik) → obrazac (2. klik: „Iskažite interes”, sidro na istoj stranici). Na stranici usluge CTA je na prvom ekranu na 1440 i 390 px.
+
+## 4a. Nove komponente dijela 2 (odjeljci 44–58 u `komponente.css`)
+
+Spojene u `design-system/komponente.css` i `komponente.js` (dodaci 2a/2b su obrisani). Živi primjeri: `design-system/komponente.html#dio2`. Kontrasti i obrazloženja: `design-system/README.md` § 8.
+
+| Odjeljak | Komponenta | Klasa | CMS blok / napomena |
+|---|---|---|---|
+| 44 | Popis novosti | `.news-list` `.news-item` | tip Vijest; u retku nema druge poveznice (projekt je tekst) |
+| 45 | Ostvareno / planirano | `.tag--done` `.checks--plan` | polja „Ostvareno” i „Ciljevi” odvojena u tipu Projekt |
+| 46 | Karta primjera | `.map--case` | SVG iz podataka; popis općina u `figcaption` |
+| 47 | Brzi izbor | `.chip-row` | GET na isti popis |
+| 48–51 | Druga linija u ćeliji, cilj dodira, omotač ćelije | `.table .sub`, `.table .cell` | `.cell` dodaje izlaz CMS-a (ili `build.py`) oko sadržaja svake ćelije s `data-l` |
+| 49 | Vijest | `.article` | slika samo kad postoji (16 : 9, obvezan alt) |
+| 52–54 | Rezultat pretrage, isticanje, skupina | `.task-list--1` `.task__type` `mark` `.rgroup` | pretraga i status poziva |
+| 55 | Datoteka u tablici | `.doc` `td.doc-cell`, `.checks--not` | format i veličina u nazivu poveznice |
+| 57 | Filtar sklopljen na mobitelu | `form.filter > details.filter__fold` | bez JS-a otvoren; `komponente.js` ga sklapa < 760 px i piše „N odabrano”; generira ga `build.py` (`finish()`), u CMS-u predložak filtra |
+| 58 | Oznaka financiranja | `.eu-label--eu/--euki/--egp/--drugo`, `.editor-note` | polje tipa Projekt je **izbor** (EU program · EUKI · EGP i Norveški fondovi · drugo); zastava EU samo uz „EU program”; tekst izjave po programu `[PROVJERITI]` |
+
+Ostali popravci: strelice paginacije su `aria-hidden` + skriveni tekst (bez `aria-label`); poveznice zaglavlja i podnožja su stvarne; prepopunjen obrazac (`?usluga=`) je u `komponente.js`.
 
 ## 5. Ponašanje
 

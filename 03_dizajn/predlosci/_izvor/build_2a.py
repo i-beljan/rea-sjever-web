@@ -21,18 +21,9 @@ I = B.I
 I['PLAN'] = B.ic('<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>', '1.8')
 PH = lambda t='u pripremi': f'<span class="ph">[{t}]</span>'
 
-# ---------------------------------------------------------------- zaglavlje: poveznice dijela 2a
+# Zaglavlje i podnožje dolaze iz build.py (poveznice na predloške dijela 2 prenesene u build.py, F3 integracija)
 def header(cur):
-    h = B.header(cur, P, DS)
-    h = h.replace('<a class="nav__link" href="#" aria-current="page">Javne ustanove', '<a class="nav__link" href="publika-javne-ustanove.html" aria-current="page">Javne ustanove')
-    h = h.replace('<a class="nav__link" href="#">Javne ustanove', '<a class="nav__link" href="publika-javne-ustanove.html">Javne ustanove')
-    h = re.sub(r'<a class="nav__link" href="#"( aria-current="[a-z]+")?>Projekti', lambda m: f'<a class="nav__link" href="projekti.html"{m.group(1) or ""}>Projekti', h)
-    h = re.sub(r'<li><a href="#"( aria-current="[a-z]+")?>Javne ustanove', lambda m: f'<li><a href="publika-javne-ustanove.html"{m.group(1) or ""}>Javne ustanove', h)
-    h = re.sub(r'<li><a href="#"( aria-current="[a-z]+")?>Projekti', lambda m: f'<li><a href="projekti.html"{m.group(1) or ""}>Projekti', h)
-    h = h.replace('<li><a href="#">Novosti</a></li>', '<li><a href="novosti.html">Novosti</a></li>')
-    h = h.replace('<a href="#">Novosti</a><a href="#kontakt">', '<a href="novosti.html">Novosti</a><a href="#kontakt">')
-    h = h.replace('href="#">Reference po županijama', 'href="reference.html">Reference po županijama')
-    return h
+    return B.header(cur, P, DS)
 
 # ---------------------------------------------------------------- reference (rea-sjever.hr, stranice usluga)
 KKZ, VZ, VPZ, OBZ, PGZ, SDZ = 'Koprivničko-križevačka', 'Varaždinska', 'Virovitičko-podravska', 'Osječko-baranjska', 'Primorsko-goranska', 'Splitsko-dalmatinska'
@@ -195,16 +186,15 @@ def case_map():
 # ---------------------------------------------------------------- sastavljanje
 def build(tpl, out, cur, extra=None):
     s = B.rd(os.path.join(D, tpl))
-    css = f'\n<link rel="stylesheet" href="{DS}dodatak-2a.css">'
-    rep = {'{{HEADER}}': header(cur), '{{FOOTER}}': B.footer(DS), '{{SVC}}': B.svc_groups(P), '{{EU}}': B.EU_STARS, '{{DS}}': DS, '{{P}}': P}
+    css = ''
+    rep = {'{{HEADER}}': header(cur), '{{FOOTER}}': B.footer(DS, P), '{{SVC}}': B.svc_groups(P), '{{EU}}': B.EU_STARS, '{{DS}}': DS, '{{P}}': P}
     rep.update(extra or {})
     s = re.sub(r'\{\{HEAD\|(.*?)\|(.*?)\}\}', lambda m: B.head(m.group(1), m.group(2), DS, css), s)
     for k, v in rep.items():
         s = s.replace(k, v)
     s = re.sub(r'\{\{I:(\w+)\}\}', lambda m: I[m.group(1)], s)
     s = re.sub(r'\{\{PH(?::([^}]*))?\}\}', lambda m: PH(m.group(1) or 'u pripremi'), s)
-    # složene tablice (< 760 px): sadržaj ćelije u jednom omotaču, da druga linija i oznake ne padnu u stupac oznake
-    s = re.sub(r'(<t[hd][^>]*\sdata-l="[^"]*"[^>]*>)(.*?)(</t[hd]>)', lambda m: m.group(0) if m.group(2).startswith('<span class="cell">') else f'{m.group(1)}<span class="cell">{m.group(2)}</span>{m.group(3)}', s, flags=re.S)
+    s = B.finish(s)
     left = re.findall(r'\{\{[^}]+\}\}', s)
     assert not left, left
     open(os.path.join(OUT, out), 'w', encoding='utf-8').write(s)

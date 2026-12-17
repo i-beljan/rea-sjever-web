@@ -466,18 +466,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 }
 
 /* ---------- 24. Filtri, broj rezultata, paginacija ----------
+   (Filtar sklopljen na mobitelu: odjeljak 57. Strelice paginacije: aria-hidden + skriveni tekst, bez aria-label.)
    Filtar je <form method="get">: radi bez JS-a (gumb „Prikaži”). S JS-om se rezultat
    osvježava na promjenu, a broj rezultata se najavljuje (aria-live="polite"). */
-.filter { display: grid; grid-template-columns: repeat(var(--filter-n, 2), minmax(0, 1fr)) auto; gap: var(--sp-3); align-items: end; background: var(--surface-2); padding: var(--sp-4); border: 1px solid var(--rule); }
+.filter { background: var(--surface-2); padding: var(--sp-4); border: 1px solid var(--rule); }
+.filter__grid { display: grid; grid-template-columns: repeat(var(--filter-n, 2), minmax(0, 1fr)) auto; gap: var(--sp-3); align-items: end; }
 .filter .field { margin: 0; }
 .filter .btn { min-height: var(--control-h); }
 .results-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-1); }
 .pager { display: flex; gap: var(--sp-1); align-items: center; margin-top: var(--sp-5); flex-wrap: wrap; }
-.pager a, .pager span { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target); min-height: var(--target); padding: 0 12px; border-radius: var(--radius-s); font-weight: var(--fw-semibold); }
+.pager a, .pager > span { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target); min-height: var(--target); padding: 0 12px; border-radius: var(--radius-s); font-weight: var(--fw-semibold); }
 .pager a { text-decoration: none; border: 1px solid var(--c-line-ui); }
 .pager a:hover { background: var(--c-blue-50); }
 .pager [aria-current="page"] { background: var(--c-blue); color: #fff; border: 1px solid var(--c-blue); }
-@media (max-width: 759px) { .filter { grid-template-columns: 1fr; margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; } }
+@media (max-width: 759px) { .filter { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; } .filter__grid { grid-template-columns: 1fr; } }
 
 /* ---------- 25. Polja obrasca ----------
    Oznaka iznad polja (nikad samo placeholder) · uputa ispod oznake · greška uz polje
@@ -787,3 +789,185 @@ fieldset.field { border: 0; margin: 0 0 var(--sp-5); padding: 0; min-width: 0; }
   .layout-aside > .page-head h1 { margin-top: 0; }
   .keybox dl > div { padding: var(--sp-2) 0; }
 }
+
+/* =====================================================================
+   DIO 2 (F3, integracija 17. 12. 2026.): komponente za predloške sadržaja, dokaza
+   i servisne predloške. Odjeljci 44–51 (sadržaj i dokazi), 52–56 (servisni),
+   57–58 (filtar sklopljen na mobitelu, oznaka financiranja).
+   ===================================================================== */
+/* =====================================================================
+   REA Sjever · design system · DODATAK 2a (F3 sinteza, dio 2a, 17. 12. 2026.)
+   Komponente koje su nedostajale za predloške sadržaja i dokaza
+   (reference, studija slučaja, projekti, projekt, novosti, vijest).
+   Samo tokeni iz tokens.css. A0 ih spaja u komponente.css (prijedlog: 44–49).
+   Opis, upotreba i kontrasti: ../predlosci/NAPOMENE-2a.md
+   ===================================================================== */
+
+/* ---------- 44. Popis novosti (.news-list) ----------
+   Namjena: kronološki popis vijesti na stranici Novosti i „Vijesti projekta”.
+   (.news iz odjeljka 30 je za 3 istaknute vijesti; za 10+ stavki treba redak.)
+   Redak: datum (mono) · vrsta + projekt · naslov · sažetak. Cijeli redak je cilj
+   (poveznica u H3 + ::after, kao .task). Stanja: zadano, hover, fokus retka.
+   Pristupačnost: <ol> (poredak je kronološki), <time datetime>, vrsta je tekst. */
+.news-list { border-top: var(--rule-top); }
+.news-item { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 28px; gap: 6px var(--sp-5); padding: var(--sp-4) 0 var(--sp-5); border-bottom: 1px solid var(--rule); }
+.news-item__date { grid-column: 1; grid-row: 1 / 4; padding-top: 3px; }
+.news-item__kind { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: center; }
+.news-item h3 { grid-column: 2; font-size: 1.25rem; line-height: 1.3; }
+.news-item h3 a { color: var(--text); text-decoration: none; }
+.news-item h3 a::after { content: ""; position: absolute; inset: 0; }
+.news-item:hover h3 a { color: var(--c-blue); text-decoration: underline; }
+.news-item h3 a:focus-visible { outline: none; box-shadow: none; }
+.news-item:has(a:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.news-item__sum { grid-column: 2; color: var(--text-2); font-size: var(--fs-small); max-width: 46em; }
+.news-item > svg { grid-column: 3; grid-row: 1 / 4; align-self: center; width: 24px; height: 24px; color: var(--c-blue); }
+@media (max-width: 759px) {
+  .news-item { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px var(--sp-3); }
+  .news-item__date, .news-item__kind, .news-item h3, .news-item__sum { grid-column: 1; grid-row: auto; }
+  .news-item > svg { grid-column: 2; grid-row: 1 / 5; }
+}
+
+/* ---------- 45. Oznake ishoda: ostvareno / planirano ----------
+   Namjena: projekt i studija slučaja nikad ne miješaju cilj s rezultatom (S4).
+   .tag--done: ostvareno (zelena 700 na zelenoj 50, 5,74 : 1) · .tag (osnovna): planirano.
+   .checks--plan: popis planiranih ciljeva; ikona je prazan iscrtkani krug (ne kvačica),
+   tako da razlika ne ovisi o boji. */
+.tag--done { color: var(--c-green-700); background: var(--c-green-50); border-color: #9CC47A; font-weight: 600; }
+.checks--plan li > svg { color: var(--text-2); }
+
+/* ---------- 46. Karta primjera (.map--case) ----------
+   Namjena: na studiji slučaja ista karta kao na naslovnici, ali bez razreda suradnje:
+   istaknute su samo JLS iz primjera (plava ploha, bijeli natpis 8,15 : 1); ostale
+   su siva ploha (#E4E9EE) s natpisom tinta-2 uz bijeli obrub (6,1 : 1).
+   Statična (bez JS-a i bez interakcije); tekstualni ekvivalent je popis u figcaption. */
+.map--case { margin: 0; background: #fff; border: 1px solid var(--rule); padding: var(--sp-4); }
+.map--case svg { width: 100%; height: auto; }
+.map--case path.m { fill: var(--c-map-0); stroke: #fff; stroke-width: 1.2; }
+.map--case path.m.hl { fill: var(--c-blue); }
+.map--case .ol { fill: none; stroke: var(--c-blue); stroke-width: 2.5; }
+.map--case text { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke-linejoin: round; stroke-width: 3px; fill: var(--text-2); stroke: #fff; }
+.map--case text.big { font-size: 13.5px; font-weight: 700; }
+.map--case text.hl { fill: #fff; stroke: var(--c-blue); }
+.map--case figcaption { margin-top: var(--sp-3); }
+@media (max-width: 899px) {
+  .map--case { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; padding: var(--sp-2); }
+  .map--case text.o:not(.hl) { display: none; }
+  .map--case text.hl { font-size: 15px; }
+  .map--case figcaption { padding: 0 var(--sp-2); }
+}
+
+/* ---------- 47. Brzi izbor (.chip-row) ----------
+   Namjena: poveznice na isti popis s jednim filtrom (npr. „Reference po županijama”).
+   Koristi .chip (odjeljak 10); broj u chipu je dio teksta poveznice. */
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.chip .num { margin-left: 6px; color: var(--text-2); font-weight: var(--fw-semibold); }
+.chip[aria-current="true"] { border: 2px solid var(--c-blue); background: var(--c-blue-50); color: var(--c-blue); }
+
+/* ---------- 48. Druga linija u ćeliji tablice (.sub) ----------
+   Puni naziv projekta ispod akronima, projekt uz referencu klimatskog potvrđivanja. */
+.table .sub { display: block; margin-top: 2px; font-size: .9375rem; font-weight: 400; color: var(--text-2); line-height: 1.4; }
+.table .sub a { font-weight: 400; }
+
+/* ---------- 49. Vijest (.article) ----------
+   Tijelo vijesti: .prose s manjim naslovima (H2 u tekstu vijesti nije naslov odjeljka
+   stranice). Vijest bez slike je normalan slučaj; slika (ako postoji) ide u .article__fig
+   s fiksnim omjerom 16 : 9, bez teksta u slici, s obveznim alt tekstom. */
+.article { max-width: 760px; }
+.article .prose h2 { font-size: clamp(1.375rem, 1.25rem + .5vw, 1.625rem); margin: var(--sp-6) 0 var(--sp-3); }
+.article__meta { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.article__fig { margin: var(--sp-6) 0; }
+.article__fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.article__src { margin-top: var(--sp-6); }
+
+/* ---------- 50. Cilj dodira poveznica u ćelijama i popisima podataka ----------
+   Poveznica uz drugu liniju (.sub) u ćeliji, u „Ukratko” (dd) i u .dl-link nije
+   „poveznica u rečenici”, pa mora imati najmanje 24 px visine (WCAG 2.5.8). */
+.table th > a, .table td > a, .table .cell > a, .keybox dd a, .dl-link a { display: inline-block; min-height: 24px; padding: 2px 0; }
+
+/* ---------- 51. Omotač sadržaja ćelije (.cell) u složenoj tablici ----------
+   .table--stack ispod 760 px pravi mrežu „oznaka | vrijednost” od djece ćelije.
+   Ako ćelija ima više djece (poveznica + .sub, status + napomena), sve ide u .cell,
+   pa druga linija ostaje u stupcu vrijednosti. Datum u ćeliji se ne lomi. */
+.table .cell { display: block; min-width: 0; }
+.table td.num, .table .cell > .num:only-child { white-space: nowrap; }
+
+/* =====================================================================
+   REA Sjever · design system · DODATAK 2b (F3 sinteza, dio 2b)
+   Učitava se nakon komponente.css. Samo tokeni, bez novih boja.
+   A0 ga pri spajanju prenosi na kraj komponente.css kao odjeljke 44–47.
+   Opis, upotreba i kontrasti: ../predlosci/NAPOMENE-2b.md
+   ===================================================================== */
+
+/* ---------- 52. Popis zadataka u jednom stupcu (rezultati pretrage) ----------
+   Isti redak kao .task (cijeli redak je cilj, prsten na retku), ali jedan stupac
+   i redak „vrsta · putanja” iznad naslova. Stanja: zadano, hover, fokus retka. */
+.task-list--1 { grid-template-columns: 1fr; }
+.task-list--1 .task { padding: var(--sp-4) 0; }
+.task-list--1 .task > :not(svg) { grid-column: 1; }
+.task__type { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.task__path { overflow-wrap: anywhere; }
+.task-list--1 .task p { max-width: var(--measure); }
+
+/* ---------- 53. Isticanje traženog pojma ----------
+   <mark> u sažetku rezultata. Tinta na jantaru 50 (#10212F na #FFF3D6, 14,87 : 1);
+   uz boju i podebljanje, pa isticanje ne ovisi samo o boji. */
+mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-semibold); padding: 0 2px; border-radius: var(--radius-xs); }
+
+/* ---------- 54. Skupina rezultata (pretraga, status poziva, dokumenti) ----------
+   H2 skupine + broj u mono oznaci. Razmak između skupina; bez ploha i kartica. */
+.rgroup + .rgroup { margin-top: var(--sp-7); }
+.rgroup > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); margin-bottom: var(--sp-4); }
+.rgroup > h2 .meta { font-weight: 400; }
+.rgroup > h2 .status { font-size: 1rem; }
+
+/* ---------- 55. Datoteka u tablici dokumenata ----------
+   Naziv-poveznica s ikonom preuzimanja; format i veličina u istoj ćeliji (mono)
+   i u skrivenom tekstu poveznice (čitač zaslona čuje „PDF, 226 KB”). */
+.doc { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--sp-2); align-items: start; }
+.doc > svg { width: 22px; height: 22px; color: var(--c-blue); margin-top: 2px; }
+.doc a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 1px 0; }
+.doc .meta { grid-column: 2; }
+@media (max-width: 759px) {
+  .table--stack td.doc-cell { display: block; padding-bottom: var(--sp-2); }
+}
+
+/* ---------- 56. Sitnice za servisne predloške ---------- */
+.page-head--404 .eyebrow { color: var(--c-ink-2); }
+.tool h3 a { text-decoration: none; }
+.tool h3 a:hover { text-decoration: underline; }
+/* „Što ne radi”: ista lista kao .checks, ali ikona informacije u sekundarnoj tinti
+   (zelena kvačica bi sugerirala prednost). Ikona je aria-hidden; značenje nosi naslov. */
+.checks--not li > svg { color: var(--text-2); }
+/* Na mobitelu se putanja rezultata skriva (dugačka, a vrsta i naslov su dovoljni). */
+@media (max-width: 759px) { .task__path { display: none; } }
+
+/* ---------- 57. Filtar sklopljen na mobitelu (.filter__fold) ----------
+   Namjena: filtar s 3–4 polja ne smije zauzeti cijeli prvi ekran mobitela.
+   Ispod 760 px prikazuje se samo sažetak „Filtriraj · N odabrano”; polja su u izvornom
+   details/summary, pa rade bez JS-a (bez JS-a je details otvoren: filtar je potpun, samo nije sklopljen).
+   Na ≥ 760 px sažetak je skriven, a details ostaje otvoren (komponente.js ga otvara).
+   Stanja: sklopljeno, otvoreno, fokus sažetka, broj odabranih. Cilj dodira sažetka 48 px.
+   Pristupačnost: izvorni disclosure (Enter/Space), broj odabranih je tekst, ne samo boja. */
+.filter__sum { display: none; }
+@media (max-width: 759px) {
+  .filter { padding: 0; }
+  .filter__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 48px; padding: 0 var(--page-pad); font-weight: var(--fw-semibold); cursor: pointer; list-style: none; }
+  .filter__sum::-webkit-details-marker { display: none; }
+  .filter__sum::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); flex: none; }
+  .filter__fold[open] > .filter__sum::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  .filter__sum:focus-visible { outline: 3px solid var(--focus-inner); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--focus-outer); }
+  .filter__count { font-weight: 400; color: var(--text-2); margin-right: auto; }
+  .filter__fold[open] > .filter__sum { border-bottom: 1px solid var(--rule); }
+  .filter__grid { padding: var(--sp-4) var(--page-pad); }
+}
+
+/* ---------- 58. Oznaka financiranja kao izbor (.eu-label--*) ----------
+   Namjena: polje „Oznaka financiranja” u tipu Projekt je izbor (EU program · EUKI ·
+   EGP i Norveški fondovi · drugo). Zastava EU samo uz --eu (Interreg, LIFE, Horizon 2020,
+   Erasmus+). Ostale varijante imaju samo tekst programa, bez zastave: EUKI nije program EU.
+   Točan tekst izjave i logo po programu [PROVJERITI]. .editor-note je bilješka za urednika,
+   vidljiva samo u prototipu (isti stil kao .ph). */
+.eu-label--euki, .eu-label--egp, .eu-label--drugo { border-left: 4px solid var(--c-blue); }
+.editor-note { margin-top: var(--sp-4); border: 1px dashed var(--c-ink-2); padding: var(--sp-3) var(--sp-4); font-size: .9375rem; max-width: var(--measure); }
+.editor-note summary { cursor: pointer; font-weight: var(--fw-semibold); min-height: 24px; }
+.editor-note ul { margin-top: var(--sp-2); padding-left: var(--sp-5); list-style: disc; }

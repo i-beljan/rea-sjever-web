@@ -40,6 +40,7 @@ I = {
     'FLATS': ic('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3"/>', '1.8'),
     'CAL': ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '1.8'),
 }
+I['PLAN'] = ic('<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>', '1.8')
 I['EXTL'] = I['EXT'] + '<span class="vh"> (vanjska stranica)</span>'
 EU_STARS = ('<svg viewBox="0 0 30 30" aria-hidden="true">' + ''.join(
     f'<circle cx="{15 + 10 * __import__("math").cos(k * 0.5236):.2f}" cy="{15 + 10 * __import__("math").sin(k * 0.5236):.2f}" r="1.5" fill="#FFCC00"/>'
@@ -71,14 +72,15 @@ def mega(p):
         cols += f'<section><h3><span class="meta">{n}</span>{name}</h3><ul>{li}</ul></section>'
     return (f'<div class="mega" id="mega-usluge" hidden><div class="mega__grid">{cols}</div>'
             f'<p class="mega__foot"><a class="tlink" href="#">Sve usluge {I["ARR"]}</a>'
-            f'<a class="tlink" href="#">Reference po županijama {I["ARR"]}</a>'
-            f'<a class="tlink" href="#">Ne znate koja vam usluga treba? Pošaljite upit {I["ARR"]}</a></p></div>')
+            f'<a class="tlink" href="{p}reference.html">Reference po županijama {I["ARR"]}</a>'
+            f'<a class="tlink" href="{p}kontakt.html">Ne znate koja vam usluga treba? Pošaljite upit {I["ARR"]}</a></p></div>')
 
-def header(cur, p, ds):
+def header(cur, p, ds, util_cur=''):
     """cur: ključ aktivne stavke; p: prefiks do predložaka; ds: prefiks do design-systema."""
     ac = lambda k: ' aria-current="page"' if cur == k else (' aria-current="true"' if cur == k + '+' else '')
-    A = [('gio', f'{p}publika-gradovi-i-opcine.html', 'Gradovi i općine'), ('ust', '#', 'Javne ustanove'), ('gra', f'{p}publika-gradani.html', 'Građani')]
-    B = [('usl', '#', 'Usluge'), ('pro', '#', 'Projekti'), ('zna', '#', 'Znanje i alati'), ('oag', '#', 'O agenciji')]
+    A = [('gio', f'{p}publika-gradovi-i-opcine.html', 'Gradovi i općine'), ('ust', f'{p}publika-javne-ustanove.html', 'Javne ustanove'), ('gra', f'{p}publika-gradani.html', 'Građani')]
+    B = [('usl', '#', 'Usluge'), ('pro', f'{p}projekti.html', 'Projekti'), ('zna', '#', 'Znanje i alati'), ('oag', '#', 'O agenciji')]
+    uc = lambda k: ' aria-current="page"' if util_cur == k else ''
     ga = ''.join(f'<li class="nav__item"><a class="nav__link" href="{h}"{ac(k)}>{t}</a></li>' for k, h, t in A)
     gb = ''
     for k, h, t in B:
@@ -106,10 +108,10 @@ def header(cur, p, ds):
     <p>Javna, neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice</p>
     <nav aria-label="Pomoćni izbornik">
       <ul>
-        <li><a href="#">Novosti</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-        <li><a href="#">Pretraga</a></li>
-        <li><a class="lang" href="#" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a></li>
+        <li><a href="{p}novosti.html">Novosti</a></li>
+        <li><a href="{p}kontakt.html"{uc('kontakt')}>Kontakt</a></li>
+        <li><a href="{p}pretraga.html"{uc('pretraga')}>Pretraga</a></li>
+        <li><a class="lang" href="{p}en-naslovnica.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a></li>
       </ul>
     </nav>
   </div>
@@ -123,7 +125,7 @@ def header(cur, p, ds):
     </nav>
     <div class="m-actions">
       <a class="icon-btn" href="tel:+38548289245">{I["PHONE"]}Nazovite</a>
-      <a class="icon-btn" href="#">{I["SEARCH"]}Pretraga</a>
+      <a class="icon-btn" href="{p}pretraga.html">{I["SEARCH"]}Pretraga</a>
       <button class="icon-btn" type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav">{I["MENU"]}Izbornik</button>
     </div>
   </div>
@@ -131,12 +133,12 @@ def header(cur, p, ds):
     <div class="wrap">
       <h2>Za koga</h2><ul>{ma}</ul>
       <h2>Što nudimo</h2><ul>{mb}</ul>
-      <p class="mnav__util"><a href="#">Novosti</a><a href="#kontakt">Kontakt</a><a href="#" lang="en" hreflang="en">English</a></p>
+      <p class="mnav__util"><a href="{p}novosti.html">Novosti</a><a href="{p}kontakt.html"{uc('kontakt')}>Kontakt</a><a href="{p}en-naslovnica.html" lang="en" hreflang="en">English</a></p>
     </div>
   </nav>
 </header>'''
 
-def footer(ds):
+def footer(ds, p=''):
     return f'''<footer class="foot">
   <div class="wrap">
     <div class="foot__grid">
@@ -157,19 +159,19 @@ def footer(ds):
       <div>
         <h2>Transparentnost</h2>
         <ul>
-          <li><a href="#">Pravo na pristup informacijama</a></li>
-          <li><a href="#">Službeni dokumenti</a></li>
-          <li><a href="#">Javna nabava</a></li>
+          <li><a href="{p}dokumenti.html?sekcija=zppi">Pravo na pristup informacijama</a></li>
+          <li><a href="{p}dokumenti.html">Službeni dokumenti</a></li>
+          <li><a href="{p}dokumenti.html?sekcija=javna-nabava">Javna nabava</a></li>
           <li><a href="#">Zaštita osobnih podataka</a></li>
         </ul>
       </div>
       <div>
         <h2>Stranica</h2>
         <ul>
-          <li><a href="#">Izjava o pristupačnosti</a></li>
+          <li><a href="{p}izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></li>
           <li><a href="#">Politika kolačića</a></li>
           <li><button class="foot__linkbtn" type="button" data-cookie-open>Postavke kolačića</button></li>
-          <li><a href="#">Za medije</a></li>
+          <li><a href="{p}novosti.html#med-h">Za medije</a></li>
           <li><a href="#">Rad u REA Sjever</a></li>
         </ul>
       </div>
@@ -180,6 +182,17 @@ def footer(ds):
     </div>
   </div>
 </footer>'''
+
+def finish(s):
+    """Zajednička obrada svih predložaka (jedno mjesto, ne po predlošku):
+    1) sadržaj ćelije s data-l ide u span.cell (druga linija ostaje u stupcu vrijednosti na mobitelu);
+    2) polja filtra idu u details.filter__fold (sklopljeno < 760 px; bez JS-a je otvoreno)."""
+    s = re.sub(r'(<t[hd][^>]*\sdata-l="[^"]*"[^>]*>)(.*?)(</t[hd]>)',
+               lambda m: m.group(0) if m.group(2).startswith('<span class="cell">') else f'{m.group(1)}<span class="cell">{m.group(2)}</span>{m.group(3)}', s, flags=re.S)
+    s = re.sub(r'(<form class="filter[^"]*"[^>]*>)(.*?)(</form>)',
+               lambda m: (f'{m.group(1)}<details class="filter__fold" open><summary class="filter__sum"><span>Filtriraj</span><span class="filter__count"></span></summary>'
+                          f'<div class="filter__grid">{m.group(2)}</div></details>{m.group(3)}'), s, flags=re.S)
+    return s
 
 def head(title, desc, ds, extra=''):
     return f'''<meta charset="utf-8">
@@ -237,13 +250,14 @@ def map_parts():
 def build(tpl, out_path, cur, p, ds):
     s = rd(os.path.join(D, tpl))
     svg, hr, opts, rows = map_parts()
-    rep = {'{{HEADER}}': header(cur, p, ds), '{{FOOTER}}': footer(ds), '{{SVC}}': svc_groups(p),
+    rep = {'{{HEADER}}': header(cur, p, ds), '{{FOOTER}}': footer(ds, p), '{{SVC}}': svc_groups(p), '{{JS}}': f'<script src="{ds}komponente.js" defer></script>',
            '{{MAP_SVG}}': svg, '{{HR_SVG}}': hr, '{{OPTIONS}}': opts, '{{ROWS}}': rows, '{{EU}}': EU_STARS,
            '{{DS}}': ds, '{{P}}': p}
     s = re.sub(r'\{\{HEAD\|(.*?)\|(.*?)\}\}', lambda m: head(m.group(1), m.group(2), ds), s)
     for k, v in rep.items():
         s = s.replace(k, v)
     s = re.sub(r'\{\{I:(\w+)\}\}', lambda m: I[m.group(1)], s)
+    s = finish(s)
     left = re.findall(r'\{\{[^}]+\}\}', s)
     assert not left, left
     open(out_path, 'w', encoding='utf-8').write(s)

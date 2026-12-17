@@ -112,7 +112,19 @@
             <tr><th scope="row" data-l="Partner" lang="en">Energy Policy Group – EPG</th><td data-l="Država">Rumunjska</td><td data-l="Uloga">partner</td></tr>
           </tbody>
         </table>
-        <p class="eu-label mt-6"><span>Projekt se provodi uz potporu programa <b>European Climate Initiative (EUKI)</b>. {{PH:logo i obvezna izjava prema pravilima EUKI — provjeriti}}</span></p>
+        <p class="eu-label eu-label--euki mt-6" data-funding="euki"><span>Projekt se provodi uz potporu programa <b>European Climate Initiative (EUKI)</b>. {{PH:logo i obvezna izjava prema pravilima EUKI — provjeriti}}</span></p>
+        <details class="editor-note">
+          <summary>Za urednika: polje „Oznaka financiranja” (vidljivo samo u prototipu)</summary>
+          <p class="mt-2">Polje je izbor, ne da/ne. Predložak iz izbora bira oznaku; zastava EU prikazuje se samo uz prvu stavku.</p>
+          <label for="fin-oznaka" class="mt-2" style="display:block"><b>Oznaka financiranja</b></label>
+          <select class="select" id="fin-oznaka" name="oznaka_financiranja" style="max-width:360px">
+            <option value="eu">EU program (Interreg, LIFE, Horizon 2020, Erasmus+): zastava EU + „Sufinancira Europska unija”</option>
+            <option value="euki" selected>EUKI: tekst programa, bez zastave EU</option>
+            <option value="egp">EGP i Norveški fondovi: tekst programa, bez zastave EU</option>
+            <option value="drugo">Drugo: naziv programa upisuje urednik</option>
+          </select>
+          <p class="meta mt-2">Točan naziv, logo i obvezna izjava po programu {{PH:PROVJERITI}}. Za REDESIGN je odabran EUKI.</p>
+        </details>
         <p class="link-row"><a class="tlink" href="#">Web stranica projekta {{PH:adresa: provjeriti}} {{I:EXTL}}</a></p>
       </section>
 

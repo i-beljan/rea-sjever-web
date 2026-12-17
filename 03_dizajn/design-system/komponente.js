@@ -150,4 +150,35 @@
     }, { rootMargin: '-20% 0px -70% 0px' });
     links.forEach(function (a) { var s = d.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
   }
+
+  /* 9. Prepopunjen obrazac: kontakt.html?usluga=pitai (u produkciji to radi poslužitelj; bez JS-a ručni odabir) */
+  var um = /[?&]usluga=([a-z0-9-]+)/.exec(location.search), us = $('select[name="usluga"]');
+  if (um && us) {
+    for (var i = 0; i < us.options.length; i++) { if (us.options[i].value === um[1]) { us.selectedIndex = i; break; } }
+    var un = d.getElementById('usluga-note');
+    if (un && us.value) { un.hidden = false; var ub = $('b', un); if (ub) ub.textContent = us.options[us.selectedIndex].text; }
+  }
+
+  /* 10. Filtar sklopljen na mobitelu (.filter__fold = details). Bez JS-a je details otvoren.
+         < 760 px: sklopljen, osim ako je neki filtar već odabran; ≥ 760 px: uvijek otvoren. */
+  var mq = window.matchMedia ? matchMedia('(max-width: 759px)') : null;
+  $$('.filter__fold').forEach(function (fold) {
+    var cnt = $('.filter__count', fold);
+    function active() {
+      return $$('select, input', fold).filter(function (el) {
+        if (el.disabled || el.type === 'hidden') return false;
+        return el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value.trim() !== '';
+      }).length;
+    }
+    function label() { var n = active(); if (cnt) cnt.textContent = '\u00b7 ' + n + ' odabrano'; return n; }
+    function place(init) {
+      var n = label();
+      if (!mq) return;
+      if (!mq.matches) fold.open = true; else if (init) fold.open = false;
+    }
+    fold.addEventListener('change', label);
+    fold.addEventListener('input', label);
+    place(true);
+    if (mq) { var h = function () { if (mq.matches) fold.open = false; else fold.open = true; }; if (mq.addEventListener) mq.addEventListener('change', h); else mq.addListener(h); }
+  });
 })();

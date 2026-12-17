@@ -17,14 +17,14 @@ Svaka tvrdnja na stranici ima **brojku s datumom stanja i izvorom**, **korak s o
 | Datoteka | Sadržaj |
 |---|---|
 | `tokens.css` | sve vrijednosti: boje (brand, neutralne, stanja, karta, semantičke), tipografija, razmaci, mreža, oblik, sjena, dimenzije interakcije, slojevi, pokret, prijelomne točke (komentar) |
-| `komponente.css` | 43 numerirana odjeljka; svaki ima komentar: namjena · stanja · pristupačnost |
-| `komponente.js` | ponašanje (progresivno poboljšanje, ~8 KB, bez biblioteka): mobilni izbornik, panel Usluge, AI na klik, karta, provjera obrasca, „Gdje živite?”, kolačići, „Na ovoj stranici” |
+| `komponente.css` | 58 numeriranih odjeljaka (1–43 dio 1, 44–58 dio 2); svaki ima komentar: namjena · stanja · pristupačnost |
+| `komponente.js` | ponašanje (progresivno poboljšanje, ~10 KB, bez biblioteka): mobilni izbornik, panel Usluge, AI na klik, karta, provjera obrasca, „Gdje živite?”, kolačići, „Na ovoj stranici”, prepopunjen obrazac (`?usluga=`), filtar sklopljen na mobitelu |
 | `komponente.html` | žive komponente sa svim stanjima (zadano, hover, fokus, aktivno, onemogućeno, greška) |
 | `assets/logo-color.svg`, `assets/logo-white.svg` | logo iz `ulazi/brand/` sa skraćenim koordinatama (22 KB); oblik i boje nepromijenjeni |
 
 Redoslijed učitavanja: `tokens.css` → `komponente.css` → (na kraju `<body>`, `defer`) `komponente.js`. U `<head>` ide jedna linija `document.documentElement.classList.add('js')` (bez nje mobilni izbornik bljesne otvoren).
 
-Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I build.py`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
+Predlošci su u `../predlosci/`. Izvor je `../predlosci/_izvor/` (`python3 -I -B build_sve.py` gradi svih 22 predložaka i `index.html`): zaglavlje, podnožje i ikone su na jednom mjestu. Mijenja se izvor, ne gotov HTML.
 
 ## 3. Boje i kontrasti
 
@@ -151,7 +151,7 @@ Brojevi su odjeljci u `komponente.css`. „CMS blok” je prijedlog naziva bloka
 | 21 | Blok sadržaja s brojem | `.block` | — | broj je ukras uz H2 |
 | 22 | Rasklopivo | `.faq` (`details/summary`) | zatvoreno, otvoreno, hover, fokus | izvorni `details`, bez JS-a |
 | 23 | Tablica; složena na mobitelu | `.table` `.table--stack` | — | `caption`, `th scope`; `data-l` na ćeliji za oznaku na mobitelu; nema bočnog pomicanja |
-| 24 | Filtar, broj rezultata, paginacija | `.filter` `.results-meta` `.pager` | zadano, onemogućeno polje, trenutna stranica | `form method=get`; broj rezultata `aria-live="polite"`; `aria-current="page"` |
+| 24 | Filtar, broj rezultata, paginacija | `.filter` `.filter__grid` `.results-meta` `.pager` (strelice: `aria-hidden` + `.vh`, bez `aria-label`) | zadano, onemogućeno polje, trenutna stranica | `form method=get`; broj rezultata `aria-live="polite"`; `aria-current="page"` |
 | 25 | Polja obrasca | `.field` `.input` `.select` `.textarea` `.choices` `.choice` `.field--error` `.error-msg` `.error-summary` `.confirm` `.form-aside` | zadano, hover, fokus, greška, onemogućeno, potvrda | oznaka iznad polja, `aria-describedby` na uputu i grešku, `aria-invalid`, sažetak dobiva fokus i ima poveznice na polja, `autocomplete` |
 | 26 | Obavijest | `.notice` `--warn` | — | ikona + tekst |
 | 27 | Zadnja provjera | `.checked` | — | — |
@@ -166,6 +166,21 @@ Brojevi su odjeljci u `komponente.css`. „CMS blok” je prijedlog naziva bloka
 | 36 | Obavijest o kolačićima | `.cookie` | skriveno, prikazano | u toku stranice iznad zaglavlja; „Prihvati” i „Odbij” isti stil |
 | 37 | Rasporedi | `.page-head` `.layout-aside` `.layout-toc` `.two-col` | — | — |
 | 40–43 | Uvod naslovnice, alati, stranice publike, vodič | `.hero` `.tools` `.citizen-top` `.calls-summary` `.answer` `.guide-sec` | — | jedan H1 |
+| 44 | Popis novosti | `.news-list` `.news-item` | zadano, hover, fokus retka | `ol`, `time datetime`; cijeli redak je cilj, u retku nema druge poveznice |
+| 45 | Ostvareno / planirano | `.tag--done` `.checks--plan` | — | kvačica + „ostvareno” / iscrtkani krug + „planirano”; zelena 700 na zelenoj 50: 5,74 : 1 |
+| 46 | Karta primjera | `.map--case` | — | statična; tekstualni ekvivalent u `figcaption`; bijeli natpis na plavoj 8,15 : 1 |
+| 47 | Brzi izbor | `.chip-row` `.chip .num` `.chip[aria-current]` | zadano, hover, fokus, trenutno | `nav aria-label` |
+| 48 | Druga linija u ćeliji | `.table .sub` | — | tinta-2 7,21 : 1 |
+| 49 | Vijest | `.article` `.article__fig` | — | mjera 760 px; slika 16 : 9 s alt tekstom |
+| 50 | Cilj dodira poveznica u ćelijama | `.table th > a` … `.dl-link a` | — | ≥ 24 px (WCAG 2.5.8) |
+| 51 | Omotač ćelije | `.table .cell` | — | druga linija ostaje u stupcu vrijednosti na mobitelu |
+| 52 | Rezultat u jednom stupcu | `.task-list--1` `.task__type` `.task__path` | kao `.task` | putanja skrivena < 760 px |
+| 53 | Isticanje pojma | `mark` | — | #10212F na #FFF3D6: 14,87 : 1; uz podebljanje |
+| 54 | Skupina rezultata | `.rgroup` | — | `section aria-labelledby` na H2 |
+| 55 | Datoteka u tablici; „Što ne radi” | `.doc` `.doc-cell`; `.checks--not` | — | format i veličina u nazivu poveznice (`.vh`) |
+| 56 | Sitnice servisnih predložaka | `.page-head--404`, `.tool h3 a` | — | — |
+| 57 | Filtar sklopljen na mobitelu | `.filter__fold` `.filter__sum` `.filter__count` | sklopljeno, otvoreno, fokus, broj odabranih | izvorni `details/summary`; bez JS-a otvoren; sažetak 48 px |
+| 58 | Oznaka financiranja kao izbor | `.eu-label--eu/--euki/--egp/--drugo`, `.editor-note` | — | zastava EU samo uz `--eu`; EUKI i EGP bez zastave; tekst izjave `[PROVJERITI]` |
 
 ## 9. Što se ne smije
 
@@ -193,7 +208,7 @@ Brojevi su odjeljci u `komponente.css`. „CMS blok” je prijedlog naziva bloka
 | Boje, razmaci, fontovi | ne | — |
 | Karta | razinu suradnje po JLS-u (jednom godišnje) | granice, boje razreda |
 
-## 11. Kako dodati komponentu (dio 2)
+## 11. Kako dodati komponentu
 
 1. Provjeri katalog (§ 8); najčešće je dovoljna kombinacija postojećih.
 2. Ako treba nova: dodaj odjeljak na kraj `komponente.css` s komentarom (namjena · stanja · pristupačnost), koristi samo tokene.

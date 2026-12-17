@@ -44,3 +44,10 @@ Provjere: axe 0 kršenja (6 stranica × 1440 i 390 px), jedan H1, nema ciljeva <
 ## Za sljedećeg agenta
 
 - Dio 2: 12 predložaka iz `SPECIFIKACIJA.md` § 4, isključivo iz `design-system/`, kroz `predlosci/_izvor/build.py`; `snimke.js` i `axe.js` moraju proći bez nalaza.
+
+## Integracija (17. 12. 2026.)
+
+- Dodaci 2a i 2b spojeni su u `design-system/komponente.css` (odjeljci 44–58) i `komponente.js`; dodaci obrisani, poveznice u predlošcima ažurirane. Nove komponente su u `komponente.html#dio2`, `README.md` § 8 i `SPECIFIKACIJA.md` § 4a.
+- Popravci: strelice paginacije bez `aria-label`; poveznice zaglavlja i podnožja stvarne (u `build.py`); filtri sklopljeni ispod 760 px (`details/summary`, bez JS-a otvoreno); „Oznaka financiranja” je izbor (EU program / EUKI / EGP i Norveški fondovi / drugo).
+- Jedna skripta: `predlosci/_izvor/build_sve.py` gradi svih 22 predložaka, `komponente.html` i `predlosci/index.html` (pregled za naručitelja).
+- Provjere svih predložaka na 1440 i 390 px (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka. Neprovjereno: čitači zaslona, Safari/Firefox, zum 400 %.

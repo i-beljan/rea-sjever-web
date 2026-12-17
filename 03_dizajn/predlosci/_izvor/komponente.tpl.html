@@ -9,7 +9,7 @@
 .ds-sec>.wrap>p.ds-note{color:var(--text-2);max-width:60em;margin-bottom:var(--sp-5)}
 .ds-label{font-family:var(--font-mono);font-size:.78125rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin:var(--sp-5) 0 var(--sp-2)}
 .demo-row{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);align-items:center}
-.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--sp-5)}
 .demo-pane{padding:var(--sp-5);border:1px solid var(--rule)}
 .demo-pane.on-blue{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
 .demo-pane.on-navy{background:var(--c-blue-900);color:#fff;border-color:var(--c-blue-900)}
@@ -42,7 +42,7 @@
     <p class="lead mt-4">Vodeća ideja: <b>provjerljivo</b>. Svaka tvrdnja ima brojku s datumom, korak s nositeljem ili rok sa statusom. Osnova je smjer S2 (karta, brojke, alati kao proizvodi), plave trake i „Agencija ukratko” dolaze iz S1, a koraci, statusi i obrasci iz S3.</p>
     <p class="link-row"><a class="tlink" href="{{P}}naslovnica.html">Naslovnica {{I:ARR}}</a><a class="tlink" href="{{P}}usluga-ojn.html">Usluga OJN {{I:ARR}}</a><a class="tlink" href="{{P}}publika-gradovi-i-opcine.html">Gradovi i općine {{I:ARR}}</a><a class="tlink" href="{{P}}publika-gradani.html">Građani {{I:ARR}}</a><a class="tlink" href="{{P}}vodic.html">Vodič {{I:ARR}}</a></p>
     <nav class="toc mt-5" aria-labelledby="ds-toc"><h2 id="ds-toc">Sadržaj</h2><ol>
-      <li><a href="#boje">Boje</a></li><li><a href="#tipografija">Tipografija</a></li><li><a href="#razmaci">Razmaci</a></li><li><a href="#fokus">Fokus</a></li><li><a href="#gumbi">Gumbi i poveznice</a></li><li><a href="#oznake">Oznake</a></li><li><a href="#brojke">Brojke</a></li><li><a href="#plohe">Ukratko i plohe</a></li><li><a href="#koraci">Koraci</a></li><li><a href="#rokovi">Rokovi i pozivi</a></li><li><a href="#popisi">Usluge i zadaci</a></li><li><a href="#tablice">Tablice i filtri</a></li><li><a href="#obrasci">Obrasci</a></li><li><a href="#rasklopivo">Rasklopivo</a></li><li><a href="#karta">Karta</a></li><li><a href="#alati">Alati</a></li><li><a href="#navigacija">Navigacija</a></li><li><a href="#kolacici">Kolačići</a></li>
+      <li><a href="#boje">Boje</a></li><li><a href="#tipografija">Tipografija</a></li><li><a href="#razmaci">Razmaci</a></li><li><a href="#fokus">Fokus</a></li><li><a href="#gumbi">Gumbi i poveznice</a></li><li><a href="#oznake">Oznake</a></li><li><a href="#brojke">Brojke</a></li><li><a href="#plohe">Ukratko i plohe</a></li><li><a href="#koraci">Koraci</a></li><li><a href="#rokovi">Rokovi i pozivi</a></li><li><a href="#popisi">Usluge i zadaci</a></li><li><a href="#tablice">Tablice i filtri</a></li><li><a href="#obrasci">Obrasci</a></li><li><a href="#rasklopivo">Rasklopivo</a></li><li><a href="#karta">Karta</a></li><li><a href="#alati">Alati</a></li><li><a href="#navigacija">Navigacija</a></li><li><a href="#dio2">Dio 2 (44–58)</a></li><li><a href="#kolacici">Kolačići</a></li>
     </ol></nav>
   </div>
 </section>
@@ -139,7 +139,11 @@
   <p class="ds-label">Sadržaj u pripremi (vidljivo samo do objave)</p>
   <p><span class="ph">[sadržaj u pripremi]</span> <span class="ph">[PROVJERITI]</span></p>
   <p class="ds-label">Oznaka EU financiranja (projekti)</p>
-  <p class="eu-label"><span class="eu-label__flag">{{EU}}</span><span>Sufinancira Europska unija <span class="ph">[točan tekst izjave prema pravilima programa]</span></span></p>
+  <p class="ds-note">Polje „Oznaka financiranja” u tipu Projekt je izbor. Zastava EU samo uz „EU program”.</p>
+  <p class="eu-label eu-label--eu"><span class="eu-label__flag">{{EU}}</span><span>Sufinancira Europska unija <span class="ph">[točan tekst izjave prema pravilima programa]</span></span></p>
+  <p class="eu-label eu-label--euki mt-3"><span>Projekt se provodi uz potporu programa <b>European Climate Initiative (EUKI)</b>. <span class="ph">[logo i obvezna izjava prema pravilima EUKI]</span></span></p>
+  <p class="eu-label eu-label--egp mt-3"><span>Projekt se provodi uz potporu <b>EGP i Norveških fondova</b>. <span class="ph">[logo i obvezna izjava prema pravilima programa]</span></span></p>
+  <p class="eu-label eu-label--drugo mt-3"><span>Projekt financira <b><span class="ph">[naziv programa ili izvora]</span></b>.</span></p>
 </div></section>
 
 <!-- BROJKE -->
@@ -163,7 +167,7 @@
 <!-- PLOHE -->
 <section class="ds-sec" id="plohe" aria-labelledby="p-h"><div class="wrap">
   <h2 id="p-h">„Ukratko”, „Agencija ukratko”, „Iz prakse”, obavijesti</h2>
-  <div class="demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
     <aside class="keybox" aria-labelledby="kb-demo"><h2 id="kb-demo">Ukratko</h2><dl>
       <div><dt>Za koga</dt><dd>Općine, gradovi, županije i javne ustanove</dd></div>
       <div><dt>Model plaćanja</dt><dd><span class="pay pay--paid">{{I:EUR}}Plaća naručitelj</span></dd></div>
@@ -218,7 +222,7 @@
     <li class="task"><h3><a href="#popisi">Nabava struje i plina</a></h3><p>Jedan postupak za više naručitelja.</p>{{I:ARR}}</li>
     <li class="task"><h3><a href="#popisi">Reference u mojoj županiji</a></h3><p>Po usluzi i godini.</p>{{I:ARR}}</li>
   </ul>
-  <div class="demo-grid mt-7" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+  <div class="demo-grid mt-7" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <nav class="audiences" aria-labelledby="aud-demo"><h2 id="aud-demo">Za koga radimo</h2><ul><li><a class="audiences__t" href="#popisi">Gradovi i općine {{I:ARR}}</a><p>Obveze, planovi, nabava energije.</p><ul class="tasks"><li><a href="#popisi">Nabava struje i plina</a></li><li><a href="#popisi">Projekt za EU sredstva</a></li></ul></li></ul></nav>
     <form class="finder" role="search" action="#" method="get"><label for="q-demo">Što trebate riješiti?</label><div class="finder__row"><input id="q-demo" type="search"><button class="btn" type="submit">{{I:SEARCH}}Traži</button></div><p class="finder__hint"><span class="meta">Često traženo:</span><a class="chip" href="#popisi">SECAP</a><a class="chip" href="#popisi">ISGE</a></p></form>
   </div>
@@ -233,7 +237,8 @@
   <table class="table table--stack"><caption class="meta">Primjer strukture; nazivi naručitelja dolaze iz CMS-a.</caption><thead><tr><th scope="col">Naručitelj</th><th scope="col">Županija</th><th scope="col">Usluga</th><th scope="col">Godina</th></tr></thead>
     <tbody><tr><th scope="row" data-l="Naručitelj"><span class="ph">[naručitelj]</span></th><td data-l="Županija">Koprivničko-križevačka</td><td data-l="Usluga">SECAP</td><td data-l="Godina"><span class="ph">[godina]</span></td></tr>
     <tr><th scope="row" data-l="Naručitelj"><span class="ph">[naručitelj]</span></th><td data-l="Županija">Varaždinska</td><td data-l="Usluga">Plan rasvjete</td><td data-l="Godina"><span class="ph">[godina]</span></td></tr></tbody></table>
-  <nav class="pager" aria-label="Stranice rezultata"><a href="#tablice" aria-label="Prethodna stranica">←</a><a href="#tablice">1</a><span aria-current="page">2</span><a href="#tablice">3</a><a href="#tablice" aria-label="Sljedeća stranica">→</a></nav>
+  <nav class="pager" aria-label="Stranice rezultata"><a href="#tablice"><span aria-hidden="true">←</span><span class="vh">Prethodna stranica</span></a><a href="#tablice"><span class="vh">Stranica </span>1</a><span aria-current="page"><span class="vh">Stranica </span>2</span><a href="#tablice"><span class="vh">Stranica </span>3</a><a href="#tablice"><span aria-hidden="true">→</span><span class="vh">Sljedeća stranica</span></a></nav>
+  <p class="ds-note">Strelice: vidljiv znak je <code>aria-hidden</code>, a naziv dolazi iz skrivenog teksta (<code>.vh</code>). Ne koristiti <code>aria-label</code> koji se razlikuje od vidljivog teksta (WCAG 2.5.3).</p>
 </div></section>
 
 <!-- OBRASCI -->
@@ -311,6 +316,57 @@
       <ul class="prose"><li>Glavni izbornik: 7 stavki u dvije označene skupine (Za koga · Što nudimo). „Poduzeća” se ne prikazuju dok K2 ne potvrdi dvije usluge.</li><li>„Usluge” je poveznica i zaseban gumb za padajući panel (4 grupe iz brošure). Esc i klik izvan zatvaraju.</li><li>Bez JavaScripta mobilni izbornik je otvoren ispod zaglavlja.</li><li>Pomoćna traka: Novosti · Kontakt · Pretraga · EN.</li></ul>
     </div>
   </div>
+</div></section>
+
+<!-- DIO 2 -->
+<section class="ds-sec" id="dio2" aria-labelledby="d2-h"><div class="wrap">
+  <h2 id="d2-h">Komponente dijela 2 (odjeljci 44–58)</h2>
+  <p class="ds-note">Dodane integracijom F3: predlošci sadržaja i dokaza (44–51), servisni predlošci (52–56), filtar sklopljen na mobitelu (57) i oznaka financiranja kao izbor (58). Filtar iz odjeljka „Tablice” je isti, pa ga na mobitelu vidite sklopljenog.</p>
+
+  <p class="ds-label">44 · Popis novosti (.news-list): cijeli redak je cilj, u retku nema druge poveznice</p>
+  <ol class="news-list">
+    <li class="news-item"><p class="news-item__date meta"><time datetime="2026-12-11">11. 12. 2026.</time></p><p class="news-item__kind"><span class="tag">Projektna vijest</span><span class="meta">Projekt REDESIGN</span></p><h3><a href="{{P}}vijest.html">Naslov vijesti u jednom ili dva retka</a></h3><p class="news-item__sum">Sažetak od jedne do dvije rečenice. <span class="ph">[primjer]</span></p>{{I:ARR}}</li>
+    <li class="news-item"><p class="news-item__date meta"><time datetime="2026-12-03">3. 12. 2026.</time></p><p class="news-item__kind"><span class="tag">Najava</span></p><h3><a href="{{P}}vijest.html">Najava bez projekta</a></h3><p class="news-item__sum">Sažetak. <span class="ph">[primjer]</span></p>{{I:ARR}}</li>
+  </ol>
+
+  <p class="ds-label">45 · Ostvareno / planirano (.tag--done, .checks--plan): oblik i riječ, ne samo boja</p>
+  <ul class="checks">
+    <li>{{I:CHK}}<span><span class="tag tag--done">ostvareno</span> Izrađen dokument ili održan događaj, s datumom i izvorom.</span></li>
+  </ul>
+  <ul class="checks checks--plan mt-3">
+    <li>{{I:PLAN}}<span><span class="tag">planirano</span> Cilj iz prijave projekta, dok voditelj ne potvrdi ostvarenje.</span></li>
+  </ul>
+
+  <p class="ds-label">46 · Karta primjera (.map--case): statična, istaknuti JLS imaju klasu .hl, popis je u figcaption</p>
+  <figure class="map--case" style="max-width:420px"><svg viewBox="0 0 300 120" role="img" aria-labelledby="mc-t"><title id="mc-t">Pojednostavljen primjer: dvije istaknute općine i jedna neistaknuta.</title><path class="m hl" d="M10 10h120v100H10z"/><path class="m hl" d="M130 10h100v60H130z"/><path class="m" d="M130 70h100v40H130z"/><text class="hl" x="70" y="64">Općina A</text><text class="hl" x="180" y="44">Općina B</text><text x="180" y="94">Općina C</text></svg><figcaption class="meta">Istaknute: Općina A, Općina B. Stvarna karta se generira iz podataka (SVG).</figcaption></figure>
+
+  <p class="ds-label">47 · Brzi izbor (.chip-row)</p>
+  <nav class="chip-row" aria-label="Primjer brzog izbora"><a class="chip" href="#dio2">Koprivničko-križevačka<span class="num">15</span></a><a class="chip" href="#dio2" aria-current="true">Varaždinska<span class="num">14</span></a><a class="chip" href="#dio2">Virovitičko-podravska<span class="num">8</span></a></nav>
+
+  <p class="ds-label">48, 50, 51 · Druga linija u ćeliji (.sub) i omotač (.cell); cilj poveznice ≥ 24 px</p>
+  <table class="table table--stack"><caption class="vh">Primjer druge linije u ćeliji</caption><thead><tr><th scope="col">Projekt</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Projekt"><a href="{{P}}projekt.html">REDESIGN</a><span class="sub">Puni naziv projekta</span></th><td data-l="Status">Završen<span class="sub">završio 2026.</span></td></tr></tbody></table>
+
+  <p class="ds-label">49 · Vijest (.article): mjera 760 px, manji H2, slika samo kad postoji (16 : 9, obvezan alt)</p>
+  <article class="article"><div class="prose"><h2>Podnaslov unutar vijesti</h2><p>Tijelo vijesti u .prose. Vijest bez slike je normalan slučaj. <span class="ph">[primjer]</span></p></div></article>
+
+  <p class="ds-label">52 · Rezultat u jednom stupcu (.task-list--1) i 53 · isticanje pojma (mark)</p>
+  <ul class="task-list task-list--1"><li class="task"><p class="task__type meta"><span class="tag">Usluga</span><span class="task__path">/putanja/stranice/</span></p><h3><a href="{{P}}usluga-ojn.html">Naslov rezultata</a></h3><p>Sažetak u kojem je <mark>traženi pojam</mark> istaknut.</p>{{I:ARR}}</li></ul>
+
+  <p class="ds-label">54 · Skupina rezultata (.rgroup)</p>
+  <section class="rgroup" aria-labelledby="rg-demo"><h2 id="rg-demo">Naziv skupine <span class="meta">2</span></h2><p class="muted">Sadržaj skupine: popis, tablica ili .call-list.</p></section>
+
+  <p class="ds-label">55 · Datoteka u tablici (.doc): naziv, format i veličina u istoj ćeliji i u nazivu poveznice</p>
+  <table class="table table--stack"><caption class="vh">Primjer datoteke</caption><thead><tr><th scope="col">Dokument</th><th scope="col">Godina</th></tr></thead>
+    <tbody><tr><th scope="row" class="doc-cell"><div class="doc">{{I:DL}}<a href="#dio2">Naziv dokumenta<span class="vh"> (PDF, 226 KB)</span></a><span class="meta">PDF · 226 KB</span></div></th><td data-l="Godina" class="num">2026.</td></tr></tbody></table>
+  <p class="ds-label">55b · „Što ne radi” (.checks--not): ikona informacije, ne kvačica</p>
+  <ul class="checks checks--not"><li>{{I:INFO}}<span>Alat ne zamjenjuje stručno mišljenje.</span></li></ul>
+
+  <p class="ds-label">57 · Filtar sklopljen na mobitelu</p>
+  <p class="ds-note">Isti obrazac kao u odjeljku „Tablice”. Ispod 760 px vidi se samo „Filtriraj · N odabrano”; polja su u izvornom details/summary. Bez JS-a je otvoren.</p>
+
+  <p class="ds-label">58 · Oznaka financiranja</p>
+  <p class="ds-note">Vidi odjeljak „Oznake”: četiri varijante (.eu-label--eu, --euki, --egp, --drugo).</p>
 </div></section>
 
 <!-- KOLAČIĆI -->

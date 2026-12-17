@@ -1,0 +1,344 @@
+[
+ {
+  "file": "naslovnica",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradovi-i-opcine",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-javne-ustanove",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradani",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-ojn",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "reference",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "referenca-secap-sredisnja-podravina",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekti",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekt",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "novosti",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vijest",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "dokumenti",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "kontakt",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "alati",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "alat-pitai",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-pozivi",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "pretraga",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "pretraga-prazno",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "404",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-naslovnica",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "izjava-o-pristupacnosti",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "index",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "komponente",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "naslovnica",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradovi-i-opcine",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "publika-javne-ustanove",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "publika-gradani",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "usluga-ojn",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vodic",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "reference",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "referenca-secap-sredisnja-podravina",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekti",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekt",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "novosti",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vijest",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "dokumenti",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "kontakt",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "alati",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "alat-pitai",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-pozivi",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "pretraga",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "pretraga-prazno",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "404",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-naslovnica",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "izjava-o-pristupacnosti",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "index",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "komponente",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ }
+]

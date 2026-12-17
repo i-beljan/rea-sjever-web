@@ -1,11 +1,8 @@
 """F3 sinteza, dio 2b: servisni i okvirni predlošci (T10–T17).
 Pokretanje (iz bilo kojeg direktorija):  python3 -I build_2b.py
 Koristi zajedničke dijelove iz build.py (ne mijenja ga): zaglavlje, podnožje, ikone, <head>.
-Dodaje samo ono što build.py nema:
-  - EN zaglavlje i podnožje (T16, lang="en"; HR i EN se ne miješaju na istoj stranici),
-  - stvarne poveznice u pomoćnoj traci i podnožju na predloške iz dijela 2b
-    (build.py ih ima kao "#"; A0 ih pri spajanju prenosi u build.py),
-  - dodatak-2b.css / dodatak-2b.js (vidi ../NAPOMENE-2b.md).
+Dodaje samo ono što build.py nema: EN zaglavlje i podnožje (T16, lang="en"; HR i EN se ne miješaju na istoj stranici).
+F3 integracija: poveznice zaglavlja i podnožja, dodaci CSS/JS i obrada filtara/ćelija su u build.py i design systemu.
 Izlaz: ../<naziv>.html. Mijenja se izvor (*.tpl.html, ovaj skript), ne gotov HTML."""
 import os, re, sys
 
@@ -16,37 +13,15 @@ import build as B  # noqa: E402  (build.py nema popratnih učinaka pri uvozu)
 OUT = B.OUT
 I = B.I
 P, DS = '', '../design-system/'
-EXTRA_CSS = f'\n<link rel="stylesheet" href="{DS}dodatak-2b.css">'
-EXTRA_JS = f'\n<script src="{DS}dodatak-2b.js" defer></script>'
+EXTRA_CSS = ''
 
 
 def hr_header(cur, util_cur=''):
-    """HR zaglavlje iz build.py + poveznice pomoćne trake na predloške 2b."""
-    h = B.header(cur, P, DS)
-    rep = [
-        ('<li><a href="#kontakt">Kontakt</a></li>', '<li><a href="kontakt.html"{K}>Kontakt</a></li>'),
-        ('<li><a href="#">Pretraga</a></li>', '<li><a href="pretraga.html"{S}>Pretraga</a></li>'),
-        ('<a class="lang" href="#" lang="en" hreflang="en">', '<a class="lang" href="en-naslovnica.html" lang="en" hreflang="en">'),
-        (f'<a class="icon-btn" href="#">{I["SEARCH"]}Pretraga</a>', f'<a class="icon-btn" href="pretraga.html">{I["SEARCH"]}Pretraga</a>'),
-        ('<a href="#kontakt">Kontakt</a><a href="#" lang="en" hreflang="en">English</a>',
-         '<a href="kontakt.html"{K}>Kontakt</a><a href="en-naslovnica.html" lang="en" hreflang="en">English</a>'),
-    ]
-    for a, b in rep:
-        assert a in h, a
-        h = h.replace(a, b)
-    h = h.replace('{K}', ' aria-current="page"' if util_cur == 'kontakt' else '')
-    h = h.replace('{S}', ' aria-current="page"' if util_cur == 'pretraga' else '')
-    return h
+    return B.header(cur, P, DS, util_cur)
 
 
 def hr_footer():
-    f = B.footer(DS)
-    for a, b in [('<li><a href="#">Službeni dokumenti</a></li>', '<li><a href="dokumenti.html">Službeni dokumenti</a></li>'),
-                 ('<li><a href="#">Javna nabava</a></li>', '<li><a href="dokumenti.html?sekcija=javna-nabava">Javna nabava</a></li>'),
-                 ('<li><a href="#">Izjava o pristupačnosti</a></li>', '<li><a href="izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></li>')]:
-        assert a in f, a
-        f = f.replace(a, b)
-    return f
+    return B.footer(DS, P)
 
 
 def en_head(title, desc):
@@ -157,10 +132,11 @@ def build(tpl, out_name, cur='', util_cur='', lang='hr', variant=None):
     else:
         s = re.sub(r'\{\{HEAD\|(.*?)\|(.*?)\}\}', lambda m: B.head(m.group(1), m.group(2), DS, EXTRA_CSS), s)
         rep = {'{{HEADER}}': hr_header(cur, util_cur), '{{FOOTER}}': hr_footer()}
-    rep.update({'{{DS}}': DS, '{{P}}': P, '{{JS}}': f'<script src="{DS}komponente.js" defer></script>{EXTRA_JS}'})
+    rep.update({'{{DS}}': DS, '{{P}}': P, '{{JS}}': f'<script src="{DS}komponente.js" defer></script>'})
     for k, v in rep.items():
         s = s.replace(k, v)
     s = re.sub(r'\{\{I:(\w+)\}\}', lambda m: I[m.group(1)], s)
+    s = B.finish(s)
     left = re.findall(r'\{\{[^}]+\}\}', s)
     assert not left, left
     out_path = os.path.join(OUT, out_name)
