@@ -37,3 +37,9 @@ Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
 **ADR-015** · 17. 12. 2026. · Faza 2 A2 prihvaćena kao prijedlog za K2: pozicioniranje (hibrid H1/H3 + temelj H2), IA s 8 stavki glavnog izbornika (publika + ponuda), sadržajni model s 13 tipova (uključujući Brojku kao jedan izvor istine i Javni poziv sa statusom), 56 funkcionalnosti (39 obavezno · 8 poželjno · 9 budući), 10 putanja, projektni zadatak za UX/UI. Primjedba A0 o dvije osi u izborniku prenesena u A3/A6 (USPOREDBA § 7). · — · — · naručitelj (K2) · predloženo
 
 **ADR-016** · 17. 12. 2026. · Definicija A3 ispravljena: ulazi su `PROJEKTNI_ZADATAK_UX_UI.md` i `informacijska-arhitektura.md` (nepostojeće `zahtjevi-za-dizajn.md` i `sitemap.md` uklonjene). · Prijava A2. · — · A0 · prihvaćeno
+
+**ADR-017 · K2** · 17. 12. 2026. · Naručitelj odobrio: (1) pozicioniranje iz USPOREDBE § 4; (2) N5 — regionalni identitet, usluge za cijelu Hrvatsku. N6 (uloga objedinjenanabava.hr) pojašnjen naručitelju; radna pretpostavka (a): rea-sjever.hr je glavni izvor informacija o OJN-u, objedinjenanabava.hr ulaz u platformu — reverzibilno. Brzi popravci postojeće stranice: nisu odobreni, produkcija se ne dira. · — · — · naručitelj · prihvaćeno (N6 radna pretpostavka)
+
+**ADR-018** · 17. 12. 2026. · Brošura „REA Sjever v3” i letak „PITAI v3” (prosinac 2026.) prihvaćeni kao potvrđen izvor za brojke, strukturu usluga (4 grupe), reference i poruku za JLS; prednost pred nedosljednim brojkama s postojeće stranice i godišnjeg izvješća 2025. (`ulazi/interni-materijali/POTVRDENO_iz_materijala.md`). · Agencija ih je sama objavila. · — · A0 · prihvaćeno
+
+**ADR-019** · 17. 12. 2026. · F3 pokrenut: tri smjera (S1 institucionalni, S2 tehnološki, S3 edukativni) paralelno, imenovani agent rea-a3-dizajner (Opus, razina srednja), isporuka: naslovnica + usluga OJN, 1440/390 px, obrazloženje. Imenovani tipovi agenata sada se učitavaju (nakon registracije repozitorija). · — · — · A0 · prihvaćeno
