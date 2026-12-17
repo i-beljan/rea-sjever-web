@@ -9,8 +9,8 @@
 | F2c Strategija, IA, funkcionalnosti, putanje, zadatak za dizajnera (A2) | gotovo, **K2 odobren 17. 12.** | 7 dokumenata u `02_strategija/`; 47 stavki [PROVJERITI] u `SAZETAK-faza2.md` |
 | F3 Dizajn | gotovo | design system (58 odjeljaka komponenti), 22 predloška, pregled `03_dizajn/predlosci/index.html`; axe 0 kršenja na 24 stranice × 2 širine |
 | F3b Neovisne procjene (A6) i iteracije 1, 1b | gotovo | 49,5 → 60,5/100 (statični prototip; Performanse i Održavanje neprovjerljivi prije gradnje); kritični nalazi riješeni; W3C 0, axe 0 |
-| Sadržaj od agencije | čeka djelatnike | `02_strategija/sadrzaj/UPITNIK_ZA_AGENCIJU.csv` — 128 pitanja, 46 blokira objavu |
-| K4 Platforma | čeka naručitelja | preporuka WordPress + nova blok-tema (ADR-007) | axe 0 kršenja na svih 6 stranica × 2 širine; preporuka S2 + elementi S1 i S3 (ADR-020) |
+| Sadržaj od agencije | odgođeno (ADR-029) | upitnik ostaje u repozitoriju za kasnije |
+| K4 Platforma | odgođeno (ADR-029) | |
 | Baseline postojeće stranice (A5) | gotovo | 12/35 na mjerljivim kriterijima; LCP do 10,4 s; axe critical na 7/8 |
 | Spike platforme (A4) | gotovo | preporuka WordPress blok-tema; odluka na K4 |
 | F2–F7 | nije počelo | |
@@ -24,3 +24,4 @@
 # Iteracije
 
 (prazno)
+| Koncept po Scrolltide pravilima | gotovo | `08_koncept-scrolltide/index.html`, provjereno na 18 točaka skrolanja, računalo i mobitel, smanjeni pokret |

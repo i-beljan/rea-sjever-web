@@ -1,0 +1,319 @@
+{
+  "target": "index.html",
+  "url": "http://127.0.0.1:46499/index.html",
+  "at": "2026-12-17T10:37:53.812Z",
+  "stops": [
+    0,
+    5,
+    9,
+    14,
+    24,
+    34,
+    37,
+    45,
+    55,
+    70,
+    85,
+    100
+  ],
+  "views": {
+    "desktop": {
+      "viewport": "1440x900",
+      "motion": "no-preference",
+      "shots": [
+        {
+          "stop": "first paint",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-first-paint.png"
+        },
+        {
+          "stop": "0%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-000.png",
+          "scrollY": 0,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "5%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-005.png",
+          "scrollY": 489,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "9%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-009.png",
+          "scrollY": 880,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "14%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-014.png",
+          "scrollY": 1368,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "24%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-024.png",
+          "scrollY": 2346,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "34%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-034.png",
+          "scrollY": 3323,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "37%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-037.png",
+          "scrollY": 3616,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "45%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-045.png",
+          "scrollY": 4398,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "55%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-055.png",
+          "scrollY": 5375,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "70%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-070.png",
+          "scrollY": 6841,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "85%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-085.png",
+          "scrollY": 8307,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "100%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/desktop-100.png",
+          "scrollY": 9773,
+          "reached": true,
+          "sameAsPrevious": false
+        }
+      ],
+      "sideways": {
+        "sideways": false,
+        "culprits": []
+      },
+      "title": "REA Sjever · Stručni partner općina i gradova za energiju i klimu",
+      "screens": 11.9,
+      "ground": {
+        "html": "rgb(4, 26, 44)",
+        "body": "rgb(4, 26, 44)"
+      },
+      "loadedFonts": [
+        "Hanken Grotesk",
+        "JetBrains Mono"
+      ],
+      "h1": {
+        "text": "Stručni partner općina i gradova za energiju i klimu.",
+        "font": "Hanken Grotesk",
+        "fontDeclared": true,
+        "fontLoaded": true
+      },
+      "videos": [],
+      "brokenImages": [],
+      "reducedMotionRules": true,
+      "foreignMedia": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "abortedRequests": 0,
+      "httpErrors": []
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "motion": "no-preference",
+      "shots": [
+        {
+          "stop": "0%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-000.png",
+          "scrollY": 0,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "5%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-005.png",
+          "scrollY": 622,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "9%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-009.png",
+          "scrollY": 1120,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "14%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-014.png",
+          "scrollY": 1742,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "24%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-024.png",
+          "scrollY": 2986,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "34%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-034.png",
+          "scrollY": 4231,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "37%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-037.png",
+          "scrollY": 4604,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "45%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-045.png",
+          "scrollY": 5599,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "55%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-055.png",
+          "scrollY": 6844,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "70%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-070.png",
+          "scrollY": 8710,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "85%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-085.png",
+          "scrollY": 10577,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "100%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/mobile-100.png",
+          "scrollY": 12443,
+          "reached": true,
+          "sameAsPrevious": false
+        }
+      ],
+      "sideways": {
+        "sideways": false,
+        "culprits": []
+      },
+      "title": "REA Sjever · Stručni partner općina i gradova za energiju i klimu",
+      "screens": 15.7,
+      "ground": {
+        "html": "rgb(4, 26, 44)",
+        "body": "rgb(4, 26, 44)"
+      },
+      "loadedFonts": [
+        "Hanken Grotesk",
+        "JetBrains Mono"
+      ],
+      "h1": {
+        "text": "Stručni partner općina i gradova za energiju i klimu.",
+        "font": "Hanken Grotesk",
+        "fontDeclared": true,
+        "fontLoaded": true
+      },
+      "videos": [],
+      "brokenImages": [],
+      "reducedMotionRules": true,
+      "foreignMedia": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "abortedRequests": 0,
+      "httpErrors": []
+    },
+    "reduced": {
+      "viewport": "1440x900",
+      "motion": "reduce",
+      "shots": [
+        {
+          "stop": "0%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/reduced-000.png",
+          "scrollY": 0,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "50%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/reduced-050.png",
+          "scrollY": 4887,
+          "reached": true,
+          "sameAsPrevious": false
+        },
+        {
+          "stop": "100%",
+          "file": "/home/claude/rea-sjever-web/08_koncept-scrolltide/shots/reduced-100.png",
+          "scrollY": 9773,
+          "reached": true,
+          "sameAsPrevious": false
+        }
+      ],
+      "sideways": {
+        "sideways": false,
+        "culprits": []
+      },
+      "title": "REA Sjever · Stručni partner općina i gradova za energiju i klimu",
+      "screens": 11.9,
+      "ground": {
+        "html": "rgb(4, 26, 44)",
+        "body": "rgb(4, 26, 44)"
+      },
+      "loadedFonts": [
+        "Hanken Grotesk",
+        "JetBrains Mono"
+      ],
+      "h1": {
+        "text": "Stručni partner općina i gradova za energiju i klimu.",
+        "font": "Hanken Grotesk",
+        "fontDeclared": true,
+        "fontLoaded": true
+      },
+      "videos": [],
+      "brokenImages": [],
+      "reducedMotionRules": true,
+      "foreignMedia": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "abortedRequests": 0,
+      "httpErrors": []
+    }
+  }
+}
