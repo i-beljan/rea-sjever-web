@@ -16,8 +16,12 @@ from shapely.ops import unary_union, transform
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 G = HERE / 'podaci' / 'geo'
-adm2 = json.loads((G / 'hrv_ADM2.geojson').read_text(encoding='utf-8'))
-adm1 = json.loads((G / 'hrv_ADM1.geojson').read_text(encoding='utf-8'))
+# granice: geoBoundaries gbOpen HRV ADM2 u punoj rezoluciji; otoci pripojeni svojoj općini, zatim mapshaper
+# (pojednostavljenje 1,5 % uz zajedničke granice susjeda, -filter-slivers -clean); županije i Hrvatska
+# dobivene spajanjem istih granica, pa se crte točno poklapaju (vidi podaci/geo/README.txt)
+adm2 = json.loads((G / 'jls_s.json').read_text(encoding='utf-8'))
+adm1 = json.loads((G / 'zup_s.json').read_text(encoding='utf-8'))
+hr1 = json.loads((G / 'hr_s.json').read_text(encoding='utf-8'))
 
 # --- suradnja: popis naručitelja (podaci/reference_po_JLS.csv, REA Sjever, 10. 12. 2026.) ---
 import csv
@@ -45,20 +49,20 @@ K = math.cos(math.radians(45.3))
 def proj(x, y, z=None): return (x * K, -y)
 geoms = []
 for f in adm2['features']:
-    n = f['properties']['shapeName']
-    geoms.append((n, transform(proj, shape(f['geometry']))))
-zgeo = [(f['properties']['shapeName'], transform(proj, shape(f['geometry']))) for f in adm1['features']]
-allg = unary_union([g for _, g in zgeo])
+    n = f['properties']['n'].split('#')[0]
+    geoms.append((n, transform(proj, shape(f['geometry'])), f['properties']['z']))
+zgeo = [(f['properties']['z'], transform(proj, shape(f['geometry']))) for f in adm1['features']]
+allg = transform(proj, shape(hr1['geometries'][0] if 'geometries' in hr1 else hr1['features'][0]['geometry']))
 minx, miny, maxx, maxy = allg.bounds
 W = 1000.0; S = W / (maxx - minx); H = round((maxy - miny) * S, 1)
 def to_svg(x, y, z=None): return ((x - minx) * S, (y - miny) * S)
 TOL = 1.25  # u jedinicama karte (≈ px na širini 1000)
 def path(g):
-    g = transform(to_svg, g).simplify(TOL, preserve_topology=True)
+    g = transform(to_svg, g)
     polys = [g] if g.geom_type == 'Polygon' else list(getattr(g, 'geoms', []))
     out = []
     for p in polys:
-        if p.is_empty or p.area < 1.2: continue
+        if p.is_empty or p.area < 0.25: continue
         for ring in [p.exterior] + list(p.interiors):
             c = list(ring.coords)[:-1]
             if len(c) < 3: continue
@@ -74,24 +78,23 @@ zup = []
 for n, g in zgeo:
     hr = ZUP_HR.get(n, n)
     full = hr if hr == 'Grad Zagreb' else f'{hr} županija'
-    zup.append({'n': full, 'd': path(g), 'on': 1 if full in zup_on else 0, 'g': g})
+    zup.append({'n': full, 'd': path(g), 'on': 1 if full in zup_on else 0, 'g': g, 'en': n})
 
 FOUNDERS = {'koprivnica', 'varaždin', 'virovitica'}
 m = []; matched = set()
-for n, g in geoms:
+full_names = {unicodedata.normalize('NFC', v).lower(): k for k, v in jls_name.items()}
+zidx = {z['en']: i for i, z in enumerate(zup)}
+for n, g, zen in geoms:
     key = ALIAS.get(norm(n), norm(n))
-    if n.startswith('Otok '):
-        lvl = 0; nm = None
-    else:
-        nm = jls_name.get(key, n)
-        lvl = min(3, jls.get(key, 0))
-        # dvije općine Otok: na popisu je ona u Splitsko-dalmatinskoj (uz Sinj i Trilj) — provjeriti s nositeljem nabave
-        if key == 'otok':
-            z0 = max(range(len(zup)), key=lambda i: zup[i]['g'].intersection(g).area if zup[i]['g'].intersects(g) else 0)
-            if not zup[z0]['n'].startswith('Splitsko'): lvl = 0
-        if key in jls and lvl: matched.add(key)
+    fk = full_names.get(unicodedata.normalize('NFC', n).lower().split(' - ')[0])
+    if fk: key = fk                                     # puno ime (Grad/Općina) ima prednost: Grad Otok ≠ Općina Otok
+    elif n.startswith('Grad ') and ('općina ' + key) in full_names: key = None
+    elif n.startswith('Općina ') and ('grad ' + key) in full_names: key = None
+    nm = jls_name.get(key, n) if key else n
+    lvl = min(3, jls.get(key, 0)) if key else 0
+    if key in jls and lvl: matched.add(key)
     c = g.representative_point(); cx, cy = to_svg(c.x, c.y)
-    zi = max(range(len(zup)), key=lambda i: zup[i]['g'].intersection(g).area if zup[i]['g'].intersects(g) else 0)
+    zi = zidx[zen]
     d = path(g)
     if not d: continue
     m.append({'n': nm, 'd': d, 'c': lvl, 'f': 1 if (nm and key in FOUNDERS and nm.startswith('Grad ')) else 0, 'x': round(cx, 1), 'y': round(cy, 1), 'z': zi})
@@ -103,7 +106,7 @@ for k in jls:
         if ref: m.append({'n': jls_name[k], 'd': '', 'c': min(3, jls[k]), 'f': 0, 'x': ref['x'] + 6, 'y': ref['y'] - 4, 'z': ref['z']}); matched.add(k)
 missing = [x for x in jls if x not in matched]
 hr = path(allg)
-for z in zup: z.pop('g')
+for z in zup: z.pop('g'); z.pop('en')
 out = {'W': W, 'H': H, 'm': m, 'zup': zup, 'hr': hr,
        'src': 'Granice: geoBoundaries (CC BY 4.0) / © OpenStreetMap. Suradnja: popis REA Sjever, 10. 12. 2026.'}
 (HERE / 'podaci').mkdir(exist_ok=True)
