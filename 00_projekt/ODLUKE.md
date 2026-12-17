@@ -17,3 +17,7 @@ Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
 **ADR-007** · otvoreno · Platforma i CMS (WordPress blok-tema bez Elementora / headless / statički generator + Git CMS). Odluka u F4 nakon tehničkog spikea 1f, s usporedbom troška i održavanja. · — · — · naručitelj (K4) · otvoreno
 
 **ADR-008** · otvoreno · Trajno spremište projekta (GitHub repozitorij ili mapa na računalu naručitelja). · Radni prostor traje do 30 dana. · — · naručitelj · otvoreno
+
+**ADR-009** · 17. 12. 2026. · Imenovani tipovi agenata (`.claude/agents/rea-a*.md`) nisu učitani u ovoj sesiji („Agent type not found”). Primijenjena predviđena zamjena: općeniti podagent s istim modelom i razinom razmišljanja, koji prvo čita svoju definiciju uloge iz te datoteke. Kontekst je i dalje odvojen. · Provjereno pri prvom pokretanju. · — · A0 · prihvaćeno
+
+**ADR-008 (ažurirano)** · 17. 12. 2026. · Naručitelj je odabrao GitHub. Sesija ne može stvoriti repozitorij (pristup samo postojećim repozitorijima); zatraženo od naručitelja da otvori prazan privatni `i-beljan/rea-sjever-web`. · — · — · naručitelj · čeka
