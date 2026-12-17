@@ -29,6 +29,6 @@ mark = [m for m in re.findall(r'<path[^>]*/>', lc) if max_x(re.search(r' d="([^"
 fav_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="218 225 146 146">' + ''.join(mark) + '</svg>'
 fav_svg = re.sub(r'\s+', ' ', fav_svg).replace(' fill-opacity="1"', '').replace(' fill-rule="nonzero"', '')
 favicon = 'data:image/svg+xml,' + urllib.parse.quote(fav_svg, safe='=:/(),.-')
-out = src.replace('{{LENIS_JS}}', lenis_js).replace('{{LENIS_CSS}}', lenis_css).replace('{{FAVICON}}', favicon).replace('{{FONTS}}', fonts).replace('{{LOGO_SYMBOL}}', symbol).replace('{{MAP_JSON}}', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+out = src.replace('{{LENIS_JS}}', lenis_js).replace('{{LENIS_CSS}}', lenis_css).replace('{{FAVICON}}', favicon).replace('{{FONTS}}', fonts).replace('{{LOGO_SYMBOL}}', symbol).replace('{{MAP_JSON}}', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')).replace('{{MAP_HR_JSON}}', (HERE / 'podaci' / 'karta_hr.json').read_text(encoding='utf-8').replace('</', '<\\/'))
 (HERE / 'index.html').write_text(out, encoding='utf-8')
 print('index.html', round(len(out.encode()) / 1024), 'kB')
