@@ -27,3 +27,9 @@ Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
 **ADR-011** · 17. 12. 2026. · Datoteke statusa i odluka preimenovane u `PROJECT_STATUS.md` i `DECISION_LOG.md` (nazivi naručitelja). · — · — · naručitelj · prihvaćeno
 
 **ADR-012** · 17. 12. 2026. · Interni navodi naručitelja iz ranijih razgovora zapisani su u `ulazi/interni-materijali/navodi-narucitelja.md`, označeni kao nepotvrđeni za javnu objavu. · A2 treba poslovni kontekst koji nije javan. · — · A0 · prihvaćeno
+
+**ADR-013** · 17. 12. 2026. · Kritička usporedba A1↔A2 (`02_strategija/USPOREDBA_A1_A2.md`): 8 zajedničkih zaključaka, 6 napetosti. Odluke A0: (N1) navigacija u slojevima — publika na vrhu, zadaci unutar publike; (N2) VIREAS kao označen alat, ne kao navigacija, uz popravak/uklanjanje neispravnog widgeta do evaluacije točnosti; (N3) najviše 8–10 vodiča u v1, svaki s vlasnikom i datumom provjere; (N4) FAQ za ljude, ne za rich results. Otvoreno za naručitelja: N5 (regionalno/nacionalno), N6 (uloga objedinjenanabava.hr), brzi popravci prije roka OJN-a. · A1 dokazi + A2 činjenice o agenciji. · — · A0 (N1–N4), naručitelj (N5, N6) · prihvaćeno / otvoreno
+
+**ADR-014** · 17. 12. 2026. · Scroll „zora” prototip ne smije biti hero (odgađa informaciju o tome tko je agencija i za koga radi); eventualno sekcija „Rezultati”. Revidira ADR-003. · A1 nalaz 12, lista „izbjeći”. · Zadržati kao hero (efektno, ali protivno dokazima). · A0 · prihvaćeno
+
+**ADR-007 (stanje)** · 17. 12. 2026. · Spike A4 gotov: preporuka WordPress + nova blok-tema bez Elementora (77/100), alternativa Astro + Sveltia (73), headless odbačen (55). 81 % objava već u blok-uređivaču; 52/54 stranica u Elementoru → nova izrada stranica na bilo kojoj platformi. Odluka naručitelja na K4. · — · — · naručitelj · otvoreno

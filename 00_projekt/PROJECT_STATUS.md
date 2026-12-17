@@ -3,8 +3,12 @@
 | Faza | Status | Napomena |
 |---|---|---|
 | F0 Inicijalizacija | gotovo, K0 odobren 17. 12. 2026. | |
-| F1 Istraživanje | sinteza u tijeku | 22 jedinstvene stranice (K1–K3 + dopuna s vizualnom/mobilnom provjerom), metodologija K4, inventar postojeće stranice. A5 baseline i A4 spike u tijeku |
-| F2a Neovisna strateška analiza (A2) | u tijeku | Opus; bez pristupa istraživanju (ADR-010) |
+| F1 Istraživanje | gotovo | 22 jedinstvene stranice, metodologija K4, inventar (54 stranice, 353 objave, ~263 PDF), sinteza `01_istrazivanje/SAZETAK.md` |
+| F2a Neovisna strateška analiza (A2) | gotovo | `02_strategija/neovisno/`, 3 hipoteze pozicioniranja |
+| F2b Usporedba A1↔A2 (A0) | gotovo | `02_strategija/USPOREDBA_A1_A2.md`, ADR-013/014 |
+| F2c Strategija, IA, funkcionalnosti, putanje, zadatak za dizajnera (A2) | u tijeku | Opus |
+| Baseline postojeće stranice (A5) | gotovo | 12/35 na mjerljivim kriterijima; LCP do 10,4 s; axe critical na 7/8 |
+| Spike platforme (A4) | gotovo | preporuka WordPress blok-tema; odluka na K4 |
 | F2–F7 | nije počelo | |
 
 ## Napomene orkestratora (K1, privremeno)
