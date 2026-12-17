@@ -1,0 +1,17 @@
+"dogadaj-primjer-prijave-otvorene.html":158.13-158.134: error: Bad value “street-address” for attribute “autocomplete” on element “input”: The autofill field name “street-address” is not allowed in this context.
+"publika-gradani.html":90.13-90.16: error: The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level.
+"usluga-ojn.html":131.84-131.87: error: The heading “h4” (with computed level 4) follows the heading “h2” (with computed level 2), skipping 1 heading level.
+"usluge.html":102.799-102.801: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.1453-102.1455: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.2717-102.2719: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.3370-102.3372: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.3907-102.3909: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.5157-102.5159: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.5845-102.5847: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.6462-102.6464: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.7775-102.7777: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.8386-102.8388: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.8964-102.8966: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.10134-102.10136: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.10861-102.10863: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)
+"usluge.html":102.11551-102.11553: error: Element “p” not allowed as child of element “span” in this context. (Suppressing further errors from this subtree.)

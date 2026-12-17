@@ -1,0 +1,87 @@
+
+===== 1440px =====
+S2 put B: mega izbornik (gumb) → SECAP
+  start naslovnica.html
+   klik 1: "Prikaži usluge" href=null (y=58 px = 0.1 ekrana) -> naslovnica.html
+   klik 2: "SECAP" href=usluga-secap.html (y=279 px = 0.3 ekrana) -> usluga-secap.html
+   naslov: SECAP: akcijski plan energetski i klimatski održivog razvitka · REA Sjever
+   tipkovnica: Tab do toggla, Enter, Esc
+  start naslovnica.html
+   toggle pronađen=true, otvoren=true, sljedeći fokus="Objedinjena javna nabava električne ener", Esc zatvara=true, fokus vraćen na=nav__toggle
+S3 put A obrazac savjetovanja: prazno + ispravno
+  start savjetovanje.html?tema=obnova-kuce#zakazi
+   polja select: tema=Obnova obiteljske kuće [Odaberite/Obnova obiteljske kuće/Obnova višestambene zgrade/Sunčana elektrana na krovu kuće/Ostalo]
+   polja: select-one:tema, radio:mjesto, radio:mjesto, radio:mjesto, radio:mjesto, text:ime, email:email, tel:tel, textarea:poruka
+   prazno -> invalid: ime,email
+   ispravno -> invalid:  | poruka:  Savjet je za vas besplatan Odabrali ste: Koprivnica. Savjetovanje građana financira vaš grad. Javite nam se, reći ćemo vam koje su mogućnosti Savjet je besplatan za građane Koprivnice, Varaždina i Virovitice. Ako živite drugdje, reći ćemo vam možemo li pomoći i pod kojim uvjetima. [odluka naručitelja o objavi] 
+S3 gdje živite: Drugo mjesto
+  start publika-gradani.html#gdje
+   kontrola: 4
+   -> Gdje živite? Koprivnica Varaždin Virovitica Drugo mjesto Javite nam se, reći ćemo vam koje su mogućnosti Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice. Bez obzira na to gdje živite, možete koristiti vodiče, naše alate i službene objave poziva. [savjetovanje uz ponudu: odluka naručitelja o objavi]
+S4 put B: Građani → Obnova višestambene → zakažite
+  start naslovnica.html
+   klik 1: "Građani" href=publika-gradani.html (y=58 px = 0.1 ekrana) -> publika-gradani.html
+   klik 2: "Obnova višestambene zgrade" href=vodic-visestambene.html (y=1104 px = 1.2 ekrana) -> vodic-visestambene.html
+   klik 3: "Zakažite besplatno savjetovanje" href=savjetovanje.html?tema=visestambena#zakazi (y=2619 px = 2.9 ekrana) -> savjetovanje.html?tema=visestambena#zakazi
+   predodabrano: tema=Obnova višestambene zgrade
+S4 materijali za sastanak suvlasnika?
+  start vodic-visestambene.html
+   Koraci Teme koje suvlasnici i upravitelji trebaju pokriti, kako ih navodi program radionice. Sadržaj koraka piše savjetnik. Informirajte se o financiranju Pratite najavu HBOR-ova programa i uvjete kad budu objavljeni. Radite vi Donesite odluku suvlasnika Odluka suvlasnika je važan uvjet za obnovu. [PROVJERITI: potrebna većina i oblik odluke; ne upisuje se bez savjetnika ili izvora propisa] Radite vi Pripremite dokumentaciju [PROVJERITI: popis dokumentacije nije objavljen] Zajedno opseg savjetovanja: [provjeriti] Isplanirajte ulaganje Izvori sredstava: pričuva, kredit, eventualna bespovratna sredstva. Radite vi Zakažite savjetovanje Za građane gradova osnivača besplatno. Zajedno Blokovi „Dokumenti koje trebate” i „Česte pogreške” pojavit će se kad ih savjetnik napiše. Dotad ih ne prikazujemo praznima.
+   pomoc: KAKO POMAŽEMO Svim građanima gradova osnivača (Varaždin, Koprivnica, Virovitica) dajemo besplatan savjet o pripremi dokumentacije za prijavu na sufinanciranje energetske obnove višestambenih zgrada. USLUGA Besplatno savjetovanje građana CIJENA Besplatno za građane gradova osnivača GRAĐANI IZVAN GRADOVA OSNIVAČA Javite nam se i reći ćemo vam možemo li pomoći. [odluka naručitelja o objavi] Zakažite besplatno savjetovanje ili nazovite 048 289 245
+S5 EN
+  start naslovnica.html
+   klik 1: "EN English" href=en-naslovnica.html (y=4 px = 0.0 ekrana) -> en-naslovnica.html
+   klik 2: "Our team" href=en-o-nama.html#team (y=687 px = 0.8 ekrana) -> en-o-nama.html#team
+   team: 02 · Team Our team REA North brings together experts in civil, mechanical and electrical engineering, e-mobility, electricity supply and public procurement. Languages, projects and short biographies: [to be confirmed] MANAGEMENT Ivan Šimić Managing Director Areas: management ivan.simic@rea-sjever.hr +385 48 289 242 SERVICES Zvonimir Perko Senior Project Manager Areas: SECAP; energy management (ISGE); public lighting plans zvonimir.perko@rea-sjever.hr +385 99 503 3677 Damir Mandić Business Development Manager Areas: climate proofing; green urban renewal damir.mandic@rea-sjever.hr +385 99 524 9816 Matej Viljevac Junior Project Manager Areas: climate proofing; building renovation (REDESIGN) matej.viljevac@rea-sjever.hr +385 99 671 6973 Denis Premec Key Projects Manager Areas: [area to be confirmed] denis.premec@rea-sjever.hr +385 48 289 241 [name of the procurement lead: to be confirmed] Jo
+   expertise: 01 · Expertise Areas of expertise What we do for Croatian local and regional governments and where we have done it. Detailed service pages are in Croatian. Areas of expertise with evidence AREA WHAT WE DO EVIDENCE Sustainable energy and climate planning We prepare SECAPs, their biennial progress reports and four-year revisions for Covenant of Mayors signatories. 23 cities and municipalities covered by a SECAP, including one joint SECAP for 7 municipalities Energy management in public buildings We run the national energy management information system (ISGE) for cities and counties: metering points, data quality, annual reports. ISGE managed for cities, counties and municipalities named on our (Croatian) service page Joint public procurement As a central purchasing body, we run joint procurement of electricity and natural gas. 230+ public contracting authorities; innovation and green publi
+S5 HR tim
+  start naslovnica.html
+   klik 1: "Tim i stručnost" href=tim.html (y=6959 px = 7.7 ekrana) -> tim.html
+   tim: Naslovnica O agenciji Tim i stručnost O AGENCIJI Tim i stručnost Okupljamo stručnjake za građevinu, strojarstvo, elektrotehniku, elektromobilnost, opskrbu električnom energijom i javnu nabavu. Ovdje nađite osobu za svoje pitanje. Za medije Kontakt za medije i osnovni podaci For partners Team in English 01 · Kome se obratiti Tko vodi koju uslugu Možete pisati i na opću adresu: upit prosljeđujemo istoj osobi. Za medije: Nikola Terzić. Kontakt osobe po području rada PODRUČJE OSOBA KONTAKT Objedinjena javna nabava struje i plina [ime nositelja: provjeriti] 048 289 245 · info@rea-sjever.hr SECAP, plan rasvjete, akcijski plan EnU, ISGE Zvonimir Perko Zvonimir Perko: zvonimir.perko@rea-sjever.hr · 099 503 3677 Klimatsko potvrđivanje, strategija zelene urbane obnove Damir Mandić, Matej Viljevac Damir Mandić: damir.mandic@rea-sjever.hr · 099 524 9816 Matej Viljevac: matej.viljevac@rea-sjever.hr ·
+S6 za-medije detalj
+  start za-medije.html
+   Naslovnica O agenciji Za medije O AGENCIJI Za medije Trebate izjavu, podatak ili sugovornika? Javite se izravno osobi za medije. Provjerene osnovne podatke o agenciji i logotipe nađite niže na ovoj stranici. KONTAKT ZA MEDIJE Nikola Terzić Stručni suradnik za komunikaciju nikola.terzic@rea-sjever.hr 048 289 245 Zamjena: info@rea-sjever.hr · Mobitel za novinare: [PROVJERITI] · Rok odgovora: [PROVJERITI] 01 · Činjenice Agencija ukratko Podaci koje smijete preuzeti. Uz svaku brojku piše na što se odnosi i kada je provjerena. Brojke: što brojimo i izvor Tim i stručnost AGENCIJA UKRATKO Puni naziv Regionalna energetska agencija Sjever Status javna neprofitna ustanova Osnovana 2009. Osnivači Grad Koprivnica, Grad Varaždin, Grad Virovitica Ravnatelj Ivan Šimić Uredi Koprivnica (Trg dr. Žarka Dolinara 1) i Varaždin (Trg bana Josipa Jelačića 17) Opseg suradnje 121 gradova i općina s kojima surađu
+
+===== 390px =====
+S3 put A obrazac savjetovanja: prazno + ispravno
+  start savjetovanje.html?tema=obnova-kuce#zakazi
+   polja select: tema=Obnova obiteljske kuće [Odaberite/Obnova obiteljske kuće/Obnova višestambene zgrade/Sunčana elektrana na krovu kuće/Ostalo]
+   polja: select-one:tema, radio:mjesto, radio:mjesto, radio:mjesto, radio:mjesto, text:ime, email:email, tel:tel, textarea:poruka
+   prazno -> invalid: ime,email
+   ispravno -> invalid:  | poruka:  Savjet je za vas besplatan Odabrali ste: Koprivnica. Savjetovanje građana financira vaš grad. Javite nam se, reći ćemo vam koje su mogućnosti Savjet je besplatan za građane Koprivnice, Varaždina i Virovitice. Ako živite drugdje, reći ćemo vam možemo li pomoći i pod kojim uvjetima. [odluka naručitelja o objavi] 
+S3 gdje živite: Drugo mjesto
+  start publika-gradani.html#gdje
+   kontrola: 4
+   -> Gdje živite? Koprivnica Varaždin Virovitica Drugo mjesto Javite nam se, reći ćemo vam koje su mogućnosti Besplatan savjet imaju građani Koprivnice, Varaždina i Virovitice. Bez obzira na to gdje živite, možete koristiti vodiče, naše alate i službene objave poziva. [savjetovanje uz ponudu: odluka naručitelja o objavi]
+S4 put B: Građani → Obnova višestambene → zakažite
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 2: "Građani" href=publika-gradani.html (y=203 px = 0.2 ekrana) -> publika-gradani.html
+   klik 3: "Obnova višestambene zgrade" href=vodic-visestambene.html (y=1740 px = 2.1 ekrana) -> vodic-visestambene.html
+   klik 4: "Zakažite besplatno savjetovanje" href=savjetovanje.html?tema=visestambena#zakazi (y=3676 px = 4.4 ekrana) -> savjetovanje.html?tema=visestambena#zakazi
+   predodabrano: tema=Obnova višestambene zgrade
+S4 materijali za sastanak suvlasnika?
+  start vodic-visestambene.html
+   Koraci Teme koje suvlasnici i upravitelji trebaju pokriti, kako ih navodi program radionice. Sadržaj koraka piše savjetnik. Informirajte se o financiranju Pratite najavu HBOR-ova programa i uvjete kad budu objavljeni. Radite vi Donesite odluku suvlasnika Odluka suvlasnika je važan uvjet za obnovu. [PROVJERITI: potrebna većina i oblik odluke; ne upisuje se bez savjetnika ili izvora propisa] Radite vi Pripremite dokumentaciju [PROVJERITI: popis dokumentacije nije objavljen] Zajedno opseg savjetovanja: [provjeriti] Isplanirajte ulaganje Izvori sredstava: pričuva, kredit, eventualna bespovratna sredstva. Radite vi Zakažite savjetovanje Za građane gradova osnivača besplatno. Zajedno Blokovi „Dokumenti koje trebate” i „Česte pogreške” pojavit će se kad ih savjetnik napiše. Dotad ih ne prikazujemo praznima.
+   pomoc: KAKO POMAŽEMO Svim građanima gradova osnivača (Varaždin, Koprivnica, Virovitica) dajemo besplatan savjet o pripremi dokumentacije za prijavu na sufinanciranje energetske obnove višestambenih zgrada. USLUGA Besplatno savjetovanje građana CIJENA Besplatno za građane gradova osnivača GRAĐANI IZVAN GRADOVA OSNIVAČA Javite nam se i reći ćemo vam možemo li pomoći. [odluka naručitelja o objavi] Zakažite besplatno savjetovanje ili nazovite 048 289 245
+S5 EN
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 2: "English" href=en-naslovnica.html (y=541 px = 0.6 ekrana) -> en-naslovnica.html
+   klik 3: "Our team" href=en-o-nama.html#team (y=584 px = 0.7 ekrana) -> en-o-nama.html#team
+   team: 02 · Team Our team REA North brings together experts in civil, mechanical and electrical engineering, e-mobility, electricity supply and public procurement. Languages, projects and short biographies: [to be confirmed] MANAGEMENT Ivan Šimić Managing Director Areas: management ivan.simic@rea-sjever.hr +385 48 289 242 SERVICES Zvonimir Perko Senior Project Manager Areas: SECAP; energy management (ISGE); public lighting plans zvonimir.perko@rea-sjever.hr +385 99 503 3677 Damir Mandić Business Development Manager Areas: climate proofing; green urban renewal damir.mandic@rea-sjever.hr +385 99 524 9816 Matej Viljevac Junior Project Manager Areas: climate proofing; building renovation (REDESIGN) matej.viljevac@rea-sjever.hr +385 99 671 6973 Denis Premec Key Projects Manager Areas: [area to be confirmed] denis.premec@rea-sjever.hr +385 48 289 241 [name of the procurement lead: to be confirmed] Jo
+   expertise: 01 · Expertise Areas of expertise What we do for Croatian local and regional governments and where we have done it. Detailed service pages are in Croatian. Areas of expertise with evidence Sustainable energy and climate planning We prepare SECAPs, their biennial progress reports and four-year revisions for Covenant of Mayors signatories. 23 cities and municipalities covered by a SECAP, including one joint SECAP for 7 municipalities Energy management in public buildings We run the national energy management information system (ISGE) for cities and counties: metering points, data quality, annual reports. ISGE managed for cities, counties and municipalities named on our (Croatian) service page Joint public procurement As a central purchasing body, we run joint procurement of electricity and natural gas. 230+ public contracting authorities; innovation and green public procurement [Procura+ a
+S5 HR tim
+  start naslovnica.html
+   klik 1: "Tim i stručnost" href=tim.html (y=6915 px = 8.2 ekrana) -> tim.html
+   tim: O agenciji O AGENCIJI Tim i stručnost Okupljamo stručnjake za građevinu, strojarstvo, elektrotehniku, elektromobilnost, opskrbu električnom energijom i javnu nabavu. Ovdje nađite osobu za svoje pitanje. Za medije Kontakt za medije i osnovni podaci For partners Team in English 01 · Kome se obratiti Tko vodi koju uslugu Možete pisati i na opću adresu: upit prosljeđujemo istoj osobi. Za medije: Nikola Terzić. Kontakt osobe po području rada Objedinjena javna nabava struje i plina [ime nositelja: provjeriti] 048 289 245 · info@rea-sjever.hr SECAP, plan rasvjete, akcijski plan EnU, ISGE Zvonimir Perko Zvonimir Perko: zvonimir.perko@rea-sjever.hr · 099 503 3677 Klimatsko potvrđivanje, strategija zelene urbane obnove Damir Mandić, Matej Viljevac Damir Mandić: damir.mandic@rea-sjever.hr · 099 524 9816 Matej Viljevac: matej.viljevac@rea-sjever.hr · 099 671 6973 PITAI, virtualni asistent općine Den
+S6 za-medije detalj
+  start za-medije.html
+   O agenciji O AGENCIJI Za medije Trebate izjavu, podatak ili sugovornika? Javite se izravno osobi za medije. Provjerene osnovne podatke o agenciji i logotipe nađite niže na ovoj stranici. KONTAKT ZA MEDIJE Nikola Terzić Stručni suradnik za komunikaciju nikola.terzic@rea-sjever.hr 048 289 245 Zamjena: info@rea-sjever.hr · Mobitel za novinare: [PROVJERITI] · Rok odgovora: [PROVJERITI] 01 · Činjenice Agencija ukratko Podaci koje smijete preuzeti. Uz svaku brojku piše na što se odnosi i kada je provjerena. Brojke: što brojimo i izvor Tim i stručnost AGENCIJA UKRATKO Puni naziv Regionalna energetska agencija Sjever Status javna neprofitna ustanova Osnovana 2009. Osnivači Grad Koprivnica, Grad Varaždin, Grad Virovitica Ravnatelj Ivan Šimić Uredi Koprivnica (Trg dr. Žarka Dolinara 1) i Varaždin (Trg bana Josipa Jelačića 17) Opseg suradnje 121 gradova i općina s kojima surađujemo 230+ javnih naru
+S7 izbornik Esc
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   aria-expanded nakon Esc: false
+   klik 2: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 3: "Usluge" href=null (y=333 px = 0.4 ekrana) -> naslovnica.html
+   usluge u izborniku: 12 Sve usluge: pregled i filtar po publici->usluge.html ; Objedinjena javna nabava električne energije i prirodnog plina->usluga-ojn.html ; Upravljanje i održavanje ISGE-a->usluga-isge.html ; Plan rasvjete i akcijski plan vanjske rasvjete->usluga-plan-rasvjete.html ; Akcijski plan energetske učinkovitosti i godišnja izvješća->usluga-akcijski-plan-energetske-ucinkovitosti.html ; SECAP->usluga-secap.html ; Klimatsko potvrđivanje->usluga-klimatsko-potvrdivanje.html ; Strategija zelene urbane obnove->usluga-strategija-zelene-urbane-obnove.html ; Priprema energetskih projekata->usluge.html#priprema-energetskih-projekata ; Lokalni programi energetske obnove kuća->usluge.html#programi-obnove-kuca ; Energetsko savjetovanje mještana->usluge.html#savjetovanje-mjestana ; PITAI – virtualni asistent općine->alat-pitai.html

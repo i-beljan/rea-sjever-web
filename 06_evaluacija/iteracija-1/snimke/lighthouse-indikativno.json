@@ -1,0 +1,29 @@
+{
+ "napomena": "INDIKATIVNO: statični prototip naslovnice posluzen lokalno (python http.server), Lighthouse mobilno, 3 pokretanja. Ne boduje se: rubrika trazi mjerenje izgradjene stranice.",
+ "rezultati": [
+  {
+   "run": 1,
+   "score": 0.97,
+   "LCP": "2.1 s",
+   "CLS": "0.02",
+   "TBT": "0 ms",
+   "tezina": "Total size was 295 KiB"
+  },
+  {
+   "run": 2,
+   "score": 0.97,
+   "LCP": "2.1 s",
+   "CLS": "0.021",
+   "TBT": "0 ms",
+   "tezina": "Total size was 295 KiB"
+  },
+  {
+   "run": 3,
+   "score": 0.97,
+   "LCP": "2.1 s",
+   "CLS": "0.02",
+   "TBT": "0 ms",
+   "tezina": "Total size was 295 KiB"
+  }
+ ]
+}

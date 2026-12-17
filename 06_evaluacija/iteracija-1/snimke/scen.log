@@ -1,0 +1,144 @@
+
+===== 1440px =====
+S1 načelnik – OJN
+  start naslovnica.html
+   klik 1: "Nabava struje i plina" href=usluga-ojn.html (y=314 px = 0.3 ekrana) -> usluga-ojn.html
+   Ukratko: Naslovnica Usluge Objedinjena javna nabava USLUGA · 01 NABAVA I POTROŠNJA ENERGIJE Objedinjena javna nabava električne energije i prirodnog plina Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i njihove javne ustanove u cijeloj Hrvatskoj. UKRATKO ZA KOGA Općine, gradovi, županije i javne ustanove u cijeloj Hrvatskoj MODEL PLAĆANJA Plaća naručitelj [iznos i način obračuna u pripremi] TRAJANJE [u pripremi] SLJEDEĆI ROK Električna energija: [službeni kalendar postupka — u pripremi] Najavljeno primjer Iskažite interes ili nazovite 048 289 
+   rokovi: 04 Rokovi Zadnja provjera: [datum] · Statusi su primjer prikaza dok nositelj usluge ne potvrdi službeni kalendar. ENERGENT SLJEDEĆI POSTUPAK ROK ZA ISKAZ INTERESA STATUS Električna energija [razdoblje u pripremi] [službeni kalendar postupka — u pripremi] Najavljeno Prirodni plin [razdoblje u pripremi] [službeni kalendar postupka — u pripremi] Zatvoreno
+   klik 2: "Iskažite interes" href=#iskaz (y=2225 px = 2.5 ekrana) -> usluga-ojn.html#iskaz
+   prazno slanje -> aria-invalid: naziv,ime,email
+S2 pročelnik – dokumenti (put A: naslovnica tablica obveza)
+  start naslovnica.html
+   klik 1: "Što općina mora po zakonu?" href=publika-gradovi-i-opcine.html#obveze (y=314 px = 0.3 ekrana) -> publika-gradovi-i-opcine.html#obveze
+   obveze: Pregled obveza Što općina mora po zakonu Za svaku obvezu: tko je ima, dokle i kako pomažemo. Propis i rok uvijek s poveznicom na izvor. Zadnja provjera: [datum] · Radni pregled; propise i rokove potvrđuje nositelj usluge. OBVEZA ILI DOKUMENT TKO MORA ROK ILI UČESTALOST KAKO POMAŽEMO Unos potrošnje u ISGE [propis u pripremi] [u pripremi] Upravljanje i održavanje ISGE-a Plan rasvjete i akcijski plan vanjske rasvjete [propis u pripremi] [u pripremi] Plan rasvjete Akcijski plan energetske učinkovitosti i godišnje izvješće [propis u pripremi] [u pripremi] Akcijski plan i godišnja izvješća SECAP Pot
+   klik 2: "SECAP" href=usluga-secap.html (y=2068 px = 2.3 ekrana) -> usluga-secap.html
+   secap main: Naslovnica Usluge SECAP USLUGA · 02 PLANSKI DOKUMENTI SECAP: akcijski plan energetski i klimatski održivog razvitka Izrađujemo SECAP, dvogodišnja izvješća o provedbi i reviziju za gradove i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju. UKRATKO ZA KOGA Gradovi i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju MODEL PLAĆANJA Po ponudi [raspon cijene: objavljuje li se, provjeriti] ROK ILI OBVEZA Izrada SECAP-a: u roku od dvije godine od odluke o pristupanju Sporazumu TRAJANJE [u pripremi] Zatražite ponudu ili nazovite 048 289 245 23 gradova i općina 
+S2 put B: izbornik Usluge → SECAP
+  start naslovnica.html
+   klik 1: "Usluge" href=usluge.html (y=58 px = 0.1 ekrana) -> usluge.html
+   ! nema vidljivog: /^SECAP$/
+   naslov: Usluge · REA Sjever
+S3 građanin – sufinanciranje obnove (put A: Obnova kuće)
+  start naslovnica.html
+   klik 1: "Obnova kuće" href=vodic.html (y=686 px = 0.8 ekrana) -> vodic.html
+   vodič: Naslovnica Građani Obnova kuće VODIČ ZA GRAĐANE Energetska obnova obiteljske kuće: kako do sufinanciranja, korak po korak KRATKI ODGOVOR Sufinanciranje obnove obiteljske kuće dobiva se prijavom na javni poziv. Uvjete, iznose i rokove određuje svaki poziv, zato prvo provjerite je li poziv otvoren. Ako živite u Koprivnici, Varaždinu ili Virovitici, s nama besplatno prolazite korake prije prijave. Zadnja provjera: [datum] · Odgovorni: savjetnici za građane NA OVOJ STRANICI Za koga vrijedi Status poziva Koraci Dokumenti Česte pogreške Želite pomoć? Izvori Za koga vrijedi Vlasnici obiteljskih kuća.
+   klik 2: "Zakažite besplatno savjetovanje" href=savjetovanje.html?tema=obnova-kuce#zakazi (y=3329 px = 3.7 ekrana) -> savjetovanje.html?tema=obnova-kuce#zakazi
+   savjetovanje: Naslovnica Građani Besplatno savjetovanje ZA GRAĐANE · USLUGA Besplatno savjetovanje o energetskoj obnovi i sunčanim elektranama Savjetujemo vas o obnovi kuće ili zgrade, o sunčanoj elektrani na krovu i o prijavi na javne pozive. Za građane Koprivnice, Varaždina i Virovitice savjet je besplatan. UKRATKO ZA KOGA Građani koji planiraju obnovu kuće ili zgrade, sunčanu elektranu ili prijavu na javni poziv CIJENA Besplatno za građane gradova osnivača GDJE Koprivnica, Trg dr. Žarka Dolinara 1 · Varaždin, Trg bana Josipa Jelačića 17 ODGOVOR Javimo se i dogovorimo termin [rok odgovora u radnim danima:
+S3 put B: otvoreni poziv EnU-5/26
+  start naslovnica.html
+   klik 1: "Sufinanciranje već ugrađenih sunčanih elektrana na kućama (EnU-5/26)" href=javni-poziv-enu-5-26.html (y=1476 px = 1.6 ekrana) -> javni-poziv-enu-5-26.html
+   poziv: Naslovnica Građani Status javnih poziva EnU-5/26 JAVNI POZIV · ENU-5/26 Sufinanciranje sunčanih elektrana koje ste već ugradili na obiteljsku kuću KRATKI ODGOVOR Ako ste između rujna 2025. i srpnja 2026. ugradili sunčanu elektranu na obiteljsku kuću, možete dobiti 600 eura po kW snage, a najviše 50 % opravdanih troškova. Za elektranu od 6 kW to je do 3.600 eura. Prijave se primaju od 17. prosinca 2026. u 9:00, redom zaprimanja, dok ima sredstava. UKRATKO STATUS Otvoreno od 17. 12. 2026. u 9:00 ROK PRIJAVE do kraja godine ili do iskorištenja sredstava [PROVJERITI na fzoeu.hr: znači li to 31. 12
+S4 suvlasnik – višestambena
+  start naslovnica.html
+   klik 1: "Obnova višestambene zgrade: radionica u Varaždinu je održana, a HBOR n" href=vodic-visestambene.html (y=1594 px = 1.8 ekrana) -> vodic-visestambene.html
+   vodič: Naslovnica Građani Obnova višestambene zgrade VODIČ ZA SUVLASNIKE VIŠESTAMBENIH ZGRADA Kako pripremiti višestambenu zgradu za energetsku obnovu KRATKI ODGOVOR Javni poziv za bespovratna sredstva za obnovu višestambenih zgrada trenutačno nije otvoren. Zadnji je bio 2022. HBOR najavljuje za 2027. novi kreditni program uz potporu sredstava EU. Dio kredita moći će se otpisati nakon uspješne obnove. Suvlasnici se mogu pripremiti već sada: donesite odluku, pripremite dokumentaciju i isplanirajte ulaganje. Ako živite u Koprivnici, Varaždinu ili Virovitici, savjet je besplatan. Zadnja provjera: 17. 12
+   klik 2: "Pogledajte događaj i materijale" href=dogadaj-radionica-visestambene.html (y=2863 px = 3.2 ekrana) -> dogadaj-radionica-visestambene.html
+   događaj: Naslovnica Znanje i alati Događaji Radionica za suvlasnike DOGAĐAJ · RADIONICA Financiranje energetske obnove višestambenih zgrada: pripremite svoju zgradu za nove mogućnosti financiranja Informativna radionica za predstavnike suvlasnika i upravitelje višestambenih zgrada o HBOR-ovu kreditnom programu najavljenom za 2027. Organizirali smo je u suradnji s Gradom Varaždinom. 16. 12. 2026. 17:00 – 19:00 · Gradska knjižnica Varaždin, Franjevački trg 4, 42000 Varaždin Radionica je održana 16. prosinca 2026. u Varaždinu. Propustili ste je? Pročitajte vodič: kako pripremiti zgradu za obnovu ili zakaž
+S4 put B: Građani → Obnova višestambene zgrade → zakažite
+  start naslovnica.html
+   klik 1: "Građani" href=publika-gradani.html (y=58 px = 0.1 ekrana) -> publika-gradani.html
+   klik 2: "Obnova višestambene zgrade" href=vodic-visestambene.html (y=1104 px = 1.2 ekrana) -> vodic-visestambene.html
+   klik 3: "Zakažite besplatno savjetovanje" href=savjetovanje.html?tema=visestambena#zakazi (y=2619 px = 2.9 ekrana) -> savjetovanje.html?tema=visestambena#zakazi
+   predodabrano: tema=Obnova višestambene zgrade
+S5 partner – EN
+  start naslovnica.html
+   ! nema vidljivog: /English/
+   en: ZA OPĆINE, GRADOVE I JAVNE USTANOVE Stručni partner općina i gradova za energiju i klimu. Javna smo, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice. Općinama, gradovima i ustanovama u cijeloj Hrvatskoj pomažemo od nabave struje i plina do planova i klimatskog potvrđivanja, a građanima gradova osnivača savjetujemo besplatno. ZA KOGA RADIMO Gradovi i općine Obveze, planovi, nabava energije i priprema projekata. Što općina mora po zakonu? Nabava struje i plina Projekt za EU sredstva Javne ustanove Škole, vrtići, bolnice i druge ustanove u objedinjenoj nabavi. Uključite ustanovu u 
+   ! nema vidljivog: /^Our team$/
+   team: (nema #team)
+  start en-naslovnica.html
+   ! nema vidljivog: /^Our EU projects$/
+   projekti: 02 · EU projects Our role and results in EU projects Achieved results are shown separately from planned ones, with dates and sources. Selected current and recent projects. Programme, role and duration come from the same project records as the Croatian pages. Results: [to be confirmed by project managers] PROJECT PROGRAMME ROLE OF REA NORTH DURATION LATEST ACTIVITY CROSS-EV Interreg Hungary–Croatia Lead partner May 2026 – Apr 2028 Second partner meeting in Koprivnica, 17 Nov 2026 E-WATER Interreg Hungary–Croatia Partner May 2026 – Apr 2028 Kick-off partner meeting in Mohács, 29 May 2026 REDESIG
+   klik 1: "REDESIGN" href=en-projekt.html (y=2115 px = 2.3 ekrana) -> en-projekt.html
+   en-projekt: Home Projects REDESIGN PROJECT · EUROPEAN CLIMATE INITIATIVE (EUKI) REDESIGN Harmonized renovation methodology for the worst-performing public buildings in CEE region: how cities in Central and Eastern Europe can renovate their worst-performing public buildings and meet the new minimum energy performance standards (MEPS) of the revised EU Energy Performance of Buildings Directive. AT A GLANCE ROLE OF REA NORTH Lead partner STATUS Ongoing ends December 2026 DURATION March 2025 – December 2026 PROGRAMME European Climate Initiative (EUKI) PARTNERS EnEffect (Bulgaria), Energy Policy Group (Romania
+  start en-naslovnica.html
+   klik 1: "CROSS-EV" href=# (y=1999 px = 2.2 ekrana) -> en-naslovnica.html#
+   !!! SLIJEPA ULICA (#)
+S5 put HR: Tim i stručnost
+  start naslovnica.html
+   ! nema vidljivog: /^Tim i stručnost$/
+   tim: ZA OPĆINE, GRADOVE I JAVNE USTANOVE Stručni partner općina i gradova za energiju i klimu. Javna smo, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice. Općinama, gradovima i ustanovama u cijeloj Hrvatskoj pomažemo od nabave struje i plina do planova i klimatskog potvrđivanja, a građanima gradova osnivača savjetujemo besplatno. ZA KOGA RADIMO Gradovi i općine Obveze, planovi, nabava energije i priprema projekata. Što općina mora po zakonu? Nabava struje i plina Projekt za EU sredstva Javne ustanove Škole, vrtići, bolnice i druge ustanove u objedinjenoj nabavi. Uključite ustanovu u 
+S6 novinar
+  start naslovnica.html
+   klik 1: "Za medije" href=za-medije.html (y=7293 px = 8.1 ekrana) -> za-medije.html
+   mediji: Naslovnica O agenciji Za medije O AGENCIJI Za medije Trebate izjavu, podatak ili sugovornika? Javite se izravno osobi za medije. Provjerene osnovne podatke o agenciji i logotipe nađite niže na ovoj stranici. KONTAKT ZA MEDIJE Nikola Terzić Stručni suradnik za komunikaciju nikola.terzic@rea-sjever.hr 048 289 245 Zamjena: info@rea-sjever.hr · Mobitel za novinare: [PROVJERITI] · Rok odgovora: [PROVJERITI] 01 · Činjenice Agencija ukratko Podaci koje smijete preuzeti. Uz svaku brojku piše na što se odnosi i kada je provjerena. Brojke: što brojimo i izvor Tim i stručnost AGENCIJA UKRATKO Puni naziv 
+  start kontakt.html
+   klik 1: "Novinar ste" href=za-medije.html (y=964 px = 1.1 ekrana) -> za-medije.html
+S7 pretraga s naslovnice
+  start naslovnica.html
+   pretraga -> pretraga.html?q=vi%C5%A1estambena
+   rezultati: Pretraga Što trebate riješiti? Traži 8 rezultata za „nabava struje” Prikazujemo i rezultate za: objedinjena javna nabava VRSTE REZULTATA Usluge (1) Vodiči (1) Alati (1) Dokumenti (2) Novosti (3) Usluge 1 Usluga /objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/ Objedinjena javna nabava električne energije i prirodnog plina Jedan postupak nabave struje i plina za više javnih naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i ustanove. Vodiči 1 Vodič /vodici/ukljucivanje-u-objedinjenu-nabavu/ Kako se općina ili ustanova uključuje u objedinjenu naba
+
+===== 390px =====
+S1 načelnik – OJN
+  start naslovnica.html
+   klik 1: "Nabava struje i plina" href=usluga-ojn.html (y=554 px = 0.7 ekrana) -> usluga-ojn.html
+   Ukratko: Usluge Objedinjena javna nabava električne energije i prirodnog plina Jedan postupak za više naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i njihove javne ustanove u cijeloj Hrvatskoj. UKRATKO ZA KOGA Općine, gradovi, županije i javne ustanove u cijeloj Hrvatskoj MODEL PLAĆANJA Plaća naručitelj [iznos i način obračuna u pripremi] TRAJANJE [u pripremi] SLJEDEĆI ROK Električna energija: [službeni kalendar postupka — u pripremi] Najavljeno primjer Iskažite interes ili nazovite 048 289 245 230+ javnih naručitelja u objedinjenoj nabavi struje i plina Stanje: pro
+   rokovi: 04 Rokovi Zadnja provjera: [datum] · Statusi su primjer prikaza dok nositelj usluge ne potvrdi službeni kalendar. Električna energija [razdoblje u pripremi] [službeni kalendar postupka — u pripremi] Najavljeno Prirodni plin [razdoblje u pripremi] [službeni kalendar postupka — u pripremi] Zatvoreno
+   klik 2: "Iskažite interes" href=#iskaz (y=787 px = 0.9 ekrana) -> usluga-ojn.html#iskaz
+   prazno slanje -> aria-invalid: naziv,ime,email
+S2 pročelnik – dokumenti (put A: naslovnica tablica obveza)
+  start naslovnica.html
+   klik 1: "Što općina mora po zakonu?" href=publika-gradovi-i-opcine.html#obveze (y=522 px = 0.6 ekrana) -> publika-gradovi-i-opcine.html#obveze
+   obveze: Pregled obveza Što općina mora po zakonu Za svaku obvezu: tko je ima, dokle i kako pomažemo. Propis i rok uvijek s poveznicom na izvor. Zadnja provjera: [datum] · Radni pregled; propise i rokove potvrđuje nositelj usluge. Unos potrošnje u ISGE [propis u pripremi] [u pripremi] Upravljanje i održavanje ISGE-a Plan rasvjete i akcijski plan vanjske rasvjete [propis u pripremi] [u pripremi] Plan rasvjete Akcijski plan energetske učinkovitosti i godišnje izvješće [propis u pripremi] [u pripremi] Akcijski plan i godišnja izvješća SECAP Potpisnici Sporazuma gradonačelnika; sve češće preduvjet za prija
+   klik 2: "SECAP" href=usluga-secap.html (y=3272 px = 3.9 ekrana) -> usluga-secap.html
+   secap main: Usluge SECAP: akcijski plan energetski i klimatski održivog razvitka Izrađujemo SECAP, dvogodišnja izvješća o provedbi i reviziju za gradove i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju. UKRATKO ZA KOGA Gradovi i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju MODEL PLAĆANJA Po ponudi [raspon cijene: objavljuje li se, provjeriti] ROK ILI OBVEZA Izrada SECAP-a: u roku od dvije godine od odluke o pristupanju Sporazumu TRAJANJE [u pripremi] Zatražite ponudu ili nazovite 048 289 245 23 gradova i općina obuhvaćenih SECAP-om Stanje: prosinac 2026. · š
+S2 put B: izbornik Usluge → SECAP
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 2: "Usluge" href=null (y=333 px = 0.4 ekrana) -> naslovnica.html
+   klik 3: "SECAP" href=usluga-secap.html (y=717 px = 0.8 ekrana) -> usluga-secap.html
+   naslov: SECAP: akcijski plan energetski i klimatski održivog razvitka · REA Sjever
+S3 građanin – sufinanciranje obnove (put A: Obnova kuće)
+  start naslovnica.html
+   klik 1: "Obnova kuće" href=vodic.html (y=852 px = 1.0 ekrana) -> vodic.html
+   vodič: Građani VODIČ ZA GRAĐANE Energetska obnova obiteljske kuće: kako do sufinanciranja, korak po korak KRATKI ODGOVOR Sufinanciranje obnove obiteljske kuće dobiva se prijavom na javni poziv. Uvjete, iznose i rokove određuje svaki poziv, zato prvo provjerite je li poziv otvoren. Ako živite u Koprivnici, Varaždinu ili Virovitici, s nama besplatno prolazite korake prije prijave. Zadnja provjera: [datum] · Odgovorni: savjetnici za građane NA OVOJ STRANICI Za koga vrijedi Status poziva Koraci Dokumenti Česte pogreške Želite pomoć? Izvori Za koga vrijedi Vlasnici obiteljskih kuća. Točne uvjete (vrsta ku
+   klik 2: "Zakažite besplatno savjetovanje" href=savjetovanje.html?tema=obnova-kuce#zakazi (y=4088 px = 4.8 ekrana) -> savjetovanje.html?tema=obnova-kuce#zakazi
+   savjetovanje: Građani Besplatno savjetovanje o energetskoj obnovi i sunčanim elektranama Savjetujemo vas o obnovi kuće ili zgrade, o sunčanoj elektrani na krovu i o prijavi na javne pozive. Za građane Koprivnice, Varaždina i Virovitice savjet je besplatan. UKRATKO ZA KOGA Građani koji planiraju obnovu kuće ili zgrade, sunčanu elektranu ili prijavu na javni poziv CIJENA Besplatno za građane gradova osnivača GDJE Koprivnica, Trg dr. Žarka Dolinara 1 · Varaždin, Trg bana Josipa Jelačića 17 ODGOVOR Javimo se i dogovorimo termin [rok odgovora u radnim danima: PROVJERITI] Zakažite besplatno savjetovanje ili nazov
+S3 put B: otvoreni poziv EnU-5/26
+  start naslovnica.html
+   klik 1: "Sufinanciranje već ugrađenih sunčanih elektrana na kućama (EnU-5/26)" href=javni-poziv-enu-5-26.html (y=2232 px = 2.6 ekrana) -> javni-poziv-enu-5-26.html
+   poziv: Status javnih poziva Sufinanciranje sunčanih elektrana koje ste već ugradili na obiteljsku kuću KRATKI ODGOVOR Ako ste između rujna 2025. i srpnja 2026. ugradili sunčanu elektranu na obiteljsku kuću, možete dobiti 600 eura po kW snage, a najviše 50 % opravdanih troškova. Za elektranu od 6 kW to je do 3.600 eura. Prijave se primaju od 17. prosinca 2026. u 9:00, redom zaprimanja, dok ima sredstava. UKRATKO STATUS Otvoreno od 17. 12. 2026. u 9:00 ROK PRIJAVE do kraja godine ili do iskorištenja sredstava [PROVJERITI na fzoeu.hr: znači li to 31. 12. 2026.] IZNOS 600 €/kW nazivne snage, najviše 50 %
+S4 suvlasnik – višestambena
+  start naslovnica.html
+   klik 1: "Obnova višestambene zgrade: radionica u Varaždinu je održana, a HBOR n" href=vodic-visestambene.html (y=2546 px = 3.0 ekrana) -> vodic-visestambene.html
+   vodič: Građani VODIČ ZA SUVLASNIKE VIŠESTAMBENIH ZGRADA Kako pripremiti višestambenu zgradu za energetsku obnovu KRATKI ODGOVOR Javni poziv za bespovratna sredstva za obnovu višestambenih zgrada trenutačno nije otvoren. Zadnji je bio 2022. HBOR najavljuje za 2027. novi kreditni program uz potporu sredstava EU. Dio kredita moći će se otpisati nakon uspješne obnove. Suvlasnici se mogu pripremiti već sada: donesite odluku, pripremite dokumentaciju i isplanirajte ulaganje. Ako živite u Koprivnici, Varaždinu ili Virovitici, savjet je besplatan. Zadnja provjera: 17. 12. 2026. · Sljedeća provjera: za 30 dan
+   klik 2: "Pogledajte događaj i materijale" href=dogadaj-radionica-visestambene.html (y=3939 px = 4.7 ekrana) -> dogadaj-radionica-visestambene.html
+   događaj: Događaji Financiranje energetske obnove višestambenih zgrada: pripremite svoju zgradu za nove mogućnosti financiranja Informativna radionica za predstavnike suvlasnika i upravitelje višestambenih zgrada o HBOR-ovu kreditnom programu najavljenom za 2027. Organizirali smo je u suradnji s Gradom Varaždinom. 16. 12. 2026. 17:00 – 19:00 · Gradska knjižnica Varaždin, Franjevački trg 4, 42000 Varaždin Radionica je održana 16. prosinca 2026. u Varaždinu. Propustili ste je? Pročitajte vodič: kako pripremiti zgradu za obnovu ili zakažite besplatno savjetovanje (za građane Koprivnice, Varaždina i Virovit
+S4 put B: Građani → Obnova višestambene zgrade → zakažite
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   ! nema vidljivog: /^Građani$/
+   ! nema vidljivog: /^Obnova višestambene zgrade$/
+   ! nema vidljivog: /Zakažite besplatno savjetovanje/
+   predodabrano: =Odaberite…
+S5 partner – EN
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 2: "English" href=en-naslovnica.html (y=541 px = 0.6 ekrana) -> en-naslovnica.html
+   en: FOR PROJECT PARTNERS Regional Energy Agency North Public partner for energy and climate. Regionalna energetska agencija Sjever (REA North) is a public, non-profit agency founded in 2009 by the cities of Koprivnica, Varaždin and Virovitica in northern Croatia. We work with municipalities, cities and public institutions across Croatia and take part in EU projects on energy and climate. Contact us about a project Our EU projects Our team AT A GLANCE Legal status Public non-profit institution Founded 2009 Founders Cities of Koprivnica, Varaždin and Virovitica Offices Koprivnica and Varaždin, Croat
+   ! nema vidljivog: /^Our team$/
+   team: (nema #team)
+  start en-naslovnica.html
+   ! nema vidljivog: /^Our EU projects$/
+   projekti: 02 · EU projects Our role and results in EU projects Achieved results are shown separately from planned ones, with dates and sources. Selected current and recent projects. Programme, role and duration come from the same project records as the Croatian pages. Results: [to be confirmed by project managers] CROSS-EV Interreg Hungary–Croatia Lead partner May 2026 – Apr 2028 Second partner meeting in Koprivnica, 17 Nov 2026 E-WATER Interreg Hungary–Croatia Partner May 2026 – Apr 2028 Kick-off partner meeting in Mohács, 29 May 2026 REDESIGN European Climate Initiative (EUKI) Lead partner Mar 2025 – 
+   klik 1: "REDESIGN" href=en-projekt.html (y=3479 px = 4.1 ekrana) -> en-projekt.html
+   en-projekt: Projects REDESIGN Harmonized renovation methodology for the worst-performing public buildings in CEE region: how cities in Central and Eastern Europe can renovate their worst-performing public buildings and meet the new minimum energy performance standards (MEPS) of the revised EU Energy Performance of Buildings Directive. AT A GLANCE ROLE OF REA NORTH Lead partner STATUS Ongoing ends December 2026 DURATION March 2025 – December 2026 PROGRAMME European Climate Initiative (EUKI) PARTNERS EnEffect (Bulgaria), Energy Policy Group (Romania) What has been achieved Questions: info@rea-sjever.hr 01 P
+  start en-naslovnica.html
+   klik 1: "CROSS-EV" href=# (y=3043 px = 3.6 ekrana) -> en-naslovnica.html#
+   !!! SLIJEPA ULICA (#)
+S5 put HR: Tim i stručnost
+  start naslovnica.html
+   ! nema vidljivog: /^Tim i stručnost$/
+   tim: Stručni partner općina i gradova za energiju i klimu. Javna smo, neprofitna agencija gradova Koprivnice, Varaždina i Virovitice. Općinama, gradovima i ustanovama u cijeloj Hrvatskoj pomažemo od nabave struje i plina do planova i klimatskog potvrđivanja, a građanima gradova osnivača savjetujemo besplatno. ZA KOGA RADIMO Gradovi i općine Što općina mora po zakonu? Nabava struje i plina Projekt za EU sredstva Javne ustanove Uključite ustanovu u nabavu Česta pitanja ustanova Građani Status javnih poziva Imam li pravo na besplatan savjet? Obnova kuće Poduzeće ste? Klimatsko potvrđivanje projekata z
+S6 novinar
+  start naslovnica.html
+   klik 1: "Izbornik" href=null (y=6 px = 0.0 ekrana) -> naslovnica.html
+   klik 2: "Za medije" href=za-medije.html (y=541 px = 0.6 ekrana) -> za-medije.html
+   mediji: O agenciji O AGENCIJI Za medije Trebate izjavu, podatak ili sugovornika? Javite se izravno osobi za medije. Provjerene osnovne podatke o agenciji i logotipe nađite niže na ovoj stranici. KONTAKT ZA MEDIJE Nikola Terzić Stručni suradnik za komunikaciju nikola.terzic@rea-sjever.hr 048 289 245 Zamjena: info@rea-sjever.hr · Mobitel za novinare: [PROVJERITI] · Rok odgovora: [PROVJERITI] 01 · Činjenice Agencija ukratko Podaci koje smijete preuzeti. Uz svaku brojku piše na što se odnosi i kada je provjerena. Brojke: što brojimo i izvor Tim i stručnost AGENCIJA UKRATKO Puni naziv Regionalna energetska
+  start kontakt.html
+   klik 1: "Novinar ste" href=za-medije.html (y=1654 px = 2.0 ekrana) -> za-medije.html
+S7 pretraga s naslovnice
+  start naslovnica.html
+   pretraga -> pretraga.html?q=vi%C5%A1estambena
+   rezultati: Pretraga Što trebate riješiti? Traži 8 rezultata za „nabava struje” Prikazujemo i rezultate za: objedinjena javna nabava VRSTE REZULTATA Usluge (1) Vodiči (1) Alati (1) Dokumenti (2) Novosti (3) Usluge 1 Usluga Objedinjena javna nabava električne energije i prirodnog plina Jedan postupak nabave struje i plina za više javnih naručitelja – od dokumentacije do okvirnog sporazuma. Za općine, gradove, županije i ustanove. Vodiči 1 Vodič Kako se općina ili ustanova uključuje u objedinjenu nabavu Korak po korak, s dokumentima: ovlaštenje, postojeći ugovor i račun za struju ili plin. [vodič u pripremi

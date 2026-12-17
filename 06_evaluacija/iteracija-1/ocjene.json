@@ -1,0 +1,58 @@
+{
+  "agent": "A6",
+  "iteracija": 1,
+  "datum": "2026-12-17",
+  "predmet": "statični HTML predlošci 03_dizajn/predlosci/ (41 predložak), prije programiranja",
+  "preporuka": "NOVA ITERACIJA (kratka, ciljana: ispravci dizajna A3 + krug potvrda sadržaja A2/naručitelj); arhitektura i sustav oblikovanja spremni za gradnju",
+  "ukupno": 60.5,
+  "ukupno_iteracija_0": 49.5,
+  "max": 100,
+  "prag": 90,
+  "napomena_bodovanja": "Neprovjereno = 0 bodova. Performanse i Održavanje provjerljivi tek nakon gradnje; na prototipu je provjerljivo najviše 90 bodova, ostvareno 60,5 (67 %).",
+  "kriticne_pogreske": {
+    "potvrdene": 0,
+    "pod_nadzorom": [
+      "Google Fonts na svih 41 predložak (fonts.googleapis.com, fonts.gstatic.com): u produkciji curenje IP adrese bez privole (A4: lokalno posluživanje).",
+      "Mobiteli djelatnika kao tekst na tim.html, en-o-nama.html, publika-poduzeca.html: potvrditi da su već objavljeni i da postoji pristanak (A2 + naručitelj)."
+    ]
+  },
+  "kriteriji": [
+    {"kriterij": "Korisnost za ciljne skupine", "max": 20, "bodovi": 14, "status": "djelomično provjereno",
+     "dokaz": "7 od 8 scenarija prolazi navigacijski u 1–3 klika bez slijepih ulica na 1440 i 390 (S8 neprovjeren). S1 (rok i naknada OJN) i S4 (većina za odluku, dokumentacija) ne daju odgovor na glavno pitanje jer je sadržaj [u pripremi]/[PROVJERITI]. Vremena su procjena, ne test s korisnicima."},
+    {"kriterij": "Korisničko iskustvo i navigacija", "max": 15, "bodovi": 12, "status": "provjereno na prototipu",
+     "dokaz": "Svih 11 usluga u mega izborniku (desktop) i akordeonu (mobitel) i na naslovnici; pretraga s naslovnice vodi na pretraga.html?q=; CTA i obrazac na svakoj stranici usluge. Prepreke: 3 usluge vode na sidro s [stranica usluge u pripremi]; 'Za medije' na desktopu samo u podnožju (8,1 ekrana) i preko Kontakta."},
+    {"kriterij": "Kvaliteta i struktura sadržaja", "max": 15, "bodovi": 8, "status": "provjereno na prototipu",
+     "dokaz": "Okvir Ukratko (za koga, model plaćanja, kontakt) na svim uslugama; preneseni i točni podaci SECAP (rokovi, izvor), ZEU NN 155/25, EnU-5/26 i radionica 16. 12. 2026. podudaraju se s rea-sjever.hr; brojke definirane na o-agenciji#brojke. 'Kako teče' prazan na 6 od 7 novih usluga; OJN rok i naknada [u pripremi]; 369 oznaka u zagradama u 41 predlošku; tablica obveza proturječi usluzi ISGE."},
+    {"kriterij": "Vizualni identitet i originalnost", "max": 10, "bodovi": 7, "status": "provjereno",
+     "dokaz": "Dosljedno brendu (#02528A, #7FBE41, Hanken Grotesk) na 41 predlošku, bez generičkih fotografija. Nedimenzionirane SVG ikone: 760 px na dva predloška događaja, 97 i 155 px na za-medije. Prepoznatljivost bez loga samo po boji."},
+    {"kriterij": "Tehnička kvaliteta i funkcionalnost", "max": 10, "bodovi": 6, "status": "djelomično provjereno",
+     "dokaz": "0 pogrešaka u konzoli (41 predložak); obrasci savjetovanja, OJN i SECAP: sažetak grešaka, aria-invalid, potvrda. W3C Nu (vnu.jar): 17 pogrešaka u 4 predloška (usluge.html 14x p u span; dva preskoka razine naslova; autocomplete). 'Gdje živite?' deklarirano obvezno, a nije validirano. Gradnje nema."},
+    {"kriterij": "SEO, GEO i AEO", "max": 10, "bodovi": 4.5, "status": "djelomično provjereno",
+     "dokaz": "41 jedinstveni title i meta description, jedan H1 po predlošku, Kratki odgovor i FAQ. hreflang samo na 3 EN predloška; 0 JSON-LD, 0 canonical, 0 og:. Sitemap i robots nisu predmet prototipa."},
+    {"kriterij": "Mobilno iskustvo", "max": 5, "bodovi": 4.5, "status": "provjereno",
+     "dokaz": "Nema bočnog pomicanja na 320, 360, 390, 430 i 720 px; ciljevi dodira >= 24 px osim 3 zanemariva; izbornik s uslugama, Esc i aria-expanded; naslovnica 10 ekrana (bila 15). Sitnice: CTA vodiča na 4,8 ekrana; N1 ikona preko ekrana."},
+    {"kriterij": "Pristupačnost", "max": 5, "bodovi": 4.5, "status": "provjereno",
+     "dokaz": "axe: 0 critical/serious na 82 učitavanja, 1 moderate (region); pa11y WCAG2AA: bez nalaza na 6 predložaka; mega izbornik Tab/Enter/Esc s povratom fokusa; fokus vidljiv na 5 provjerenih predložaka; zoom 200 % bez bočnog pomicanja; izjava o pristupačnosti postoji."},
+    {"kriterij": "Performanse", "max": 5, "bodovi": 0, "status": "neprovjereno",
+     "dokaz": "Indikativno, ne boduje se: Lighthouse mobilno na statičnoj naslovnici (lokalni poslužitelj, 3 pokretanja): 97, LCP 2,1 s, CLS 0,02, TBT 0 ms, 295 KiB. Za provjeru: izgrađena tema sa stvarnim sadržajem i lokalnim fontovima, medijan 3."},
+    {"kriterij": "Održavanje i skalabilnost", "max": 5, "bodovi": 0, "status": "neprovjereno",
+     "dokaz": "Nema CMS-a. Za provjeru: test s urednikom agencije (vijest, projekt, usluga, status poziva, <= 10 min po zadatku) i pisane upute."}
+  ],
+  "scenariji": {
+    "S1_nacelnik_OJN": {"klikovi_1440": 2, "klikovi_390": 2, "ishod": "prolazi navigacijski; rok i naknada [u pripremi]"},
+    "S2_procelnik_dokumenti": {"klikovi_1440": 2, "klikovi_390": 3, "ishod": "prolazi; 'Kako teče' prazan"},
+    "S3_gradanin_sufinanciranje": {"klikovi_1440": 2, "klikovi_390": 2, "ishod": "prolazi; obrazac s potvrdom; EnU-5/26 u 1 kliku"},
+    "S4_suvlasnik_visestambena": {"klikovi_1440": 2, "klikovi_390": 2, "ishod": "prolazi strukturno; odluka i dokumentacija [PROVJERITI]; ikona preko ekrana na događaju"},
+    "S5_medunarodni_partner": {"klikovi_1440": 2, "klikovi_390": 3, "ishod": "prolazi; kontakt za suradnju i PIC [to be confirmed]"},
+    "S6_novinar": {"klikovi_1440": 2, "klikovi_390": 2, "ishod": "prolazi; imenovana osoba iznad pregiba"},
+    "S7_samo_mobitel": {"ishod": "prolazi"},
+    "S8_urednik_CMS": {"ishod": "neprovjereno"}
+  },
+  "status_nalaza_iteracije_0": {
+    "K1": "riješeno", "K2": "riješeno", "K3": "riješeno",
+    "V1": "djelomično", "V2": "većinom riješeno (3 usluge bez stranice)", "V3": "riješeno strukturno", "V4": "riješeno", "V5": "nije (odgođeno za gradnju)", "V6": "riješeno",
+    "S1": "riješeno", "S2": "riješeno", "S3": "riješeno", "S4": "nije (odgođeno za gradnju)", "S5": "riješeno", "S6": "riješeno",
+    "nisko_region": "nije", "nisko_kompas": "nije (nije uvjet)"
+  },
+  "regresije": "funkcionalnih nema; novi kvarovi samo u novim predlošcima (N1, N4)"
+}

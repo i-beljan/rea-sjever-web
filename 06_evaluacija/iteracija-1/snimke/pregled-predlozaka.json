@@ -1,0 +1,2022 @@
+{
+ "1440/404.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 1433,
+  "oznake_u_zagradama": 1,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/alat-pitai.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3867,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/alati.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3135,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/dogadaj-primjer-prijave-otvorene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4638,
+  "oznake_u_zagradama": 10,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/dogadaj-radionica-visestambene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3405,
+  "oznake_u_zagradama": 3,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/dokumenti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 2921,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/en-naslovnica.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3904,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [
+   "CROSS-EV",
+   "E-WATER",
+   "BauNOW",
+   "OUR-CEE"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "1440/en-o-nama.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 5328,
+  "oznake_u_zagradama": 19,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "1440/en-projekt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3000,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "1440/index.html": {
+  "axe": [],
+  "visina_px": 4102,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/izjava-o-pristupacnosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3808,
+  "oznake_u_zagradama": 18,
+  "mrtve_poveznice_#": [
+   "Accessibility statement in English"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/javni-poziv-enu-5-26.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3506,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/javni-pozivi.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 2635,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/kontakt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3110,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/naslovnica.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 7525,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [
+   "OUR-CEE",
+   "CROSS-EV",
+   "U Koprivnici održan drugi sastanak partnera projekta CROSS-E"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/novosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3238,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [
+   "U Koprivnici održan drugi sastanak partnera projekta CROSS-E",
+   "Gradovi i općine, iskoristite bespovratna sredstva od 60.000",
+   "REA Sjever na završnoj konferenciji projekta OUR-CEE u Bukur",
+   "GeoBuilding: učenici srednjih škola iz Mađarske i Hrvatske n",
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U Bruxellesu održan početni sastanak partnera projekta FACTO",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en",
+   "ISGE obveza za gradove i općine: što propisuje Zakon o energ",
+   "Objedinjena javna nabava energenata: ključne prednosti za gr"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/o-agenciji.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 2805,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/pretraga-prazno.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 1864,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/pretraga.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 2621,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/projekt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4261,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [
+   "vijest 30. 9. 2025.",
+   "Webinar: bioklimatski dizajn i osiguranje kvalitete izvedbe",
+   "Drugi trening o energetskoj obnovi javnih zgrada, Sisak",
+   "Studijsko putovanje, München",
+   "Prvi trening o energetskoj obnovi javnih zgrada, Čakovec",
+   "Forum energetske obnove, Virovitica",
+   "Radionica za nacionalne donositelje odluka",
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/projekti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3339,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [
+   "CROSS-EV",
+   "E-WATER",
+   "INDIGENUM",
+   "GeoBuilding",
+   "FACTORENO",
+   "SKILLSBOOST SEE",
+   "BauNOW",
+   "RuralMED Mobility",
+   "OUR-CEE",
+   "I-PRODER",
+   "ProcuraMED",
+   "European City Calculator",
+   "nZEB Ready",
+   "CRO skills RELOAD"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/publika-gradani.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4041,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/publika-gradovi-i-opcine.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4526,
+  "oznake_u_zagradama": 15,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/publika-javne-ustanove.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4150,
+  "oznake_u_zagradama": 10,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/publika-poduzeca.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3974,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/referenca-secap-sredisnja-podravina.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3644,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [
+   "Zajednički SECAP na stranici općine [poveznica: provjeriti g"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/reference.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3224,
+  "oznake_u_zagradama": 22,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/savjetovanje.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4325,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/tim.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3809,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-akcijski-plan-energetske-ucinkovitosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4849,
+  "oznake_u_zagradama": 17,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-isge.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 6253,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-klimatsko-potvrdivanje.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 6445,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-ojn.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 6197,
+  "oznake_u_zagradama": 19,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-plan-rasvjete.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 5399,
+  "oznake_u_zagradama": 15,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-secap.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 6261,
+  "oznake_u_zagradama": 14,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluga-strategija-zelene-urbane-obnove.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4715,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/usluge.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3585,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/vijest.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 2414,
+  "oznake_u_zagradama": 1,
+  "mrtve_poveznice_#": [
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/vodic-visestambene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 3674,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/vodic.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4185,
+  "oznake_u_zagradama": 21,
+  "mrtve_poveznice_#": [
+   "Službena najava (vanjska stranica)",
+   "Službeni tekst poziva"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "1440/za-medije.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 2,
+    "t": [
+     ".skip",
+     ".util > .wrap > p"
+    ]
+   }
+  ],
+  "visina_px": 4242,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [
+   "Gradovi i općine, iskoristite bespovratna sredstva od 60.000"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/404.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 2588,
+  "oznake_u_zagradama": 1,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/alat-pitai.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5924,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/alati.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 4547,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/dogadaj-primjer-prijave-otvorene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6006,
+  "oznake_u_zagradama": 10,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/dogadaj-radionica-visestambene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 4645,
+  "oznake_u_zagradama": 3,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/dokumenti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 7122,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/en-naslovnica.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6835,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [
+   "CROSS-EV",
+   "E-WATER",
+   "BauNOW",
+   "OUR-CEE"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "390/en-o-nama.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 10272,
+  "oznake_u_zagradama": 19,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "390/en-projekt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 4870,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 1,
+  "og": 0
+ },
+ "390/index.html": {
+  "axe": [],
+  "visina_px": 9083,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/izjava-o-pristupacnosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5945,
+  "oznake_u_zagradama": 18,
+  "mrtve_poveznice_#": [
+   "Accessibility statement in English"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/javni-poziv-enu-5-26.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5516,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/javni-pozivi.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 4555,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/kontakt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 4763,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/naslovnica.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 8471,
+  "oznake_u_zagradama": 5,
+  "mrtve_poveznice_#": [
+   "OUR-CEE",
+   "CROSS-EV",
+   "U Koprivnici održan drugi sastanak partnera projekta CROSS-E"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/novosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5086,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [
+   "U Koprivnici održan drugi sastanak partnera projekta CROSS-E",
+   "Gradovi i općine, iskoristite bespovratna sredstva od 60.000",
+   "REA Sjever na završnoj konferenciji projekta OUR-CEE u Bukur",
+   "GeoBuilding: učenici srednjih škola iz Mađarske i Hrvatske n",
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U Bruxellesu održan početni sastanak partnera projekta FACTO",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en",
+   "ISGE obveza za gradove i općine: što propisuje Zakon o energ",
+   "Objedinjena javna nabava energenata: ključne prednosti za gr"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/o-agenciji.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5675,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/pretraga-prazno.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 2813,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/pretraga.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 3872,
+  "oznake_u_zagradama": 2,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/projekt.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6954,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [
+   "vijest 30. 9. 2025.",
+   "Webinar: bioklimatski dizajn i osiguranje kvalitete izvedbe",
+   "Drugi trening o energetskoj obnovi javnih zgrada, Sisak",
+   "Studijsko putovanje, München",
+   "Prvi trening o energetskoj obnovi javnih zgrada, Čakovec",
+   "Forum energetske obnove, Virovitica",
+   "Radionica za nacionalne donositelje odluka",
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/projekti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 7274,
+  "oznake_u_zagradama": 6,
+  "mrtve_poveznice_#": [
+   "CROSS-EV",
+   "E-WATER",
+   "INDIGENUM",
+   "GeoBuilding",
+   "FACTORENO",
+   "SKILLSBOOST SEE",
+   "BauNOW",
+   "RuralMED Mobility",
+   "OUR-CEE",
+   "I-PRODER",
+   "ProcuraMED",
+   "European City Calculator",
+   "nZEB Ready",
+   "CRO skills RELOAD"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/publika-gradani.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6248,
+  "oznake_u_zagradama": 4,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/publika-gradovi-i-opcine.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 7622,
+  "oznake_u_zagradama": 14,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/publika-javne-ustanove.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6475,
+  "oznake_u_zagradama": 10,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/publika-poduzeca.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6099,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/referenca-secap-sredisnja-podravina.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5039,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [
+   "Zajednički SECAP na stranici općine [poveznica: provjeriti g"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/reference.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6897,
+  "oznake_u_zagradama": 22,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/savjetovanje.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6385,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/tim.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6685,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-akcijski-plan-energetske-ucinkovitosti.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 7010,
+  "oznake_u_zagradama": 17,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-isge.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 9165,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-klimatsko-potvrdivanje.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 8956,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-ojn.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 8885,
+  "oznake_u_zagradama": 20,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-plan-rasvjete.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 7608,
+  "oznake_u_zagradama": 15,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-secap.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 9074,
+  "oznake_u_zagradama": 14,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluga-strategija-zelene-urbane-obnove.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6713,
+  "oznake_u_zagradama": 13,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/usluge.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6549,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/vijest.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 3804,
+  "oznake_u_zagradama": 1,
+  "mrtve_poveznice_#": [
+   "U sklopu projekta REDESIGN održan online webinar Bioklimatsk",
+   "U sklopu projekta REDESIGN u Sisku održan drugi trening o en"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/vodic-visestambene.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5509,
+  "oznake_u_zagradama": 7,
+  "mrtve_poveznice_#": [],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/vodic.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 5659,
+  "oznake_u_zagradama": 21,
+  "mrtve_poveznice_#": [
+   "Službena najava (vanjska stranica)",
+   "Službeni tekst poziva"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ },
+ "390/za-medije.html": {
+  "axe": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "t": [
+     ".skip"
+    ]
+   }
+  ],
+  "visina_px": 6302,
+  "oznake_u_zagradama": 11,
+  "mrtve_poveznice_#": [
+   "Gradovi i općine, iskoristite bespovratna sredstva od 60.000"
+  ],
+  "vanjski_hostovi": [
+   "fonts.googleapis.com",
+   "fonts.gstatic.com"
+  ],
+  "jsonld": 0,
+  "canonical": false,
+  "hreflang": 0,
+  "og": 0
+ }
+}
