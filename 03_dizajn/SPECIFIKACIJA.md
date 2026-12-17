@@ -171,6 +171,10 @@ Provjere svih 31 predložaka + `index` i `komponente` (1440 i 390 px): axe 0 kr�
 
 Novi CSS (odjeljci 59–65) i JS (11 sklopivo ispod točke, 12 filtar publike) opisani su u `design-system/README.md` § 8a; živi primjeri `design-system/komponente.html#iteracija1`.
 
+## 4d. Iteracija 1b (17. 12. 2026.)
+
+Ciljani popravci prema A6 (N1, N3, N4, N5, N6): zadana veličina svim SVG ikonama (globalno `:where()` pravilo + atributi), pregled logotipa na Za medije (komponenta `.logo-prev`, odj. 66), 0 W3C Nu pogrešaka, obvezno „Gdje živite?” (`fieldset[data-req-group]` u `komponente.js` § 5), jedan izvor obveza `predlosci/_izvor/podaci_obveze.py` (u CMS-u: zapis „obveza” koji čitaju i tablica i usluga), usluge bez stranice imaju opis i gumb upita. Pojedinosti: `SAZETAK-F3.md`, „Iteracija 1b”.
+
 ## 4c. Iteracija 1, I1-A3b: sadržaj u predlošcima (17. 12. 2026.)
 
 Ulaz: `02_strategija/sadrzaj/*.md` (A2), odluke A0 (a)–(d). Izvor: `predlosci/_izvor/` (`gen_usluge.py` generira šest `usluga-<slug>.tpl.html`; `savjetovanje.tpl.html`, `vodic-visestambene.tpl.html`, stanja događaja u `dogadaj.tpl.html`; izmjene u postojećim `*.tpl.html` i `build_i1.py`).

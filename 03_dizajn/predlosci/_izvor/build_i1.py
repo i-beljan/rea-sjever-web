@@ -46,14 +46,22 @@ def cat_rows(items, other=False):
         sl, t, desc, auds = it[:4]
         href = B.svc_href(sl)
         own = B.svc_has_page(sl) or other
-        note = '' if own else f' {PH("stranica usluge u pripremi")}'
+        note = ''
         if sl in ('obnova-poslovnih-prostora', 'suncane-elektrane-poslovni-krovovi'):
             note = f' {PH("PROVJERITI — čeka potvrdu nositelja usluge")}'
         ai = ' <span class="tag tag--ai">AI</span>' if t.startswith('PITAI') else ''
         name = f'<a href="{href}">{t}</a>{ai}' if own else f'<b>{t}</b>{ai}'
-        out += (f'<tr id="{sl}" data-aud="{auds}"><th scope="row" class="svc-cat__name" data-l="Usluga">{name}{note}<p>{desc}</p></th>'
+        upit = f'kontakt.html?usluga={KONTAKT_TEMA[sl]}#upit'
+        if own:
+            cta = f'<a class="tlink" href="{upit}">Pošaljite upit<span class="vh">: {t}</span></a>'
+            more = ''
+        else:
+            # N5: usluga bez vlastite stranice: kratak opis i gumb upita s unaprijed odabranom temom
+            cta = f'<a class="btn btn--s" href="{upit}">Pošaljite upit<span class="vh">: {t}</span></a>'
+            more = '<p>Za ovu uslugu zasad nema posebne stranice. Upit prosljeđujemo osobi koja je vodi, a ona vam odgovara.</p>'
+        out += (f'<tr id="{sl}" data-aud="{auds}"><th scope="row" class="svc-cat__name" data-l="Usluga">{name}{note}<p>{desc}</p>{more}</th>'
                 f'<td data-l="Za koga">{aud_tags(auds)}</td>'
-                f'<td data-l="Upit"><a class="tlink" href="kontakt.html?usluga={KONTAKT_TEMA[sl]}#upit">Pošaljite upit<span class="vh">: {t}</span></a></td></tr>')
+                f'<td data-l="Upit">{cta}</td></tr>')
     return out
 
 

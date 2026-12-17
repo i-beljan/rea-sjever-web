@@ -98,15 +98,24 @@
     var sum = $('.error-summary', f);
     f.addEventListener('submit', function (e) {
       var errs = [];
-      $$('[data-err]', f).forEach(function (inp) {
+      $$('[data-err]:not(fieldset)', f).forEach(function (inp) {
         var wrap = inp.closest('.field'), msg = $('.error-msg', wrap), bad = false;
         if (inp.type === 'email') bad = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value.trim());
         else bad = !inp.value.trim();
         wrap.classList.toggle('field--error', bad);
         if (msg) { msg.hidden = !bad; }
-        if (bad) { inp.setAttribute('aria-invalid', 'true'); errs.push({ id: inp.id, t: inp.getAttribute('data-err') }); }
+        if (bad) { inp.setAttribute('aria-invalid', 'true'); errs.push({ id: inp.id, t: inp.getAttribute('data-err'), el: inp }); }
         else inp.removeAttribute('aria-invalid');
       });
+      /* obvezna skupina izbora (radio): fieldset[data-req-group]; poruka u data-err, prvi radio je odredište poveznice */
+      $$('fieldset[data-req-group]', f).forEach(function (fs) {
+        var first = $('input[type=radio]', fs), msg = $('.error-msg', fs), bad = !$('input[type=radio]:checked', fs);
+        fs.classList.toggle('field--error', bad);
+        if (msg) msg.hidden = !bad;
+        if (bad) { fs.setAttribute('aria-invalid', 'true'); errs.push({ id: first.id, t: fs.getAttribute('data-err'), el: fs }); }
+        else fs.removeAttribute('aria-invalid');
+      });
+      errs.sort(function (a, b) { return a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1; }); /* redoslijed kao u obrascu */
       if (errs.length) {
         e.preventDefault();
         if (sum) {

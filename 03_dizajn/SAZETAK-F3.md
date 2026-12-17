@@ -51,3 +51,18 @@ Provjere: axe 0 kršenja (6 stranica × 1440 i 390 px), jedan H1, nema ciljeva <
 - Popravci: strelice paginacije bez `aria-label`; poveznice zaglavlja i podnožja stvarne (u `build.py`); filtri sklopljeni ispod 760 px (`details/summary`, bez JS-a otvoreno); „Oznaka financiranja” je izbor (EU program / EUKI / EGP i Norveški fondovi / drugo).
 - Jedna skripta: `predlosci/_izvor/build_sve.py` gradi svih 22 predložaka, `komponente.html` i `predlosci/index.html` (pregled za naručitelja).
 - Provjere svih predložaka na 1440 i 390 px (`snimke/provjere-sve.json`, `snimke/axe-sve.json`): axe 0 kršenja, jedan H1, bez ciljeva < 24 px, bez bočnog pomicanja na 320 px, bez JS grešaka. Neprovjereno: čitači zaslona, Safari/Firefox, zum 400 %.
+
+
+## Iteracija 1b (17. 12. 2026.): ciljani popravci predložaka (N1, N3, N4, N5, N6)
+
+Ulaz: `06_evaluacija/iteracija-1/IZVJESCE.md`, `snimke/vnu-greske.txt`. Mijenja se izvor (`predlosci/_izvor/`), ne gotov HTML; sve gradi `build_sve.py`.
+
+| Nalaz | Rješenje |
+|---|---|
+| N1 ikone | Pravilo `:where(svg[viewBox="0 0 24 24"]) { 1.25em }` na vrhu `komponente.css` (specifičnija pravila komponenti ga nadjačavaju) + atributi `width="24" height="24"` na svim inline ikonama u izvoru (`ic()` i predlošci). Izmjereno: nijedna ikona 24 × 24 nije šira od 32 px ni na jednom od 41 predloška + `komponente.html`, na 1440 i 390 px. Za medije: pregled logotipa (nova komponenta `.logo-prev`, odjeljak 66) na bijeloj i plavoj podlozi, ispred tablice preuzimanja. |
+| N4 W3C | Nu: 0 pogrešaka na 41 predlošku i `komponente.html`. `<p>` u `<span>`: obrada ćelija (`build.py`) koristi `div.cell` ako ćelija sadrži blokovske elemente. Naslovi: `usluga-ojn` koraci dijagrama h4 → h3; `publika-gradani` rezultat „Gdje živite?” h3 → h2 (`.h3` veličina). `autocomplete="street-address"` na `input` zamijenjen s `off` (adresa zgrade nije adresa osobe). |
+| N6 obrazac | „Gdje živite?” obvezno: `fieldset[data-req-group][data-err]`, poruka uz polje, stavka u sažetku (poveznica fokusira prvi radio), sažetak poredan kao obrazac. Ispitano: prazno slanje → 4 stavke, fokus na sažetku, ispunjeno slanje → potvrda, 0 JS grešaka. |
+| N3 jedan izvor | Novi `predlosci/_izvor/podaci_obveze.py` (ISGE, plan rasvjete, AP EnU, SECAP: tko, propis, rok, izvor, što se provjerava). Čitaju ga `gen_usluge.py` (rok u „Ukratko”, propis i izvor u odjeljku o osnovi) i `build.py` (tablica obveza na Gradovi i općine, `{{OBVEZE}}`). Tablica sada pokazuje ZEU NN 155/25 za ISGE i NN 14/19 za plan rasvjete; AP EnU i rok plana rasvjete ostaju `[PROVJERITI]`. |
+| N5 usluge bez stranice | Tri usluge (priprema energetskih projekata, lokalni programi obnove kuća, savjetovanje mještana): oznaka „u pripremi” uklonjena; kratak opis + rečenica o prosljeđivanju + gumb „Pošaljite upit” s unaprijed odabranom temom (`kontakt.html?usluga=…#upit`). |
+
+Provjere (`snimke/provjere-sve.json`, `snimke/i1b-*.png`): axe 0 kršenja; točno jedan H1; nema ciljeva dodira < 24 px; nema bočnog pomicanja na 320 px; 0 JS grešaka; 0 mrtvih poveznica na datoteke; vnu 0 pogrešaka (ostaje jedno informativno upozorenje: `pretraga-prazno` bez naslova u odjeljku). Neprovjereno: čitači zaslona, Safari/Firefox. Google Fonts, JSON-LD, canonical, og: i hreflang ostaju za gradnju (A4).

@@ -8,11 +8,14 @@ import json, os, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(D)                                   # 03_dizajn/predlosci
 DSDIR = os.path.join(os.path.dirname(OUT), 'design-system')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import podaci_obveze
 rd = lambda p: open(p, encoding='utf-8').read()
 
 # ---------------------------------------------------------------- ikone
 def ic(body, sw='2'):
-    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
+    return (f'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{body}</svg>')
 I = {
     'ARR': ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
@@ -238,6 +241,8 @@ def footer(ds, p=''):
 
 def links(s, p=''):
     """Zajedničke poveznice u izvoru: {{U:slug}} = stranica usluge (ili redak u katalogu), {{L:ključ}} = postojeća stranica / karta."""
+    if '{{OBVEZE}}' in s:
+        s = s.replace('{{OBVEZE}}', podaci_obveze.tablica_redovi())
     s = re.sub(r'\{\{U:([a-z0-9-]+)\}\}', lambda m: svc_href(m.group(1), p), s)
     L = dict(LIVE, **{'karta-kc': MAP_KC, 'karta-vz': MAP_VZ})
     return re.sub(r'\{\{L:([a-z0-9-]+)\}\}', lambda m: L[m.group(1)], s)
@@ -249,7 +254,7 @@ def finish(s):
     0) zajedničke poveznice {{U:…}} i {{L:…}} (ako ih builder nije već razriješio)."""
     s = links(s)
     s = re.sub(r'(<t[hd][^>]*\sdata-l="[^"]*"[^>]*>)(.*?)(</t[hd]>)',
-               lambda m: m.group(0) if m.group(2).startswith('<span class="cell">') else f'{m.group(1)}<span class="cell">{m.group(2)}</span>{m.group(3)}', s, flags=re.S)
+               lambda m: m.group(0) if m.group(2).startswith(('<span class="cell">', '<div class="cell">')) else (f'{m.group(1)}<div class="cell">{m.group(2)}</div>{m.group(3)}' if re.search(r'<(p|ul|ol|div|table|dl)[\s>]', m.group(2)) else f'{m.group(1)}<span class="cell">{m.group(2)}</span>{m.group(3)}'), s, flags=re.S)
     s = re.sub(r'(<form class="filter[^"]*"[^>]*>)(.*?)(</form>)',
                lambda m: (f'{m.group(1)}<details class="filter__fold" open><summary class="filter__sum"><span>Filtriraj</span><span class="filter__count"></span></summary>'
                           f'<div class="filter__grid">{m.group(2)}</div></details>{m.group(3)}'), s, flags=re.S)

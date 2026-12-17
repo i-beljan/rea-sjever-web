@@ -99,9 +99,10 @@
               <option value="suncana-elektrana">Sunčana elektrana na krovu kuće</option>
               <option value="ostalo">Ostalo</option>
             </select></div>
-          <fieldset class="field"><legend>Gdje živite?</legend>
+          <fieldset class="field" data-req-group data-err="Odaberite gdje živite" aria-describedby="s-mjesto-e"><legend>Gdje živite?</legend>
+            <p class="error-msg" id="s-mjesto-e" hidden>{{I:ERR}}Odaberite gdje živite. O tome ovisi je li savjet za vas besplatan</p>
             <div class="choices">
-              <label class="choice"><input type="radio" name="mjesto" value="Koprivnica"><span>Koprivnica</span></label>
+              <label class="choice"><input type="radio" id="s-mjesto-1" name="mjesto" value="Koprivnica"><span>Koprivnica</span></label>
               <label class="choice"><input type="radio" name="mjesto" value="Varaždin"><span>Varaždin</span></label>
               <label class="choice"><input type="radio" name="mjesto" value="Virovitica"><span>Virovitica</span></label>
               <label class="choice"><input type="radio" name="mjesto" value="drugo"><span>Drugo mjesto</span></label>

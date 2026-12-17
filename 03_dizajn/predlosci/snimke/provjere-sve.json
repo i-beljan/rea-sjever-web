@@ -80,10 +80,10 @@
    "drugoVidljivo": true
   },
   "savjetovanjeGreske": {
-   "errors": 3,
+   "errors": 4,
    "focus": "error-summary"
   },
-  "savjetovanjePotvrda": true,
+  "savjetovanjePotvrda": false,
   "uslugaGreske": {
    "errors": 3,
    "uslugaOdabrana": "secap"

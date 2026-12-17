@@ -14,6 +14,9 @@ body {
   color: var(--text); background: var(--surface); font-kerning: normal;
 }
 img, svg { display: block; max-width: 100%; }
+/* Zaštita: svaka ikona (inline SVG viewBox 24x24) ima zadanu veličinu i bez klase komponente; pravila komponenti
+   (.btn svg, .tlink svg …) su specifičnija i nadjačavaju je. Atributi width/height u HTML-u su druga crta obrane. */
+:where(svg[viewBox="0 0 24 24"]) { width: 1.25em; height: 1.25em; flex: none; }
 h1, h2, h3, h4 { margin: 0; color: var(--heading); font-weight: var(--fw-semibold); line-height: var(--lh-head); letter-spacing: -.015em; text-wrap: balance; }
 h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); }
 h2 { font-size: var(--fs-h2); }
@@ -407,7 +410,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .lanes__box { border: 2px solid var(--c-blue); border-radius: var(--radius-s); padding: var(--sp-3); height: 100%; background: #fff; }
 .lanes__box--you { border-color: var(--c-green-700); background: var(--c-green-50); }
 .lanes__box b { font-family: var(--font-mono); font-size: .8125rem; font-weight: 400; color: var(--text-2); }
-.lanes__box h4 { font-size: 1.0625rem; line-height: 1.3; margin: 4px 0; }
+.lanes__box h3, .lanes__box h4 { font-size: 1.0625rem; line-height: 1.3; margin: 4px 0; }
 .lanes__box p { font-size: .875rem; line-height: 1.4; color: var(--text-2); }
 .lanes-wrap .steps { display: none; }
 @media (max-width: 899px) { .lanes { display: none; } .lanes-wrap .steps { display: block; } }
@@ -625,9 +628,9 @@ fieldset.field { border: 0; margin: 0 0 var(--sp-5); padding: 0; min-width: 0; }
 .where .choice { background: #fff; border: 1px solid var(--c-line-ui); border-radius: var(--radius-s); padding: 0 var(--sp-3); min-height: 52px; }
 .where .choice:has(input:checked) { border: 2px solid var(--c-blue); box-shadow: inset 0 0 0 1px var(--c-blue); font-weight: var(--fw-semibold); }
 .where__result { margin-top: var(--sp-4); padding: var(--sp-4); background: #fff; border-left: 4px solid var(--c-green-700); }
-.where__result h3 { font-size: 1.25rem; color: var(--c-green-700); margin-bottom: 4px; }
+.where__result h2, .where__result h3 { font-size: 1.25rem; color: var(--c-green-700); margin-bottom: 4px; }
 .where__result--other { border-left-color: var(--c-blue); }
-.where__result--other h3 { color: var(--c-blue); }
+.where__result--other h2, .where__result--other h3 { color: var(--c-blue); }
 @media (max-width: 479px) { .where .choices { grid-template-columns: 1fr; } }
 
 /* ---------- 32. Status poziva (zapis tipa Javni poziv) ---------- */
@@ -1099,3 +1102,15 @@ mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-
 .event-when { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: baseline; margin-top: var(--sp-4); }
 .event-when b { font-size: var(--fs-num-m); line-height: 1.05; color: var(--c-blue); font-variant-numeric: tabular-nums; }
 .agenda td:first-child, .agenda th:first-child { white-space: nowrap; }
+
+
+/* ---------- 66. Pregled logotipa (.logo-prev), iteracija 1b ----------
+   Namjena: novinar vidi logotip na podlozi na kojoj se koristi, prije preuzimanja (Za medije).
+   Stanja: statično (nema interakcije; preuzimanje je poveznica u tablici ispod). Pristupačnost: img ima alt, figcaption nosi uputu o podlozi.
+   Veličina slike je ograničena (najviše 240 px širine), pa pregled nikad ne preraste. */
+.logo-prev { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-4); }
+.logo-prev__item { margin: 0; }
+.logo-prev__box { display: flex; align-items: center; justify-content: center; padding: var(--sp-5); background: #fff; border: 1px solid var(--rule); }
+.logo-prev__box--blue { background: var(--c-blue); border-color: var(--c-blue); }
+.logo-prev__box img { width: 240px; max-width: 100%; height: auto; aspect-ratio: 403 / 143.5; }
+.logo-prev figcaption { margin-top: var(--sp-2); }

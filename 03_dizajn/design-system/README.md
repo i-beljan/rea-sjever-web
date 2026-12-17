@@ -17,7 +17,7 @@ Svaka tvrdnja na stranici ima **brojku s datumom stanja i izvorom**, **korak s o
 | Datoteka | Sadržaj |
 |---|---|
 | `tokens.css` | sve vrijednosti: boje (brand, neutralne, stanja, karta, semantičke), tipografija, razmaci, mreža, oblik, sjena, dimenzije interakcije, slojevi, pokret, prijelomne točke (komentar) |
-| `komponente.css` | 65 numeriranih odjeljaka (1–43 dio 1, 44–58 dio 2, 59–65 iteracija 1); svaki ima komentar: namjena · stanja · pristupačnost |
+| `komponente.css` | 66 numeriranih odjeljaka (1–43 dio 1, 44–58 dio 2, 59–65 iteracija 1, 66 iteracija 1b); svaki ima komentar: namjena · stanja · pristupačnost |
 | `komponente.js` | ponašanje (progresivno poboljšanje, ~10 KB, bez biblioteka): mobilni izbornik, panel Usluge, AI na klik, karta, provjera obrasca, „Gdje živite?”, kolačići, „Na ovoj stranici”, prepopunjen obrazac (`?usluga=`), filtar sklopljen na mobitelu |
 | `komponente.html` | žive komponente sa svim stanjima (zadano, hover, fokus, aktivno, onemogućeno, greška) |
 | `assets/logo-color.svg`, `assets/logo-white.svg` | logo iz `ulazi/brand/` sa skraćenim koordinatama (22 KB); oblik i boje nepromijenjeni |

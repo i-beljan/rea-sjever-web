@@ -6,7 +6,9 @@ Izvor sadržaja je ovaj skript (podaci niže); izlaz su predlošci u istom oblik
 povezano, zadnja provjera, CTA traka, obrazac upita). build_i1.py ih gradi i povezuje ({{U:slug}}).
 Pravila (INDEX.md, A0): brojke samo iz brojke-registar.md; „Kako teče” nije izmišljen (struktura s [u pripremi]);
 [PROVJERITI] ostaje vidljiv kao .ph; prazni blokovi (dokumenti, česte pogreške) se ne prikazuju."""
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from podaci_obveze import OBVEZE as OB, propis_html, rok_ili_ph
 
 D = os.path.dirname(os.path.abspath(__file__))
 ph = lambda t: f'<span class="ph">[{t}]</span>'
@@ -52,7 +54,7 @@ S.append(dict(
     desc='Izrađujemo SECAP, dvogodišnja izvješća i reviziju za gradove i općine potpisnike Sporazuma gradonačelnika. SECAP-om je obuhvaćeno 23 grada i općine.',
     lead='Izrađujemo SECAP, dvogodišnja izvješća o provedbi i reviziju za gradove i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju.',
     za='Gradovi i općine koji su pristupili Sporazumu gradonačelnika ili to namjeravaju',
-    rok=f'Izrada SECAP-a: u roku od dvije godine od odluke o pristupanju Sporazumu',
+    rok=OB['secap']['rok_kratko'],
     cijena=f'{ph("raspon cijene: objavljuje li se, provjeriti")}',
     stat=('23', 'gradova i općina obuhvaćenih SECAP-om'),
     sections=[
@@ -99,14 +101,14 @@ S.append(dict(
     desc='Svaki grad i općina mora donijeti plan rasvjete i akcijski plan vanjske rasvjete. Izrađujemo oba dokumenta, s kartama zona i planom za pet godina.',
     lead='Svaki grad i općina mora donijeti plan rasvjete i akcijski plan vanjske rasvjete. Izrađujemo oba dokumenta, s kartama zona i planom za pet godina.',
     za='Svi gradovi i općine. Zakon ih obvezuje da izrade i usvoje oba dokumenta.',
-    rok=f'Rok za donošenje: {ph("PROVJERITI — nositelj usluge; rok se ne navodi dok se ne potvrdi")}',
+    rok=f'Rok za donošenje: {ph("PROVJERITI — nositelj usluge; rok se ne navodi dok se ne potvrdi")}' if not OB['plan-rasvjete']['rok'] else OB['plan-rasvjete']['rok'],
     cijena='',
     stat=None,
     sections=[
-        ('osnova', 'Zakonska osnova', f'''<p>Prema Zakonu o zaštiti od svjetlosnog onečišćenja (NN 14/19) sve jedinice lokalne samouprave obvezne su izraditi i usvojiti:</p>
+        ('osnova', 'Zakonska osnova', f'''<p>Propis: {OB['plan-rasvjete']['propis']}. {OB['plan-rasvjete']['tko']} obvezne su izraditi i usvojiti:</p>
 <ol class="mt-3"><li><b>Plan rasvjete.</b> Planski dokument koji određuje zone ugradnje i tehničke parametre rasvjete.</li>
 <li><b>Akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete.</b> Planira gradnju nove vanjske rasvjete i usklađivanje postojeće javne rasvjete sa Zakonom.</li></ol>
-<p class="mt-3">{ph("PROVJERITI — nositelj usluge: rok za donošenje i važeća izmjena Zakona i provedbenih propisa nisu navedeni na stranici agencije")}</p>'''),
+<p class="mt-3">{ph("PROVJERITI — nositelj usluge: " + OB['plan-rasvjete']['provjeriti'])}</p>'''),
         ('dobivate', 'Što dobivate', '''<h3>Plan rasvjete</h3>''' + checks(['Kartografski dio sa zonama rasvijetljenosti, usklađenima s prostornim planom.',
          'Tekstualni dio: zakonodavni okvir, metodologija, zone rasvijetljenosti, mjere zaštite posebno osjetljivih područja i smjernice razvoja javne rasvjete.']) +
          '''<h3 class="mt-5">Akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete</h3>''' + checks([
@@ -133,7 +135,7 @@ S.append(dict(
     desc='Izrađujemo trogodišnji akcijski plan energetske učinkovitosti i godišnja izvješća o provedbi za županije i velike gradove.',
     lead='Izrađujemo trogodišnji akcijski plan energetske učinkovitosti i godišnja izvješća o provedbi za županije i velike gradove.',
     za=f'Županije i veliki gradovi (više od 35.000 stanovnika) {ph("propis se provjerava")}',
-    rok=f'Plan za 3 godine, izvješće svake godine {ph("propis se provjerava")}',
+    rok=f"{OB['akcijski-plan-energetske-ucinkovitosti']['rok_kratko']} {ph('propis se provjerava')}",
     cijena='',
     stat=None,
     notice=f'''<div class="notice notice--warn">{{{{I:WARN}}}}<div><p><b>Zakonska osnova se provjerava.</b> Stranica agencije navodi Zakon o energetskoj učinkovitosti iz 2014. Prema vijesti agencije od 6. 8. 2026. od 1. 1. 2026. na snazi je Zakon o energetskoj učinkovitosti (NN 155/25). Je li obveza akcijskog plana ostala ista, potvrđuje nositelj usluge. {ph("PROVJERITI — nositelj usluge")} Do potvrde stari zakon ne navodimo kao važeći.</p></div></div>''',
@@ -161,14 +163,14 @@ S.append(dict(
     desc='Vodimo ISGE umjesto vas: unos i provjeru podataka, mjerna mjesta i godišnje izvješće. Zakon traži unos potrošnje najmanje jednom mjesečno.',
     lead='Vodimo ISGE umjesto vas: unos i provjeru podataka, mjerna mjesta i godišnje izvješće. Zakon traži unos potrošnje najmanje jednom mjesečno.',
     za='Gradovi, općine i županije te njihovi proračunski i izvanproračunski korisnici: škole, vrtići, domovi, ustanove u kulturi i sportu',
-    rok='Unos potrošnje: najmanje jednom mjesečno (NN 155/25)',
+    rok=OB['isge']['rok_kratko'],
     cijena='',
     stat=None,
     sections=[
         ('sto', 'Što je ISGE', '<p>ISGE je nacionalni informacijski sustav za praćenje potrošnje energije i vode u javnim zgradama. Daje pregled potrošnje i troškova po objektima, u grafikonima i tablicama.</p>'),
-        ('obveze', 'Zakonska osnova i obveze', f'''<p>Izvor obveza je Zakon o energetskoj učinkovitosti (NN 155/25), na snazi od 1. 1. 2026. Zamijenio je zakon iz 2014.</p>
+        ('obveze', 'Zakonska osnova i obveze', f'''<p>Izvor obveza je {OB['isge']['propis']} Zamijenio je zakon iz 2014.</p>
 <table class="table table--stack mt-4">
-<caption class="meta">Izvor: vijest agencije „ISGE obveza za gradove i općine”, 6. 8. 2026. Zadnja provjera: {DATUM}</caption>
+<caption class="meta">Izvor: {OB['isge']['izvor']} Zadnja provjera: {DATUM}</caption>
 <thead><tr><th scope="col">Obveza</th><th scope="col">Učestalost ili prag</th></tr></thead>
 <tbody>
 <tr><th scope="row" data-l="Obveza">Unos potrošnje energije i vode u zgradama i građevinama</th><td data-l="Učestalost">najmanje <b>jednom mjesečno</b></td></tr>
