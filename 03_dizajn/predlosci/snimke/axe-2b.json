@@ -1,0 +1,138 @@
+[
+ {
+  "file": "dokumenti.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "kontakt.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "alati.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "alat-pitai.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-pozivi.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "pretraga.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "pretraga-prazno.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "404.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-naslovnica.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "izjava-o-pristupacnosti.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "dokumenti.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "kontakt.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "alati.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "alat-pitai.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "javni-pozivi.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "pretraga.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "pretraga-prazno.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "404.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "en-naslovnica.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "izjava-o-pristupacnosti.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ }
+]

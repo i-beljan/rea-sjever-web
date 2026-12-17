@@ -1,0 +1,49 @@
+/* =====================================================================
+   REA Sjever · design system · DODATAK 2b (F3 sinteza, dio 2b)
+   Učitava se nakon komponente.css. Samo tokeni, bez novih boja.
+   A0 ga pri spajanju prenosi na kraj komponente.css kao odjeljke 44–47.
+   Opis, upotreba i kontrasti: ../predlosci/NAPOMENE-2b.md
+   ===================================================================== */
+
+/* ---------- 44. Popis zadataka u jednom stupcu (rezultati pretrage) ----------
+   Isti redak kao .task (cijeli redak je cilj, prsten na retku), ali jedan stupac
+   i redak „vrsta · putanja” iznad naslova. Stanja: zadano, hover, fokus retka. */
+.task-list--1 { grid-template-columns: 1fr; }
+.task-list--1 .task { padding: var(--sp-4) 0; }
+.task-list--1 .task > :not(svg) { grid-column: 1; }
+.task__type { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.task__path { overflow-wrap: anywhere; }
+.task-list--1 .task p { max-width: var(--measure); }
+
+/* ---------- 45. Isticanje traženog pojma ----------
+   <mark> u sažetku rezultata. Tinta na jantaru 50 (#10212F na #FFF3D6, 14,87 : 1);
+   uz boju i podebljanje, pa isticanje ne ovisi samo o boji. */
+mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-semibold); padding: 0 2px; border-radius: var(--radius-xs); }
+
+/* ---------- 46. Skupina rezultata (pretraga, status poziva, dokumenti) ----------
+   H2 skupine + broj u mono oznaci. Razmak između skupina; bez ploha i kartica. */
+.rgroup + .rgroup { margin-top: var(--sp-7); }
+.rgroup > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); margin-bottom: var(--sp-4); }
+.rgroup > h2 .meta { font-weight: 400; }
+.rgroup > h2 .status { font-size: 1rem; }
+
+/* ---------- 47. Datoteka u tablici dokumenata ----------
+   Naziv-poveznica s ikonom preuzimanja; format i veličina u istoj ćeliji (mono)
+   i u skrivenom tekstu poveznice (čitač zaslona čuje „PDF, 226 KB”). */
+.doc { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--sp-2); align-items: start; }
+.doc > svg { width: 22px; height: 22px; color: var(--c-blue); margin-top: 2px; }
+.doc a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 1px 0; }
+.doc .meta { grid-column: 2; }
+@media (max-width: 759px) {
+  .table--stack td.doc-cell { display: block; padding-bottom: var(--sp-2); }
+}
+
+/* Sitnice za predloške 2b (bez novih komponenti) */
+.page-head--404 .eyebrow { color: var(--c-ink-2); }
+.tool h3 a { text-decoration: none; }
+.tool h3 a:hover { text-decoration: underline; }
+/* „Što ne radi”: ista lista kao .checks, ali ikona informacije u sekundarnoj tinti
+   (zelena kvačica bi sugerirala prednost). Ikona je aria-hidden; značenje nosi naslov. */
+.checks--not li > svg { color: var(--text-2); }
+/* Na mobitelu se putanja rezultata skriva (dugačka, a vrsta i naslov su dovoljni). */
+@media (max-width: 759px) { .task__path { display: none; } }

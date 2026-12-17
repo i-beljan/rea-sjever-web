@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PITAI – virtualni asistent općine · REA Sjever</title>
+<meta name="description" content="PITAI odgovara mještanima iz javnih dokumenata općine, jednostavnim jezikom i uz izvor, na hrvatskom, mađarskom i engleskom. Kako radi i kako ga uvesti u vašu općinu.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/komponente.css">
+<link rel="stylesheet" href="../design-system/dodatak-2b.css">
+</head>
+<body>
+<div class="cookie" id="cookie" role="region" aria-labelledby="cookie-h" hidden>
+  <div class="wrap cookie__grid">
+    <div><h2 id="cookie-h">Kolačići na ovoj stranici</h2>
+      <p>Nužni kolačići omogućuju rad stranice. Analitičke kolačiće koristimo samo ako ih prihvatite. <a href="#">Politika kolačića</a></p></div>
+    <div class="cookie__act">
+      <button class="btn btn--secondary" type="button" data-cookie="prihvati">Prihvati analitičke</button>
+      <button class="btn btn--secondary" type="button" data-cookie="odbij">Odbij analitičke</button>
+    </div>
+  </div>
+</div>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<div class="util">
+  <div class="wrap">
+    <p>Javna, neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice</p>
+    <nav aria-label="Pomoćni izbornik">
+      <ul>
+        <li><a href="#">Novosti</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="pretraga.html">Pretraga</a></li>
+        <li><a class="lang" href="en-naslovnica.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="naslovnica.html"><img src="../design-system/assets/logo-color.svg" width="196" height="70" alt="Regionalna energetska agencija Sjever, naslovnica"></a>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <div class="nav__group"><span class="nav__label" id="nl-a">Za koga</span><ul aria-labelledby="nl-a"><li class="nav__item"><a class="nav__link" href="publika-gradovi-i-opcine.html">Gradovi i općine</a></li><li class="nav__item"><a class="nav__link" href="#">Javne ustanove</a></li><li class="nav__item"><a class="nav__link" href="publika-gradani.html">Građani</a></li></ul></div>
+      <div class="nav__group"><span class="nav__label" id="nl-b">Što nudimo</span><ul aria-labelledby="nl-b"><li class="nav__item nav__item--mega"><a class="nav__link" href="#">Usluge</a><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-usluge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span class="vh">Prikaži usluge</span></button><div class="mega" id="mega-usluge" hidden><div class="mega__grid"><section><h3><span class="meta">01</span>Nabava i potrošnja energije</h3><ul><li><a href="usluga-ojn.html">Objedinjena javna nabava električne energije i prirodnog plina</a></li><li><a href="#">Upravljanje i održavanje ISGE-a</a></li></ul></section><section><h3><span class="meta">02</span>Planski dokumenti</h3><ul><li><a href="#">Plan rasvjete i akcijski plan vanjske rasvjete</a></li><li><a href="#">Akcijski plan energetske učinkovitosti i godišnja izvješća</a></li><li><a href="#">SECAP</a></li></ul></section><section><h3><span class="meta">03</span>Priprema projekata</h3><ul><li><a href="#">Klimatsko potvrđivanje</a></li><li><a href="#">Strategija zelene urbane obnove</a></li><li><a href="#">Priprema energetskih projekata</a></li></ul></section><section><h3><span class="meta">04</span>Podrška mještanima</h3><ul><li><a href="#">Lokalni programi energetske obnove kuća</a></li><li><a href="#">Energetsko savjetovanje mještana</a></li><li><a href="#">PITAI – virtualni asistent općine</a></li></ul></section></div><p class="mega__foot"><a class="tlink" href="#">Sve usluge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#">Reference po županijama <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tlink" href="#">Ne znate koja vam usluga treba? Pošaljite upit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></li><li class="nav__item"><a class="nav__link" href="#">Projekti</a></li><li class="nav__item"><a class="nav__link" href="#" aria-current="true">Znanje i alati</a></li><li class="nav__item"><a class="nav__link" href="#">O agenciji</a></li></ul></div>
+    </nav>
+    <div class="m-actions">
+      <a class="icon-btn" href="tel:+38548289245"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Nazovite</a>
+      <a class="icon-btn" href="pretraga.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Pretraga</a>
+      <button class="icon-btn" type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Izbornik</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Glavni izbornik (mobitel)" data-open="false">
+    <div class="wrap">
+      <h2>Za koga</h2><ul><li><a href="publika-gradovi-i-opcine.html">Gradovi i općine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#">Javne ustanove <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="publika-gradani.html">Građani <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <h2>Što nudimo</h2><ul><li><a href="#">Usluge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#">Projekti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#" aria-current="true">Znanje i alati <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#">O agenciji <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <p class="mnav__util"><a href="#">Novosti</a><a href="kontakt.html">Kontakt</a><a href="en-naslovnica.html" lang="en" hreflang="en">English</a></p>
+    </div>
+  </nav>
+</header>
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li><a href="naslovnica.html">Naslovnica</a></li>
+      <li><a href="#">Znanje i alati</a></li>
+      <li class="crumbs__parent"><a href="alati.html">Alati</a></li>
+      <li><span aria-current="page">PITAI</span></li>
+    </ol>
+  </nav>
+
+  <!-- T12b · Stranica alata (PITAI, iz letka PITAI v3) -->
+  <div class="wrap layout-aside">
+    <header class="page-head layout-aside__main">
+      <p class="eyebrow">Alat za općine · <span class="tag tag--ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/><circle cx="12" cy="12" r="2.5"/></svg>AI asistent</span></p>
+      <h1>PITAI – virtualni asistent općine</h1>
+      <p class="lead">Mještanima odgovara na upite bilo kada, iz javnih dokumenata općine i uz navedeni izvor. Djelatnicima općine štedi vrijeme na ponavljajućim pitanjima.</p>
+    </header>
+
+    <aside class="layout-aside__side keybox keybox--sticky" aria-labelledby="key-h">
+      <h2 id="key-h">Ukratko</h2>
+      <dl>
+        <div><dt>Za koga</dt><dd>Općine i njihovi mještani</dd></div>
+        <div><dt>Jezici</dt><dd>hrvatski, mađarski, engleski</dd></div>
+        <div><dt>Gdje radi</dt><dd>Na računalu i mobitelu, bez aplikacije, na adresi općine</dd></div>
+        <div><dt>Model plaćanja</dt><dd><span class="pay pay--paid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4 4 0 1 0 0 6.8M7.5 11h6M7.5 13.5h6"/></svg>Po ponudi</span> <span class="ph">[PROVJERITI]</span></dd></div>
+        <div><dt>U radu</dt><dd>PITAI Legrad</dd></div>
+      </dl>
+      <a class="btn" href="kontakt.html?usluga=pitai#upit">Zatražite PITAI za svoju općinu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="keybox__alt">ili pišite Denisu Premecu: <a href="mailto:denis.premec@rea-sjever.hr">denis.premec@rea-sjever.hr</a></p>
+    </aside>
+
+    <div class="layout-aside__main">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Na ovoj stranici</h2>
+        <ol>
+          <li><a href="#radi">Što radi</a></li>
+          <li><a href="#ne-radi">Što ne radi</a></li>
+          <li><a href="#primjer">Primjer razgovora</a></li>
+          <li><a href="#uvodenje">Kako ga uvodimo</a></li>
+          <li><a href="#praksa">Iz prakse</a></li>
+          <li><a href="#pitanja">Česta pitanja</a></li>
+        </ol>
+      </nav>
+
+      <section class="block" id="radi" aria-labelledby="radi-h">
+        <h2 id="radi-h"><span class="n">01</span>Što PITAI radi</h2>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span><b>Odgovara iz dokumenata općine.</b> Odluke, cjenici, proračun, obavijesti – jednostavnim jezikom, uz naveden izvor.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span><b>Sažima i povezuje.</b> Sažetak sjednice vijeća bez čitanja zapisnika; uvjeti za potpore iz više dokumenata.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span><b>Razgovara na tri jezika.</b> Hrvatski, mađarski i engleski – jezik prepozna sam.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg><span><b>Općina ga sama ažurira.</b> Djelatnici sami dodaju dokumente i vijesti, a i sami ga koriste za traženje podataka.</span></li>
+        </ul>
+      </section>
+
+      <section class="block" id="ne-radi" aria-labelledby="ne-h">
+        <h2 id="ne-h"><span class="n">02</span>Što ne radi</h2>
+        <ul class="checks checks--not">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ne odgovara izvan javnih dokumenata općine.</b> Ako odgovora nema u dokumentima, to i kaže.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ne čuva povijest razgovora.</b> Infrastruktura je u EU, u skladu s GDPR-om.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Ne zamjenjuje službeni akt ni odgovor općine.</b> <span class="ph">[PROVJERITI formulaciju s nositeljem usluge]</span></span></li>
+        </ul>
+        <p class="meta mt-4">PITAI je zaseban alat za općine. Nije VIREAS, asistent za građane.</p>
+      </section>
+
+      <section class="block" id="primjer" aria-labelledby="pr-h">
+        <h2 id="pr-h"><span class="n">03</span>Primjer razgovora</h2>
+        <div class="chat mt-4" style="border:1px solid var(--rule)">
+          <p class="chat__h">PITAI <span class="meta">općina 24/7/365</span></p>
+          <div class="chat__b">
+            <p class="chat__q">Koliko iznosi potpora Općine za opremu za prvo dijete rođeno 2026.?</p>
+            <p class="chat__a">Od 1. siječnja 2026. potpora za opremu za prvo (i drugo) novorođeno dijete iznosi 500,00 eura jednokratno.<br><span class="meta">Izvor: Odluka o potpori za nabavku opreme za djecu</span></p>
+            <p class="chat__q">Koji otpad se odvozi 11.12.2026.?</p>
+            <p class="chat__a">Za petak 11.12.2026. predviđen je odvoz miješanog komunalnog otpada i papira.</p>
+          </div>
+          <p class="chat__f">Odgovara samo iz javnih dokumenata općine · ne čuva povijest razgovora · infrastruktura u EU</p>
+        </div>
+        <p class="meta mt-3">Primjeri upita: PITAI Legrad (letak PITAI, prosinac 2026.). Statični prikaz, ne pokreće asistenta.</p>
+      </section>
+
+      <section class="block" id="uvodenje" aria-labelledby="uv-h">
+        <h2 id="uv-h"><span class="n">04</span>Kako uvodimo PITAI u vašu općinu</h2>
+        <ol class="steps mt-5" aria-label="Koraci uvođenja PITAI-ja">
+          <li class="step"><h3>Odabir dokumenata</h3><p>Zajedno odaberemo dokumente na kojima će PITAI odgovarati, a općina ih dostavlja.</p><p class="step__meta"><span class="who who--both"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.5"/><path d="M3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 14.3c2.8 0 5 1.8 5 4.7"/></svg>Zajedno</span><span class="meta">opseg: po dogovoru <span class="ph">[PROVJERITI okvirni broj dokumenata]</span></span></p></li>
+          <li class="step"><h3>Učitavanje i provjera</h3><p>Učitamo dokumente i provjerimo odgovore i izvore.</p><p class="step__meta"><span class="who who--us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>Radi agencija</span><span class="meta">trajanje: <span class="ph">[u pripremi]</span></span></p></li>
+          <li class="step"><h3>Pokretanje</h3><p>Objava na adresi općine i edukacija administratora, koji ga poslije sam ažurira.</p><p class="step__meta"><span class="who who--both"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.5"/><path d="M3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 14.3c2.8 0 5 1.8 5 4.7"/></svg>Zajedno</span></p></li>
+        </ol>
+      </section>
+
+      <section class="block" id="praksa" aria-labelledby="ip-h">
+        <h2 id="ip-h"><span class="n">05</span>Iz prakse</h2>
+        <div class="case mt-4">
+          <span class="case__n num" aria-hidden="true">5</span>
+          <div>
+            <p class="eyebrow">Iz prakse · Općina Legrad</p>
+            <h3>Probni odgovori provjereni s djelatnicima Općine</h3>
+            <p>Prije pokretanja PITAI-ja Legrad probne odgovore iz pet područja (vrtić, otpad, groblja, porezi i potpore) provjerili smo s djelatnicima Općine.</p>
+          </div>
+          <a class="btn btn--on-dark btn--s ext" href="#">pitai.opcinalegrad.hr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="vh"> (vanjska stranica)</span></a>
+        </div>
+        <p class="meta mt-3">Izvor: letak PITAI (REA Sjever, prosinac 2026.). Poveznica: <span class="ph">[PROVJERITI je li PITAI Legrad javno dostupan]</span></p>
+      </section>
+
+      <section class="block" id="pitanja" aria-labelledby="faq-h">
+        <h2 id="faq-h"><span class="n">06</span>Česta pitanja</h2>
+        <div class="faq">
+          <details><summary>Koliko PITAI košta?</summary><div class="faq__a">Cijenu dajemo u ponudi, prema opsegu dokumenata. <span class="ph">[PROVJERITI model i okvirni iznos]</span></div></details>
+          <details><summary>Treba li mještanima aplikacija ili prijava?</summary><div class="faq__a">Ne. PITAI radi u pregledniku na računalu i mobitelu, na adresi općine.</div></details>
+          <details><summary>Što se događa s pitanjima koja mještani postave?</summary><div class="faq__a">PITAI ne čuva povijest razgovora. Infrastruktura je u EU, u skladu s GDPR-om.</div></details>
+          <details><summary>Tko odgovara za točnost odgovora?</summary><div class="faq__a"><span class="ph">[odgovor u pripremi: nositelj usluge]</span></div></details>
+        </div>
+      </section>
+
+      <p class="checked meta">Zadnja provjera sadržaja: 17. 12. 2026. (prema letku PITAI v3) · Kontakt za uslugu: Denis Premec, <a href="mailto:denis.premec@rea-sjever.hr">denis.premec@rea-sjever.hr</a> · <a href="#">Prijavite grešku na stranici</a></p>
+    </div>
+  </div>
+
+  <section class="band cta-band" aria-labelledby="cta-h">
+    <div class="wrap cta-band__grid">
+      <div>
+        <h2 id="cta-h">Želite PITAI <em>za svoju općinu?</em></h2>
+        <p>Javite nam se. Dogovorit ćemo koje dokumente PITAI treba i kako ga uvesti.</p>
+      </div>
+      <div>
+        <a class="btn btn--on-dark" href="kontakt.html?usluga=pitai#upit">Zatražite PITAI za svoju općinu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="channels"><a href="tel:+38548289245">048 289 245</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img class="foot__logo" src="../design-system/assets/logo-white.svg" width="210" height="75" alt="Regionalna energetska agencija Sjever">
+        <p>Javna, neprofitna ustanova. Osnivači: Grad Koprivnica, Grad Varaždin i Grad Virovitica.</p>
+        <p class="meta" style="margin-top:12px;color:var(--c-blue-100t)">Članstva: <span class="ph">[sadržaj u pripremi]</span></p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="tel:+38548289245">048 289 245</a></li>
+          <li><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a></li>
+          <li>Trg dr. Žarka Dolinara 1, Koprivnica</li>
+          <li>Trg bana Josipa Jelačića 17, Varaždin</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Transparentnost</h2>
+        <ul>
+          <li><a href="#">Pravo na pristup informacijama</a></li>
+          <li><a href="dokumenti.html">Službeni dokumenti</a></li>
+          <li><a href="dokumenti.html?sekcija=javna-nabava">Javna nabava</a></li>
+          <li><a href="#">Zaštita osobnih podataka</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Stranica</h2>
+        <ul>
+          <li><a href="izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></li>
+          <li><a href="#">Politika kolačića</a></li>
+          <li><button class="foot__linkbtn" type="button" data-cookie-open>Postavke kolačića</button></li>
+          <li><a href="#">Za medije</a></li>
+          <li><a href="#">Rad u REA Sjever</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <p>© 2026. Regionalna energetska agencija Sjever</p>
+      <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> <span class="ph">[kanali: provjeriti]</span></p>
+    </div>
+  </div>
+</footer>
+<script src="../design-system/komponente.js" defer></script>
+<script src="../design-system/dodatak-2b.js" defer></script>
+</body>
+</html>

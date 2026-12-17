@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+{{HEAD|Reference po usluzi, županiji i godini · REA Sjever|Gradovi, općine, županije i ustanove za koje smo izradili planove, SECAP-ove, klimatsko potvrđivanje i vodimo ISGE. Popis po usluzi, županiji i godini.}}
+</head>
+<body>
+{{HEADER}}
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li><a href="naslovnica.html">Naslovnica</a></li>
+      <li class="crumbs__parent"><a href="#">Usluge</a></li>
+      <li><span aria-current="page">Reference</span></li>
+    </ol>
+  </nav>
+
+  <div class="wrap layout-aside">
+    <header class="page-head layout-aside__main">
+      <p class="eyebrow">Dokaz</p>
+      <h1>Reference po usluzi, županiji i godini</h1>
+      <p class="lead">S kojim gradovima, općinama, županijama i ustanovama smo radili. Pronađite naručitelje iz svoje županije ili za uslugu koja vas zanima.</p>
+    </header>
+    <aside class="layout-aside__side aud-facts" aria-labelledby="rf-h">
+      <h2 id="rf-h" class="vh">Suradnja u brojkama</h2>
+      <ul>
+        <li class="stat"><b class="stat__v num">121</b><span class="stat__l">jedinica lokalne samouprave s kojima surađujemo</span></li>
+        <li class="stat"><b class="stat__v num">23</b><span class="stat__l">grada i općine obuhvaćena SECAP-om</span></li>
+      </ul>
+      <p class="meta">Stanje: prosinac 2026. · <a href="#">izvor: brošura REA Sjever</a></p>
+    </aside>
+  </div>
+
+  <section class="section section--tight" aria-labelledby="ist-h">
+    <div class="wrap">
+      <h2 id="ist-h" class="vh">Istaknuta studija slučaja</h2>
+      <div class="case">
+        <span class="case__n num" aria-hidden="true">7</span>
+        <div>
+          <p class="eyebrow">Studija slučaja · SECAP · Koprivničko-križevačka županija</p>
+          <h3>Sedam općina, jedan SECAP</h3>
+          <p>Zajednički SECAP za sedam općina središnje Podravine. SECAP je sve češće preduvjet za prijavu projekata.</p>
+        </div>
+        <a class="btn btn--on-dark" href="referenca-secap-sredisnja-podravina.html">Pročitajte studiju slučaja</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="popis" aria-labelledby="pop-h">
+    <div class="wrap">
+      <h2 id="pop-h" class="mb-h2">Popis referenci</h2>
+      <form class="filter" style="--filter-n:4" action="#popis" method="get" aria-label="Filtriraj reference">
+        <div class="field"><label for="r-usl">Usluga</label><select class="select" id="r-usl" name="usluga"><option>Sve usluge</option><option>Akcijski plan EnU i godišnja izvješća</option><option>SECAP</option><option>Plan rasvjete</option><option>Upravljanje i održavanje ISGE-a</option><option>Klimatsko potvrđivanje</option><option>Objedinjena javna nabava</option></select></div>
+        <div class="field"><label for="r-zup">Županija</label><select class="select" id="r-zup" name="zupanija"><option>Sve županije</option><option>Koprivničko-križevačka</option><option>Varaždinska</option><option>Virovitičko-podravska</option><option>Osječko-baranjska</option><option>Primorsko-goranska</option><option>ostale (svih 21)</option></select></div>
+        <div class="field"><label for="r-vr">Naručitelj</label><select class="select" id="r-vr" name="vrsta"><option>Svi naručitelji</option><option>Grad ili općina</option><option>Županija</option><option>Javna ustanova</option></select></div>
+        <div class="field"><label for="r-god">Godina</label><select class="select" id="r-god" name="godina" disabled aria-describedby="r-god-h"><option>Sve godine</option></select></div>
+        <button class="btn btn--secondary" type="submit">Prikaži</button>
+      </form>
+      <p class="meta mt-2" id="r-god-h">Filtar po godini radi kad se uz svaku referencu upiše godina završetka. {{PH:godine u pripremi}}</p>
+
+      <p class="mt-5"><b>Po županijama</b> <span class="muted small">(broj referenci na popisu, ne broj naručitelja)</span></p>
+      <nav class="chip-row" aria-label="Reference po županijama">{{REF_CHIPS}}</nav>
+
+      <div class="results-meta"><p class="meta" aria-live="polite">Prikazano 1–20 od {{REF_N}} referenci u {{REF_ZN}} županija</p><p class="meta">Poredano po županiji, zatim po naručitelju</p></div>
+      <table class="table table--stack">
+        <caption class="meta">Izvor: popisi „Reference” na stranicama usluga (rea-sjever.hr, 17. 12. 2026.). Objedinjena nabava ima vlastiti popis naručitelja na <a href="usluga-ojn.html#reference">stranici usluge</a>.</caption>
+        <thead><tr><th scope="col">Naručitelj</th><th scope="col">Županija</th><th scope="col">Usluga</th><th scope="col">Godina</th></tr></thead>
+        <tbody>{{REF_ROWS}}</tbody>
+      </table>
+      <nav class="pager" aria-label="Stranice popisa referenci"><span aria-current="page">1</span><a href="?str=2">2</a><a href="?str=3">3</a><a href="?str=4">4</a><a href="?str=2"><span aria-hidden="true">→</span><span class="vh">Sljedeća stranica</span></a></nav>
+    </div>
+  </section>
+
+  <section class="band cta-band" aria-labelledby="cta-h">
+    <div class="wrap cta-band__grid">
+      <div>
+        <h2 id="cta-h">Trebate isto za <em>svoju općinu?</em></h2>
+        <p>Recite nam koja vas usluga zanima. Upit usmjeravamo osobi koja je vodi.</p>
+      </div>
+      <div>
+        <a class="btn btn--on-dark" href="#">Pošaljite upit {{I:ARR}}</a>
+        <p class="channels"><a href="tel:+38548289245">048 289 245</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="{{DS}}komponente.js" defer></script>
+</body>
+</html>

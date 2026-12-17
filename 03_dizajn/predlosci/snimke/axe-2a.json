@@ -1,0 +1,106 @@
+[
+ {
+  "file": "publika-javne-ustanove.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "reference.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "referenca-secap-sredisnja-podravina.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekti.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekt.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "novosti.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vijest.html",
+  "w": 1440,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "publika-javne-ustanove.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "reference.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "referenca-secap-sredisnja-podravina.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekti.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "projekt.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "file": "novosti.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ {
+  "file": "vijest.html",
+  "w": 390,
+  "violations": [],
+  "incomplete": []
+ }
+]

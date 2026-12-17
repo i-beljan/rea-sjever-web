@@ -1,0 +1,187 @@
+{
+ "report": [
+  {
+   "page": "publika-javne-ustanove",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 290,
+   "height": 4117
+  },
+  {
+   "page": "reference",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 346,
+   "height": 3174
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 346,
+   "height": 3611
+  },
+  {
+   "page": "projekti",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 290,
+   "height": 3308
+  },
+  {
+   "page": "projekt",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 234,
+   "h1Bottom": 290,
+   "height": 4150
+  },
+  {
+   "page": "novosti",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 213,
+   "h1Bottom": 269,
+   "height": 3208
+  },
+  {
+   "page": "vijest",
+   "width": 1440,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 238,
+   "h1Bottom": 406,
+   "height": 2381
+  },
+  {
+   "page": "publika-javne-ustanove",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 164,
+   "height": 6463
+  },
+  {
+   "page": "reference",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 198,
+   "height": 7248
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 233,
+   "height": 5005
+  },
+  {
+   "page": "projekti",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 162,
+   "h1Bottom": 196,
+   "height": 7645
+  },
+  {
+   "page": "projekt",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 129,
+   "h1Bottom": 164,
+   "height": 6789
+  },
+  {
+   "page": "novosti",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 141,
+   "h1Bottom": 176,
+   "height": 5457
+  },
+  {
+   "page": "vijest",
+   "width": 390,
+   "h1": 1,
+   "overflowX": false,
+   "smallTargets": [],
+   "h1Top": 166,
+   "h1Bottom": 269,
+   "height": 3770
+  },
+  {
+   "page": "publika-javne-ustanove",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "reference",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "referenca-secap-sredisnja-podravina",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "projekti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "projekt",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "novosti",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  },
+  {
+   "page": "vijest",
+   "width": 320,
+   "overflow": false,
+   "culprits": []
+  }
+ ],
+ "errors": []
+}

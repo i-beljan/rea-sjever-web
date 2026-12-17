@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+{{HEAD|Novosti · REA Sjever|Vijesti agencije, najave događaja, stručni članci i vijesti iz europskih projekata REA Sjever.}}
+</head>
+<body>
+{{HEADER}}
+<main id="sadrzaj">
+  <nav class="crumbs wrap" aria-label="Putanja">
+    <ol>
+      <li class="crumbs__parent"><a href="naslovnica.html">Naslovnica</a></li>
+      <li><span aria-current="page">Novosti</span></li>
+    </ol>
+  </nav>
+
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Novosti</h1>
+      <p class="lead">Vijesti agencije, najave događaja, stručni članci i vijesti iz europskih projekata. Suzite popis prema vrsti, publici ili projektu.</p>
+    </header>
+  </div>
+
+  <section class="section section--tight" id="popis" aria-labelledby="pop-h">
+    <div class="wrap">
+      <h2 id="pop-h" class="vh">Popis novosti</h2>
+      <form class="filter" style="--filter-n:4" action="#popis" method="get" aria-label="Filtriraj novosti">
+        <div class="field"><label for="n-vr">Vrsta</label><select class="select" id="n-vr" name="vrsta"><option>Sve vrste</option><option>Vijest agencije</option><option>Najava</option><option>Stručni članak</option><option>Projektna vijest</option><option>Priopćenje</option></select></div>
+        <div class="field"><label for="n-pu">Za koga</label><select class="select" id="n-pu" name="publika"><option>Svi</option><option>Gradovi i općine</option><option>Javne ustanove</option><option>Građani</option></select></div>
+        <div class="field"><label for="n-pr">Projekt</label><select class="select" id="n-pr" name="projekt"><option>Svi projekti</option><option>CROSS-EV</option><option>E-WATER</option><option>FACTORENO</option><option>GeoBuilding</option><option>INDIGENUM</option><option>OUR-CEE</option><option>REDESIGN</option><option>SKILLSBOOST SEE</option></select></div>
+        <div class="field"><label for="n-go">Godina</label><select class="select" id="n-go" name="godina"><option>Sve godine</option><option>2026.</option><option>2025.</option><option>2024.</option><option>starije</option></select></div>
+        <button class="btn btn--secondary" type="submit">Prikaži</button>
+      </form>
+
+      <div class="results-meta"><p class="meta" aria-live="polite">Prikazano 1–12 od {{PH:ukupno nakon migracije}} novosti</p><p class="meta">Najnovije prvo</p></div>
+      <ol class="news-list">{{NEWS_ITEMS}}</ol>
+      <nav class="pager" aria-label="Stranice popisa novosti"><span aria-current="page">1</span><a href="?str=2">2</a><a href="?str=3">3</a><a href="?str=2"><span aria-hidden="true">→</span><span class="vh">Sljedeća stranica</span></a></nav>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="med-h">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="med-h">Za medije</h2>
+        <p class="mt-3">Logo, osnovni podaci o agenciji i kontakt za novinare.</p>
+      </div>
+      <div>
+        <p class="channels"><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a><a href="tel:+38548289245">048 289 245</a></p>
+        <p class="mt-3"><a class="tlink" href="#">Materijali za medije {{I:ARR}}</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="{{DS}}komponente.js" defer></script>
+</body>
+</html>
