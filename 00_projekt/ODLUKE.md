@@ -1,0 +1,19 @@
+# Zapisnik odluka (ADR)
+
+Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
+
+**ADR-001** · 17. 12. 2026. · Stvarni podagenti s odvojenim kontekstom, razmjena samo kroz datoteke u `rea-sjever-web/`. · Odvojeni kontekst smanjuje međusobno „zarazno” slaganje i štedi kontekst orkestratora. · Simulirane uloge u jednom razgovoru (jeftinije, ali bez neovisnosti). · A0 · prihvaćeno
+
+**ADR-002** · 17. 12. 2026. · Raspodjela modela prema PLAN.md § 1 (Haiku mehanički, Sonnet istraživanje/audit, Opus prosudba/dizajn/arhitektura/kritika). · Omjer kvalitete i troška po vrsti zadatka. · Opus za sve (skuplje, malo bolje u istraživanju); Fable za A6 (skuplje). · naručitelj (K0) · predloženo
+
+**ADR-003** · 17. 12. 2026. · Postojeći scroll koncept (`03_dizajn/prototipi/scroll-koncept-v1`) je ulaz za A3, smjer 2, a ne zadano rješenje. A6 ga ocjenjuje kao i sve ostalo. · Nastao prije istraživanja i strategije; MASTER PROMPT traži animacije samo s funkcijom. · Proglasiti ga osnovom (brže, ali preskače proces). · A0 · prihvaćeno
+
+**ADR-004** · 17. 12. 2026. · Mjerenja: lokalni Lighthouse (3 pokretanja, medijan, mobilni profil), axe-core, pa11y, W3C validacija, Schema validacija; terenski podaci (CrUX) samo ako naručitelj da pristup Search Consoleu. · PSI API nedostupan (429). · — · A0 · prihvaćeno
+
+**ADR-005** · 17. 12. 2026. · Sav razvoj lokalno / na stagingu; bez produkcije i bez izmjena postojeće stranice. · MASTER PROMPT § 7. · — · A0 · prihvaćeno
+
+**ADR-006** · 17. 12. 2026. · Vizualni identitet: plava #02528A (Pantone 2945 C), zelena #7FBE41 (Pantone 376 C), HK Grotesk (web: Hanken Grotesk, OFL), logo SVG izvučen iz PDF-a naručitelja. · Dostavljeni brand materijali. · — · naručitelj · prihvaćeno
+
+**ADR-007** · otvoreno · Platforma i CMS (WordPress blok-tema bez Elementora / headless / statički generator + Git CMS). Odluka u F4 nakon tehničkog spikea 1f, s usporedbom troška i održavanja. · — · — · naručitelj (K4) · otvoreno
+
+**ADR-008** · otvoreno · Trajno spremište projekta (GitHub repozitorij ili mapa na računalu naručitelja). · Radni prostor traje do 30 dana. · — · naručitelj · otvoreno
