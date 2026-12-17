@@ -1,0 +1,26 @@
+{
+ "eyebrow": "OUR-CEE u jednom pogledu",
+ "title": "Jaz između projekta i stvarnosti.",
+ "alt": "Ilustracija: potrošnja energije javne zgrade prije i nakon obnove. Nakon obnove projektirana i stvarna potrošnja se razilaze; stvarna je i do 30 % veća od projektirane. Uzroci: energetski pregledi samo formalno, nabava samo po najnižoj cijeni, slab nadzor radova i nema praćenja potrošnje nakon obnove.",
+ "vb": "0 0 800 560",
+ "note": "Ilustracija. Razine potrošnje su shematske; jaz do 30 % nalaz je projekta.",
+ "steps": [
+  {
+   "h": "Studija stanja",
+   "p": "Obnove javnih zgrada u Hrvatskoj, Bugarskoj, Poljskoj i Rumunjskoj: zašto ne postižu puni potencijal ušteda."
+  },
+  {
+   "h": "Do 30 % iznad projektiranog",
+   "p": "Potrošnja obnovljenih javnih zgrada često je i do 30 % veća od projektirane."
+  },
+  {
+   "h": "Četiri uzroka",
+   "p": "Formalno izrađeni energetski pregledi, nabava samo po najnižoj cijeni, slab nadzor radova i izostanak praćenja potrošnje nakon obnove."
+  },
+  {
+   "h": "Smjernice i treninzi",
+   "p": "Plan obnove korak po korak, priručnik na hrvatskom jeziku te treninzi za javnu upravu i stručnjake."
+  }
+ ],
+ "svg": "\n<text x=\"60\" y=\"34\" class=\"sc-k\" data-fs=\"12\">Potrošnja energije</text>\n<line x1=\"60\" y1=\"46\" x2=\"60\" y2=\"310\" stroke=\"#a9bccb\" stroke-opacity=\"0.5\" stroke-width=\"1.5\"/>\n<line x1=\"60\" y1=\"310\" x2=\"790\" y2=\"310\" stroke=\"#a9bccb\" stroke-opacity=\"0.5\" stroke-width=\"1.5\"/>\n<line x1=\"340\" y1=\"46\" x2=\"340\" y2=\"310\" stroke=\"#a9bccb\" stroke-opacity=\"0.35\" stroke-dasharray=\"4 6\"/>\n<text x=\"180\" y=\"338\" text-anchor=\"middle\" class=\"sc-s\" data-fs=\"14\">Prije obnove</text>\n<text x=\"340\" y=\"338\" text-anchor=\"middle\" class=\"sc-s\" data-fs=\"14\">Obnova</text>\n<text x=\"590\" y=\"338\" text-anchor=\"middle\" class=\"sc-s\" data-fs=\"14\">Nakon obnove</text>\n\n<clipPath id=\"oc-c1\"><rect x=\"56\" y=\"0\" width=\"0\" height=\"310\" data-c1/></clipPath>\n<clipPath id=\"oc-c2\"><rect x=\"300\" y=\"0\" width=\"0\" height=\"310\" data-c2/></clipPath>\n<path d=\"M60 60 H 302\" fill=\"none\" stroke=\"#eef2f5\" stroke-width=\"4\" stroke-linecap=\"round\" clip-path=\"url(#oc-c1)\"/>\n<g clip-path=\"url(#oc-c2)\">\n  <rect x=\"380\" y=\"128\" width=\"400\" height=\"42\" fill=\"#eef2f5\" fill-opacity=\"0.08\" data-gap opacity=\"0\"/>\n  <path d=\"M300 60 C 340 60, 340 170, 380 170 H 780\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-dasharray=\"10 9\"/>\n  <path d=\"M300 60 C 340 60, 340 128, 380 128 H 780\" fill=\"none\" stroke=\"#eef2f5\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n</g>\n<text x=\"396\" y=\"114\" class=\"sc-t rm-lbl\" data-fs=\"16\" data-l1 opacity=\"0\">Stvarno</text>\n<text x=\"396\" y=\"202\" class=\"sc-t rm-lbl\" data-fs=\"16\" data-l2 opacity=\"0\" style=\"fill:#7FBE41\">Projektirano</text>\n<g data-br opacity=\"0\">\n  <path d=\"M770 131 h10 V 167 h-10\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n  <text x=\"784\" y=\"106\" text-anchor=\"end\" class=\"sc-big\" data-fs=\"44\">do 30 %</text>\n</g>\n<g data-fix opacity=\"0\">\n  <path d=\"M720 134 V 160\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <path d=\"M713 154 l7 8 l7 -8\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"784\" y=\"202\" text-anchor=\"end\" class=\"sc-t rm-lbl\" data-fs=\"16\" style=\"fill:#7FBE41\">Smjernice</text>\n</g>\n\n<text x=\"400\" y=\"440\" text-anchor=\"middle\" class=\"sc-s\" data-fs=\"15\" data-cty opacity=\"0\">Hrvatska · Bugarska · Poljska · Rumunjska</text>\n<text x=\"60\" y=\"390\" class=\"sc-k\" data-fs=\"12\" data-ch opacity=\"0\">Uzroci</text>\n<g data-c opacity=\"0\"><rect x=\"60\" y=\"415\" width=\"12\" height=\"3\" fill=\"#7FBE41\"/><text x=\"84\" y=\"424\" class=\"sc-s\" data-fs=\"15\" style=\"fill:#eef2f5\">Energetski pregledi samo formalno</text></g><g data-c opacity=\"0\"><rect x=\"60\" y=\"450\" width=\"12\" height=\"3\" fill=\"#7FBE41\"/><text x=\"84\" y=\"459\" class=\"sc-s\" data-fs=\"15\" style=\"fill:#eef2f5\">Nabava samo po najnižoj cijeni</text></g><g data-c opacity=\"0\"><rect x=\"60\" y=\"485\" width=\"12\" height=\"3\" fill=\"#7FBE41\"/><text x=\"84\" y=\"494\" class=\"sc-s\" data-fs=\"15\" style=\"fill:#eef2f5\">Slab nadzor radova</text></g><g data-c opacity=\"0\"><rect x=\"60\" y=\"520\" width=\"12\" height=\"3\" fill=\"#7FBE41\"/><text x=\"84\" y=\"529\" class=\"sc-s\" data-fs=\"15\" style=\"fill:#eef2f5\">Nema praćenja potrošnje nakon obnove</text></g>\n"
+}

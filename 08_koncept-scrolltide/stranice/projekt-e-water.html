@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html" aria-current="page">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -713,6 +790,72 @@ html.lenis body {
         
       </div>
       <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Mađarska – Hrvatska 2021. – 2027.</dd></div><div><dt>Trajanje</dt><dd>svibanj 2026. – travanj 2028.</dd></div><div><dt>Status</dt><dd>U tijeku</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Grad Mohač</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="scene" data-scene="projekt-e-water" aria-labelledby="sc-projekt-e-water-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">E-WATER u jednom pogledu</p>
+          <h2 id="sc-projekt-e-water-h">Podzemna voda kao izvor topline.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Analiza i dobra praksa</h3><p>Pogranično područje bogato je podzemnim vodama Drave i Dunava, a dizalice topline voda-voda ondje se još rijetko primjenjuju.</p></li><li data-n="2"><h3>Metodologija i akcijski planovi</h3><p>Prekogranični metodološki okvir i lokalni akcijski planovi za Grad Mohač i Grad Varaždin.</p></li><li data-n="3"><h3>Pilot u Varaždinu</h3><p>Dizalica topline voda-voda sa sunčanom elektranom na zgradi Dječjeg vrtića Aleja.</p></li><li data-n="4"><h3>Pilot u Mohaču</h3><p>Sustav dizalice topline u kompleksu bivše tvornice svile (Silk Factory Cultural Quarter).</p></li></ol>
+          <p class="scene__note">Ilustracija. Shematski presjek, bez stvarnih dubina i razmaka.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 800 560" role="img" aria-label="Ilustracija: presjek tla ispod javne zgrade. Crpni zdenac crpi podzemnu vodu, voda prolazi kroz dizalicu topline voda-voda u zgradi i vraća se u tlo kroz upojni zdenac. Na krovu je sunčana elektrana. Pilot-zgrade: Dječji vrtić Aleja u Varaždinu i bivša tvornica svile u Mohaču." data-scene-svg>
+<rect x="0" y="260" width="800" height="300" class="sc-soil"/>
+<g data-aq opacity="0">
+  <path d="M0 420 C 120 404, 260 432, 400 418 S 680 404, 800 420 L 800 504 C 660 516, 520 494, 400 506 S 140 516, 0 502 Z" fill="#4ea3d9" fill-opacity="0.2"/>
+  <path d="M0 420 C 120 404, 260 432, 400 418 S 680 404, 800 420" fill="none" stroke="#4ea3d9" stroke-width="2" stroke-opacity="0.8"/>
+  <g fill="none" stroke="#4ea3d9" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" data-ripple>
+    <path d="M40 470 q 20 -8 40 0 t 40 0"/><path d="M560 452 q 20 -8 40 0 t 40 0"/><path d="M640 488 q 20 -8 40 0 t 40 0"/><path d="M150 448 q 20 -8 40 0 t 40 0"/>
+  </g>
+  <text x="400" y="472" text-anchor="middle" class="sc-t rm-lbl" data-fs="16">Podzemne vode Drave i Dunava</text>
+</g>
+<line x1="0" y1="260" x2="800" y2="260" stroke="#a9bccb" stroke-opacity="0.45" stroke-width="1.5"/>
+
+<!-- zgrada: vrtić -->
+<g>
+  <rect x="280" y="172" width="240" height="88" class="sc-wall"/>
+  <path d="M266 174 L400 104 L534 174 Z" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5" stroke-linejoin="round"/>
+  <path data-pv d="M410 116.0 l26 13.4 l-7 9 l-26 -13.4 z" fill="#0a2b46" stroke="#a9bccb" stroke-width="1.2"/><path data-pv d="M440 131.5 l26 13.4 l-7 9 l-26 -13.4 z" fill="#0a2b46" stroke="#a9bccb" stroke-width="1.2"/><path data-pv d="M470 147.0 l26 13.4 l-7 9 l-26 -13.4 z" fill="#0a2b46" stroke="#a9bccb" stroke-width="1.2"/><path data-pv d="M500 162.5 l26 13.4 l-7 9 l-26 -13.4 z" fill="#0a2b46" stroke="#a9bccb" stroke-width="1.2"/>
+  <rect x="294" y="190" width="40" height="34" rx="3" class="sc-dark" data-win/>
+  <rect x="466" y="190" width="40" height="34" rx="3" class="sc-dark" data-win/>
+  <rect x="372" y="222" width="56" height="34" rx="4" fill="#041a2c" stroke="#a9bccb" stroke-width="2" data-hp/>
+  <circle cx="390" cy="239" r="9" fill="none" stroke="#a9bccb" stroke-width="2" data-fan/>
+  <path d="M406 232 h14 M406 239 h14 M406 246 h14" stroke="#a9bccb" stroke-width="2" data-fan2/>
+  <text x="400" y="208" text-anchor="middle" class="sc-s rm-lbl" data-fs="14" style="fill:#eef2f5">Dizalica topline</text>
+  <g data-heat opacity="0" fill="none" stroke="#7FBE41" stroke-width="3" stroke-linecap="round">
+    <path d="M314 186 c -6 -8 6 -12 0 -20"/><path d="M486 186 c -6 -8 6 -12 0 -20"/>
+  </g>
+  <text x="546" y="132" class="sc-s rm-lbl" data-fs="14" data-pvlbl opacity="0">Sunčana elektrana</text>
+</g>
+
+<!-- zdenci -->
+<g data-wells opacity="0">
+  <rect x="100" y="250" width="20" height="10" rx="2" fill="#a9bccb"/>
+  <rect x="680" y="250" width="20" height="10" rx="2" fill="#a9bccb"/>
+  <rect x="102" y="260" width="16" height="0" fill="#041a2c" stroke="#a9bccb" stroke-width="1.5" data-w1/>
+  <rect x="682" y="260" width="16" height="0" fill="#041a2c" stroke="#a9bccb" stroke-width="1.5" data-w2/>
+  <text x="24" y="238" class="sc-t rm-lbl" data-fs="16" data-wl>Crpni zdenac</text>
+  <text x="790" y="238" text-anchor="end" class="sc-t rm-lbl" data-fs="16" data-wl>Upojni zdenac</text>
+</g>
+
+<!-- tok vode -->
+<g data-pipes opacity="0" fill="none" stroke-linejoin="round">
+  <path d="M110 468 V 282 H 388 V 256" stroke="#4ea3d9" stroke-opacity="0.3" stroke-width="5"/>
+  <path d="M412 256 V 300 H 690 V 468" stroke="#4ea3d9" stroke-opacity="0.3" stroke-width="5"/>
+  <path d="M110 468 V 282 H 388 V 256" stroke="#4ea3d9" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 14" data-flow/>
+  <path d="M412 256 V 300 H 690 V 468" stroke="#4ea3d9" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 14" data-flow/>
+  <g fill="#eef2f5" stroke="none">
+    <path d="M110 352 l-9 12 h18 z"/><path d="M690 380 l-9 -12 h18 z"/><path d="M250 282 l-12 -8 v16 z"/><path d="M560 300 l-12 -8 v16 z"/>
+  </g>
+</g>
+
+<!-- piloti -->
+<text x="24" y="40" class="sc-s" data-fs="15" data-p1 opacity="0"><tspan style="fill:#7FBE41;font-weight:700">Pilot</tspan> · Dječji vrtić Aleja, Varaždin</text>
+<text x="24" y="76" class="sc-s" data-fs="15" data-p2 opacity="0"><tspan style="fill:#7FBE41;font-weight:700">Pilot</tspan> · bivša tvornica svile, Mohač</text>
+</svg></div>
+      </div>
     </div>
   </section>
   <section class="s" aria-labelledby="cilj-h">
@@ -860,6 +1003,50 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["projekt-e-water"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const q = (s) => svg.querySelector(s), qa = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { aq: q('[data-aq]'), rip: q('[data-ripple]'), wells: q('[data-wells]'), w: [q('[data-w1]'), q('[data-w2]')], pipes: q('[data-pipes]'), flow: qa('[data-flow]'), hp: q('[data-hp]'), fan: [q('[data-fan]'), q('[data-fan2]')], heat: q('[data-heat]'), win: qa('[data-win]'), pv: qa('[data-pv]'), pvl: q('[data-pvlbl]'), p1: q('[data-p1]'), p2: q('[data-p2]') };
+    svg._lb = qa('[data-fs]').map((el) => [el, +el.dataset.fs]);
+  }
+  const w = svg.getBoundingClientRect().width;
+  if (w && w !== svg._w) { svg._w = w; const k = 800 / w; svg._lb.forEach(([el, b]) => { el.style.fontSize = Math.max(b, 12.5 * k).toFixed(1) + 'px'; }); }
+  const E = svg._e, op = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · podzemne vode Drave i Dunava
+  op(E.aq, smooth(range(p, 0.02, 0.12)));
+  E.rip.setAttribute('transform', `translate(${(lerp(-14, 14, p)).toFixed(1)} 0)`);
+  // 2 · crpni i upojni zdenac
+  op(E.wells, smooth(range(p, 0.26, 0.3)));
+  const d = 210 * smooth(range(p, 0.28, 0.46));
+  E.w.forEach((r) => r.setAttribute('height', d.toFixed(1)));
+  // 3 · voda teče kroz dizalicu topline (Varaždin), sunčana elektrana
+  op(E.pipes, smooth(range(p, 0.5, 0.55)));
+  const off = (-(Math.max(0, p - 0.5)) * 1100).toFixed(1);
+  E.flow.forEach((f) => f.setAttribute('stroke-dashoffset', off));
+  const on = p > 0.55, c = on ? '#7FBE41' : '#a9bccb';
+  E.hp.setAttribute('stroke', c); E.fan.forEach((f) => f.setAttribute('stroke', c));
+  const h = smooth(range(p, 0.56, 0.64));
+  op(E.heat, h);
+  E.win.forEach((r) => r.style.fill = `rgb(${Math.round(lerp(4, 127, h * 0.35))} ${Math.round(lerp(26, 190, h * 0.35))} ${Math.round(lerp(44, 65, h * 0.35))})`);
+  const s = smooth(range(p, 0.6, 0.68));
+  E.pv.forEach((x) => x.setAttribute('fill', s > 0.5 ? '#7FBE41' : '#0a2b46'));
+  op(E.pvl, s);
+  op(E.p1, smooth(range(p, 0.52, 0.57)));
+  // 4 · Mohač
+  op(E.p2, smooth(range(p, 0.77, 0.83)));
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

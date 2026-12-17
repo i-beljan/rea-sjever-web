@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -721,7 +798,20 @@ html.lenis body {
       <div class="prose" data-reveal style="--i:1"><p>Plan rasvjete za svoje područje donosi gradsko ili općinsko vijeće. Plan određuje zone rasvijetljenosti i tehničke parametre rasvjete, mora biti usklađen s prostornim planovima i podloga je za svaki projekt vanjske rasvjete.</p><p>Na temelju plana rasvjete izrađuje se akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete, za razdoblje od pet godina. U njemu se planira gradnja nove rasvjete i usklađivanje postojeće sa zakonom. Oba dokumenta dostavljaju se nadležnom ministarstvu.</p><p>Zakon o energetskoj učinkovitosti (NN 155/25) traži da javna tijela do 31. prosinca 2035. zamijene svu energetski neučinkovitu javnu rasvjetu. Akcijski plan određuje gdje je rekonstrukcija nužna i kojim redom se provodi.</p></div>
     </div>
   </section>
-  <section class="s" aria-labelledby="dobivate-h" style="padding-top:0">
+  <section class="scene" data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete" aria-labelledby="sc-plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">Plan rasvjete na ulici</p>
+          <h2 id="sc-plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete-h">Svjetlo na tlo, ne u nebo.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Plan rasvjete</h3><p>Određuje zone rasvijetljenosti i tehničke parametre rasvjete, usklađene s prostornim planom.</p></li><li data-n="2"><h3>Ocjena postojećeg stanja</h3><p>Analiza i ocjena usklađenosti postojeće rasvjete s propisima.</p></li><li data-n="3"><h3>Rekonstrukcija u pet godina</h3><p>Akcijski plan određuje gdje je rekonstrukcija nužna i kojim redom se provodi.</p></li><li data-n="4"><h3>Manje svjetlosnog onečišćenja</h3><p>Zakon traži da se do 31. prosinca 2035. zamijeni sva energetski neučinkovita javna rasvjeta.</p></li></ol>
+          <p class="scene__note">Ilustracija. Prikaz je shematski.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 545" role="img" aria-label="Ilustracija: ulica noću; stara rasvjetna tijela rasipaju svjetlo i prema nebu; nova usmjeravaju svjetlo prema tlu, a nebo postaje tamnije." data-scene-svg><style>[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lb.g{fill:#7FBE41}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lk.g{fill:#7FBE41}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .mob{display:none}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .dsk{display:none}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .mob{display:inline}[data-scene="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] svg .ct{font-size:21px}}</style><defs><radialGradient id="rs-glow" gradientUnits="userSpaceOnUse" cx="320" cy="430" r="340"><stop offset="0" stop-color="#4ea3d9" stop-opacity=".5"/><stop offset=".6" stop-color="#4ea3d9" stop-opacity=".2"/><stop offset="1" stop-color="#4ea3d9" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="640" height="412" fill="url(#rs-glow)" data-glow/><circle cx="213" cy="44" r="2.3" fill="#eef2f5" opacity="0" data-star/><circle cx="45" cy="167" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="238" cy="27" r="2.3" fill="#eef2f5" opacity="0" data-star/><circle cx="147" cy="32" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="58" cy="33" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="52" cy="120" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="399" cy="123" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="367" cy="89" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="44" cy="174" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="271" cy="115" r="2.3" fill="#eef2f5" opacity="0" data-star/><circle cx="204" cy="166" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="79" cy="121" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="242" cy="117" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="359" cy="130" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="430" cy="95" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="299" cy="186" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="198" cy="162" r="2.3" fill="#eef2f5" opacity="0" data-star/><circle cx="490" cy="31" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="335" cy="177" r="2.3" fill="#eef2f5" opacity="0" data-star/><circle cx="289" cy="128" r="1.4" fill="#eef2f5" opacity="0" data-star/><circle cx="88" cy="93" r="1.8" fill="#eef2f5" opacity="0" data-star/><circle cx="108" cy="106" r="1.4" fill="#eef2f5" opacity="0" data-star/><rect x="0" y="412" width="640" height="14" fill="#eef2f5" fill-opacity=".1"/><rect x="0" y="426" width="640" height="62" fill="#fff" fill-opacity=".06"/><line x1="0" y1="457" x2="640" y2="457" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="18 14"/><g data-old="0"><path d="M92 226 L28 40 L176 40 L112 226 Z" fill="#eef2f5" fill-opacity=".07"/><circle cx="102" cy="236" r="70" fill="#eef2f5" fill-opacity=".07"/><ellipse cx="102" cy="416" rx="80" ry="7" fill="#eef2f5" fill-opacity=".1"/><circle cx="102" cy="236" r="13" fill="#eef2f5"/></g><g data-new="0" opacity="0"><path d="M88 234 L50 412 L154 412 L116 234 Z" fill="#eef2f5" fill-opacity=".13"/><ellipse cx="102" cy="414" rx="54" ry="7" fill="#eef2f5" fill-opacity=".3"/><rect x="82" y="226" width="40" height="9" rx="3" fill="#eef2f5"/></g><path d="M70 412 V 222 Q 70 214 78 214 H 102" fill="none" stroke="#a9bccb" stroke-width="4"/><circle cx="102" cy="236" r="22" fill="none" stroke="#7FBE41" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" data-ring/><g data-old="1"><path d="M212 226 L148 40 L296 40 L232 226 Z" fill="#eef2f5" fill-opacity=".07"/><circle cx="222" cy="236" r="70" fill="#eef2f5" fill-opacity=".07"/><ellipse cx="222" cy="416" rx="80" ry="7" fill="#eef2f5" fill-opacity=".1"/><circle cx="222" cy="236" r="13" fill="#eef2f5"/></g><g data-new="1" opacity="0"><path d="M208 234 L170 412 L274 412 L236 234 Z" fill="#eef2f5" fill-opacity=".13"/><ellipse cx="222" cy="414" rx="54" ry="7" fill="#eef2f5" fill-opacity=".3"/><rect x="202" y="226" width="40" height="9" rx="3" fill="#eef2f5"/></g><path d="M190 412 V 222 Q 190 214 198 214 H 222" fill="none" stroke="#a9bccb" stroke-width="4"/><circle cx="222" cy="236" r="22" fill="none" stroke="#7FBE41" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" data-ring/><g data-old="2"><path d="M332 226 L268 40 L416 40 L352 226 Z" fill="#eef2f5" fill-opacity=".07"/><circle cx="342" cy="236" r="70" fill="#eef2f5" fill-opacity=".07"/><ellipse cx="342" cy="416" rx="80" ry="7" fill="#eef2f5" fill-opacity=".1"/><circle cx="342" cy="236" r="13" fill="#eef2f5"/></g><g data-new="2" opacity="0"><path d="M328 234 L290 412 L394 412 L356 234 Z" fill="#eef2f5" fill-opacity=".13"/><ellipse cx="342" cy="414" rx="54" ry="7" fill="#eef2f5" fill-opacity=".3"/><rect x="322" y="226" width="40" height="9" rx="3" fill="#eef2f5"/></g><path d="M310 412 V 222 Q 310 214 318 214 H 342" fill="none" stroke="#a9bccb" stroke-width="4"/><circle cx="342" cy="236" r="22" fill="none" stroke="#7FBE41" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" data-ring/><g data-old="3"><path d="M452 226 L388 40 L536 40 L472 226 Z" fill="#eef2f5" fill-opacity=".07"/><circle cx="462" cy="236" r="70" fill="#eef2f5" fill-opacity=".07"/><ellipse cx="462" cy="416" rx="80" ry="7" fill="#eef2f5" fill-opacity=".1"/><circle cx="462" cy="236" r="13" fill="#eef2f5"/></g><g data-new="3" opacity="0"><path d="M448 234 L410 412 L514 412 L476 234 Z" fill="#eef2f5" fill-opacity=".13"/><ellipse cx="462" cy="414" rx="54" ry="7" fill="#eef2f5" fill-opacity=".3"/><rect x="442" y="226" width="40" height="9" rx="3" fill="#eef2f5"/></g><path d="M430 412 V 222 Q 430 214 438 214 H 462" fill="none" stroke="#a9bccb" stroke-width="4"/><circle cx="462" cy="236" r="22" fill="none" stroke="#7FBE41" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" data-ring/><g data-old="4"><path d="M572 226 L508 40 L656 40 L592 226 Z" fill="#eef2f5" fill-opacity=".07"/><circle cx="582" cy="236" r="70" fill="#eef2f5" fill-opacity=".07"/><ellipse cx="582" cy="416" rx="80" ry="7" fill="#eef2f5" fill-opacity=".1"/><circle cx="582" cy="236" r="13" fill="#eef2f5"/></g><g data-new="4" opacity="0"><path d="M568 234 L530 412 L634 412 L596 234 Z" fill="#eef2f5" fill-opacity=".13"/><ellipse cx="582" cy="414" rx="54" ry="7" fill="#eef2f5" fill-opacity=".3"/><rect x="562" y="226" width="40" height="9" rx="3" fill="#eef2f5"/></g><path d="M550 412 V 222 Q 550 214 558 214 H 582" fill="none" stroke="#a9bccb" stroke-width="4"/><circle cx="582" cy="236" r="22" fill="none" stroke="#7FBE41" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" data-ring/><rect x="0" y="496" width="0" height="10" rx="2" fill="#7FBE41" fill-opacity="0.3" data-zone="210"/><rect x="214" y="496" width="0" height="10" rx="2" fill="#7FBE41" fill-opacity="0.75" data-zone="210"/><rect x="428" y="496" width="0" height="10" rx="2" fill="#7FBE41" fill-opacity="0.45" data-zone="212"/><text x="0" y="534" class="lk" data-zl opacity="0">zone rasvijetljenosti</text><text x="320" y="64" text-anchor="middle" class="lb" data-up opacity="0">svjetlo prema nebu</text><text x="320" y="64" text-anchor="middle" class="lb g" data-dark opacity="0">tamnije nebo</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="s" aria-labelledby="dobivate-h">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">Što dobivate</h2></div><span></span></div>
       <ol class="dl-rows"><li data-reveal style="--i:0"><span class="n" aria-hidden="true">01</span><h3>Plan rasvjete: karte</h3><p>Kartografski prikaz zona rasvijetljenosti, usklađen s prostornim planom grada ili općine.</p></li><li data-reveal style="--i:1"><span class="n" aria-hidden="true">02</span><h3>Plan rasvjete: tekstualni dio</h3><p>Zakonodavni okvir, metodologija, zone rasvijetljenosti, mjere zaštite posebno osjetljivih područja i smjernice razvoja javne rasvjete.</p></li><li data-reveal style="--i:2"><span class="n" aria-hidden="true">03</span><h3>Akcijski plan: postojeće stanje</h3><p>Opis područja s kartama, dopuštene vrijednosti rasvjetljavanja, načini upravljanja rasvjetom te analiza i ocjena usklađenosti postojeće rasvjete s propisima.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">04</span><h3>Akcijski plan: pet godina</h3><p>Plan i aktivnosti rekonstrukcije za pet godina, s tehničkom analizom, mjerama za očuvanje područja i planom održavanja javne rasvjete.</p></li></ol>
@@ -872,6 +962,292 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  SCENE["plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { glow: q('[data-glow]'), star: a('[data-star]'), old: a('[data-old]'), neu: a('[data-new]'), ring: a('[data-ring]'), zone: a('[data-zone]').map((z) => [z, +z.dataset.zone]), zl: q('[data-zl]'), up: q('[data-up]'), dark: q('[data-dark]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · plan rasvjete: zone rasvijetljenosti
+  e.zone.forEach(([z, w], i) => z.setAttribute('width', (w * smooth(range(p, 0.04 + i * 0.05, 0.12 + i * 0.05))).toFixed(1)));
+  o(e.zl, smooth(range(p, 0.14, 0.2)));
+  // 2 · ocjena postojećeg stanja: stara tijela svijetle i prema nebu
+  const swap = e.old.map((_, i) => smooth(range(p, 0.52 + i * 0.04, 0.58 + i * 0.04)));
+  e.ring.forEach((r, i) => o(r, smooth(range(p, 0.27 + i * 0.025, 0.31 + i * 0.025)) * (1 - swap[i])));
+  o(e.up, smooth(range(p, 0.33, 0.38)) * (1 - smooth(range(p, 0.6, 0.66))));
+  // 3 · rekonstrukcija: tijela se jedno po jedno mijenjaju u usmjerena prema tlu
+  e.old.forEach((g, i) => o(g, 1 - swap[i])); e.neu.forEach((g, i) => o(g, swap[i]));
+  // 4 · nebo postaje tamnije, vide se zvijezde
+  const dk = smooth(range(p, 0.6, 0.9)), mean = swap.reduce((s, v) => s + v, 0) / swap.length;
+  o(e.glow, 1 - 0.85 * Math.max(mean * 0.6, dk));
+  e.star.forEach((s, i) => o(s, smooth(range(dk, 0.2 + (i % 5) * 0.1, 0.5 + (i % 5) * 0.1)) * (0.55 + (i % 3) * 0.2)));
+  o(e.dark, smooth(range(p, 0.8, 0.86)));
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

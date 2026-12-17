@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html" aria-current="page">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -713,6 +790,79 @@ html.lenis body {
         
       </div>
       <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Mađarska – Hrvatska 2021. – 2027.</dd></div><div><dt>Trajanje</dt><dd>rujan 2025. – kolovoz 2029.</dd></div><div><dt>Status</dt><dd>U tijeku</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Sveučilište u Pečuhu</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="scene" data-scene="projekt-geobuilding" aria-labelledby="sc-projekt-geobuilding-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">GeoBuilding u jednom pogledu</p>
+          <h2 id="sc-projekt-geobuilding-h">Toplina iz tla za javne zgrade.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Metodološki dokument</h3><p>Lokacije s najvećim geotermalnim potencijalom i smjernice za planiranje ulaganja.</p></li><li data-n="2"><h3>Virtualni one-stop-shop (vOSS)</h3><p>Platforma temeljena na umjetnoj inteligenciji: tehničke, pravne i financijske informacije o geotermalnim ulaganjima.</p></li><li data-n="3"><h3>Dokumentacija za 16 zgrada</h3><p>Pripremna dokumentacija za 8 javnih zgrada u Hrvatskoj i 8 u Mađarskoj, uz četiri studije izvodljivosti.</p></li><li data-n="4"><h3>Pilot-ulaganja</h3><p>Geotermalno grijanje i hlađenje na tri javne zgrade: dvije u Hrvatskoj, jedna u Mađarskoj.</p></li></ol>
+          <p class="scene__note">Ilustracija. Shematski presjek, bez stvarnih dubina.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 800 560" role="img" aria-label="Ilustracija: presjek javne zgrade i tla. Bušotina se buši u tlo, u nju se postavlja sonda zatvorene petlje koja toplinu iz tla vodi do dizalice topline u zgradi. Desno virtualni one-stop-shop s tehničkim, pravnim i financijskim informacijama i 16 zgrada za koje se priprema dokumentacija, 8 u Hrvatskoj i 8 u Mađarskoj." data-scene-svg>
+<rect x="0" y="230" width="800" height="330" class="sc-soil"/>
+<rect x="0" y="300" width="800" height="90" fill="rgb(255 255 255 / 0.025)"/>
+<rect x="0" y="460" width="800" height="100" fill="rgb(255 255 255 / 0.025)"/>
+<line x1="0" y1="230" x2="800" y2="230" stroke="#a9bccb" stroke-opacity="0.45" stroke-width="1.5"/>
+<text x="790" y="548" text-anchor="end" class="sc-k" data-fs="12">Tlo · shematski presjek</text>
+
+<g data-bld>
+  <rect x="40" y="96" width="250" height="134" class="sc-wall"/>
+  <rect x="30" y="88" width="270" height="10" rx="2" fill="#cfe6b6" opacity="0.5"/>
+  <g data-win>
+    <rect x="62" y="114" width="36" height="30" rx="3" class="sc-dark"/><rect x="118" y="114" width="36" height="30" rx="3" class="sc-dark"/><rect x="174" y="114" width="36" height="30" rx="3" class="sc-dark"/><rect x="230" y="114" width="36" height="30" rx="3" class="sc-dark"/><rect x="62" y="166" width="36" height="30" rx="3" class="sc-dark"/><rect x="118" y="166" width="36" height="30" rx="3" class="sc-dark"/><rect x="174" y="166" width="36" height="30" rx="3" class="sc-dark"/><rect x="230" y="166" width="36" height="30" rx="3" class="sc-dark"/>
+  </g>
+  <g data-heat opacity="0" fill="none" stroke="#7FBE41" stroke-width="3" stroke-linecap="round">
+    <path d="M110 218 c -8 -10 8 -18 0 -28 s 8 -18 0 -28"/>
+    <path d="M176 218 c -8 -10 8 -18 0 -28 s 8 -18 0 -28"/>
+    <path d="M242 218 c -8 -10 8 -18 0 -28 s 8 -18 0 -28"/>
+  </g>
+  <rect x="56" y="230" width="234" height="52" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5" opacity="0.9"/>
+  <g data-hp>
+    <rect x="226" y="240" width="52" height="34" rx="4" fill="#041a2c" stroke="#a9bccb" stroke-width="2" data-hpbox/>
+    <circle cx="244" cy="257" r="10" fill="none" stroke="#a9bccb" stroke-width="2" data-fan/>
+    <path d="M244 249 v16 M236 257 h16" stroke="#a9bccb" stroke-width="2" data-fanb/>
+  </g>
+  <text x="40" y="318" class="sc-t rm-lbl" data-fs="17" data-hplbl opacity="0">Dizalica topline</text>
+  <text x="40" y="72" class="sc-s" data-fs="15" data-pilot opacity="0">Pilot · javna zgrada</text>
+</g>
+
+<!-- bušotina -->
+<rect x="389" y="230" width="22" height="0" fill="#041a2c" stroke="#a9bccb" stroke-opacity="0.5" data-bore/>
+<path d="M392 230 l8 12 l8 -12 z" fill="#a9bccb" data-bit/>
+<g data-rig opacity="0">
+  <path d="M400 230 V 120 M386 230 L400 120 L414 230" fill="none" stroke="#a9bccb" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="384" y="112" width="32" height="12" rx="2" fill="#a9bccb"/>
+</g>
+<g data-pin opacity="0">
+  <circle cx="400" cy="230" r="9" fill="#7FBE41" stroke="#041a2c" stroke-width="2"/>
+</g>
+<text x="428" y="300" class="sc-t rm-lbl" data-fs="17" data-loclbl opacity="0">Lokacija s potencijalom</text>
+
+<!-- zatvorena petlja -->
+<g data-loop opacity="0">
+  <path d="M278 252 H 395 V 506 Q 400 516 405 506 V 264 H 278" fill="none" stroke="#a9bccb" stroke-opacity="0.45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M278 252 H 395 V 506 Q 400 516 405 506 V 264 H 278" fill="none" stroke="#7FBE41" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 16" data-flow/>
+</g>
+<text x="428" y="430" class="sc-t rm-lbl" data-fs="17" data-looplbl opacity="0">Sonda · zatvorena petlja</text>
+
+<!-- 16 zgrada na obzoru -->
+<g data-docs opacity="0"><rect data-b x="440" y="212" width="15" height="18" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="460" y="206" width="15" height="24" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="480" y="214" width="15" height="16" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="500" y="208" width="15" height="22" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="520" y="210" width="15" height="20" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="540" y="204" width="15" height="26" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="560" y="212" width="15" height="18" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="580" y="208" width="15" height="22" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="616" y="212" width="15" height="18" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="636" y="206" width="15" height="24" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="656" y="214" width="15" height="16" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="676" y="208" width="15" height="22" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="696" y="210" width="15" height="20" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="716" y="204" width="15" height="26" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="736" y="212" width="15" height="18" rx="1.5" fill="#eef2f5" opacity="0.12"/><rect data-b x="756" y="208" width="15" height="22" rx="1.5" fill="#eef2f5" opacity="0.12"/>
+  <text x="518" y="262" text-anchor="middle" class="sc-k" data-fs="12">8 HR</text>
+  <text x="694" y="262" text-anchor="middle" class="sc-k" data-fs="12">8 HU</text>
+</g>
+
+<!-- vOSS -->
+<g data-voss opacity="0">
+  <rect x="470" y="10" width="310" height="174" rx="10" fill="#0a2b46" stroke="#a9bccb" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="490" y="46" class="sc-t" data-fs="19"><tspan style="fill:#7FBE41">vOSS</tspan> · informacije</text>
+  <line x1="470" y1="60" x2="780" y2="60" stroke="#a9bccb" stroke-opacity="0.25"/>
+  <g data-row opacity="0.25"><rect x="490" y="77" width="18" height="18" rx="4" fill="none" stroke="#7FBE41" stroke-width="2"/><path d="M494 86 l4 4 l7 -8" fill="none" stroke="#041a2c" stroke-width="2.5" stroke-linecap="round"/><text x="522" y="92" class="sc-s" data-fs="17" style="fill:#eef2f5">Tehničke</text></g><g data-row opacity="0.25"><rect x="490" y="113" width="18" height="18" rx="4" fill="none" stroke="#7FBE41" stroke-width="2"/><path d="M494 122 l4 4 l7 -8" fill="none" stroke="#041a2c" stroke-width="2.5" stroke-linecap="round"/><text x="522" y="128" class="sc-s" data-fs="17" style="fill:#eef2f5">Pravne</text></g><g data-row opacity="0.25"><rect x="490" y="149" width="18" height="18" rx="4" fill="none" stroke="#7FBE41" stroke-width="2"/><path d="M494 158 l4 4 l7 -8" fill="none" stroke="#041a2c" stroke-width="2.5" stroke-linecap="round"/><text x="522" y="164" class="sc-s" data-fs="17" style="fill:#eef2f5">Financijske</text></g>
+</g>
+</svg></div>
+      </div>
     </div>
   </section>
   <section class="s" aria-labelledby="cilj-h">
@@ -866,6 +1016,52 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["projekt-geobuilding"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const q = (s) => svg.querySelector(s);
+    svg._e = { bore: q('[data-bore]'), bit: q('[data-bit]'), rig: q('[data-rig]'), pin: q('[data-pin]'), loc: q('[data-loclbl]'), voss: q('[data-voss]'), rows: [...svg.querySelectorAll('[data-row]')], docs: q('[data-docs]'), b: [...svg.querySelectorAll('[data-b]')], loop: q('[data-loop]'), flow: q('[data-flow]'), looplbl: q('[data-looplbl]'), hplbl: q('[data-hplbl]'), heat: q('[data-heat]'), win: [...svg.querySelectorAll('[data-win] rect')], pilot: q('[data-pilot]'), hp: q('[data-hpbox]'), fan: q('[data-fan]') };
+    svg._lb = [...svg.querySelectorAll('[data-fs]')].map((el) => [el, +el.dataset.fs]);
+  }
+  /* oznake ne manje od ~12,5 px na zaslonu (i na mobitelu) */
+  const w = svg.getBoundingClientRect().width;
+  if (w && w !== svg._w) { svg._w = w; const k = 800 / w; svg._lb.forEach(([el, b]) => { el.style.fontSize = Math.max(b, 12.5 * k).toFixed(1) + 'px'; }); }
+  const E = svg._e, op = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · lokacija s potencijalom, bušenje u dubinu
+  op(E.pin, smooth(range(p, 0.02, 0.07)) * (1 - smooth(range(p, 0.76, 0.8))));
+  op(E.loc, smooth(range(p, 0.04, 0.09)));
+  op(E.rig, smooth(range(p, 0.06, 0.1)) * (1 - smooth(range(p, 0.75, 0.79))));
+  const depth = 282 * smooth(range(p, 0.09, 0.24));
+  E.bore.setAttribute('height', depth.toFixed(1));
+  E.bit.setAttribute('transform', `translate(0 ${depth.toFixed(1)})`);
+  op(E.bit, (depth > 1 ? 1 : 0) * (1 - smooth(range(p, 0.75, 0.79))));
+  // 2 · vOSS: tehničke, pravne, financijske informacije
+  op(E.voss, smooth(range(p, 0.26, 0.31)));
+  E.rows.forEach((r, i) => { const k = smooth(range(p, 0.31 + i * 0.05, 0.35 + i * 0.05)); op(r, 0.25 + 0.75 * k); r.firstElementChild.setAttribute('fill', k > 0.5 ? '#7FBE41' : 'none'); });
+  // 3 · dokumentacija za 16 zgrada (8 HR + 8 HU)
+  op(E.docs, smooth(range(p, 0.5, 0.54)));
+  E.b.forEach((b, i) => { const k = smooth(range(p, 0.53 + i * 0.011, 0.56 + i * 0.011)); b.setAttribute('fill', k > 0.5 ? '#7FBE41' : '#eef2f5'); op(b, lerp(0.14, 0.9, k)); });
+  // 4 · pilot: sonda u bušotini, toplina do dizalice topline i u zgradu
+  op(E.loop, smooth(range(p, 0.77, 0.82)));
+  op(E.looplbl, smooth(range(p, 0.8, 0.85)));
+  op(E.hplbl, smooth(range(p, 0.82, 0.86)));
+  E.flow.setAttribute('stroke-dashoffset', (-(Math.max(0, p - 0.77)) * 900).toFixed(1));
+  const h = smooth(range(p, 0.85, 0.93));
+  op(E.heat, h); op(E.pilot, smooth(range(p, 0.86, 0.9)));
+  E.win.forEach((r) => r.style.fill = `rgb(${Math.round(lerp(4, 127, h * 0.35))} ${Math.round(lerp(26, 190, h * 0.35))} ${Math.round(lerp(44, 65, h * 0.35))})`);
+  E.hp.setAttribute('stroke', p > 0.82 ? '#7FBE41' : '#a9bccb'); E.fan.setAttribute('stroke', p > 0.82 ? '#7FBE41' : '#a9bccb');
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html" aria-current="page">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -713,6 +790,19 @@ html.lenis body {
         
       </div>
       <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Slovenija – Hrvatska 2021. – 2027.</dd></div><div><dt>Trajanje</dt><dd>ožujak 2026. – veljača 2028.</dd></div><div><dt>Status</dt><dd>U tijeku</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Međimurska energetska agencija – MENEA</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="scene" data-scene="projekt-indigenum" aria-labelledby="sc-projekt-indigenum-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">INDIGENUM u jednom pogledu</p>
+          <h2 id="sc-projekt-indigenum-h">Jedan asistent s obje strane granice.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>AI rješenje za javna tijela</h3><p>Razvija se i testira u Hrvatskoj i Sloveniji, za digitalizaciju javnih usluga u energetici.</p></li><li data-n="2"><h3>AI chatbot za građane</h3><p>Više komunikacije građana i lokalnih javnih tijela.</p></li><li data-n="3"><h3>Treninzi i radionice</h3><p>Za javne službenike, o digitalnim rješenjima i energetskoj učinkovitosti.</p></li><li data-n="4"><h3>Akcijski plan</h3><p>Plan uvođenja AI rješenja u lokalnim javnim tijelima, primjenjiv i u drugim područjima njihova rada.</p></li></ol>
+          <p class="scene__note">Ilustracija. Prikaz rada AI rješenja je shematski.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 520" role="img" aria-label="Ilustracija: dokumenti javnih tijela iz Slovenije i Hrvatske slijevaju se u AI rješenje; građanin postavlja pitanje i dobiva odgovor s izvorom." data-scene-svg><style>[data-scene="projekt-indigenum"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="projekt-indigenum"] svg .lb.g{fill:#7FBE41}[data-scene="projekt-indigenum"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="projekt-indigenum"] svg .lk.g{fill:#7FBE41}[data-scene="projekt-indigenum"] svg .mob{display:none}[data-scene="projekt-indigenum"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="projekt-indigenum"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="projekt-indigenum"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="projekt-indigenum"] svg .dsk{display:none}[data-scene="projekt-indigenum"] svg .mob{display:inline}[data-scene="projekt-indigenum"] svg .ct{font-size:21px}}</style><line x1="320" y1="18" x2="320" y2="300" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="6 6"/><text x="304" y="34" text-anchor="end" class="lk">Slovenija</text><text x="336" y="34" class="lk">Hrvatska</text><path d="M78 126 C 78 196, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><path d="M150 112 C 150 182, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><path d="M222 134 C 222 204, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><path d="M418 134 C 418 204, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><path d="M490 112 C 490 182, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><path d="M562 126 C 562 196, 320 150, 320 196" fill="none" stroke="#7FBE41" stroke-width="2" stroke-opacity=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-wire/><g data-doc="0"><path d="M56 66 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M88 66 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="64" y="86" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="64" y="95" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="64" y="104" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><g data-doc="1"><path d="M128 52 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M160 52 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="136" y="72" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="136" y="81" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="136" y="90" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><g data-doc="2"><path d="M200 74 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M232 74 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="208" y="94" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="208" y="103" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="208" y="112" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><g data-doc="3"><path d="M396 74 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M428 74 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="404" y="94" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="404" y="103" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="404" y="112" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><g data-doc="4"><path d="M468 52 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M500 52 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="476" y="72" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="476" y="81" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="476" y="90" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><g data-doc="5"><path d="M540 66 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M572 66 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="548" y="86" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="548" y="95" width="28" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="548" y="104" width="18" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><rect x="538" y="64" width="48" height="60" rx="4" fill="none" stroke="#7FBE41" stroke-width="2.5" opacity="0" data-dochl/><g data-person="0" opacity="0" transform="translate(78 198)"><circle cx="0" cy="-14" r="7" fill="#eef2f5"/><path d="M-12 12 C -12 -2, 12 -2, 12 12 Z" fill="#eef2f5"/></g><g data-person="1" opacity="0" transform="translate(126 206)"><circle cx="0" cy="-14" r="7" fill="#eef2f5"/><path d="M-12 12 C -12 -2, 12 -2, 12 12 Z" fill="#eef2f5"/></g><g data-person="2" opacity="0" transform="translate(514 206)"><circle cx="0" cy="-14" r="7" fill="#eef2f5"/><path d="M-12 12 C -12 -2, 12 -2, 12 12 Z" fill="#eef2f5"/></g><g data-person="3" opacity="0" transform="translate(562 198)"><circle cx="0" cy="-14" r="7" fill="#eef2f5"/><path d="M-12 12 C -12 -2, 12 -2, 12 12 Z" fill="#eef2f5"/></g><text x="102" y="248" text-anchor="middle" class="lb" data-plbl opacity="0">službenici</text><text x="538" y="248" text-anchor="middle" class="lb" data-plbl opacity="0">službenici</text><circle cx="320" cy="236" r="40" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".35" stroke-width="2" data-node/><circle cx="320" cy="236" r="40" fill="none" stroke="#7FBE41" stroke-width="3" opacity="0" data-nodeg/><text x="320" y="245" text-anchor="middle" style="font:700 26px var(--font);fill:#fff;letter-spacing:-.02em">AI</text><text x="372" y="292" class="lb" data-ailbl opacity="0">AI rješenje</text><g data-plan opacity="0"><g ><path d="M298 52 h32 l12 12 v44 h-44 Z" fill="#eef2f5" /><path d="M330 52 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/></g><path d="M306 76 l3 3 l5 -6" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linecap="round"/><rect x="318" y="77" width="16" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><path d="M306 85 l3 3 l5 -6" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linecap="round"/><rect x="318" y="86" width="16" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><path d="M306 94 l3 3 l5 -6" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linecap="round"/><rect x="318" y="95" width="16" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><text x="320" y="142" text-anchor="middle" class="lb g">akcijski plan</text></g><g data-q opacity="0"><text x="40" y="322" class="lk">Pitanje građanina</text><path d="M54 332 h272 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-250 l-22 14 v-14 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14 Z" fill="#eef2f5"/><rect x="62" y="352" width="230" height="7" rx="3.5" fill="#02528A" fill-opacity=".4"/><rect x="62" y="368" width="160" height="7" rx="3.5" fill="#02528A" fill-opacity=".4"/></g><g data-a opacity="0"><text x="600" y="432" text-anchor="end" class="lk">Odgovor s izvorom</text><path d="M234 442 h352 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-352 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14 Z" fill="#0f3a5e" stroke="#7FBE41" stroke-width="1.5"/><rect x="238" y="458" width="200" height="7" rx="3.5" fill="#eef2f5" fill-opacity=".5"/><rect x="238" y="474" width="120" height="7" rx="3.5" fill="#eef2f5" fill-opacity=".5"/><rect x="452" y="456" width="132" height="34" rx="17" fill="#7FBE41"/><text x="518" y="480" text-anchor="middle" class="ct" style="fill:#041a2c">izvor</text></g><path d="M584 470 C 628 470, 636 300, 562 134" fill="none" stroke="#7FBE41" stroke-width="2" stroke-dasharray="5 6" opacity="0" data-src/></svg></div>
+      </div>
     </div>
   </section>
   <section class="s" aria-labelledby="cilj-h">
@@ -866,6 +956,280 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  SCENE["projekt-indigenum"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { wire: a('[data-wire]'), person: a('[data-person]'), plbl: a('[data-plbl]'), node: svg.querySelector('[data-nodeg]'), ai: svg.querySelector('[data-ailbl]'), q: svg.querySelector('[data-q]'), a: svg.querySelector('[data-a]'), src: svg.querySelector('[data-src]'), hl: svg.querySelector('[data-dochl]'), plan: svg.querySelector('[data-plan]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · dokumenti s obje strane granice slijevaju se u AI rješenje
+  e.wire.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.01 + i * 0.022, 0.1 + i * 0.022))).toFixed(3)));
+  const k1 = smooth(range(p, 0.13, 0.21)); o(e.node, k1); o(e.ai, k1);
+  // 2 · pitanje građanina → odgovor s izvorom
+  const kq = smooth(range(p, 0.27, 0.33)), ka = smooth(range(p, 0.35, 0.41)), ks = smooth(range(p, 0.42, 0.48));
+  o(e.q, kq); e.q.setAttribute('transform', `translate(0 ${(1 - kq) * 12})`);
+  o(e.a, ka); e.a.setAttribute('transform', `translate(0 ${(1 - ka) * 12})`);
+  o(e.src, ks); o(e.hl, ks);
+  // 3 · službenici s obje strane
+  e.person.forEach((g, i) => o(g, smooth(range(p, 0.52 + i * 0.03, 0.58 + i * 0.03))));
+  e.plbl.forEach((t) => o(t, smooth(range(p, 0.62, 0.68))));
+  // 4 · akcijski plan na granici
+  const kp = smooth(range(p, 0.77, 0.86)); o(e.plan, kp); e.plan.setAttribute('transform', `translate(0 ${(1 - kp) * 10})`);
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

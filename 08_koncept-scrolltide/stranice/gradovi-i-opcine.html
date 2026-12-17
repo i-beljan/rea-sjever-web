@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -738,7 +815,7 @@ html.lenis body {
   <section class="s" id="podrska-mjestanima" aria-labelledby="podrska-mjestanima-h">
     <div class="wrap split">
       <div data-reveal><p class="eyebrow">Još nudimo</p><h2 id="podrska-mjestanima-h">Podrška mještanima</h2></div>
-      <ul class="svc-list" data-reveal style="--i:1"><li><div class="x"><b>Lokalni programi energetske obnove kuća</b><span>Financijski instrumenti općine za obnovu obiteljskih kuća.</span><em class="tag">Na upit</em></div></li><li><div class="x"><b>Energetsko savjetovanje mještana</b><span>Organizacija savjetovanja u vašoj općini.</span><em class="tag">Na upit</em></div></li><li><a href="https://pitai.opcinalegrad.hr" rel="noopener"><b>PITAI: virtualni asistent općine</b><span>Odgovara mještanima 24/7/365 iz javnih dokumenata općine, jednostavnim jezikom i uz izvor. Radi na hrvatskom, mađarskom i engleskom, a općina ga sama ažurira. Uvođenje u tri koraka: odabir dokumenata, učitavanje i provjera, pokretanje i edukacija administratora.</span><i class="arr" aria-hidden="true">↗</i></a></li></ul>
+      <ul class="svc-list" data-reveal style="--i:1"><li><div class="x"><b>Lokalni programi energetske obnove kuća</b><span>Financijski instrumenti općine za obnovu obiteljskih kuća.</span><em class="tag">Na upit</em></div></li><li><div class="x"><b>Energetsko savjetovanje mještana</b><span>Organizacija savjetovanja u vašoj općini.</span><em class="tag">Na upit</em></div></li><li><a href="pitai.html"><b>PITAI: virtualni asistent općine</b><span>Odgovara mještanima 24/7/365 iz javnih dokumenata općine, jednostavnim jezikom i uz izvor. Radi na hrvatskom, mađarskom i engleskom, a općina ga sama ažurira. Uvođenje u tri koraka: odabir dokumenata, učitavanje i provjera, pokretanje i edukacija administratora.</span><i class="arr" aria-hidden="true">→</i></a></li></ul>
     </div>
   </section>
   <section class="s" id="eu-sredstva" aria-labelledby="eu-sredstva-h" style="padding-top:0">

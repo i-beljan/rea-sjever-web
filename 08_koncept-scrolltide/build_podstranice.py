@@ -191,6 +191,7 @@ def nav(active):
   <span class="grp">Što nudimo</span>
   <a href="usluge.html"{cur('usluge')}>Usluge</a>
   <a href="{OJN}.html"{cur(OJN)}>Objedinjena nabava struje i plina</a>
+  <a href="pitai.html"{cur('pitai')}>PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html"{cur('projekti')}>Projekti</a>
   <a href="novosti.html"{cur('novosti')}>Novosti</a>
@@ -252,7 +253,7 @@ def page(slug, title, desc, body, active, jsonld, extra_js=''):
     head = head.replace('<link rel="canonical" href="https://rea-sjever.hr/" />', f'<link rel="canonical" href="{url}" />').replace('<meta property="og:url" content="https://rea-sjever.hr/" />', f'<meta property="og:url" content="{url}" />')
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/') + '</script>', head, flags=re.S)
     head = head.replace('{{FAVICON}}', B.favicon)
-    return f'''{head}<style>{CSS}{SUB_CSS}{MORE_CSS}</style>
+    return f'''{head}<style>{CSS}{SUB_CSS}{MORE_CSS}{SCENE_CSS}</style>
 </head>
 <body>
 {B.symbol}
@@ -264,7 +265,7 @@ def page(slug, title, desc, body, active, jsonld, extra_js=''):
 {FOOTER}
 <script>{B.lenis_js}</script>
 <script>
-(() => {{{JS_COMMON}{JS_TL}{extra_js}
+(() => {{{JS_COMMON}{JS_TL}{scene_js(re.findall(r'data-scene="([^"]+)"', body))}{extra_js}
 }})();
 </script>
 </body>
@@ -284,6 +285,124 @@ def ld_crumbs(items, slug):
 def short(slug):
     d = pages.get(slug, {})
     return d.get('naslov') or d.get('sluzbeni_naziv') or slug
+
+# ---------- scene: jedan vizualni trenutak po stranici (scene/<kljuc>.json + scene/<kljuc>.js) ----------
+SC = HERE / 'scene'
+def scene_html(key):
+    jf, sf = SC / f'{key}.json', SC / f'{key}.js'
+    if not (jf.exists() and sf.exists()): return ''
+    d = json.loads(jf.read_text(encoding='utf-8'))
+    steps = ''.join(f'<li data-n="{i+1}"><h3>{e(x["h"])}</h3><p>{e(x.get("p"))}</p></li>' for i, x in enumerate(d['steps']))
+    return f'''  <section class="scene" data-scene="{e(key)}" aria-labelledby="sc-{e(key)}-h" style="--n:{len(d["steps"])}">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">{e(d.get("eyebrow") or "Kako radi")}</p>
+          <h2 id="sc-{e(key)}-h">{e(d["title"])}</h2>
+          <ol class="scene__steps">{steps}</ol>
+          {f'<p class="scene__note">{e(d["note"])}</p>' if d.get('note') else ''}
+        </div>
+        <div class="scene__art"><svg viewBox="{e(d["vb"])}" role="img" aria-label="{e(d.get("alt") or d["title"])}" data-scene-svg>{d["svg"]}</svg></div>
+      </div>
+    </div>
+  </section>'''
+
+def scene_js(keys):
+    fns = []
+    for k in keys:
+        sf = SC / f'{k}.js'
+        if sf.exists(): fns.append(f'SCENE[{json.dumps(k)}] = {sf.read_text(encoding="utf-8").strip().rstrip(";")};')
+    if not fns: return ''
+    return '''
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+''' + '\n'.join('  ' + f for f in fns) + '''
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
+  });
+'''
+
+SCENE_CSS = r"""
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
+"""
 
 # ---------- stranica usluge ----------
 def service(d):
@@ -315,10 +434,13 @@ def service(d):
   </section>''')
     if slug == OJN:
         parts.append('  <div class="ojn-wrap">\n' + OJN_SECTION + '  </div>')
+    else:
+        sc = scene_html(slug)
+        if sc: parts.append(sc)
     db = d.get('dobivate')
     if db and db.get('stavke'):
         lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(s["t"])}</h3><p>{e(s.get("d"))}</p></li>' for i, s in enumerate(db['stavke']))
-        parts.append(f'''  <section class="s" aria-labelledby="dobivate-h"{' style="padding-top:0"' if z and z.get('odlomci') and slug != OJN else ''}>
+        parts.append(f'''  <section class="s" aria-labelledby="dobivate-h"{' style="padding-top:0"' if z and z.get('odlomci') and slug != OJN and not scene_html(slug) else ''}>
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">{e(db["naslov"])}</h2></div>{f'<p data-reveal style="--i:1">{e(db.get("uvod"))}</p>' if db.get("uvod") else '<span></span>'}</div>
       <ol class="dl-rows">{lis}</ol>
@@ -387,7 +509,9 @@ def usluge(o):
     for g in o['grupe']:
         lis = []
         for s in g['usluge']:
-            if s.get('slug') and s['slug'] in pages:
+            if 'PITAI' in s.get('naziv', '') and pitai_d:
+                lis.append(f'<li><a href="pitai.html"><b>{e(s["naziv"])}</b><span>{e(s.get("opis"))}</span><i class="arr" aria-hidden="true">→</i></a></li>')
+            elif s.get('slug') and s['slug'] in pages:
                 lis.append(f'<li><a href="{s["slug"]}.html"><b>{e(s["naziv"])}</b><span>{e(s.get("opis"))}</span><i class="arr" aria-hidden="true">→</i></a></li>')
             else:
                 lis.append(f'<li><div class="x"><b>{e(s["naziv"])}</b><span>{e(s.get("opis"))}</span><em class="tag">Na upit</em></div></li>')
@@ -541,7 +665,9 @@ def publika(d):
         items = [u for u in ubs if u['id'] == gid]
         lis = ''
         for u in items:
-            if u.get('poveznica'):
+            if 'PITAI' in u['naziv'] and pitai_d:
+                lis += f'<li><a href="pitai.html"><b>{e(u["naziv"])}</b><span>{e(u.get("opis"))}</span><i class="arr" aria-hidden="true">→</i></a></li>'
+            elif u.get('poveznica'):
                 lis += f'<li><a href="{e(href(u["poveznica"]))}" rel="noopener"><b>{e(u["naziv"])}</b><span>{e(u.get("opis"))}</span><i class="arr" aria-hidden="true">↗</i></a></li>'
             else:
                 lis += f'<li><div class="x"><b>{e(u["naziv"])}</b><span>{e(u.get("opis"))}</span><em class="tag">Na upit</em></div></li>'
@@ -617,6 +743,8 @@ def projekt(d):
     hd = dict(d); hd['naslov'] = d['naziv']
     if d.get('puni_naziv') and not d.get('lead'): hd['lead'] = d['puni_naziv']
     parts = [hero(cr, hd, facts, cta=False)]
+    sc = scene_html(f'projekt-{s}')
+    if sc: parts.append(sc)
     c = d.get('cilj')
     if c and c.get('odlomci'):
         parts.append(f'''  <section class="s" aria-labelledby="cilj-h">
@@ -838,6 +966,40 @@ MORE_CSS = r"""
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
 """
 
+def pitai_page(d):
+    cr = [("Naslovnica", "index.html"), ("Usluge", "usluge.html"), ("PITAI", None)]
+    facts = '<dl>' + ''.join(f'<div><dt>{e(m["k"])}</dt><dd>{e(m["v"])}</dd></div>' for m in d['meta']) + '</dl>'
+    h = hero(cr, d, facts, cta=False).replace('<p class="lead">' + e(d['lead']) + '</p>', '<p class="lead">' + e(d['lead']) + '</p>\n        <div class="cta"><a class="pill pill--green" href="#kontakt">Želim PITAI za svoju općinu <span class="arr" aria-hidden="true">→</span></a><a class="pill pill--line" href="' + e(d['praksa']['url']) + '" rel="noopener">Isprobajte PITAI Legrad ↗</a></div>', 1)
+    parts = [h, scene_html('pitai')]
+    lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p></li>' for i, x in enumerate(d['radi']))
+    parts.append(f'''  <section class="s" aria-labelledby="radi-h">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Što PITAI radi</p><h2 id="radi-h">Odgovara, sažima, povezuje.</h2></div><p data-reveal style="--i:1">Odgovara samo iz javnih dokumenata općine · ne čuva povijest razgovora · infrastruktura u EU, u skladu s GDPR-om.</p></div>
+      <ol class="dl-rows">{lis}</ol>
+    </div>
+  </section>''')
+    tl = ''.join(f'<li><span class="n" aria-hidden="true">{i+1}</span><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p></li>' for i, x in enumerate(d['koraci']))
+    parts.append(f'''  <section class="s steps-sec" aria-labelledby="kor-h">
+    <div class="wrap steps-grid">
+      <div class="stick" data-reveal><p class="eyebrow">Kako uspostaviti PITAI</p><h2 id="kor-h">I u vašoj općini, u tri koraka.</h2></div>
+      <ol class="tl" data-tl aria-label="Tri koraka uvođenja">{tl}</ol>
+    </div>
+  </section>''')
+    pr = d['praksa']
+    parts.append(f'''  <section class="s band dark" aria-labelledby="pr-h">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">Iz prakse</p><h2 id="pr-h">{e(pr["naslov"])}</h2></div>
+      <div data-reveal style="--i:1"><p class="band-p">{e(pr["tekst"])}</p><a class="pill pill--green" href="{e(pr["url"])}" rel="noopener">pitai.opcinalegrad.hr <span class="arr" aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>''')
+    parts.append(faq_sec(d.get('pitanja'), top0=False))
+    parts.append(rel_sec(['akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap', 'upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge'], 'I druge usluge za općine.'))
+    parts.append(contact('Upit: PITAI', 'Želite PITAI za svoju <span class="g">općinu</span>?', 'Javite nam se. Dogovorit ćemo odabir dokumenata i rok pokretanja.', [d.get('nositelj')]))
+    ld = ld_page(d['naslov'], 'pitai', [("Naslovnica", ""), ("Usluge", 'usluge/'), ("PITAI", 'pitai/')], 'WebPage', d.get('pitanja'))
+    ld['@graph'].insert(0, {"@type": "Service", "name": "PITAI: virtualni asistent općine", "description": d['lead'], "provider": org(), "areaServed": {"@type": "Country", "name": "Hrvatska"}})
+    return page('pitai', 'PITAI: virtualni asistent općine · REA Sjever', desc_of(d['lead']), '\n'.join(p for p in parts if p), 'pitai', ld)
+pitai_d = load('pitai')
+
 # ---------- naslovnica u paketu: poveznice na nove stranice ----------
 HOMES = ['index.html', 'index-kkz.html']          # A: osnivači i cijela Hrvatska · B: fokus Koprivničko-križevačka županija
 for hn in HOMES:
@@ -861,6 +1023,7 @@ if novosti_d: (OUT / 'novosti.html').write_text(novosti(novosti_d), encoding='ut
 if onama_d: (OUT / 'o-nama.html').write_text(onama(onama_d), encoding='utf-8')
 if tim_d: (OUT / 'tim.html').write_text(tim(tim_d), encoding='utf-8')
 if kontakt_d: (OUT / 'kontakt.html').write_text(kontakt(kontakt_d), encoding='utf-8')
+if pitai_d: (OUT / 'pitai.html').write_text(pitai_page(pitai_d), encoding='utf-8')
 
 # ---------- poveznice na postojeću stranicu → lokalne stranice, gdje postoje ----------
 LOCAL = {'https://rea-sjever.hr/projekti/': 'projekti.html', 'https://rea-sjever.hr/vijesti/': 'novosti.html', 'https://rea-sjever.hr/novosti/': 'novosti.html',
@@ -868,6 +1031,8 @@ LOCAL = {'https://rea-sjever.hr/projekti/': 'projekti.html', 'https://rea-sjever
 for x in PROJ: LOCAL[f'https://rea-sjever.hr/projekti/aktualni-projekti/{x}/'] = f'projekt-{x}.html'
 for f in OUT.glob('*.html'):
     t = f.read_text(encoding='utf-8'); t0 = t
+    if (OUT / 'pitai.html').exists():   # PITAI u popisu usluga naslovnice vodi na svoju stranicu
+        t = t.replace('<a class="svc" href="#alati"><b>PITAI', '<a class="svc" href="pitai.html"><b>PITAI')
     for u, loc in LOCAL.items():
         if (OUT / loc).exists(): t = re.sub(r'(<a\b[^>]*?\shref=")' + re.escape(u) + '"', lambda m: m.group(1) + loc + '"', t)
     t = re.sub(r'href="[^"]*" data-planned="/([a-z-]+)/"', lambda m: f'href="{m.group(1)}.html"' if (OUT / f'{m.group(1)}.html').exists() else m.group(0), t)

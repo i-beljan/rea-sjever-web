@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html" aria-current="page">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -713,6 +790,19 @@ html.lenis body {
         
       </div>
       <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Euro-MED</dd></div><div><dt>Trajanje</dt><dd>siječanj 2024. – rujan 2026.</dd></div><div><dt>Status</dt><dd>Završen</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Geodetski institut Slovenije</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="scene" data-scene="projekt-baunow" aria-labelledby="sc-projekt-baunow-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">BauNOW u Općini Legrad</p>
+          <h2 id="sc-projekt-baunow-h">Od krova do modela financiranja.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Mapa solarnog potencijala</h3><p>Općina Legrad izradila je mapu za krovove svih zgrada. Svatko može procijeniti snagu sunčane elektrane na svojem krovu.</p></li><li data-n="2"><h3>VIREAS</h3><p>Virtualni pomoćnik REA Sjever koji građanima jasno odgovara o energetskoj obnovi.</p></li><li data-n="3"><h3>Novi model financiranja</h3><p>Pilot-projekt revolving fonda ili mikrokreditiranja za energetsku obnovu i obnovljive izvore.</p></li><li data-n="4"><h3>GJT nadzorna aplikacija</h3><p>Praćenje projekata zelene tranzicije kroz cijeli životni ciklus, u pilot-regijama sedam zemalja.</p></li></ol>
+          <p class="scene__note">Ilustracija. Krovovi i boje su shematski, bez stvarnih vrijednosti.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 520" role="img" aria-label="Ilustracija: krovovi u tlocrtu boje se prema solarnom potencijalu (manji do veći); jedna kuća povezuje se s virtualnim pomoćnikom VIREAS i s revolving fondom; nadzorna aplikacija GJT Dashboard prati projekte." data-scene-svg><style>[data-scene="projekt-baunow"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="projekt-baunow"] svg .lb.g{fill:#7FBE41}[data-scene="projekt-baunow"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="projekt-baunow"] svg .lk.g{fill:#7FBE41}[data-scene="projekt-baunow"] svg .mob{display:none}[data-scene="projekt-baunow"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="projekt-baunow"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="projekt-baunow"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="projekt-baunow"] svg .dsk{display:none}[data-scene="projekt-baunow"] svg .mob{display:inline}[data-scene="projekt-baunow"] svg .ct{font-size:21px}}</style><rect x="20" y="20" width="600" height="286" rx="10" fill="#fff" fill-opacity=".03" stroke="#eef2f5" stroke-opacity=".15"/><rect x="20" y="150" width="600" height="22" fill="#fff" fill-opacity=".06"/><rect x="300" y="20" width="22" height="286" fill="#fff" fill-opacity=".06"/><rect x="40" y="44" width="104" height="38.0" fill="#eef2f5" fill-opacity=".1"/><rect x="40" y="44" width="104" height="38.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="92"/><rect x="40" y="82.0" width="104" height="38.0" fill="#eef2f5" fill-opacity=".1"/><rect x="40" y="82.0" width="104" height="38.0" fill="#7FBE41" fill-opacity="1" opacity="0" data-face="92"/><rect x="40" y="44" width="104" height="76" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="40" y1="82.0" x2="144" y2="82.0" stroke="#041a2c" stroke-width="2"/><rect x="162" y="38" width="28.0" height="92" fill="#eef2f5" fill-opacity=".1"/><rect x="162" y="38" width="28.0" height="92" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="176"/><rect x="190.0" y="38" width="28.0" height="92" fill="#eef2f5" fill-opacity=".1"/><rect x="190.0" y="38" width="28.0" height="92" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="204"/><rect x="162" y="38" width="56" height="92" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="190.0" y1="38" x2="190.0" y2="130" stroke="#041a2c" stroke-width="2"/><rect x="232" y="50" width="54" height="70" fill="#eef2f5" fill-opacity=".1"/><rect x="232" y="50" width="54" height="70" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="259"/><rect x="232" y="50" width="54" height="70" fill="none" stroke="#041a2c" stroke-width="2"/><rect x="240" y="58" width="38" height="54" fill="none" stroke="#041a2c" stroke-opacity=".6" stroke-width="1.5"/><rect x="340" y="42" width="110" height="40.0" fill="#eef2f5" fill-opacity=".1"/><rect x="340" y="42" width="110" height="40.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="395"/><rect x="340" y="82.0" width="110" height="40.0" fill="#eef2f5" fill-opacity=".1"/><rect x="340" y="82.0" width="110" height="40.0" fill="#7FBE41" fill-opacity="1" opacity="0" data-face="395"/><rect x="340" y="42" width="110" height="80" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="340" y1="82.0" x2="450" y2="82.0" stroke="#041a2c" stroke-width="2"/><rect x="466" y="52" width="70" height="34.0" fill="#eef2f5" fill-opacity=".1"/><rect x="466" y="52" width="70" height="34.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="501"/><rect x="466" y="86.0" width="70" height="34.0" fill="#eef2f5" fill-opacity=".1"/><rect x="466" y="86.0" width="70" height="34.0" fill="#7FBE41" fill-opacity="1" opacity="0" data-face="501"/><rect x="466" y="52" width="70" height="68" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="466" y1="86.0" x2="536" y2="86.0" stroke="#041a2c" stroke-width="2"/><rect x="552" y="38" width="26.0" height="96" fill="#eef2f5" fill-opacity=".1"/><rect x="552" y="38" width="26.0" height="96" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="565"/><rect x="578.0" y="38" width="26.0" height="96" fill="#eef2f5" fill-opacity=".1"/><rect x="578.0" y="38" width="26.0" height="96" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="591"/><rect x="552" y="38" width="52" height="96" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="578.0" y1="38" x2="578.0" y2="134" stroke="#041a2c" stroke-width="2"/><rect x="44" y="186" width="30.0" height="100" fill="#eef2f5" fill-opacity=".1"/><rect x="44" y="186" width="30.0" height="100" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="59"/><rect x="74.0" y="186" width="30.0" height="100" fill="#eef2f5" fill-opacity=".1"/><rect x="74.0" y="186" width="30.0" height="100" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="89"/><rect x="44" y="186" width="60" height="100" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="74.0" y1="186" x2="74.0" y2="286" stroke="#041a2c" stroke-width="2"/><rect x="124" y="194" width="124" height="40.0" fill="#eef2f5" fill-opacity=".1"/><rect x="124" y="194" width="124" height="40.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="186"/><rect x="124" y="234.0" width="124" height="40.0" fill="#eef2f5" fill-opacity=".1"/><rect x="124" y="234.0" width="124" height="40.0" fill="#7FBE41" fill-opacity="1" opacity="0" data-face="186"/><rect x="124" y="194" width="124" height="80" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="124" y1="234.0" x2="248" y2="234.0" stroke="#041a2c" stroke-width="2"/><rect x="338" y="190" width="92" height="92" fill="#eef2f5" fill-opacity=".1"/><rect x="338" y="190" width="92" height="92" fill="#7FBE41" fill-opacity="0.45" opacity="0" data-face="384"/><rect x="338" y="190" width="92" height="92" fill="none" stroke="#041a2c" stroke-width="2"/><rect x="346" y="198" width="76" height="76" fill="none" stroke="#041a2c" stroke-opacity=".6" stroke-width="1.5"/><rect x="448" y="196" width="80" height="36.0" fill="#eef2f5" fill-opacity=".1"/><rect x="448" y="196" width="80" height="36.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="488"/><rect x="448" y="232.0" width="80" height="36.0" fill="#eef2f5" fill-opacity=".1"/><rect x="448" y="232.0" width="80" height="36.0" fill="#7FBE41" fill-opacity="1" opacity="0" data-face="488"/><rect x="448" y="196" width="80" height="72" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="448" y1="232.0" x2="528" y2="232.0" stroke="#041a2c" stroke-width="2"/><rect x="544" y="186" width="62" height="49.0" fill="#eef2f5" fill-opacity=".1"/><rect x="544" y="186" width="62" height="49.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="575"/><rect x="544" y="235.0" width="62" height="49.0" fill="#eef2f5" fill-opacity=".1"/><rect x="544" y="235.0" width="62" height="49.0" fill="#02528A" fill-opacity="1" opacity="0" data-face="575"/><rect x="544" y="186" width="62" height="98" fill="none" stroke="#041a2c" stroke-width="2"/><line x1="544" y1="235.0" x2="606" y2="235.0" stroke="#041a2c" stroke-width="2"/><circle cx="590" cy="292" r="26" fill="#7FBE41" fill-opacity=".25" stroke="#7FBE41" stroke-opacity=".6"/><line x1="20" y1="20" x2="20" y2="306" stroke="#7FBE41" stroke-width="3" opacity="0" data-scan/><rect x="120" y="190" width="132" height="88" rx="4" fill="none" stroke="#7FBE41" stroke-width="3" opacity="0" data-sel/><g data-legend opacity="0"><text x="20" y="334" class="lk">potencijal krova</text><text x="20" y="362" class="lb">manji</text><rect x="94" y="348" width="26" height="16" fill="#02528A"/><rect x="124" y="348" width="26" height="16" fill="#7FBE41" fill-opacity=".45"/><rect x="154" y="348" width="26" height="16" fill="#7FBE41"/><text x="190" y="362" class="lb">veći</text></g><g transform="translate(600 344)"><path d="M0 -16 L8 6 L0 1 L-8 6 Z" fill="#eef2f5"/><text x="0" y="26" text-anchor="middle" class="lk">S</text></g><g data-vir opacity="0"><path d="M30 398 h150 a12 12 0 0 1 12 12 v44 a12 12 0 0 1 -12 12 h-120 l-18 14 v-14 h-12 a12 12 0 0 1 -12 -12 v-44 a12 12 0 0 1 12 -12 Z" fill="#0f3a5e" stroke="#7FBE41" stroke-width="1.5"/><text x="34" y="430" class="lb g">VIREAS</text><rect x="34" y="442" width="130" height="6" rx="3" fill="#eef2f5" fill-opacity=".5"/><text x="20" y="510" class="lk dsk">virtualni pomoćnik</text></g><path d="M150 278 C 150 330, 110 350, 110 396" fill="none" stroke="#7FBE41" stroke-width="2" stroke-dasharray="4 5" opacity="0" data-c1/><g data-fund opacity="0"><g data-loop transform="rotate(0 320 432)"><path d="M280 432 A40 40 0 0 1 352 408" fill="none" stroke="#7FBE41" stroke-width="4" stroke-linecap="round"/><path d="M358.0 416.0 L348.6 410.3 L357.7 405.0 Z" fill="#7FBE41" /><path d="M360 432 A40 40 0 0 1 288 456" fill="none" stroke="#7FBE41" stroke-width="4" stroke-linecap="round"/><path d="M282.0 448.0 L291.4 453.7 L282.3 459.0 Z" fill="#7FBE41" /></g><text x="320" y="442" text-anchor="middle" style="font:700 26px var(--font);fill:#eef2f5">€</text><text x="320" y="508" text-anchor="middle" class="lb">revolving fond</text></g><path d="M230 278 C 240 330, 300 340, 310 384" fill="none" stroke="#7FBE41" stroke-width="2" stroke-dasharray="4 5" opacity="0" data-c2/><g data-gjt opacity="0"><rect x="440" y="384" width="180" height="96" rx="8" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3"/><rect x="452" y="396" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="398" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="0-0"/><circle cx="552" cy="398" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="0-1"/><circle cx="574" cy="398" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="0-2"/><circle cx="596" cy="398" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="0-3"/><rect x="452" y="407" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="409" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="1-0"/><circle cx="552" cy="409" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="1-1"/><circle cx="574" cy="409" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="1-2"/><circle cx="596" cy="409" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="1-3"/><rect x="452" y="418" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="420" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="2-0"/><circle cx="552" cy="420" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="2-1"/><circle cx="574" cy="420" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="2-2"/><circle cx="596" cy="420" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="2-3"/><rect x="452" y="429" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="431" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="3-0"/><circle cx="552" cy="431" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="3-1"/><circle cx="574" cy="431" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="3-2"/><circle cx="596" cy="431" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="3-3"/><rect x="452" y="440" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="442" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="4-0"/><circle cx="552" cy="442" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="4-1"/><circle cx="574" cy="442" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="4-2"/><circle cx="596" cy="442" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="4-3"/><rect x="452" y="451" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="453" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="5-0"/><circle cx="552" cy="453" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="5-1"/><circle cx="574" cy="453" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="5-2"/><circle cx="596" cy="453" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="5-3"/><rect x="452" y="462" width="56" height="4" rx="2" fill="#eef2f5" fill-opacity=".35"/><circle cx="530" cy="464" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="6-0"/><circle cx="552" cy="464" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="6-1"/><circle cx="574" cy="464" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="6-2"/><circle cx="596" cy="464" r="3.6" fill="#eef2f5" fill-opacity=".18" data-dot="6-3"/><text x="530" y="508" text-anchor="middle" class="lb">GJT Dashboard</text></g></svg></div>
+      </div>
     </div>
   </section>
   <section class="s" aria-labelledby="cilj-h">
@@ -866,6 +956,340 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  SCENE["projekt-baunow"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { face: a('[data-face]').map((r) => [r, +r.dataset.face]), scan: q('[data-scan]'), legend: q('[data-legend]'), sel: q('[data-sel]'), vir: q('[data-vir]'), c1: q('[data-c1]'), fund: q('[data-fund]'), loop: q('[data-loop]'), c2: q('[data-c2]'), gjt: q('[data-gjt]'), dots: a('[data-dot]').map((d) => { const [r, c] = d.dataset.dot.split('-').map(Number); return [d, r, c]; }) };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · skener prelazi kartu i krovovi dobivaju boju prema potencijalu
+  const sx = lerp(20, 620, smooth(range(p, 0.02, 0.2)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.0, 0.03)), 1 - smooth(range(p, 0.19, 0.22))));
+  e.face.forEach(([r, cx]) => o(r, smooth(range(sx, cx - 30, cx + 10))));
+  o(e.legend, smooth(range(p, 0.16, 0.22)));
+  // 2 · kuća pita VIREAS
+  o(e.sel, smooth(range(p, 0.27, 0.32)));
+  o(e.c1, smooth(range(p, 0.31, 0.36)));
+  const kv = smooth(range(p, 0.34, 0.42)); o(e.vir, kv); e.vir.setAttribute('transform', `translate(0 ${(1 - kv) * 10})`);
+  // 3 · revolving fond: ulaganje i povrat
+  o(e.c2, smooth(range(p, 0.52, 0.57)));
+  o(e.fund, smooth(range(p, 0.54, 0.6)));
+  e.loop.setAttribute('transform', `rotate(${(smooth(range(p, 0.54, 0.74)) * 180).toFixed(1)} 320 432)`);
+  // 4 · GJT Dashboard: projekti kroz životni ciklus
+  o(e.gjt, smooth(range(p, 0.77, 0.82)));
+  const stage = [4, 3, 2, 3, 1, 2, 4];
+  e.dots.forEach(([d, r, c]) => { const on = c < stage[r] ? smooth(range(p, 0.8 + r * 0.012 + c * 0.008, 0.83 + r * 0.012 + c * 0.008)) : 0; d.setAttribute('fill', on > 0.5 ? '#7FBE41' : '#eef2f5'); d.setAttribute('fill-opacity', (0.18 + 0.82 * on).toFixed(2)); });
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

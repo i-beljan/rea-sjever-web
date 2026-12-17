@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -721,7 +798,20 @@ html.lenis body {
       <div class="prose" data-reveal style="--i:1"><p>Klimatsko potvrđivanje je strukturirani postupak. Utvrđuje koliko je projekt izložen klimatskim rizicima, poput toplinskih valova, poplava, suša, požara i porasta razine mora, i predlaže mjere kojima se ti rizici ublažavaju ili izbjegavaju.</p><p>Za većinu infrastrukturnih projekata financiranih iz EU fondova to je obveza. Procjenom se dokazuje usklađenost s načelom „ne nanosi bitnu štetu” (DNSH), koje je uvjet za dodjelu sredstava EU. Obveza vrijedi za projekte iz EFRR-a, Kohezijskog fonda, CEF-a, InvestEU-a i Fonda za pravednu tranziciju.</p><p>Dobra procjena smanjuje rizik od klimatskih šteta i troškova u budućnosti i povećava kvalitetu i vjerodostojnost prijave kod tijela koja dodjeljuju sredstva.</p></div>
     </div>
   </section>
-  <section class="s" aria-labelledby="dobivate-h" style="padding-top:0">
+  <section class="scene" data-scene="klimatsko-potvrdivanje" aria-labelledby="sc-klimatsko-potvrdivanje-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">Kako izgleda procjena</p>
+          <h2 id="sc-klimatsko-potvrdivanje-h">Projekt otporan na klimu koja dolazi.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Ublažavanje</h3><p>Koliko projekt opterećuje klimu: emisije stakleničkih plinova tijekom izgradnje i korištenja.</p></li><li data-n="2"><h3>Klimatski rizici</h3><p>Koliko je projekt izložen toplinskim valovima, poplavama, sušama i požarima.</p></li><li data-n="3"><h3>Mjere prilagodbe</h3><p>Mjere kojima se rizici ublažavaju ili izbjegavaju, za veću otpornost na ekstremne vremenske uvjete.</p></li><li data-n="4"><h3>Usklađenost s DNSH</h3><p>Procjena dokazuje usklađenost s načelom „ne nanosi bitnu štetu”, uvjetom za dodjelu sredstava EU.</p></li></ol>
+          <p class="scene__note">Ilustracija. Prikaz je shematski.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 520" role="img" aria-label="Ilustracija: zgrada kao infrastrukturni projekt; iznad nje emisije (ublažavanje); kroz nju prolaze slojevi rizika: toplinski valovi, požari, poplave i suše (prilagodba); mjere prilagodbe zaštićuju projekt; na kraju dokument potvrđuje usklađenost s načelom DNSH." data-scene-svg><style>[data-scene="klimatsko-potvrdivanje"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="klimatsko-potvrdivanje"] svg .lb.g{fill:#7FBE41}[data-scene="klimatsko-potvrdivanje"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="klimatsko-potvrdivanje"] svg .lk.g{fill:#7FBE41}[data-scene="klimatsko-potvrdivanje"] svg .mob{display:none}[data-scene="klimatsko-potvrdivanje"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="klimatsko-potvrdivanje"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="klimatsko-potvrdivanje"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="klimatsko-potvrdivanje"] svg .dsk{display:none}[data-scene="klimatsko-potvrdivanje"] svg .mob{display:inline}[data-scene="klimatsko-potvrdivanje"] svg .ct{font-size:21px}}</style><rect x="0" y="420" width="640" height="100" fill="#0b2338"/><rect x="250" y="190" width="160" height="230" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="266" y="208" width="32" height="26" fill="#041a2c"/><rect x="314" y="208" width="32" height="26" fill="#041a2c"/><rect x="362" y="208" width="32" height="26" fill="#041a2c"/><rect x="266" y="254" width="32" height="26" fill="#041a2c"/><rect x="314" y="254" width="32" height="26" fill="#041a2c"/><rect x="362" y="254" width="32" height="26" fill="#041a2c"/><rect x="266" y="300" width="32" height="26" fill="#041a2c"/><rect x="314" y="300" width="32" height="26" fill="#041a2c"/><rect x="362" y="300" width="32" height="26" fill="#041a2c"/><rect x="266" y="346" width="32" height="26" fill="#041a2c"/><rect x="314" y="346" width="32" height="26" fill="#041a2c"/><rect x="362" y="346" width="32" height="26" fill="#041a2c"/><rect x="312" y="384" width="36" height="36" fill="#041a2c"/><g data-co2 opacity="0"><circle cx="304" cy="150" r="20" fill="#eef2f5" fill-opacity=".22"/><circle cx="330" cy="136" r="26" fill="#eef2f5" fill-opacity=".22"/><circle cx="358" cy="152" r="18" fill="#eef2f5" fill-opacity=".22"/><text x="330" y="150" text-anchor="middle" class="ct" style="fill:#eef2f5">CO₂</text></g><text x="270" y="110" text-anchor="end" class="lb" data-ul opacity="0">ublažavanje</text><text x="270" y="132" text-anchor="end" class="lk dsk" data-ul opacity="0">emisije</text><text x="20" y="158" class="lk" data-pl opacity="0">prilagodba · rizici</text><g data-band="0"><rect x="0" y="214" width="250" height="30" fill="#eef2f5" fill-opacity="0.2" data-bl/><rect x="250" y="214" width="160" height="30" fill="#eef2f5" fill-opacity="0.2" data-bm/><rect x="410" y="214" width="230" height="30" fill="#eef2f5" fill-opacity="0.2" data-br/></g><text x="20" y="206" class="lb" data-bt opacity="0">toplinski valovi</text><g data-band="1"><rect x="0" y="292" width="250" height="30" fill="#eef2f5" fill-opacity="0.13" data-bl/><rect x="250" y="292" width="160" height="30" fill="#eef2f5" fill-opacity="0.13" data-bm/><rect x="410" y="292" width="230" height="30" fill="#eef2f5" fill-opacity="0.13" data-br/></g><text x="20" y="284" class="lb" data-bt opacity="0">požari</text><g data-band="2"><rect x="0" y="376" width="250" height="44" fill="#4ea3d9" fill-opacity="0.38" data-bl/><rect x="250" y="376" width="160" height="44" fill="#4ea3d9" fill-opacity="0.38" data-bm/><rect x="410" y="376" width="230" height="44" fill="#4ea3d9" fill-opacity="0.38" data-br/></g><text x="20" y="368" class="lb" data-bt opacity="0">poplave</text><g data-band="3"><rect x="0" y="432" width="250" height="28" fill="#eef2f5" fill-opacity="0.1" data-bl/><rect x="250" y="432" width="160" height="28" fill="#eef2f5" fill-opacity="0.1" data-bm/><rect x="410" y="432" width="230" height="28" fill="#eef2f5" fill-opacity="0.1" data-br/></g><text x="20" y="484" class="lb" data-bt opacity="0">suše</text><path d="M30 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M100 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M170 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M240 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M310 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M380 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M450 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M520 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><path d="M590 438 l8 8 l-5 6 l9 8" fill="none" stroke="#eef2f5" stroke-opacity=".35" stroke-width="1.5" data-crack opacity="0"/><rect x="228" y="168" width="204" height="272" rx="20" fill="none" stroke="#7FBE41" stroke-width="3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-shield/><text x="446" y="276" class="lb g" data-sl opacity="0">mjere prilagodbe</text><g data-doc opacity="0"><g ><path d="M470 34 h72 l12 12 v96 h-84 Z" fill="#eef2f5" /><path d="M542 34 v12 h12" fill="none" stroke="#02528A" stroke-opacity=".5" stroke-width="1.2"/><rect x="478" y="54" width="68" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="478" y="63" width="68" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="478" y="72" width="68" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="478" y="81" width="68" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/><rect x="478" y="90" width="58" height="3.5" rx="1.75" fill="#02528A" fill-opacity=".45"/></g><circle cx="548" cy="128" r="16" fill="#7FBE41"/><path d="M541 128 l5 5 l9 -10" fill="none" stroke="#041a2c" stroke-width="3" stroke-linecap="round"/><text x="574" y="92" class="lb g">DNSH</text></g></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="s" aria-labelledby="dobivate-h">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">Što procjena obuhvaća</h2></div><span></span></div>
       <ol class="dl-rows"><li data-reveal style="--i:0"><span class="n" aria-hidden="true">01</span><h3>Ublažavanje klimatskih promjena</h3><p>Koliko projekt opterećuje klimu: emisije stakleničkih plinova tijekom izgradnje i korištenja te mjere za njihovo smanjenje.</p></li><li data-reveal style="--i:1"><span class="n" aria-hidden="true">02</span><h3>Prilagodba klimatskim promjenama</h3><p>Koliko je projekt otporan na postojeće i buduće učinke klimatskih promjena: rizici, njihove posljedice i mjere za veću otpornost na ekstremne vremenske uvjete.</p></li><li data-reveal style="--i:2"><span class="n" aria-hidden="true">03</span><h3>Dokument prilagođen projektu</h3><p>Svaki dokument izrađujemo posebno, prema projektu i natječajnoj dokumentaciji, usklađen sa strategijama i planovima na međunarodnoj, nacionalnoj i lokalnoj razini.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">04</span><h3>Multidisciplinarni tim</h3><p>Stručnjaci za zaštitu okoliša, građevinu, elektrotehniku i strojarstvo, s iskustvom u EU fondovima.</p></li></ol>
@@ -866,6 +956,376 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  SCENE["klimatsko-potvrdivanje"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { co2: q('[data-co2]'), ul: a('[data-ul]'), pl: q('[data-pl]'), band: a('[data-band]').map((g) => [g.querySelector('[data-bl]'), g.querySelector('[data-bm]'), g.querySelector('[data-br]')]), bt: a('[data-bt]'), crack: a('[data-crack]'), shield: q('[data-shield]'), sl: q('[data-sl]'), doc: q('[data-doc]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · ublažavanje: emisije iz izgradnje i korištenja
+  const kc = smooth(range(p, 0.03, 0.16));
+  o(e.co2, kc); e.co2.setAttribute('transform', `translate(0 ${((1 - kc) * 30).toFixed(1)})`);
+  e.ul.forEach((t) => o(t, smooth(range(p, 0.1, 0.16))));
+  // 2 · slojevi rizika prolaze kroz projekt (slijeva nadesno)
+  o(e.pl, smooth(range(p, 0.26, 0.3)));
+  const sh = smooth(range(p, 0.52, 0.64));
+  e.band.forEach(([l, m, r], i) => {
+    const k = smooth(range(p, 0.27 + i * 0.04, 0.37 + i * 0.04)), x = 640 * k;
+    l.setAttribute('width', Math.min(250, x).toFixed(1));
+    m.setAttribute('width', Math.max(0, Math.min(160, x - 250)).toFixed(1));
+    r.setAttribute('width', Math.max(0, x - 410).toFixed(1));
+    o(m, 1 - sh);
+    o(e.bt[i], smooth(range(p, 0.3 + i * 0.04, 0.35 + i * 0.04)));
+  });
+  e.crack.forEach((c) => o(c, smooth(range(p, 0.42, 0.47))));
+  // 3 · mjere prilagodbe štite projekt
+  e.shield.setAttribute('stroke-dashoffset', (1 - sh).toFixed(3));
+  o(e.sl, smooth(range(p, 0.6, 0.66)));
+  // 4 · dokument: usklađenost s DNSH
+  const kd = smooth(range(p, 0.77, 0.85)); o(e.doc, kd); e.doc.setAttribute('transform', `translate(0 ${((1 - kd) * 12).toFixed(1)})`);
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

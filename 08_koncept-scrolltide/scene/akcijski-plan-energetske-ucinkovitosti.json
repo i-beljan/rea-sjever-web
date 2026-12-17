@@ -1,0 +1,26 @@
+{
+ "eyebrow": "Plan na tri godine",
+ "title": "Tri godine mjera, svake godine izvješće.",
+ "alt": "Ilustracija: tri godine prikazane kao stupci s mjerama za zgrade, javnu rasvjetu i vodoopskrbu; prije početka savjetovanje od najmanje 30 dana i odluka do 31. prosinca; svake godine izvješće o provedbi.",
+ "vb": "0 0 640 520",
+ "note": "Ilustracija. Raspored mjera je shematski.",
+ "steps": [
+  {
+   "h": "Izrada plana",
+   "p": "Analiza potrošnje energije u zgradarstvu, prometu i javnoj rasvjeti te planirane mjere za sva javna tijela u nadležnosti."
+  },
+  {
+   "h": "Savjetovanje",
+   "p": "Najmanje 30 dana, s dionicima, energetskim agencijama i javnošću."
+  },
+  {
+   "h": "Donošenje",
+   "p": "Predstavničko tijelo donosi plan odlukom najkasnije do 31. prosinca za sljedeće tri godine i u 15 dana ga dostavlja ministarstvu."
+  },
+  {
+   "h": "Godišnje izvješće",
+   "p": "Svake godine izvješće o provedenim projektima, mjerama iz plana i ostvarenim uštedama."
+  }
+ ],
+ "svg": "<style>[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lb.g{fill:#7FBE41}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lk.g{fill:#7FBE41}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .mob{display:none}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lb{font-size:22px;stroke-width:6px}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .dsk{display:none}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .mob{display:inline}[data-scene=\"akcijski-plan-energetske-ucinkovitosti\"] svg .ct{font-size:21px}}</style><rect x=\"176\" y=\"84\" width=\"142\" height=\"262\" rx=\"8\" fill=\"#fff\" fill-opacity=\".04\"/><text x=\"247\" y=\"68\" text-anchor=\"middle\" class=\"lb\">1. godina</text><rect x=\"324\" y=\"84\" width=\"142\" height=\"262\" rx=\"8\" fill=\"#fff\" fill-opacity=\".04\"/><text x=\"395\" y=\"68\" text-anchor=\"middle\" class=\"lb\">2. godina</text><rect x=\"472\" y=\"84\" width=\"142\" height=\"262\" rx=\"8\" fill=\"#fff\" fill-opacity=\".04\"/><text x=\"543\" y=\"68\" text-anchor=\"middle\" class=\"lb\">3. godina</text><text x=\"24\" y=\"131\" class=\"lb\">Zgrade</text><rect x=\"184\" y=\"113\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"120\"/><rect x=\"332\" y=\"113\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"120\"/><rect x=\"480\" y=\"113\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"80\"/><text x=\"24\" y=\"213\" class=\"lb\">Rasvjeta</text><rect x=\"184\" y=\"195\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"212\"/><rect x=\"480\" y=\"195\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"126\"/><text x=\"24\" y=\"295\" class=\"lb\">Vodoopskrba</text><rect x=\"250\" y=\"277\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"196\"/><rect x=\"520\" y=\"277\" width=\"0\" height=\"22\" rx=\"11\" fill=\"#7FBE41\" fill-opacity=\".85\" data-m=\"80\"/><line x1=\"24\" y1=\"360\" x2=\"614\" y2=\"360\" stroke=\"#eef2f5\" stroke-opacity=\".2\"/><text x=\"24\" y=\"392\" class=\"lb\">savjetovanje</text><rect x=\"24\" y=\"404\" width=\"140\" height=\"10\" rx=\"5\" fill=\"#fff\" fill-opacity=\".08\"/><rect x=\"24\" y=\"404\" width=\"0\" height=\"10\" rx=\"5\" fill=\"#7FBE41\" data-sav/><text x=\"24\" y=\"438\" class=\"lk\" data-savl opacity=\"0\">≥ 30 dana</text><g data-odl opacity=\"0\"><circle cx=\"44\" cy=\"478\" r=\"18\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"2.5\"/><path d=\"M36 478 l6 6 l10 -11\" fill=\"none\" stroke=\"#7FBE41\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"70\" y=\"476\" class=\"lb g\">odluka</text><text x=\"70\" y=\"500\" class=\"lk\">do 31. 12.</text></g><path d=\"M166 372 V 346\" stroke=\"#7FBE41\" stroke-width=\"2\" opacity=\"0\" data-odll/><g data-rep opacity=\"0\"><circle cx=\"198\" cy=\"398\" r=\"16\" fill=\"#7FBE41\"/><path d=\"M191 398 l5 5 l9 -10\" fill=\"none\" stroke=\"#041a2c\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"222\" y=\"405\" class=\"lb\">izvješće</text></g><g data-rep opacity=\"0\"><circle cx=\"346\" cy=\"398\" r=\"16\" fill=\"#7FBE41\"/><path d=\"M339 398 l5 5 l9 -10\" fill=\"none\" stroke=\"#041a2c\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"370\" y=\"405\" class=\"lb\">izvješće</text></g><g data-rep opacity=\"0\"><circle cx=\"494\" cy=\"398\" r=\"16\" fill=\"#7FBE41\"/><path d=\"M487 398 l5 5 l9 -10\" fill=\"none\" stroke=\"#041a2c\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"518\" y=\"405\" class=\"lb\">izvješće</text></g>"
+}

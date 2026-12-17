@@ -1,0 +1,89 @@
+{
+ "slug": "pitai",
+ "naslov": "PITAI: virtualni asistent općine",
+ "nadnaslov": "Za općine · AI",
+ "lead": "Mještanima odgovara na upite bilo kada. Djelatnicima općine donosi rasterećenje i uštedu vremena.",
+ "meta": [
+  {
+   "k": "Jezici",
+   "v": "Hrvatski, mađarski i engleski"
+  },
+  {
+   "k": "Gdje",
+   "v": "Na računalu i mobitelu, bez aplikacije"
+  },
+  {
+   "k": "Izvori",
+   "v": "Samo javni dokumenti općine"
+  },
+  {
+   "k": "Podaci",
+   "v": "Ne čuva povijest razgovora; infrastruktura u EU, u skladu s GDPR-om"
+  }
+ ],
+ "radi": [
+  {
+   "t": "Odgovara iz dokumenata općine",
+   "d": "Odluke, cjenici, proračun, obavijesti: jednostavnim jezikom, uz naveden izvor."
+  },
+  {
+   "t": "Sažima i povezuje",
+   "d": "Sažetak sjednice vijeća bez čitanja zapisnika; uvjeti za potpore iz više dokumenata."
+  },
+  {
+   "t": "Razgovara na tri jezika",
+   "d": "Hrvatski, mađarski i engleski. Jezik prepoznaje sam."
+  },
+  {
+   "t": "Općina ga sama ažurira",
+   "d": "Djelatnici sami dodaju dokumente i vijesti, a i sami ga koriste za traženje podataka."
+  }
+ ],
+ "koraci": [
+  {
+   "t": "Odabir dokumenata",
+   "d": "Zajedno ih odaberemo, a općina ih dostavlja."
+  },
+  {
+   "t": "Učitavanje i provjera",
+   "d": "Učitamo dokumente i provjerimo odgovore i izvore."
+  },
+  {
+   "t": "Pokretanje",
+   "d": "Objava na adresi općine i edukacija administratora."
+  }
+ ],
+ "praksa": {
+  "naslov": "PITAI Legrad",
+  "tekst": "Probne odgovore o vrtiću, otpadu, grobljima, porezima i potporama provjerili smo s djelatnicima Općine prije pokretanja.",
+  "url": "https://pitai.opcinalegrad.hr"
+ },
+ "nositelj": {
+  "ime": "Denis Premec",
+  "uloga": "Kontakt za PITAI",
+  "email": "denis.premec@rea-sjever.hr",
+  "tel": null
+ },
+ "pitanja": [
+  {
+   "p": "Iz čega PITAI odgovara?",
+   "o": "Samo iz javnih dokumenata općine: odluka, cjenika, proračuna i obavijesti. Uz odgovor navodi izvor."
+  },
+  {
+   "p": "Čuva li PITAI razgovore?",
+   "o": "Ne čuva povijest razgovora. Infrastruktura je u EU, u skladu s GDPR-om."
+  },
+  {
+   "p": "Treba li mještanima aplikacija?",
+   "o": "Ne. PITAI radi u pregledniku na računalu i mobitelu."
+  },
+  {
+   "p": "Tko ažurira sadržaj?",
+   "o": "Općina sama: djelatnici dodaju dokumente i vijesti."
+  }
+ ],
+ "izvori": [
+  "Letak „PITAI · Virtualni asistent za općine”, REA Sjever, v3",
+  "https://pitai.opcinalegrad.hr"
+ ]
+}

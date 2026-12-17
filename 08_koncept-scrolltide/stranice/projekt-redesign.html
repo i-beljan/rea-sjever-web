@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html" aria-current="page">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -713,6 +790,42 @@ html.lenis body {
         
       </div>
       <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>EUKI – Europska klimatska inicijativa</dd></div><div><dt>Trajanje</dt><dd>ožujak 2025. – prosinac 2026.</dd></div><div><dt>Status</dt><dd>U tijeku</dd></div><div><dt>Uloga REA Sjever</dt><dd>Vodeći partner</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="scene" data-scene="projekt-redesign" aria-labelledby="sc-projekt-redesign-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">REDESIGN u jednom pogledu</p>
+          <h2 id="sc-projekt-redesign-h">Od najlošijeg razreda prema boljem.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>MEPS u zakonodavstvu</h3><p>Donositelji odluka uče kako minimalne standarde iz revidirane Direktive o energetskim svojstvima zgrada (EPBD) prenijeti u nacionalno zakonodavstvo.</p></li><li data-n="2"><h3>Alati za lokalne vlasti</h3><p>Lokalni planovi obnove i putovnice za obnovu zgrada pomažu gradovima i općinama ispuniti zahtjeve MEPS-a.</p></li><li data-n="3"><h3>Treninzi</h3><p>Za zaposlenike javne uprave i stručnjake za obnovu zgrada.</p></li><li data-n="4"><h3>Podizanje svijesti</h3><p>O potencijalu obnove najlošijih javnih zgrada za dekarbonizaciju zgradarstva.</p></li></ol>
+          <p class="scene__note">Ilustracija. Razredi i prag MEPS prikazani su shematski.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 800 560" role="img" aria-label="Ilustracija: javna zgrada i ljestvica energetskih razreda prikazana trakama. Oznaka zgrade kreće s najlošijeg razreda; uz MEPS, lokalni plan obnove i putovnicu za obnovu zgrada se obnavlja i oznaka se pomiče prema boljem razredu." data-scene-svg>
+<line x1="0" y1="480" x2="380" y2="480" stroke="#a9bccb" stroke-opacity="0.45" stroke-width="1.5"/>
+<g data-tag="1" opacity="0"><path d="M40 40 h14 l6 6 v18 h-20 z" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linejoin="round"/><path d="M45 52 h10 M45 57 h10" stroke="#7FBE41" stroke-width="1.6"/><text x="72" y="60" class="sc-t rm-lbl" data-fs="16">MEPS u zakonodavstvu</text></g><g data-tag="2" opacity="0"><path d="M40 88 h14 l6 6 v18 h-20 z" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linejoin="round"/><path d="M45 100 h10 M45 105 h10" stroke="#7FBE41" stroke-width="1.6"/><text x="72" y="108" class="sc-t rm-lbl" data-fs="16">Lokalni plan obnove</text></g><g data-tag="3" opacity="0"><path d="M40 136 h14 l6 6 v18 h-20 z" fill="none" stroke="#7FBE41" stroke-width="2" stroke-linejoin="round"/><path d="M45 148 h10 M45 153 h10" stroke="#7FBE41" stroke-width="1.6"/><text x="72" y="156" class="sc-t rm-lbl" data-fs="16">Putovnica za obnovu</text></g>
+<g data-bld>
+  <rect x="60" y="200" width="260" height="280" class="sc-wall" data-wall/>
+  <rect x="52" y="192" width="276" height="10" rx="2" fill="#cfe6b6" opacity="0.45"/>
+  <rect data-win x="82" y="228" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="140" y="228" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="198" y="228" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="256" y="228" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="82" y="308" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="140" y="308" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="198" y="308" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="256" y="308" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="82" y="388" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="140" y="388" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="198" y="388" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/><rect data-win x="256" y="388" width="36" height="46" rx="2" class="sc-dark" stroke="#a9bccb" stroke-opacity="0.35"/>
+  <rect x="166" y="432" width="48" height="48" rx="2" class="sc-dark"/>
+  <rect x="50" y="190" width="280" height="290" fill="none" stroke="#7FBE41" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-skin/>
+</g>
+
+<text x="440" y="62" class="sc-k" data-fs="12">↑ Bolji razred</text>
+<path data-bar d="M440 80 h110 l16 21 l-16 21 h-110 z" fill="#7FBE41" fill-opacity="1" stroke="#a9bccb" stroke-opacity="0" stroke-width="1.2"/><path data-bar d="M440 136 h134 l16 21 l-16 21 h-134 z" fill="#7FBE41" fill-opacity="0.72" stroke="#a9bccb" stroke-opacity="0" stroke-width="1.2"/><path data-bar d="M440 192 h158 l16 21 l-16 21 h-158 z" fill="#7FBE41" fill-opacity="0.45" stroke="#a9bccb" stroke-opacity="0" stroke-width="1.2"/><path data-bar d="M440 248 h182 l16 21 l-16 21 h-182 z" fill="#eef2f5" fill-opacity="0.3" stroke="#a9bccb" stroke-opacity="0" stroke-width="1.2"/><path data-bar d="M440 304 h206 l16 21 l-16 21 h-206 z" fill="#02528A" fill-opacity="1" stroke="#a9bccb" stroke-opacity="0.5" stroke-width="1.2"/><path data-bar d="M440 360 h230 l16 21 l-16 21 h-230 z" fill="#02528A" fill-opacity="0.75" stroke="#a9bccb" stroke-opacity="0.5" stroke-width="1.2"/><path data-bar d="M440 416 h254 l16 21 l-16 21 h-254 z" fill="#02528A" fill-opacity="0.5" stroke="#a9bccb" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="440" y="490" class="sc-k" data-fs="12" dy="8">Najlošija svojstva</text>
+<clipPath id="rd-clip"><rect x="430" y="330" width="0" height="40" data-mclip/></clipPath>
+<line x1="430" y1="353" x2="796" y2="353" stroke="#eef2f5" stroke-width="2.5" stroke-dasharray="7 6" clip-path="url(#rd-clip)"/>
+<text x="796" y="343" text-anchor="end" class="sc-t rm-lbl" data-fs="16" data-mepsl opacity="0">MEPS</text>
+
+<line x1="330" y1="437" x2="418" y2="437" stroke="#7FBE41" stroke-width="2" stroke-dasharray="4 5" data-lvl/>
+<path d="M418 425 l16 12 l-16 12 z" fill="#7FBE41" data-mk/>
+<clipPath id="rd-clip2"><rect x="390" y="300" width="40" height="0" data-uclip/></clipPath>
+<path d="M410 300 V 96" fill="none" stroke="#7FBE41" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8" clip-path="url(#rd-clip2)"/>
+<path d="M400 108 l10 -16 l10 16" fill="none" stroke="#7FBE41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-uph opacity="0"/>
+</svg></div>
+      </div>
     </div>
   </section>
   <section class="s" aria-labelledby="cilj-h">
@@ -866,6 +979,48 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["projekt-redesign"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const q = (s) => svg.querySelector(s), qa = (s) => [...svg.querySelectorAll(s)];
+    svg._e = { tags: [1, 2, 3].map((k) => q(`[data-tag="${k}"]`)), bars: qa('[data-bar]'), mclip: q('[data-mclip]'), mepsl: q('[data-mepsl]'), lvl: q('[data-lvl]'), mk: q('[data-mk]'), skin: q('[data-skin]'), win: qa('[data-win]'), uclip: q('[data-uclip]'), uph: q('[data-uph]') };
+    svg._lb = qa('[data-fs]').map((el) => [el, +el.dataset.fs]);
+  }
+  /* oznake ne manje od ~12,5 px na zaslonu (i na mobitelu) */
+  const w = svg.getBoundingClientRect().width;
+  if (w && w !== svg._w) { svg._w = w; const k = 800 / w; svg._lb.forEach(([el, b]) => { el.style.fontSize = Math.max(b, 12.5 * k).toFixed(1) + 'px'; }); }
+  const E = svg._e, op = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · MEPS: prag se ucrtava preko ljestvice; zgrada je na najlošijem razredu
+  op(E.tags[0], smooth(range(p, 0.03, 0.08)));
+  E.mclip.setAttribute('width', (370 * smooth(range(p, 0.06, 0.2))).toFixed(1));
+  op(E.mepsl, smooth(range(p, 0.18, 0.23)));
+  // 2 · lokalni plan obnove i putovnica za obnovu
+  op(E.tags[1], smooth(range(p, 0.28, 0.34)));
+  op(E.tags[2], smooth(range(p, 0.36, 0.42)));
+  // 3 · obnova: ovojnica i prozori; oznaka se diže iznad praga MEPS
+  E.skin.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.52, 0.66))).toFixed(3));
+  E.win.forEach((x, i) => { const k = range(p, 0.55 + i * 0.008, 0.6 + i * 0.008); x.style.fill = k > 0.5 ? 'rgb(78 163 217 / 0.45)' : ''; });
+  const y = lerp(437, 325, smooth(range(p, 0.6, 0.73)));
+  E.mk.setAttribute('transform', `translate(0 ${(y - 437).toFixed(1)})`);
+  E.lvl.setAttribute('y1', y.toFixed(1)); E.lvl.setAttribute('y2', y.toFixed(1));
+  const cur = Math.round((y - 101) / 56);
+  E.bars.forEach((b, i) => { const on = i === cur; b.setAttribute('stroke-opacity', on ? 1 : (i >= 4 ? 0.5 : 0)); b.setAttribute('stroke-width', on ? 2.5 : 1.2); b.setAttribute('stroke', on ? '#eef2f5' : '#a9bccb'); });
+  // 4 · prema boljem razredu (bez tvrdnje o konačnom razredu)
+  const u = smooth(range(p, 0.78, 0.92));
+  E.uclip.setAttribute('y', (300 - 214 * u).toFixed(1)); E.uclip.setAttribute('height', (214 * u).toFixed(1));
+  op(E.uph, smooth(range(p, 0.88, 0.93)));
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

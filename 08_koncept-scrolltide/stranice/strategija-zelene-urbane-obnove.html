@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -721,7 +798,20 @@ html.lenis body {
       <div class="prose" data-reveal style="--i:1"><p>Strategija pokazuje prostorne potencijale, razvojne potrebe i klimatske rizike grada ili općine. Određuje smjer razvoja zelene infrastrukture i daje konkretne mjere za održivo uređenje prostora za razdoblje od pet do deset godina.</p><p>Služi kao vodič za projekte koji unapređuju javne površine, smanjuju urbane toplinske otoke, potiču održivu mobilnost i razvijaju kružno gospodarenje prostorom i zgradama. Umjesto pojedinačnih zahvata, grad ili općina dobiva usklađen plan.</p><p>Strategija se oslanja na dva nacionalna programa za razdoblje 2021. – 2030.: Program razvoja zelene infrastrukture u urbanim područjima i Program razvoja kružnoga gospodarenja prostorom i zgradama.</p></div>
     </div>
   </section>
-  <section class="s" aria-labelledby="dobivate-h" style="padding-top:0">
+  <section class="scene" data-scene="strategija-zelene-urbane-obnove" aria-labelledby="sc-strategija-zelene-urbane-obnove-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">Strategija u jednoj ulici</p>
+          <h2 id="sc-strategija-zelene-urbane-obnove-h">Plan umjesto pojedinačnih zahvata.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Potencijali, potrebe i rizici</h3><p>Strategija pokazuje prostorne potencijale, razvojne potrebe i klimatske rizike, poput toplinskih otoka.</p></li><li data-n="2"><h3>Zelena infrastruktura</h3><p>Više zelenih površina i bolje uređen javni prostor smanjuju urbane toplinske otoke.</p></li><li data-n="3"><h3>Otpornost na klimatske promjene</h3><p>Mjere zaštite od rizika poput poplava i ekstremnih vremenskih uvjeta.</p></li><li data-n="4"><h3>Kružno gospodarenje prostorom</h3><p>Zapušteni prostori i neiskorištene zgrade postaju potencijal za nove javne sadržaje.</p></li></ol>
+          <p class="scene__note">Ilustracija. Prikaz je shematski.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 520" role="img" aria-label="Ilustracija: gradska ulica s toplinskim otokom i neiskorištenom zgradom; pojavljuju se drvored i zeleni krovovi, površine koje upijaju kišu, a neiskorištena zgrada dobiva novi javni sadržaj." data-scene-svg><style>[data-scene="strategija-zelene-urbane-obnove"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="strategija-zelene-urbane-obnove"] svg .lb.g{fill:#7FBE41}[data-scene="strategija-zelene-urbane-obnove"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="strategija-zelene-urbane-obnove"] svg .lk.g{fill:#7FBE41}[data-scene="strategija-zelene-urbane-obnove"] svg .mob{display:none}[data-scene="strategija-zelene-urbane-obnove"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="strategija-zelene-urbane-obnove"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="strategija-zelene-urbane-obnove"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="strategija-zelene-urbane-obnove"] svg .dsk{display:none}[data-scene="strategija-zelene-urbane-obnove"] svg .mob{display:inline}[data-scene="strategija-zelene-urbane-obnove"] svg .ct{font-size:21px}}</style><rect x="0" y="452" width="640" height="68" fill="#0b2338"/><rect x="0" y="380" width="640" height="16" fill="#eef2f5" fill-opacity=".1"/><rect x="0" y="396" width="640" height="56" fill="#fff" fill-opacity=".06"/><line x1="0" y1="424" x2="640" y2="424" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="18 14"/><rect x="20" y="200" width="110" height="180" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="34" y="218" width="18" height="22" fill="#041a2c"/><rect x="64" y="218" width="18" height="22" fill="#041a2c"/><rect x="94" y="218" width="18" height="22" fill="#041a2c"/><rect x="34" y="258" width="18" height="22" fill="#041a2c"/><rect x="64" y="258" width="18" height="22" fill="#041a2c"/><rect x="94" y="258" width="18" height="22" fill="#041a2c"/><rect x="34" y="298" width="18" height="22" fill="#041a2c"/><rect x="64" y="298" width="18" height="22" fill="#041a2c"/><rect x="94" y="298" width="18" height="22" fill="#041a2c"/><rect x="20" y="192" width="110" height="8" fill="#7FBE41" data-roof transform="translate(0 0)" opacity="0"/><rect x="140" y="150" width="110" height="230" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="154" y="168" width="18" height="22" fill="#041a2c"/><rect x="184" y="168" width="18" height="22" fill="#041a2c"/><rect x="214" y="168" width="18" height="22" fill="#041a2c"/><rect x="154" y="208" width="18" height="22" fill="#041a2c"/><rect x="184" y="208" width="18" height="22" fill="#041a2c"/><rect x="214" y="208" width="18" height="22" fill="#041a2c"/><rect x="154" y="248" width="18" height="22" fill="#041a2c"/><rect x="184" y="248" width="18" height="22" fill="#041a2c"/><rect x="214" y="248" width="18" height="22" fill="#041a2c"/><rect x="154" y="288" width="18" height="22" fill="#041a2c"/><rect x="184" y="288" width="18" height="22" fill="#041a2c"/><rect x="214" y="288" width="18" height="22" fill="#041a2c"/><rect x="154" y="328" width="18" height="22" fill="#041a2c"/><rect x="184" y="328" width="18" height="22" fill="#041a2c"/><rect x="214" y="328" width="18" height="22" fill="#041a2c"/><rect x="140" y="142" width="110" height="8" fill="#7FBE41" data-roof transform="translate(0 0)" opacity="0"/><rect x="260" y="236" width="120" height="144" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="274" y="254" width="18" height="22" fill="#041a2c"/><rect x="304" y="254" width="18" height="22" fill="#041a2c"/><rect x="334" y="254" width="18" height="22" fill="#041a2c"/><rect x="274" y="294" width="18" height="22" fill="#041a2c"/><rect x="304" y="294" width="18" height="22" fill="#041a2c"/><rect x="334" y="294" width="18" height="22" fill="#041a2c"/><rect x="390" y="170" width="110" height="210" fill="#fff" fill-opacity=".05" stroke="#cfe6b6" stroke-opacity=".45" stroke-width="1.5"/><rect x="390" y="170" width="110" height="210" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5" opacity="0" data-ab/><rect x="404" y="188" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="434" y="188" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="464" y="188" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="404" y="228" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="434" y="228" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="464" y="228" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="404" y="268" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="434" y="268" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="464" y="268" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="404" y="308" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="434" y="308" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="464" y="308" width="18" height="22" fill="#041a2c" stroke="#eef2f5" stroke-opacity=".3" stroke-dasharray="3 3" data-aw/><rect x="510" y="206" width="110" height="174" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="524" y="224" width="18" height="22" fill="#041a2c"/><rect x="554" y="224" width="18" height="22" fill="#041a2c"/><rect x="584" y="224" width="18" height="22" fill="#041a2c"/><rect x="524" y="264" width="18" height="22" fill="#041a2c"/><rect x="554" y="264" width="18" height="22" fill="#041a2c"/><rect x="584" y="264" width="18" height="22" fill="#041a2c"/><rect x="524" y="304" width="18" height="22" fill="#041a2c"/><rect x="554" y="304" width="18" height="22" fill="#041a2c"/><rect x="584" y="304" width="18" height="22" fill="#041a2c"/><rect x="510" y="198" width="110" height="8" fill="#7FBE41" data-roof transform="translate(0 0)" opacity="0"/><rect x="384" y="164" width="122" height="222" fill="none" stroke="#7FBE41" stroke-width="2" stroke-dasharray="6 5" opacity="0" data-abm/><text x="445" y="150" text-anchor="middle" class="lb" data-abl1 opacity="0">neiskorištena zgrada</text><text x="445" y="150" text-anchor="middle" class="lb g" data-abl2 opacity="0">novi javni sadržaj</text><g data-heat opacity="0"><path d="M30.0 372.0 L44.5 376.0 L59.0 373.2 L73.5 368.4 L88.0 369.6 L102.5 374.8 L117.0 375.2 L131.5 370.2 L146.0 368.2 L160.5 372.6 L175.0 376.0 L189.5 372.6 L204.0 368.2 L218.5 370.2 L233.0 375.2 L247.5 374.8 L262.0 369.6 L276.5 368.4 L291.0 373.2 L305.5 376.0 L320.0 372.0 L334.5 368.0 L349.0 370.8 L363.5 375.6 L378.0 374.4 L392.5 369.2 L407.0 368.8 L421.5 373.8 L436.0 375.8 L450.5 371.4 L465.0 368.0 L479.5 371.4 L494.0 375.8 L508.5 373.8 L523.0 368.8 L537.5 369.2 L552.0 374.4 L566.5 375.6 L581.0 370.8 L595.5 368.0 L610.0 372.0" fill="none" stroke="#eef2f5" stroke-opacity="0.50" stroke-width="2"/><path d="M30.0 356.0 L44.5 360.0 L59.0 357.2 L73.5 352.4 L88.0 353.6 L102.5 358.8 L117.0 359.2 L131.5 354.2 L146.0 352.2 L160.5 356.6 L175.0 360.0 L189.5 356.6 L204.0 352.2 L218.5 354.2 L233.0 359.2 L247.5 358.8 L262.0 353.6 L276.5 352.4 L291.0 357.2 L305.5 360.0 L320.0 356.0 L334.5 352.0 L349.0 354.8 L363.5 359.6 L378.0 358.4 L392.5 353.2 L407.0 352.8 L421.5 357.8 L436.0 359.8 L450.5 355.4 L465.0 352.0 L479.5 355.4 L494.0 359.8 L508.5 357.8 L523.0 352.8 L537.5 353.2 L552.0 358.4 L566.5 359.6 L581.0 354.8 L595.5 352.0 L610.0 356.0" fill="none" stroke="#eef2f5" stroke-opacity="0.38" stroke-width="2"/><path d="M30.0 340.0 L44.5 344.0 L59.0 341.2 L73.5 336.4 L88.0 337.6 L102.5 342.8 L117.0 343.2 L131.5 338.2 L146.0 336.2 L160.5 340.6 L175.0 344.0 L189.5 340.6 L204.0 336.2 L218.5 338.2 L233.0 343.2 L247.5 342.8 L262.0 337.6 L276.5 336.4 L291.0 341.2 L305.5 344.0 L320.0 340.0 L334.5 336.0 L349.0 338.8 L363.5 343.6 L378.0 342.4 L392.5 337.2 L407.0 336.8 L421.5 341.8 L436.0 343.8 L450.5 339.4 L465.0 336.0 L479.5 339.4 L494.0 343.8 L508.5 341.8 L523.0 336.8 L537.5 337.2 L552.0 342.4 L566.5 343.6 L581.0 338.8 L595.5 336.0 L610.0 340.0" fill="none" stroke="#eef2f5" stroke-opacity="0.26" stroke-width="2"/><text x="24" y="326" class="lb">toplinski otok</text></g><g data-tree="0" transform="translate(80 388) scale(0)"><rect x="-3" y="-44" width="6" height="44" fill="#a9bccb"/><circle cx="0" cy="-58" r="24" fill="#7FBE41" fill-opacity=".9"/></g><g data-tree="1" transform="translate(196 388) scale(0)"><rect x="-3" y="-44" width="6" height="44" fill="#a9bccb"/><circle cx="0" cy="-58" r="24" fill="#7FBE41" fill-opacity=".9"/></g><g data-tree="2" transform="translate(320 388) scale(0)"><rect x="-3" y="-44" width="6" height="44" fill="#a9bccb"/><circle cx="0" cy="-58" r="24" fill="#7FBE41" fill-opacity=".9"/></g><g data-tree="3" transform="translate(446 388) scale(0)"><rect x="-3" y="-44" width="6" height="44" fill="#a9bccb"/><circle cx="0" cy="-58" r="24" fill="#7FBE41" fill-opacity=".9"/></g><g data-tree="4" transform="translate(566 388) scale(0)"><rect x="-3" y="-44" width="6" height="44" fill="#a9bccb"/><circle cx="0" cy="-58" r="24" fill="#7FBE41" fill-opacity=".9"/></g><text x="24" y="110" class="lb g" data-zl opacity="0">zelena infrastruktura</text><line x1="163" y1="85" x2="159" y2="99" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="242" y1="92" x2="238" y2="106" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="395" y1="28" x2="391" y2="42" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="28" y1="120" x2="24" y2="134" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="176" y1="48" x2="172" y2="62" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="617" y1="76" x2="613" y2="90" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="522" y1="77" x2="518" y2="91" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="403" y1="38" x2="399" y2="52" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="401" y1="124" x2="397" y2="138" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="334" y1="109" x2="330" y2="123" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="423" y1="28" x2="419" y2="42" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="475" y1="91" x2="471" y2="105" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="201" y1="24" x2="197" y2="38" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="539" y1="77" x2="535" y2="91" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="451" y1="125" x2="447" y2="139" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="448" y1="131" x2="444" y2="145" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="257" y1="116" x2="253" y2="130" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="287" y1="132" x2="283" y2="146" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="547" y1="32" x2="543" y2="46" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="102" y1="46" x2="98" y2="60" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="599" y1="72" x2="595" y2="86" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="396" y1="56" x2="392" y2="70" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="324" y1="66" x2="320" y2="80" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="231" y1="90" x2="227" y2="104" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="371" y1="129" x2="367" y2="143" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><line x1="429" y1="131" x2="425" y2="145" stroke="#4ea3d9" stroke-width="2" stroke-linecap="round" opacity="0" data-rain/><rect x="0" y="380" width="640" height="16" fill="#7FBE41" fill-opacity=".55" opacity="0" data-perm/><g data-inf opacity="0"><line x1="60" y1="458" x2="60" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M60.0 488.0 L56.2 481.0 L63.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="150" y1="458" x2="150" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M150.0 488.0 L146.2 481.0 L153.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="240" y1="458" x2="240" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M240.0 488.0 L236.2 481.0 L243.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="330" y1="458" x2="330" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M330.0 488.0 L326.2 481.0 L333.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="420" y1="458" x2="420" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M420.0 488.0 L416.2 481.0 L423.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="510" y1="458" x2="510" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M510.0 488.0 L506.2 481.0 L513.8 481.0 Z" fill="#4ea3d9" /></g><g data-inf opacity="0"><line x1="600" y1="458" x2="600" y2="480" stroke="#4ea3d9" stroke-width="2.5"/><path d="M600.0 488.0 L596.2 481.0 L603.8 481.0 Z" fill="#4ea3d9" /></g><text x="320" y="512" text-anchor="middle" class="lb" data-pl opacity="0">otpornost na poplave</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="s" aria-labelledby="dobivate-h">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">Što strategija donosi</h2></div><span></span></div>
       <ol class="dl-rows"><li data-reveal style="--i:0"><span class="n" aria-hidden="true">01</span><h3>Plan umjesto pojedinačnih zahvata</h3><p>Urbano područje razvija se usklađeno i prema potrebama zajednice.</p></li><li data-reveal style="--i:1"><span class="n" aria-hidden="true">02</span><h3>Otpornost na klimatske promjene</h3><p>Strategija prepoznaje rizike poput toplinskih otoka, poplava i ekstremnih vremenskih uvjeta i određuje mjere zaštite.</p></li><li data-reveal style="--i:2"><span class="n" aria-hidden="true">03</span><h3>Kvalitetniji javni prostor</h3><p>Više zelenih površina, bolje uređen javni prostor i održiva mobilnost.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">04</span><h3>Bolje korištenje prostora i zgrada</h3><p>Zapušteni prostori i neiskorištene zgrade prepoznaju se kao potencijal za kružno gospodarenje i nove javne sadržaje.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">05</span><h3>Spremnost za fondove</h3><p>Jasni prioriteti i pripremljena dokumentacija olakšavaju prijave na nacionalne i EU fondove.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">06</span><h3>Povezani dionici</h3><p>Strategija povezuje gradske službe, stručnjake i građane i usklađuje provedbu mjera.</p></li></ol>
@@ -859,6 +949,364 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  SCENE["strategija-zelene-urbane-obnove"] = function (p, svg, U) {
+  const { range, smooth } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { heat: q('[data-heat]'), abm: q('[data-abm]'), abl1: q('[data-abl1]'), abl2: q('[data-abl2]'), ab: q('[data-ab]'), aw: a('[data-aw]'), tree: a('[data-tree]').map((t) => [t, t.getAttribute('transform').match(/translate\(([^)]+)\)/)[1]]), roof: a('[data-roof]'), zl: q('[data-zl]'), rain: a('[data-rain]').map((r) => [r, +r.getAttribute('y1')]), perm: q('[data-perm]'), inf: a('[data-inf]'), pl: q('[data-pl]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · rizici i potencijali: toplinski otok, neiskorištena zgrada
+  const green = smooth(range(p, 0.27, 0.4));
+  o(e.heat, smooth(range(p, 0.03, 0.1)) * (1 - green));
+  const reuse = smooth(range(p, 0.78, 0.88));
+  o(e.abm, smooth(range(p, 0.12, 0.18)));
+  o(e.abl1, smooth(range(p, 0.12, 0.18)) * (1 - reuse)); o(e.abl2, reuse);
+  e.abm.setAttribute('stroke-dasharray', reuse > 0.5 ? 'none' : '6 5');
+  // 2 · zelena infrastruktura: drvored i zeleni krovovi
+  e.tree.forEach(([t, tr], i) => { const k = smooth(range(p, 0.26 + i * 0.02, 0.32 + i * 0.02)); t.setAttribute('transform', `translate(${tr}) scale(${k.toFixed(3)})`); });
+  e.roof.forEach((r, i) => o(r, smooth(range(p, 0.36 + i * 0.03, 0.41 + i * 0.03))));
+  o(e.zl, smooth(range(p, 0.38, 0.44)));
+  // 3 · kiša: površine upijaju vodu
+  const kr = range(p, 0.5, 0.74), rv = Math.min(smooth(range(p, 0.5, 0.54)), 1 - smooth(range(p, 0.7, 0.75)));
+  e.rain.forEach(([r, y1], i) => { r.setAttribute('transform', `translate(0 ${(kr * 200 + (i % 4) * 8).toFixed(1)})`); o(r, rv * 0.8); });
+  o(e.perm, smooth(range(p, 0.56, 0.64)));
+  e.inf.forEach((g, i) => o(g, smooth(range(p, 0.6 + i * 0.012, 0.64 + i * 0.012))));
+  o(e.pl, smooth(range(p, 0.62, 0.68)));
+  // 4 · neiskorištena zgrada dobiva novi javni sadržaj
+  o(e.ab, reuse);
+  e.aw.forEach((w, i) => { w.setAttribute('fill', reuse > 0.5 ? '#7FBE41' : '#041a2c'); w.setAttribute('fill-opacity', reuse > 0.5 ? '.75' : '1'); w.setAttribute('stroke-opacity', (0.3 * (1 - reuse)).toFixed(2)); });
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();

@@ -1,0 +1,26 @@
+{
+ "eyebrow": "CROSS-EV u jednom pogledu",
+ "title": "Punionice ondje gdje ih tržište ne postavlja.",
+ "alt": "Ilustracija: utikač punionice spaja se s električnim automobilom; iznad shematski prikaz pograničnog područja s pet punionica.",
+ "vb": "0 0 800 560",
+ "note": "Ilustracija. Lokacije punionica prikazane su shematski.",
+ "steps": [
+  {
+   "h": "Prekogranična analiza",
+   "p": "Zajednička analiza infrastrukture za punjenje električnih vozila u ruralnom pograničnom području."
+  },
+  {
+   "h": "Pet punionica",
+   "p": "Tri u Virovitičko-podravskoj županiji i dvije u županiji Somogy."
+  },
+  {
+   "h": "Tematski EV forum",
+   "p": "Događaj o prednostima električnih vozila."
+  },
+  {
+   "h": "Smjernice i preporuke",
+   "p": "Tri smjernice za mapiranje lokacija punionica, namijenjene gradovima i općinama, i preporuke za kreatore politika."
+  }
+ ],
+ "svg": "\n<g class=\"ce-strip\">\n  <text x=\"40\" y=\"40\" class=\"sc-k\">Mađarska · županija Somogy</text>\n  <text x=\"40\" y=\"186\" class=\"sc-k\">Hrvatska · Virovitičko-podravska županija</text>\n  <path d=\"M20 112 C 120 92, 200 132, 300 110 S 480 88, 560 114 S 720 130, 780 104\" class=\"sc-river\"/>\n  <text x=\"640\" y=\"96\" class=\"sc-s\">Drava · granica</text>\n  <g data-pins>\n    <g class=\"sc-pin\" data-pin transform=\"translate(250 64)\"><circle r=\"9\"/><path d=\"M-2 -5 L3 -1 L-1 0 L2 5 L-3 1 L1 0 Z\"/></g>\n    <g class=\"sc-pin\" data-pin transform=\"translate(520 70)\"><circle r=\"9\"/><path d=\"M-2 -5 L3 -1 L-1 0 L2 5 L-3 1 L1 0 Z\"/></g>\n    <g class=\"sc-pin\" data-pin transform=\"translate(160 156)\"><circle r=\"9\"/><path d=\"M-2 -5 L3 -1 L-1 0 L2 5 L-3 1 L1 0 Z\"/></g>\n    <g class=\"sc-pin\" data-pin transform=\"translate(380 160)\"><circle r=\"9\"/><path d=\"M-2 -5 L3 -1 L-1 0 L2 5 L-3 1 L1 0 Z\"/></g>\n    <g class=\"sc-pin\" data-pin transform=\"translate(610 152)\"><circle r=\"9\"/><path d=\"M-2 -5 L3 -1 L-1 0 L2 5 L-3 1 L1 0 Z\"/></g>\n  </g>\n  <text x=\"780\" y=\"186\" text-anchor=\"end\" class=\"sc-s\" data-pins-label opacity=\"0\">3 + 2 punionice · shematski prikaz</text>\n</g>\n<path d=\"M0 452 Q 200 410 400 440 T 800 430 L 800 560 L 0 560 Z\" class=\"sc-ground\"/>\n<rect x=\"0\" y=\"470\" width=\"800\" height=\"44\" class=\"sc-road\"/>\n<line x1=\"0\" y1=\"492\" x2=\"800\" y2=\"492\" class=\"sc-lane\"/>\n<g class=\"ce-post\">\n  <rect x=\"120\" y=\"290\" width=\"74\" height=\"180\" rx=\"12\" class=\"sc-post\"/>\n  <rect x=\"132\" y=\"308\" width=\"50\" height=\"40\" rx=\"5\" class=\"sc-screen\"/>\n  <text x=\"157\" y=\"334\" text-anchor=\"middle\" class=\"sc-pct\" data-pct>0 %</text>\n  <path d=\"M150 372 l12 -16 l-3 12 h10 l-12 16 l3 -12 z\" class=\"sc-bolt\" data-bolt/>\n  <rect x=\"186\" y=\"380\" width=\"16\" height=\"30\" rx=\"4\" class=\"sc-holster\"/>\n</g>\n<path d=\"\" class=\"sc-cable\" data-cable/>\n<g data-car>\n  <path d=\"M10 420 C 14 392, 40 380, 76 376 L 118 344 C 132 334, 150 330, 172 330 L 236 330 C 262 330, 282 344, 296 364 L 318 378 C 334 382, 344 394, 344 410 L 344 428 L 10 428 Z\" class=\"sc-car\"/>\n  <path d=\"M126 346 L 168 340 L 168 372 L 100 376 Z M 180 340 L 236 340 C 254 340, 268 350, 278 366 L 180 372 Z\" class=\"sc-glass\"/>\n  <circle cx=\"82\" cy=\"430\" r=\"26\" class=\"sc-wheel\"/><circle cx=\"82\" cy=\"430\" r=\"10\" class=\"sc-hub\"/>\n  <circle cx=\"276\" cy=\"430\" r=\"26\" class=\"sc-wheel\"/><circle cx=\"276\" cy=\"430\" r=\"10\" class=\"sc-hub\"/>\n  <rect x=\"22\" y=\"386\" width=\"22\" height=\"18\" rx=\"4\" class=\"sc-port\" data-port/>\n  <g transform=\"translate(200 392)\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"20\" rx=\"4\" class=\"sc-batt\"/><rect x=\"64\" y=\"6\" width=\"5\" height=\"8\" rx=\"1\" class=\"sc-batt\"/><rect x=\"3\" y=\"3\" width=\"0\" height=\"14\" rx=\"2\" class=\"sc-fill\" data-fill/></g>\n</g>\n<g data-plug><rect x=\"-17\" y=\"-11\" width=\"34\" height=\"22\" rx=\"6\" class=\"sc-plug\"/><rect x=\"17\" y=\"-5\" width=\"7\" height=\"3\" class=\"sc-prong\"/><rect x=\"17\" y=\"2\" width=\"7\" height=\"3\" class=\"sc-prong\"/></g>\n"
+}

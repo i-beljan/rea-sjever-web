@@ -606,6 +606,82 @@ html.lenis body {
   .scroll-x { overflow-x: auto; }
   @media (max-width: 760px) { .ptable td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .ptable td[data-l]:first-child::before { display: none; } }
   .contact[aria-hidden="true"] .wordbox { padding-top: clamp(2rem, 5vw, 4rem); }
+
+  /* ================= scena (vizualni trenutak) ================= */
+  .scene { height: calc(var(--n, 3) * 85svh + 100svh); background: radial-gradient(120% 120% at 75% 40%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .scene__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .scene__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; width: 100%; }
+  .scene .eyebrow { color: var(--green); }
+  .scene h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; text-wrap: balance; }
+  .scene__steps { list-style: none; margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line-dark); }
+  .scene__steps li { counter-increment: s; position: relative; padding: 0.9rem 0 0.9rem 2.6rem; border-bottom: 1px solid var(--line-dark); opacity: 0.38; transition: opacity 0.35s; }
+  .scene__steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0.95rem; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 0.4); color: var(--on-dark-2); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .scene__steps li.on, .scene__steps li.done { opacity: 1; }
+  .scene__steps li.done::before { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #fff; }
+  .scene__steps li.on::before { background: var(--green); box-shadow: none; color: var(--ink); }
+  .scene__steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .scene__steps p { margin: 0.3rem 0 0; color: var(--on-dark-2); font-size: 0.95rem; max-width: 30rem; display: none; }
+  .scene__steps li.on p { display: block; }
+  .scene__note { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); }
+  .scene__art svg { width: 100%; height: auto; max-height: 78svh; overflow: visible; display: block; }
+  .scene__art text { font-family: var(--font); }
+  @media (max-width: 880px) {
+    .scene__pin { align-items: flex-start; padding-top: 5rem; }
+    .scene__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .scene__art { order: -1; }
+    .scene__art svg { max-height: 40svh; }
+    .scene h2 { font-size: 1.6rem; }
+    .scene__steps { margin-top: 0.8rem; }
+    .scene__steps li { display: none; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .scene__steps li.on { display: block; }
+  }
+  /* zajednička paleta za crteže u scenama (klase sc-*) */
+  .scene svg .sc-k { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; fill: var(--on-dark-2); }
+  .scene svg .sc-s { font: 500 13px var(--font); fill: var(--on-dark-2); }
+  .scene svg .sc-t { font: 700 18px var(--font); fill: #fff; letter-spacing: -0.02em; }
+  .scene svg .sc-big { font: 700 44px var(--font); fill: var(--green); letter-spacing: -0.04em; }
+  .scene svg .sc-line { fill: none; stroke: rgb(238 242 245 / 0.35); stroke-width: 1.5; }
+  .scene svg .sc-ground { fill: rgb(255 255 255 / 0.045); }
+  .scene svg .sc-soil { fill: #0b2338; }
+  .scene svg .sc-road { fill: rgb(255 255 255 / 0.06); }
+  .scene svg .sc-lane { stroke: rgb(255 255 255 / 0.28); stroke-width: 2; stroke-dasharray: 18 14; }
+  .scene svg .sc-wall { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-paper { fill: #eef2f5; }
+  .scene svg .sc-dark { fill: #041a2c; }
+  .scene svg .sc-blue { fill: var(--blue); }
+  .scene svg .sc-green { fill: var(--green); }
+  .scene svg .sc-green-s { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .scene svg .sc-water { fill: #4ea3d9; }
+  .scene svg .sc-water-s { fill: none; stroke: #4ea3d9; stroke-width: 4; stroke-linecap: round; }
+  .scene svg .sc-muted { fill: rgb(255 255 255 / 0.12); }
+  .scene svg .sc-river { fill: none; stroke: #4ea3d9; stroke-width: 6; stroke-linecap: round; opacity: 0.8; }
+  .scene svg .sc-pin circle { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+  .scene svg .sc-pin path { fill: var(--ink); }
+  .scene svg .sc-pin { opacity: 0; }
+  .scene svg .sc-post { fill: #0f3a5e; stroke: #cfe6b6; stroke-width: 1.5; }
+  .scene svg .sc-screen, .scene svg .sc-holster { fill: #041a2c; }
+  .scene svg .sc-pct { font: 600 15px var(--mono); fill: var(--green); }
+  .scene svg .sc-bolt { fill: rgb(255 255 255 / 0.22); } .scene svg .sc-bolt.on { fill: var(--green); }
+  .scene svg .sc-cable { fill: none; stroke: #d9dee3; stroke-width: 5; stroke-linecap: round; }
+  .scene svg .sc-car { fill: #eef2f5; } .scene svg .sc-glass { fill: #0a2b46; }
+  .scene svg .sc-wheel { fill: #041a2c; stroke: #a9bccb; stroke-width: 3; } .scene svg .sc-hub { fill: #a9bccb; }
+  .scene svg .sc-port { fill: #041a2c; stroke: #a9bccb; stroke-width: 2; } .scene svg .sc-port.on { stroke: var(--green); fill: rgb(127 190 65 / 0.35); }
+  .scene svg .sc-batt { fill: none; stroke: var(--blue); stroke-width: 2; } .scene svg .sc-fill { fill: var(--green); }
+  .scene svg .sc-plug { fill: #d9dee3; } .scene svg .sc-prong { fill: #a9bccb; }
+  .scene svg .rm-m { fill: rgb(255 255 255 / 0.05); stroke: rgb(238 242 245 / 0.3); stroke-width: 1; }
+  .scene svg .rm-out { fill: none; stroke: rgb(238 242 245 / 0.7); stroke-width: 2; }
+  .scene svg .rm-lbl { paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+  .scene svg .pt-q { fill: rgb(255 255 255 / 0.12); } .scene svg .pt-a { fill: #0f3a5e; }
+  .scene svg .pt-tx { font: 500 16px var(--font); fill: #eef2f5; }
+  .scene svg .pt-src { font: 500 12.5px var(--font); fill: #cfe6b6; transition: fill 0.3s; }
+  .scene svg .pt-dot { fill: #cfe6b6; }
+  .scene svg .pt-b { opacity: 0; }
+  .scene svg .pt-lang { fill: none; stroke: rgb(238 242 245 / 0.3); } .scene svg [data-lang].on .pt-lang { fill: var(--green); stroke: var(--green); } .scene svg [data-lang].on .pt-lt { fill: var(--ink); }
+  html:not(.js) .scene svg .pt-b { opacity: 1; }
+  html:not(.js) .scene, .rm .scene { height: auto; }
+  html:not(.js) .scene__pin, .rm .scene__pin { position: relative; height: auto; padding-block: clamp(4rem, 8vw, 6rem); }
+  html:not(.js) .scene__steps li, .rm .scene__steps li { display: block; opacity: 1; }
+  html:not(.js) .scene__steps p, .rm .scene__steps p { display: block; }
 </style>
 </head>
 <body>
@@ -694,6 +770,7 @@ html.lenis body {
   <span class="grp">Što nudimo</span>
   <a href="usluge.html">Usluge</a>
   <a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina</a>
+  <a href="pitai.html">PITAI · virtualni asistent općine</a>
   <a href="index.html#alati">Alati</a>
   <a href="projekti.html">Projekti</a>
   <a href="novosti.html">Novosti</a>
@@ -721,7 +798,20 @@ html.lenis body {
       <div class="prose" data-reveal style="--i:1"><p>Od 1. siječnja 2026. vrijedi novi Zakon o energetskoj učinkovitosti (NN 155/25). Javna tijela, među njima gradovi, općine i županije te njihove ustanove, moraju najmanje jednom mjesečno unositi u ISGE potrošnju energije i vode u zgradama koje koriste. Najmanje jednom godišnje unose potrošnju energije u vozilima, ažuriraju podatke o zgradama i vozilima te kroz ISGE analiziraju potrošnju.</p><p>Javno tijelo odlukom imenuje osobu odgovornu za sustavno gospodarenje energijom i odgovara za točnost podataka. Od distributera energije i isporučitelja vodnih usluga treba zatražiti da podatke s mjernih mjesta dostavljaju izravno u ISGE. Na mjernim mjestima s godišnjim troškom energije i vode od 100.000 eura ili više treba ugraditi daljinsko očitanje i povezati ga s ISGE-om.</p><p>Javna tijela moraju smanjivati krajnju potrošnju energije za najmanje 1,9 % godišnje u odnosu na 2021. Agencija za pravni promet i posredovanje nekretninama (APN) kroz ISGE svakom tijelu javlja njegovu ciljanu putanju potrošnje i upozorava ga na odstupanja.</p></div>
     </div>
   </section>
-  <section class="s" aria-labelledby="dobivate-h" style="padding-top:0">
+  <section class="scene" data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge" aria-labelledby="sc-upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge-h" style="--n:4">
+    <div class="scene__pin">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <p class="eyebrow">ISGE kroz godinu</p>
+          <h2 id="sc-upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge-h">Svaki mjesec unos, na kraju godine izvješće.</h2>
+          <ol class="scene__steps"><li data-n="1"><h3>Revizija mjernih mjesta</h3><p>Provjeravamo i usklađujemo mjerna mjesta s računima kako bi opskrbljivači račune u ISGE unosili automatski.</p></li><li data-n="2"><h3>Unos najmanje jednom mjesečno</h3><p>Zakon traži mjesečni unos potrošnje energije i vode u zgradama koje javno tijelo koristi.</p></li><li data-n="3"><h3>Provjera podataka</h3><p>Provjeravamo jesu li mjesečni podaci o potrošnji potpuni i točni.</p></li><li data-n="4"><h3>Godišnje izvješće</h3><p>Izrađujemo izvješće o potrošnji energenata i vode za prethodnu godinu i dostavljamo ga APN-u.</p></li></ol>
+          <p class="scene__note">Ilustracija. Stupci ne prikazuju stvarne vrijednosti.</p>
+        </div>
+        <div class="scene__art"><svg viewBox="0 0 640 520" role="img" aria-label="Ilustracija: mjerna mjesta za energiju i vodu provjerena su; mjesečni unosi potrošnje grade niz stupaca kroz godinu, nedostajući mjesec se dopunjuje pri provjeri; na kraju se godišnje izvješće šalje APN-u." data-scene-svg><style>[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lb{font:600 14px var(--font);fill:#eef2f5;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lb.g{fill:#7FBE41}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lk{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--on-dark-2);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lk.g{fill:#7FBE41}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .mob{display:none}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .ct{font:700 16px var(--font)}@media (max-width:880px){[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lb{font-size:22px;stroke-width:6px}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .lk{font-size:20px;letter-spacing:.05em;stroke-width:6px}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .dsk{display:none}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .mob{display:inline}[data-scene="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] svg .ct{font-size:21px}}</style><rect x="30" y="56" width="120" height="96" rx="12" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="44" y="70" width="92" height="28" rx="4" fill="#041a2c"/><rect x="52" y="82" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="72" y="82" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="92" y="82" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="112" y="82" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><path d="M-5 -9 L4 -1 L-1 0 L5 9 L-4 1 L1 0 Z" transform="translate(90 124) scale(1.6)" fill="#7FBE41"/><text x="90" y="182" text-anchor="middle" class="lb">energija</text><g data-mchk opacity="0"><circle cx="150" cy="56" r="14" fill="#7FBE41"/><path d="M144 56 l4 4 l8 -9" fill="none" stroke="#041a2c" stroke-width="3" stroke-linecap="round"/></g><path d="M152 104 C 180 104, 186 170, 206 170" fill="none" stroke="#eef2f5" stroke-opacity=".4" stroke-width="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-mw/><rect x="30" y="204" width="120" height="96" rx="12" fill="#0f3a5e" stroke="#cfe6b6" stroke-width="1.5"/><rect x="44" y="218" width="92" height="28" rx="4" fill="#041a2c"/><rect x="52" y="230" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="72" y="230" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="92" y="230" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><rect x="112" y="230" width="12" height="4" rx="2" fill="#7FBE41" fill-opacity=".8"/><path d="M0 -10 C 6 -2, 8 2, 8 4 A8 8 0 0 1 -8 4 C -8 2, -6 -2, 0 -10 Z" transform="translate(90 272) scale(1.6)" fill="#4ea3d9"/><text x="90" y="330" text-anchor="middle" class="lb">voda</text><g data-mchk opacity="0"><circle cx="150" cy="204" r="14" fill="#7FBE41"/><path d="M144 204 l4 4 l8 -9" fill="none" stroke="#041a2c" stroke-width="3" stroke-linecap="round"/></g><path d="M152 252 C 180 252, 186 170, 206 170" fill="none" stroke="#eef2f5" stroke-opacity=".4" stroke-width="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-mw/><text x="214" y="38" class="lb">mjesečni unos</text><text x="620" y="38" text-anchor="end" class="lk">ilustracija</text><line x1="210" y1="300" x2="620" y2="300" stroke="#eef2f5" stroke-opacity=".4" stroke-width="1.5"/><rect x="214" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="210" data-i="0"/><text x="226" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">sij</text><rect x="248" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="196" data-i="1"/><text x="260" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">velj</text><rect x="282" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="160" data-i="2"/><text x="294" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">ožu</text><rect x="316" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="112" data-i="3"/><text x="328" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">tra</text><rect x="350" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="80" data-i="4"/><text x="362" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">svi</text><rect x="384" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="64" data-i="5"/><text x="396" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">lip</text><rect x="418" y="242" width="24" height="58" rx="3" fill="none" stroke="#eef2f5" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 4" opacity="0" data-gap/><rect x="418" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="58" data-i="6"/><text x="430" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">srp</text><rect x="452" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="62" data-i="7"/><text x="464" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">kol</text><rect x="486" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="84" data-i="8"/><text x="498" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">ruj</text><rect x="520" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="124" data-i="9"/><text x="532" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">lis</text><rect x="554" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="170" data-i="10"/><text x="566" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">stu</text><rect x="588" y="300" width="24" height="0" rx="3" fill="#eef2f5" fill-opacity=".55" data-bar="204" data-i="11"/><text x="600" y="322" text-anchor="middle" class="lk dsk" style="letter-spacing:0">pro</text><text x="214" y="328" class="lk mob">sij</text><text x="620" y="328" text-anchor="end" class="lk mob">pro</text><line x1="214" y1="50" x2="214" y2="304" stroke="#7FBE41" stroke-width="2.5" opacity="0" data-scan/><g data-rep opacity="0"><path d="M210 360 h70 l16 16 v104 h-86 Z" fill="#eef2f5"/><path d="M280 360 v16 h16" fill="none" stroke="#02528A" stroke-opacity=".5"/><rect x="220" y="418" width="6" height="30" fill="#02528A" fill-opacity=".7"/><rect x="230" y="422" width="6" height="26" fill="#02528A" fill-opacity=".7"/><rect x="240" y="428" width="6" height="20" fill="#02528A" fill-opacity=".7"/><rect x="250" y="436" width="6" height="12" fill="#02528A" fill-opacity=".7"/><rect x="260" y="438" width="6" height="10" fill="#02528A" fill-opacity=".7"/><rect x="270" y="434" width="6" height="14" fill="#02528A" fill-opacity=".7"/><rect x="280" y="424" width="6" height="24" fill="#02528A" fill-opacity=".7"/><rect x="220" y="384" width="50" height="4" rx="2" fill="#02528A" fill-opacity=".45"/><rect x="220" y="394" width="34" height="4" rx="2" fill="#02528A" fill-opacity=".45"/><text x="253" y="512" text-anchor="middle" class="lb">godišnje izvješće</text><path d="M310 420 H 440" stroke="#7FBE41" stroke-width="2.5" fill="none"/><path d="M446.0 420.0 L436.3 425.3 L436.3 414.7 Z" fill="#7FBE41" /><rect x="456" y="392" width="140" height="56" rx="28" fill="none" stroke="#7FBE41" stroke-width="2"/><text x="526" y="428" text-anchor="middle" style="font:700 22px var(--font);fill:#eef2f5">APN</text></g></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="s" aria-labelledby="dobivate-h">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">Što radimo umjesto vas</h2></div><span></span></div>
       <ol class="dl-rows"><li data-reveal style="--i:0"><span class="n" aria-hidden="true">01</span><h3>Revizija mjernih mjesta</h3><p>Provjeravamo obračunska mjerna mjesta svih objekata kako bi opskrbljivači račune u ISGE unosili automatski.</p></li><li data-reveal style="--i:1"><span class="n" aria-hidden="true">02</span><h3>Usklađivanje s računima</h3><p>Mapiramo mjerna mjesta i usklađujemo ih s računima za energente i vodu. Unosimo nova i ispravljamo postojeća mjerna mjesta u ISGE-u.</p></li><li data-reveal style="--i:2"><span class="n" aria-hidden="true">03</span><h3>Provjera podataka</h3><p>Provjeravamo jesu li mjesečni podaci o potrošnji potpuni i točni, kao i opći i tehnički podaci o zgradama.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">04</span><h3>Godišnje izvješće</h3><p>Izrađujemo godišnje izvješće o potrošnji energenata i vode i dostavljamo ga APN-u za prethodnu godinu.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">05</span><h3>Daljinsko očitanje</h3><p>Na vrijeme javljamo koja mjerna mjesta imaju veću potrošnju, kako biste na njima ugradili daljinsko očitanje i povezali ih s ISGE-om.</p></li><li data-reveal style="--i:3"><span class="n" aria-hidden="true">06</span><h3>Lakša nabava energenata</h3><p>Kad je ISGE uredan i ažuran, za javnu nabavu energenata više ne trebate kartice potrošnje od operatora distribucijskog sustava. Dokumentacija se priprema brže i jeftinije.</p></li></ol>
@@ -866,6 +956,340 @@ html.lenis body {
     if (reduced) { set(1); return; }
     let last = -1;
     subs.add(() => { const r = ol.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; const p = clamp((innerHeight * 0.62 - r.top) / Math.max(1, r.height - 32)); if (Math.abs(p - last) < 0.0005) return; last = p; set(p); });
+  });
+
+  /* scene: crtež prati skrol; koraci teksta mijenjaju se po trećinama/četvrtinama */
+  const SCENE = {}; const U = { clamp, lerp, range, ease, smooth };
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  SCENE["upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge"] = function (p, svg, U) {
+  const { range, smooth, lerp } = U;
+  if (!svg._init) {
+    svg._init = true;
+    const a = (s) => [...svg.querySelectorAll(s)], q = (s) => svg.querySelector(s);
+    svg._e = { mchk: a('[data-mchk]'), mw: a('[data-mw]'), bars: a('[data-bar]').map((b) => [b, +b.dataset.bar, +b.dataset.i]), gap: q('[data-gap]'), scan: q('[data-scan]'), rep: q('[data-rep]') };
+  }
+  const e = svg._e, o = (el, v) => el.setAttribute('opacity', v.toFixed(3));
+  // 1 · revizija mjernih mjesta
+  e.mchk.forEach((c, i) => o(c, smooth(range(p, 0.05 + i * 0.06, 0.1 + i * 0.06))));
+  e.mw.forEach((w, i) => w.setAttribute('stroke-dashoffset', (1 - smooth(range(p, 0.14 + i * 0.03, 0.22 + i * 0.03))).toFixed(3)));
+  // 2 · mjesečni unos gradi niz stupaca; srpanj nedostaje
+  // 3 · provjera: skener prolazi, stupci postaju potvrđeni, nedostajući mjesec se dopunjuje
+  const sx = lerp(214, 620, smooth(range(p, 0.52, 0.7)));
+  e.scan.setAttribute('x1', sx.toFixed(1)); e.scan.setAttribute('x2', sx.toFixed(1));
+  o(e.scan, Math.min(smooth(range(p, 0.5, 0.53)), 1 - smooth(range(p, 0.69, 0.72))));
+  e.bars.forEach(([b, h, i]) => {
+    const cx = 214 + i * 34 + 12, ok = smooth(range(sx, cx - 6, cx + 6));
+    let k = smooth(range(p, 0.26 + i * 0.017, 0.29 + i * 0.017));
+    if (i === 6) k = ok;
+    b.setAttribute('y', (300 - h * k).toFixed(1)); b.setAttribute('height', (h * k).toFixed(1));
+    b.setAttribute('fill', ok > 0.5 ? '#7FBE41' : '#eef2f5'); b.setAttribute('fill-opacity', ok > 0.5 ? '.9' : '.55');
+  });
+  o(e.gap, smooth(range(p, 0.36, 0.4)) * (1 - smooth(range(sx, 420, 432))));
+  // 4 · godišnje izvješće → APN
+  const kr = smooth(range(p, 0.77, 0.86)); o(e.rep, kr); e.rep.setAttribute('transform', `translate(0 ${((1 - kr) * 12).toFixed(1)})`);
+};
+  document.querySelectorAll('[data-scene]').forEach((sec) => {
+    const fn = SCENE[sec.dataset.scene]; if (!fn) return;
+    const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
+    const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
+    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
+    set(0); drive(sec, set);
   });
 
 })();
