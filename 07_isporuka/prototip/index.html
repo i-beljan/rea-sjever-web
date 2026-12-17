@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregled predložaka · REA Sjever (prototip)</title>
+<meta name="description" content="Pregled svih predložaka nove web stranice REA Sjever za naručitelja.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   REA Sjever · design system · TOKENI · v1.0 (F3 sinteza, 17. 12. 2026.)
+   Vodeća ideja: „Provjerljivo” — svaka tvrdnja ima brojku s datumom,
+   korak s nositeljem ili rok sa statusom. Osnova S2, trake S1, koraci S3.
+
+   Pravila (sažetak; cijela pravila u README.md):
+   - Zelena #7FBE41 NIKAD nije tekst na bijelom (2,25 : 1).
+     Na plavoj #02528A samo velike brojke/naslovi (≥ 24 px ili ≥ 18,66 px
+     podebljano; 3,63 : 1) i netekstualni elementi.
+   - Mali tekst na plavoj: --c-green-300 (5,37 : 1) ili --c-blue-100t (6,40 : 1).
+   - Zeleni tekst na svijetloj podlozi: --c-green-700 (6,34 : 1).
+   - Status, greška i odabir nikad samo bojom (uvijek oblik/ikona + riječ).
+   Kontrasti su izračunati skriptom predlosci/_izvor/kontrasti.py.
+   ===================================================================== */
+
+:root {
+  /* ---------- Boje: brand ---------- */
+  --c-blue: #02528A;        /* Pantone 2945 C · bijela na plavoj 8,15 : 1 */
+  --c-blue-900: #013A63;    /* tamne plohe (alati, podnožje, pomoćna traka), hover · 11,75 : 1 */
+  --c-blue-100: #D9E6F1;    /* ukrasne plohe, istaknuti redak tablice */
+  --c-blue-100t: #D7E6F2;   /* sekundarni TEKST na plavoj (6,40) i plavoj 900 (9,23) */
+  --c-blue-50: #EEF4F9;     /* svijetloplava ploha iz brošure (Ukratko, plohe pomoći) */
+  --c-green: #7FBE41;       /* Pantone 376 C · plohe, grafike, fokus, velike brojke na plavoj */
+  --c-green-300: #B9DD94;   /* mali tekst na plavoj (5,37) — nadnaslovi u trakama */
+  --c-green-200: #D3E8BC;   /* karta razred 1, rub odgovora */
+  --c-green-50: #EFF6E7;    /* ploha oznake plaćanja i statusa Otvoreno */
+  --c-green-700: #3D6B17;   /* zeleni TEKST na svijetlom (6,34 na bijeloj) */
+  --c-green-900: #2F5A10;   /* karta razred 3+ (3,61 uz razred 2) */
+
+  /* ---------- Boje: neutralne ---------- */
+  --c-ink: #10212F;         /* osnovni tekst · 16,40 : 1 */
+  --c-ink-2: #4A5966;       /* sekundarni tekst, metapodaci · 7,21 : 1 */
+  --c-line-ui: #71808D;     /* rubovi kontrola (polja, odabir) · 4,06 : 1 (≥ 3) */
+  --c-line: #D5DEE6;        /* ukrasne razdjelne crte — ne nose značenje */
+  --c-bg: #FFFFFF;
+  --c-bg-alt: #F4F7FA;      /* naizmjenični odjeljci */
+  --c-grey-50: #EEF1F4;     /* status Zatvoreno, onemogućeno */
+
+  /* ---------- Boje: stanja ---------- */
+  --c-amber-700: #7A4B00;   /* status Najavljeno · 6,72 na --c-amber-50 */
+  --c-amber-50: #FFF3D6;
+  --c-red-700: #B3261E;     /* greška · 6,54 : 1 */
+  --c-red-50: #FCEBEA;
+  --c-ph-ink: #5B4300;      /* oznaka [u pripremi] · 8,47 : 1 (samo do objave) */
+  --c-ph-line: #A57A1E;
+
+  /* ---------- Boje: karta suradnje (razredi) ---------- */
+  --c-map-3: #2F5A10;       /* 3 ili više usluga i projekata */
+  --c-map-2: #7FBE41;       /* 2 usluge ili projekta */
+  --c-map-1: #D3E8BC;       /* 1 usluga ili projekt (+ šrafura #7FBE41) */
+  --c-map-0: #E4E9EE;       /* još ne surađujemo */
+
+  /* ---------- Semantičke boje (koristiti ove u komponentama) ---------- */
+  --text: var(--c-ink);
+  --text-2: var(--c-ink-2);
+  --heading: var(--c-ink);
+  --link: var(--c-blue);
+  --link-hover: var(--c-blue-900);
+  --surface: var(--c-bg);
+  --surface-2: var(--c-bg-alt);
+  --rule: var(--c-line);
+  --rule-strong: var(--c-ink);      /* crta iznad popisa/tablica (2 px) */
+  --control-border: var(--c-line-ui);
+
+  /* Fokus: dvobojni prsten — unutarnji (tamni/bijeli) + vanjski zeleni.
+     Barem jedna boja ima ≥ 3 : 1 prema svakoj podlozi u sustavu. */
+  --focus-inner: var(--c-ink);
+  --focus-outer: var(--c-green);
+
+  /* ---------- Tipografija ---------- */
+  --font-sans: "Hanken Grotesk", "HK Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Ljestvica (mobitel 390 → desktop 1440, fluidno). Prored u zagradi. */
+  --fs-display: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);  /* 36 → 60 (1,06) H1 naslovnice */
+  --fs-h1: clamp(2rem, 1.5rem + 2vw, 3.25rem);              /* 32 → 52 (1,08) H1 podstranica */
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.35vw, 2.5rem);        /* 26 → 40 (1,15) */
+  --fs-h3: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);         /* 20 → 24 (1,3) */
+  --fs-h4: 1.125rem;                                        /* 18 (1,35) */
+  --fs-lead: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem);    /* 18 → 21 (1,5) */
+  --fs-body: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);   /* 17 → 18 (1,55) */
+  --fs-body-plain: clamp(1.125rem, 1.09rem + .15vw, 1.1875rem); /* 18 → 19 (1,6) stranice za građane */
+  --fs-small: 1rem;                                         /* 16 (1,45) */
+  --fs-meta: .84375rem;                                     /* 13,5 mono: stanje, izvor, oznake */
+  --fs-num-xl: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);         /* 56 → 96 istaknuta brojka (primjer „7”) */
+  --fs-num-l: clamp(2.5rem, 2rem + 2vw, 3.5rem);            /* 40 → 56 brojke u traci */
+  --fs-num-m: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);        /* 28 → 36 */
+
+  --lh-tight: 1.08;
+  --lh-head: 1.18;
+  --lh-body: 1.55;
+  --lh-plain: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 550;
+  --fw-semibold: 650;
+  --fw-bold: 700;
+  --tracking-tight: -.02em;
+  --tracking-caps: .08em;
+  --measure: 68ch;          /* najveća širina retka teksta */
+
+  /* ---------- Razmaci (osnova 4 px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-y: clamp(56px, 40px + 4vw, 96px);   /* razmak odjeljaka 56 → 96 */
+
+  /* ---------- Mreža ---------- */
+  --wrap: 1280px;           /* najveća širina sadržaja */
+  --gutter: 24px;           /* razmak stupaca; 18 px ispod 480 */
+  --page-pad: 24px;         /* bočni rub; 18 px ispod 480 */
+  --cols: 12;
+
+  /* ---------- Oblik ---------- */
+  --radius-xs: 2px;         /* oznake */
+  --radius-s: 4px;          /* gumbi, polja */
+  --radius-m: 8px;          /* plohe (Ukratko, PITAI primjer) */
+  --radius-pill: 999px;     /* statusi, česti upiti */
+  --border-1: 1px;
+  --border-2: 2px;
+  --rule-top: 2px solid var(--rule-strong);   /* početak popisa/tablice */
+  --accent-top: 4px solid var(--c-blue);      /* početak istaknute plohe */
+
+  /* Sjene: sustav je ravan. Jedina sjena: otvoreni padajući panel. */
+  --shadow-panel: 0 8px 24px rgba(16, 33, 47, .14), 0 1px 0 rgba(16, 33, 47, .08);
+
+  /* ---------- Dimenzije interakcije ---------- */
+  --target-min: 24px;       /* WCAG 2.5.8 minimum (samostalne poveznice) */
+  --target: 44px;           /* glavne radnje, izbornik, filtri */
+  --control-h: 48px;        /* polja i gumbi */
+  --header-h: 80px;         /* zaglavlje desktop; 64 px ispod 1100 */
+
+  /* ---------- Slojevi ---------- */
+  --z-base: 0;
+  --z-sticky: 20;           /* ljepljivi „Ukratko”, sadržaj stranice */
+  --z-header: 50;
+  --z-menu: 60;             /* padajući panel Usluge, mobilni izbornik */
+  --z-cookie: 80;
+  --z-skip: 100;
+
+  /* ---------- Pokret ---------- */
+  --dur-fast: 120ms;
+  --dur: 160ms;
+  --ease: cubic-bezier(.2, .6, .2, 1);
+}
+
+/* Prijelomne točke (CSS varijable ne rade u @media; vrijednosti su ugovor):
+   --bp-sm: 480px   jedan stupac, gutter 18 px
+   --bp-md: 760px   dva stupca, tablice se slažu u retke ispod ove širine
+   --bp-lg: 1100px  puni izbornik; ispod je mobilni izbornik
+   --bp-xl: 1280px  najveća širina sadržaja */
+@media (max-width: 479px) {
+  :root { --gutter: 18px; --page-pad: 18px; }
+}
+@media (max-width: 1099px) {
+  :root { --header-h: 64px; }
+}
+
+/* Smanjeno kretanje: sve prijelaze gasimo, ništa se ne pomiče samo. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}
+
+</style>
+<style>
+/* =====================================================================
+   REA Sjever · design system · KOMPONENTE · v1.0
+   Ovisi o tokens.css. Svaka komponenta ima komentar: namjena · stanja ·
+   pristupačnost. Žive primjere svih stanja vidi u komponente.html.
+   Imenovanje: blok, blok__element, blok--inačica (BEM, engleski nazivi).
+   ===================================================================== */
+
+/* ---------- 0. Osnova ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 24px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--text); background: var(--surface); font-kerning: normal;
+}
+img, svg { display: block; max-width: 100%; }
+/* Zaštita: svaka ikona (inline SVG viewBox 24x24) ima zadanu veličinu i bez klase komponente; pravila komponenti
+   (.btn svg, .tlink svg …) su specifičnija i nadjačavaju je. Atributi width/height u HTML-u su druga crta obrane. */
+:where(svg[viewBox="0 0 24 24"]) { width: 1.25em; height: 1.25em; flex: none; }
+h1, h2, h3, h4 { margin: 0; color: var(--heading); font-weight: var(--fw-semibold); line-height: var(--lh-head); letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.3; }
+h4 { font-size: var(--fs-h4); line-height: 1.35; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.prose ul, .prose ol { padding-left: 1.25em; margin: var(--sp-3) 0; }
+.prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+.prose li + li { margin-top: var(--sp-2); }
+.prose p + p { margin-top: var(--sp-3); }
+.prose p, .prose li { max-width: var(--measure); }
+dl, dd { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+table { border-collapse: collapse; width: 100%; }
+
+/* Poveznice: uvijek podcrtane u tekstu; hover deblja crta. */
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+/* FOKUS · dvobojni prsten (unutarnji 3 px + vanjski zeleni 3 px).
+   Vidljiv na bijeloj, plohama, plavoj i plavoj 900 (WCAG 2.4.7, 2.4.11, 2.4.13). */
+:focus-visible {
+  outline: 3px solid var(--focus-inner); outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--focus-outer);
+  border-radius: var(--radius-xs);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+.on-dark, .band, .section--dark, .util, .foot { --focus-inner: #fff; --focus-outer: var(--c-green); }
+@media (forced-colors: active) { :focus-visible { outline: 3px solid CanvasText; box-shadow: none; } }
+
+/* Pomoćne klase */
+.wrap { max-width: calc(var(--wrap) + 2 * var(--page-pad)); margin: 0 auto; padding: 0 var(--page-pad); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.meta { font-family: var(--font-mono); font-size: var(--fs-meta); line-height: 1.45; letter-spacing: .01em; color: var(--text-2); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-meta); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--c-blue); }
+.lead { font-size: var(--fs-lead); line-height: 1.5; max-width: 38em; }
+.muted { color: var(--text-2); }
+.small { font-size: var(--fs-small); line-height: 1.45; }
+.mt-2 { margin-top: var(--sp-2); } .mt-3 { margin-top: var(--sp-3); } .mt-4 { margin-top: var(--sp-4); } .mt-5 { margin-top: var(--sp-5); } .mt-6 { margin-top: var(--sp-6); } .mt-7 { margin-top: var(--sp-7); }
+
+/* Jednostavan jezik / veća čitljivost (stranice za građane: <body class="plain">) */
+.plain { --fs-body: var(--fs-body-plain); --lh-body: var(--lh-plain); }
+.plain .meta { font-family: var(--font-sans); font-size: .9375rem; letter-spacing: 0; }
+.plain .eyebrow { font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: .9375rem; }
+
+/* ---------- 1. Preskočna poveznica ----------
+   Prva fokusabilna stavka; vidljiva tek na fokus. */
+.skip { position: absolute; left: var(--sp-3); top: -100px; z-index: var(--z-skip); background: var(--c-ink); color: #fff; padding: 12px 18px; font-weight: var(--fw-bold); text-decoration: none; border-radius: var(--radius-s); --focus-inner: #fff; }
+.skip:focus { top: var(--sp-3); }
+
+/* ---------- 2. Oznaka sadržaja u pripremi (samo do objave) ---------- */
+.ph { display: inline; font-family: var(--font-sans); font-size: .875em; font-weight: var(--fw-semibold); line-height: 1.3; color: var(--c-ph-ink); background: var(--c-amber-50); border: 1px dashed var(--c-ph-line); padding: 0 5px; border-radius: var(--radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; letter-spacing: 0; text-transform: none; }
+
+/* ---------- 3. Pomoćna traka i zaglavlje ----------
+   Desktop ≥ 1100: pomoćna traka + logo + izbornik u dvije označene skupine.
+   Mobitel < 1100: logo + „Nazovite · Pretraga · Izbornik” (uvijek vidljivi).
+   Zaglavlje je ljepljivo samo na desktopu (ne zauzima ekran mobitela). */
+.util { background: var(--c-blue-900); color: #fff; font-size: .9375rem; }
+.util .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); min-height: 40px; }
+.util ul { display: flex; gap: var(--sp-1) var(--sp-4); align-items: center; }
+.util a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--sp-1); }
+.util a:hover { text-decoration: underline; }
+.util .lang { font-family: var(--font-mono); font-size: .8125rem; border: 1px solid var(--c-blue-100t); padding: 0 8px; border-radius: var(--radius-xs); }
+
+.site-head { position: sticky; top: 0; z-index: var(--z-header); background: #fff; border-bottom: 1px solid var(--rule); }
+.head-row { display: flex; align-items: center; gap: var(--sp-6); min-height: var(--header-h); }
+.logo { display: block; flex: none; width: 196px; line-height: 0; }
+.logo img { width: 100%; height: auto; aspect-ratio: 403 / 143.5; }
+
+.nav { margin-left: auto; display: flex; align-items: center; }
+.nav__group { display: flex; align-items: center; gap: 2px; }
+.nav__group + .nav__group { margin-left: var(--sp-3); padding-left: var(--sp-3); border-left: 1px solid var(--c-line-ui); }
+.nav__label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); margin-right: var(--sp-2); white-space: nowrap; }
+.nav ul { display: flex; gap: 2px; align-items: center; }
+.nav__item { position: relative; display: flex; align-items: center; }
+.nav__link { display: flex; align-items: center; min-height: var(--target); padding: 0 10px; color: var(--text); text-decoration: none; font-weight: var(--fw-medium); font-size: 1rem; border-radius: var(--radius-s); white-space: nowrap; }
+.nav__link:hover { background: var(--c-blue-50); color: var(--c-blue); }
+.nav__link[aria-current] { color: var(--c-blue); box-shadow: inset 0 -3px 0 var(--c-blue); border-radius: 0; }
+.nav__toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; min-height: var(--target); margin-left: -6px; background: none; border: 0; color: var(--text); cursor: pointer; border-radius: var(--radius-s); }
+.nav__toggle svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+.nav__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav__toggle:hover { background: var(--c-blue-50); color: var(--c-blue); }
+
+/* Padajući panel „Usluge” (uzorak disclosure; Esc i klik izvan zatvaraju) */
+.head-row { position: relative; }
+.nav__item--mega { position: static; }
+.mega { position: absolute; top: calc(100% + 1px); left: var(--page-pad); right: var(--page-pad); z-index: var(--z-menu); background: #fff; border-top: var(--accent-top); box-shadow: var(--shadow-panel); padding: var(--sp-5) var(--sp-6) var(--sp-5); }
+.mega__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-5); }
+.nav .mega ul { display: block; }
+.mega h3 { font-size: 1rem; display: flex; gap: var(--sp-2); align-items: baseline; margin-bottom: var(--sp-2); }
+.mega h3 .meta { color: var(--c-green-700); font-weight: var(--fw-semibold); }
+.mega li a { display: inline-block; padding: 5px 0; font-size: .9375rem; font-weight: var(--fw-medium); line-height: 1.35; }
+.mega__foot { margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--rule); display: flex; gap: var(--sp-5); flex-wrap: wrap; }
+
+.m-actions { display: none; margin-left: auto; gap: 2px; }
+.icon-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 60px; min-height: 52px; padding: 4px 6px; background: none; border: 0; border-radius: var(--radius-s); color: var(--c-blue); font-size: .8125rem; font-weight: var(--fw-semibold); line-height: 1; text-decoration: none; cursor: pointer; }
+.icon-btn svg { width: 24px; height: 24px; }
+.icon-btn:hover { background: var(--c-blue-50); color: var(--c-blue-900); }
+.icon-btn[aria-expanded="true"] { background: var(--c-blue-50); }
+
+.mnav { display: none; }
+@media (max-width: 1099px) {
+  .util { display: none; }
+  .site-head { position: relative; }
+  .head-row { gap: var(--sp-3); }
+  .logo { width: 140px; }
+  .nav { display: none; }
+  .m-actions { display: flex; }
+  .mnav { border-top: 1px solid var(--rule); background: #fff; padding: var(--sp-2) 0 var(--sp-5); }
+  .mnav[data-open="true"] { display: block; }
+  /* Bez JavaScripta izbornik je prikazan otvoren (gumb Izbornik vodi na sidro). */
+  html:not(.js) .mnav { display: block; }
+  .mnav h2 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); font-weight: 400; margin: var(--sp-4) 0 var(--sp-1); }
+  .mnav li a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--rule); color: var(--text); text-decoration: none; font-weight: var(--fw-semibold); font-size: 1.125rem; }
+  .mnav li a[aria-current] { box-shadow: inset 4px 0 0 var(--c-blue); padding-left: var(--sp-3); color: var(--c-blue); }
+  .mnav li a svg { width: 20px; height: 20px; color: var(--c-blue); }
+  .mnav__util { display: flex; gap: var(--sp-1) var(--sp-5); flex-wrap: wrap; margin-top: var(--sp-4); }
+  .mnav__util a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: var(--fw-medium); }
+}
+@media (max-width: 359px) { .head-row { gap: var(--sp-2); } .logo { width: 96px; } .icon-btn { min-width: 44px; padding: 4px 2px; font-size: .75rem; } }
+
+/* ---------- 4. Krušne mrvice ----------
+   Na mobitelu samo „← roditelj” (kraće, isti cilj). */
+.crumbs { padding-top: var(--sp-4); font-size: .9375rem; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+.crumbs li { display: flex; align-items: center; }
+.crumbs li + li::before { content: "/"; margin: 0 10px; color: var(--text-2); }
+.crumbs a { display: inline-flex; min-height: 32px; align-items: center; }
+@media (max-width: 759px) {
+  .crumbs li { display: none; }
+  .crumbs li.crumbs__parent { display: flex; }
+  .crumbs li.crumbs__parent::before { content: "←"; margin: 0 8px 0 0; color: var(--c-blue); }
+}
+
+/* ---------- 5. Gumbi i poveznice ----------
+   Jedan primarni gumb po prikazu. Stanja: zadano, hover, fokus, aktivno, onemogućeno.
+   Tekst gumba kaže radnju („Iskažite interes”), nikad „Saznajte više”. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--control-h); padding: 0 20px; border: 2px solid var(--c-blue); border-radius: var(--radius-s); background: var(--c-blue); color: #fff; font-size: 1.0625rem; font-weight: var(--fw-semibold); line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:hover { background: var(--c-blue-900); border-color: var(--c-blue-900); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn--secondary { background: #fff; color: var(--c-blue); }
+.btn--secondary:hover { background: var(--c-blue-50); color: var(--c-blue-900); border-color: var(--c-blue-900); }
+.btn--on-dark { background: #fff; color: var(--c-blue); border-color: #fff; }
+.btn--on-dark:hover { background: var(--c-blue-50); color: var(--c-blue-900); border-color: var(--c-blue-50); }
+.btn--ghost-dark { background: transparent; color: #fff; border-color: #fff; }
+.btn--ghost-dark:hover { background: var(--c-blue-900); color: #fff; border-color: #fff; }
+.btn--block { width: 100%; }
+.btn--s { min-height: var(--target); font-size: 1rem; padding: 0 16px; }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--c-grey-50); border-color: var(--c-grey-50); color: var(--text-2); cursor: not-allowed; transform: none; }
+
+.tlink { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); font-weight: var(--fw-semibold); }
+.tlink svg { width: 18px; height: 18px; flex: none; transition: transform var(--dur) var(--ease); }
+.tlink:hover svg { transform: translateX(3px); }
+.on-dark .tlink, .band .tlink, .section--dark .tlink { color: #fff; }
+.ext svg { display: inline-block; width: .85em; height: .85em; vertical-align: -.05em; margin-left: .2em; }
+.dl-link { display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; align-items: start; padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule); }
+.dl-link svg { width: 24px; height: 24px; color: var(--c-blue); grid-row: span 2; }
+.dl-link a { font-weight: var(--fw-semibold); }
+.link-row { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin-top: var(--sp-5); align-items: center; }
+
+/* ---------- 6. Oznake ----------
+   Status poziva/roka: oblik + riječ + boja (nikad samo boja).
+   Otvoreno = puni krug · Najavljeno = prazan krug · Zatvoreno = crtica · U provjeri = iscrtkani krug. */
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: .9375rem; font-weight: var(--fw-bold); line-height: 1; padding: 6px 10px 6px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+.status::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.status--open { color: var(--c-green-700); background: var(--c-green-50); box-shadow: inset 0 0 0 1px #9CC47A; }
+.status--open::before { background: currentColor; }
+.status--soon { color: var(--c-amber-700); background: var(--c-amber-50); box-shadow: inset 0 0 0 1px #D9B46A; }
+.status--soon::before { border: 2px solid currentColor; width: 11px; height: 11px; }
+.status--closed { color: var(--text-2); background: var(--c-grey-50); box-shadow: inset 0 0 0 1px #B5BEC6; }
+.status--closed::before { border-radius: 0; height: 3px; background: currentColor; }
+.status--check { color: var(--text-2); background: #fff; box-shadow: inset 0 0 0 1px var(--c-line-ui); }
+.status--check::before { border: 2px dashed currentColor; width: 11px; height: 11px; }
+
+/* Model plaćanja (obvezno na usluzi) */
+.pay { display: inline-flex; align-items: center; gap: 6px; font-size: .9375rem; font-weight: var(--fw-semibold); line-height: 1.25; padding: 4px 10px; border-radius: var(--radius-xs); color: var(--c-green-700); background: var(--c-green-50); border: 1px solid #9CC47A; }
+.pay svg { width: 16px; height: 16px; flex: none; }
+.pay--paid { color: var(--c-blue); background: var(--c-blue-50); border-color: #9DBBD3; }
+
+/* Tehnička oznaka (mono): status alata, vrsta sadržaja. AI oznaka je uvijek tekst. */
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: .78125rem; line-height: 1; padding: 5px 8px; border-radius: var(--radius-xs); border: 1px solid currentColor; white-space: nowrap; letter-spacing: .02em; color: var(--text-2); vertical-align: middle; }
+.tag--ai { color: var(--c-blue); background: var(--c-blue-50); font-weight: 600; }
+.tag--ai svg { width: 13px; height: 13px; }
+.on-dark .tag, .section--dark .tag { color: #fff; border-color: var(--c-blue-100t); }
+.on-dark .tag--ai, .section--dark .tag--ai { background: transparent; border-color: var(--c-green); }
+
+/* Tko radi korak (S3) */
+.who { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: var(--fw-bold); line-height: 1.2; padding: 4px 9px; border-radius: var(--radius-xs); white-space: nowrap; }
+.who svg { width: 14px; height: 14px; flex: none; }
+.who--you { background: var(--c-blue-50); color: var(--c-blue); box-shadow: inset 0 0 0 1px #9DBBD3; }
+.who--us { background: var(--c-blue); color: #fff; }
+.who--both { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--c-line-ui); }
+
+/* Oznaka EU financiranja (projekti): zastava + tekst; zastava je slika s alt tekstom u produkciji. */
+.eu-label { display: inline-flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--rule); font-size: .9375rem; line-height: 1.3; }
+.eu-label__flag { width: 48px; height: 32px; flex: none; background: #003399; display: grid; place-items: center; }
+.eu-label__flag svg { width: 30px; height: 30px; }
+
+/* ---------- 7. Odjeljci i trake ----------
+   .section — bijeli; --alt — svijetlosiva ploha; .band — PLAVA TRAKA preko cijele
+   širine (jezik brošure: brojke, „Iz prakse”, CTA); --dark — plava 900 (alati, podnožje).
+   Zaglavlje odjeljka: indeks (mono) + crta, H2 lijevo (7 st.), uvod desno (5 st.). */
+.section { padding: var(--section-y) 0; }
+.section--alt { background: var(--surface-2); }
+.section--tight { padding-top: 0; }
+.section--dark { background: var(--c-blue-900); color: #fff; }
+.band { background: var(--c-blue); color: #fff; }
+.section--dark h2, .section--dark h3, .band h2, .band h3 { color: #fff; }
+.section--dark a:not(.btn), .band a:not(.btn), .on-dark a:not(.btn) { color: #fff; }
+.section--dark .meta, .band .meta, .section--dark .sec-head__idx, .band .sec-head__idx { color: var(--c-blue-100t); }
+.section--dark .chat .meta { color: var(--text-2); }
+.section--dark .eyebrow, .band .eyebrow { color: var(--c-green-300); }
+
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-3) var(--gutter); align-items: end; margin-bottom: var(--sp-7); }
+.sec-head__idx { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-2); letter-spacing: .02em; }
+.sec-head__idx::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.section--dark .sec-head__idx::after, .band .sec-head__idx::after { background: #2D628C; }
+.sec-head h2 { grid-column: 1 / 8; }
+.sec-head > p:last-child:not(.sec-head__idx) { grid-column: 8 / 13; color: var(--text-2); }
+.section--dark .sec-head > p:last-child:not(.sec-head__idx) { color: var(--c-blue-100t); }
+@media (max-width: 899px) {
+  .sec-head { display: block; margin-bottom: var(--sp-6); }
+  .sec-head h2 { margin-top: var(--sp-3); }
+  .sec-head > p:last-child:not(.sec-head__idx) { margin-top: var(--sp-3); }
+}
+
+/* ---------- 8. Brojka s datumom stanja i izvorom ----------
+   Brojka dolazi samo iz tipa „Brojka” sa statusom „potvrđeno”. Uz nju uvijek:
+   opis, „Stanje: mjesec godina.” i izvor (jedan klik). Bez brojanja od nule. */
+.stat { display: flex; flex-direction: column; gap: 6px; }
+.stat__v { font-size: var(--fs-num-l); font-weight: var(--fw-bold); line-height: 1; letter-spacing: -.02em; color: var(--c-blue); font-variant-numeric: tabular-nums; }
+.stat__v small { font-size: .55em; font-weight: var(--fw-medium); color: var(--text-2); letter-spacing: 0; }
+.stat__l { font-size: var(--fs-small); line-height: 1.4; }
+.stat__src a { color: inherit; display: inline-block; min-height: 24px; padding: 3px 0; }
+
+/* Plava traka s brojkama (S1, brošura): zelene brojke ≥ 40 px na plavoj (3,63 : 1, veliki tekst). */
+.stat-band { padding: var(--sp-7) 0 var(--sp-6); }
+.stat-band__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5) var(--gutter); }
+.stat-band__list > li { padding-top: var(--sp-4); border-top: 1px solid rgba(255, 255, 255, .35); }
+.stat-band .stat__v { color: var(--c-green); }
+.stat-band .stat__l { color: #fff; font-size: 1.0625rem; }
+.stat-band__foot { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: center; margin-top: var(--sp-5); }
+.stat-band__foot a { display: inline-flex; min-height: 32px; align-items: center; }
+@media (max-width: 899px) { .stat-band__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- 9. „Za koga radimo” (ulazi po publici sa zadacima) ---------- */
+.audiences { border-top: var(--accent-top); background: var(--surface-2); padding: var(--sp-4) var(--sp-5) var(--sp-2); }
+.audiences > h2 { font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-2); }
+.audiences > ul > li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--rule); }
+.audiences > ul > li:last-child { border-bottom: 0; }
+.audiences__t { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--target); font-size: 1.375rem; font-weight: var(--fw-bold); text-decoration: none; color: var(--c-blue); }
+.audiences__t svg { width: 22px; height: 22px; flex: none; transition: transform var(--dur) var(--ease); }
+.audiences__t:hover svg { transform: translateX(4px); }
+.audiences p { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--sp-2); }
+.tasks { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }
+.tasks a { display: inline-flex; align-items: center; min-height: 32px; font-size: 1rem; font-weight: var(--fw-medium); }
+
+/* ---------- 10. „Što trebate riješiti?” (pretraga s čestim upitima) ----------
+   Radi bez JS-a (GET /pretraga/?q=). Česti upiti su poveznice, ne filtri. */
+.finder label { display: block; font-weight: var(--fw-semibold); font-size: 1.0625rem; margin-bottom: var(--sp-2); }
+.finder__row { display: flex; gap: var(--sp-2); max-width: 620px; }
+.finder__row input { flex: 1; min-width: 0; min-height: 52px; border: 2px solid var(--control-border); border-radius: var(--radius-s); padding: 0 16px; font-size: 1.125rem; background: #fff; }
+.finder__row input:hover { border-color: var(--c-ink); }
+.finder__row .btn { min-height: 52px; }
+.finder__hint { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: center; }
+.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--c-line-ui); border-radius: var(--radius-pill); text-decoration: none; font-size: .9375rem; font-weight: var(--fw-medium); color: var(--text); background: #fff; }
+.chip:hover { border-color: var(--c-blue); color: var(--c-blue); background: var(--c-blue-50); }
+
+/* ---------- 11. Redak roka („Aktualno”, pozivi, događaji) ----------
+   Velik datum · status · naslov · publika. Cijeli redak je cilj klika (poveznica u H3 + ::after).
+   Najviše 3 na naslovnici; stavka nestaje kad rok prođe. */
+.deadlines { border-top: var(--rule-top); }
+.deadline { position: relative; display: grid; grid-template-columns: 220px 170px minmax(0, 1fr) 32px; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-5) 0; border-bottom: 1px solid var(--rule); }
+.deadline__date small { display: block; font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 4px; }
+.deadline__date b { font-size: var(--fs-num-m); font-weight: var(--fw-bold); color: var(--c-blue); line-height: 1.05; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.deadline h3 { font-size: 1.25rem; line-height: 1.3; }
+.deadline h3 a { color: var(--text); text-decoration: none; }
+.deadline h3 a::after { content: ""; position: absolute; inset: 0; }
+.deadline:hover h3 a { color: var(--c-blue); text-decoration: underline; }
+.deadline h3 a:focus-visible { outline: none; box-shadow: none; }
+.deadline:has(a:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.deadline__who { margin-top: 4px; }
+.deadline__arr { width: 24px; height: 24px; color: var(--c-blue); justify-self: end; }
+@media (max-width: 899px) {
+  .deadline { grid-template-columns: minmax(0, 1fr) 28px; gap: var(--sp-2) var(--sp-3); padding: var(--sp-4) 0; }
+  .deadline > :not(.deadline__arr) { grid-column: 1; }
+  .deadline__arr { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .deadline__status { order: -1; }
+}
+
+/* ---------- 12. Grupe usluga (4 grupe iz brošure) ---------- */
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-top); }
+.svc > section { padding: var(--sp-5) var(--sp-5) var(--sp-2) 0; border-right: 1px solid var(--rule); margin-right: var(--sp-5); }
+.svc > section:last-child { border-right: 0; margin-right: 0; }
+.svc h3 { display: flex; align-items: center; gap: var(--sp-3); font-size: 1.25rem; color: var(--c-blue); margin-bottom: var(--sp-3); min-height: 56px; }
+.svc__n { display: block; font-family: var(--font-mono); font-size: .875rem; font-weight: 600; color: var(--c-green-700); }
+.ic-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--c-blue); color: #fff; display: grid; place-items: center; flex: none; }
+.ic-circle svg { width: 22px; height: 22px; }
+.svc li { padding: var(--sp-3) 0; border-top: 1px solid var(--rule); }
+.svc li > a { font-weight: var(--fw-semibold); font-size: 1.0625rem; line-height: 1.3; display: inline-block; padding: 2px 0; }
+.svc li p { font-size: .9375rem; color: var(--text-2); margin-top: 2px; line-height: 1.45; }
+.svc__fact { display: inline-flex; gap: 6px; margin-top: var(--sp-2); align-items: baseline; font-size: .875rem; background: var(--c-blue-50); padding: 4px 8px; border-left: 3px solid var(--c-green); }
+.svc__fact b { color: var(--c-blue); font-size: 1rem; }
+@media (max-width: 1099px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc > section:nth-child(2) { border-right: 0; margin-right: 0; } }
+@media (max-width: 699px) {
+  .svc { grid-template-columns: 1fr; }
+  .svc > section { border-right: 0; margin-right: 0; padding: var(--sp-5) 0 var(--sp-1); border-bottom: 1px solid var(--rule); }
+  .svc h3 { min-height: 0; }
+}
+
+/* ---------- 13. Popis zadataka (stranice publike) ----------
+   Svaki zadatak: naslov-poveznica + jedna rečenica + kamo vodi. */
+.task-list { border-top: var(--rule-top); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-7); }
+.task { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 4px var(--sp-3); padding: var(--sp-5) 0; border-bottom: 1px solid var(--rule); }
+.task h3 { font-size: 1.25rem; }
+.task h3 a { text-decoration: none; }
+.task h3 a::after { content: ""; position: absolute; inset: 0; }
+.task:hover h3 a { text-decoration: underline; }
+.task h3 a:focus-visible { outline: none; box-shadow: none; }
+.task:has(a:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.task p { grid-column: 1; color: var(--text-2); font-size: var(--fs-small); }
+.task .meta { grid-column: 1; }
+.task > svg { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 24px; height: 24px; color: var(--c-blue); }
+@media (max-width: 759px) { .task-list { grid-template-columns: 1fr; } }
+
+/* ---------- 14. „Ukratko” (ključne informacije usluge) ----------
+   Za koga · model plaćanja · trajanje · sljedeći rok · JEDAN primarni CTA.
+   Desktop: ljepljivo uz desni rub; mobitel: odmah ispod uvoda, puna širina. */
+.keybox { border-top: var(--accent-top); background: var(--c-blue-50); padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+.keybox > h2 { font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-2); }
+.keybox dl { margin: var(--sp-2) 0 var(--sp-5); }
+.keybox dl > div { padding: var(--sp-3) 0; border-bottom: 1px solid #CFDCE7; }
+.keybox dt { font-family: var(--font-mono); font-size: .78125rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin-bottom: 4px; }
+.keybox dd { font-size: 1.0625rem; font-weight: var(--fw-medium); line-height: 1.4; }
+.keybox .btn { width: 100%; }
+.keybox__alt { margin-top: var(--sp-3); font-size: .9375rem; text-align: center; }
+.keybox__alt a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.keybox--sticky { position: sticky; top: calc(var(--header-h) + 24px); z-index: var(--z-sticky); }
+@media (max-width: 899px) {
+  .keybox--sticky { position: static; }
+  .keybox { margin: 0 calc(var(--page-pad) * -1); padding: var(--sp-4) var(--page-pad) var(--sp-5); }
+  .keybox dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--sp-4); }
+  .keybox dl > div:first-child, .keybox dl > div:last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- 15. „Agencija ukratko” (osobna iskaznica, S1) ----------
+   Činjenice o ustanovi u tablici: status, osnovana, osnivači, uredi, suradnja + stanje. */
+.idcard { background: var(--c-blue-900); color: #fff; border-top: 4px solid var(--c-green); padding: var(--sp-4) var(--sp-5) var(--sp-4); }
+.idcard > h2, .idcard > h3 { font-family: var(--font-sans); font-size: .875rem; font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--c-green-300); margin-bottom: var(--sp-2); }
+.idcard dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid #2D628C; }
+.idcard dt { color: var(--c-blue-100t); font-size: .9375rem; }
+.idcard dd { font-weight: var(--fw-semibold); font-size: 1rem; }
+.idcard .meta { margin-top: var(--sp-2); color: var(--c-blue-100t); }
+
+/* ---------- 16. „Iz prakse” (primjer s velikom brojkom, plava ploha) ---------- */
+.case { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-6); align-items: center; background: var(--c-blue); color: #fff; padding: var(--sp-5) var(--sp-6); --focus-inner: #fff; }
+.case__n { font-size: var(--fs-num-xl); font-weight: var(--fw-bold); line-height: .85; color: var(--c-green); letter-spacing: -.03em; }
+.case .eyebrow { color: var(--c-green-300); }
+.case h3 { color: #fff; font-size: 1.5rem; margin: 6px 0; }
+.case p { max-width: 46em; }
+@media (max-width: 899px) { .case { grid-template-columns: 1fr; gap: var(--sp-3); padding: var(--sp-5) var(--page-pad); margin: 0 calc(var(--page-pad) * -1); } }
+
+/* ---------- 17. Popis s kvačicama („Što dobivate”, „Što pripremiti”) ---------- */
+.checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule); }
+.checks li > svg { width: 22px; height: 22px; color: var(--c-green-700); margin-top: 3px; }
+
+/* ---------- 18. Koraci s oznakom „tko radi” (S3) ----------
+   Uređeni popis (<ol>), zeleni krug s brojem (tinta na zelenoj 7,30 : 1), vertikalna crta.
+   Svaki korak ima oznaku Radite vi / Radi agencija / Zajedno. */
+.steps { counter-reset: step; }
+.step { position: relative; padding: 0 0 var(--sp-6) 72px; }
+.step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -4px; width: 48px; height: 48px; border-radius: 50%; background: var(--c-green); color: var(--c-ink); font-weight: var(--fw-bold); font-size: 1.375rem; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.step::after { content: ""; position: absolute; left: 23px; top: 52px; bottom: 4px; width: 2px; background: var(--rule); }
+.step:last-child { padding-bottom: 0; }
+.step:last-child::after { display: none; }
+.step h3 { font-size: 1.25rem; margin: 4px 0 6px; }
+.step p { margin: 0 0 var(--sp-2); max-width: 40em; }
+.step__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+@media (max-width: 479px) { .step { padding-left: 60px; } .step::before { width: 42px; height: 42px; font-size: 1.2rem; } .step::after { left: 20px; top: 46px; } }
+
+/* ---------- 19. Dijagram s dvije trake „Vi / REA Sjever” (S2) ----------
+   Samo desktop ≥ 900; ispod se prikazuju koraci (18). Dijagram je aria-hidden,
+   isti sadržaj je u popisu koraka koji čitač zaslona čita. */
+.lanes { display: grid; grid-template-columns: 120px repeat(var(--lanes-n, 4), minmax(0, 1fr)); border-top: var(--rule-top); }
+.lanes__label { font-family: var(--font-mono); font-size: .78125rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); padding: var(--sp-4) var(--sp-2) var(--sp-4) 0; border-bottom: 1px solid var(--rule); }
+.lanes__cell { border-bottom: 1px solid var(--rule); border-left: 1px dashed var(--rule); padding: var(--sp-3) 10px; min-height: 120px; }
+.lanes__box { border: 2px solid var(--c-blue); border-radius: var(--radius-s); padding: var(--sp-3); height: 100%; background: #fff; }
+.lanes__box--you { border-color: var(--c-green-700); background: var(--c-green-50); }
+.lanes__box b { font-family: var(--font-mono); font-size: .8125rem; font-weight: 400; color: var(--text-2); }
+.lanes__box h3, .lanes__box h4 { font-size: 1.0625rem; line-height: 1.3; margin: 4px 0; }
+.lanes__box p { font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.lanes-wrap .steps { display: none; }
+@media (max-width: 899px) { .lanes { display: none; } .lanes-wrap .steps { display: block; } }
+
+/* ---------- 20. Sadržaj stranice („Na ovoj stranici”) ---------- */
+.toc { border-top: var(--rule-top); border-bottom: 1px solid var(--rule); padding: var(--sp-3) 0; }
+.toc > h2 { font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-2); margin-bottom: 4px; }
+.toc ol { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.toc li { display: flex; align-items: center; }
+.toc li + li::before { content: "·"; margin-right: 10px; color: var(--text-2); }
+.toc a { display: inline-flex; align-items: center; min-height: 36px; padding-right: 10px; font-size: 1rem; font-weight: var(--fw-medium); }
+/* Okomita inačica (vodič, dugi tekst): lijevi stupac, ljepljiva na desktopu */
+.toc--side { border: 0; padding: 0; position: sticky; top: calc(var(--header-h) + 24px); }
+.toc--side ol { display: block; border-left: 2px solid var(--rule); }
+.toc--side li::before { display: none; }
+.toc--side a { display: block; padding: 6px 0 6px 16px; margin-left: -2px; border-left: 2px solid transparent; min-height: 0; text-decoration: none; line-height: 1.35; }
+.toc--side a:hover { border-left-color: var(--c-blue); text-decoration: underline; }
+.toc--side a[aria-current="true"] { border-left: 4px solid var(--c-green); font-weight: var(--fw-bold); color: var(--text); }
+@media (max-width: 1099px) { .toc--side { position: static; background: var(--surface-2); padding: var(--sp-4) var(--sp-5); } }
+
+/* ---------- 21. Blok sadržaja s numeriranim naslovom (stranica usluge) ---------- */
+.block { padding-top: var(--sp-8); }
+.block > h2 { margin-bottom: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-3); font-size: clamp(1.5rem, 1.3rem + .9vw, 2rem); }
+.block > h2 .n { font-family: var(--font-mono); font-size: .875rem; font-weight: 500; color: var(--c-green-700); }
+.block > p { max-width: 40em; }
+.block > p + p { margin-top: var(--sp-3); }
+@media (max-width: 899px) { .block { padding-top: var(--sp-7); } }
+
+/* ---------- 22. Rasklopivo (česta pitanja) — <details>/<summary> ---------- */
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details:first-of-type { border-top: var(--rule-top); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); min-height: 56px; padding: var(--sp-3) 0; cursor: pointer; font-weight: var(--fw-semibold); font-size: 1.125rem; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c-blue); background: linear-gradient(var(--c-blue), var(--c-blue)) center / 10px 2px no-repeat, linear-gradient(var(--c-blue), var(--c-blue)) center / 2px 10px no-repeat; }
+.faq details[open] summary::after { background: linear-gradient(var(--c-blue), var(--c-blue)) center / 10px 2px no-repeat; }
+.faq summary:hover { color: var(--c-blue); }
+.faq__a { padding: 0 0 var(--sp-5); max-width: 40em; }
+
+/* ---------- 23. Tablice ----------
+   .table: zaglavlje mono verzal, crta 2 px. .table--stack: ispod 760 px retci
+   se slažu u parove „oznaka: vrijednost” (data-l na <td>). Nema bočnog pomicanja. */
+.table { font-size: 1rem; }
+.table caption { caption-side: bottom; text-align: left; padding-top: var(--sp-3); }
+.table th, .table td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table thead th { font-family: var(--font-mono); font-size: .78125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); border-bottom: 2px solid var(--c-ink); }
+.table tbody th { font-weight: var(--fw-semibold); }
+.table td b { font-weight: var(--fw-semibold); }
+.table td > a:only-child, .table th > a:only-child { display: inline-block; min-height: 24px; padding: 2px 0; }
+.section--dark .table th, .section--dark .table td { border-color: #2D628C; }
+@media (max-width: 759px) {
+  .table--stack thead { display: none; }
+  .table--stack tr { display: block; padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule); }
+  .table--stack th, .table--stack td { display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: var(--sp-2); border: 0; padding: 4px 0; }
+  .table--stack [data-l]::before { content: attr(data-l); font-family: var(--font-mono); font-size: .75rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; padding-top: 4px; }
+  .table--stack td[colspan] { display: block; }
+}
+
+/* ---------- 24. Filtri, broj rezultata, paginacija ----------
+   (Filtar sklopljen na mobitelu: odjeljak 57. Strelice paginacije: aria-hidden + skriveni tekst, bez aria-label.)
+   Filtar je <form method="get">: radi bez JS-a (gumb „Prikaži”). S JS-om se rezultat
+   osvježava na promjenu, a broj rezultata se najavljuje (aria-live="polite"). */
+.filter { background: var(--surface-2); padding: var(--sp-4); border: 1px solid var(--rule); }
+.filter__grid { display: grid; grid-template-columns: repeat(var(--filter-n, 2), minmax(0, 1fr)) auto; gap: var(--sp-3); align-items: end; }
+.filter .field { margin: 0; }
+.filter .btn { min-height: var(--control-h); }
+.results-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-1); }
+.pager { display: flex; gap: var(--sp-1); align-items: center; margin-top: var(--sp-5); flex-wrap: wrap; }
+.pager a, .pager > span { display: inline-flex; align-items: center; justify-content: center; min-width: var(--target); min-height: var(--target); padding: 0 12px; border-radius: var(--radius-s); font-weight: var(--fw-semibold); }
+.pager a { text-decoration: none; border: 1px solid var(--c-line-ui); }
+.pager a:hover { background: var(--c-blue-50); }
+.pager [aria-current="page"] { background: var(--c-blue); color: #fff; border: 1px solid var(--c-blue); }
+@media (max-width: 759px) { .filter { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; } .filter__grid { grid-template-columns: 1fr; } }
+
+/* ---------- 25. Polja obrasca ----------
+   Oznaka iznad polja (nikad samo placeholder) · uputa ispod oznake · greška uz polje
+   (ikona + tekst, crveni rub i lijeva crta) i u sažetku na vrhu (poveznice na polja).
+   Stanja: zadano, hover (tamniji rub), fokus (prsten), greška, onemogućeno. */
+.field { margin: 0 0 var(--sp-5); }
+.field > label, .field legend { display: block; font-weight: var(--fw-bold); font-size: 1.0625rem; margin-bottom: 4px; padding: 0; }
+.field__opt { font-weight: 400; color: var(--text-2); }
+.field__hint { display: block; font-size: .9375rem; color: var(--text-2); margin-bottom: var(--sp-2); }
+.input, .select, .textarea { display: block; width: 100%; max-width: 460px; min-height: var(--control-h); padding: 10px 12px; border: 2px solid var(--control-border); border-radius: var(--radius-s); background: #fff; font-size: 1.0625rem; color: var(--text); }
+.input--s { max-width: 180px; }
+.textarea { min-height: 128px; max-width: 640px; resize: vertical; }
+.select { appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2310212F' stroke-width='2'/%3E%3C/svg%3E") right 14px center no-repeat; }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--c-ink); }
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--c-grey-50); border-color: #B5BEC6; color: var(--text-2); cursor: not-allowed; }
+fieldset.field { border: 0; margin: 0 0 var(--sp-5); padding: 0; min-width: 0; }
+.choices { display: flex; flex-direction: column; gap: 2px; }
+.choices--row { flex-direction: row; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); }
+.choice { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--target); font-size: 1.0625rem; cursor: pointer; }
+.choice input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--c-blue); }
+.choice input:disabled + span { color: var(--text-2); }
+.field--error { border-left: 4px solid var(--c-red-700); padding-left: var(--sp-4); }
+.field--error .input, .field--error .select, .field--error .textarea { border-color: var(--c-red-700); }
+.error-msg { display: flex; gap: var(--sp-2); align-items: flex-start; color: var(--c-red-700); font-weight: var(--fw-bold); font-size: 1rem; margin: 0 0 var(--sp-2); }
+.error-msg svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.error-summary { border: 3px solid var(--c-red-700); padding: var(--sp-4) var(--sp-5); margin: 0 0 var(--sp-6); border-radius: var(--radius-s); }
+.error-summary h2, .error-summary h3 { color: var(--c-red-700); font-size: 1.25rem; margin-bottom: var(--sp-2); }
+.error-summary ul { list-style: disc; padding-left: 1.1em; }
+.error-summary li + li { margin-top: 4px; }
+.error-summary a { color: var(--c-red-700); font-weight: var(--fw-bold); display: inline-block; vertical-align: top; padding: 2px 0; }
+.form-privacy { font-size: .9375rem; color: var(--text-2); max-width: 60ch; margin-bottom: var(--sp-4); }
+.confirm { border: 2px solid var(--c-green-700); background: var(--c-green-50); padding: var(--sp-5); }
+.confirm h2, .confirm h3 { color: var(--c-green-700); font-size: 1.375rem; margin-bottom: var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+.confirm h2 svg, .confirm h3 svg { width: 26px; height: 26px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-7); align-items: start; }
+.form-aside { background: var(--c-blue-50); padding: var(--sp-5); font-size: 1rem; }
+.form-aside h3 { font-size: 1.125rem; margin-bottom: var(--sp-2); }
+.form-aside dt { font-weight: var(--fw-bold); margin-top: var(--sp-3); }
+.form-aside dd a { display: inline-block; min-height: 24px; padding: 2px 0; }
+@media (max-width: 899px) { .form-grid { grid-template-columns: 1fr; gap: var(--sp-6); } }
+
+/* ---------- 26. Obavijesti ----------
+   --warn: „Podatak možda nije aktualan” (zadnja provjera > 14 dana), radni prikaz.
+   --info: napomena. Ikona + tekst, ne samo boja. */
+.notice { display: flex; gap: var(--sp-3); padding: var(--sp-4) var(--sp-4); border-left: 6px solid var(--c-blue); background: var(--c-blue-50); font-size: 1rem; max-width: 46em; }
+.notice svg { flex: none; width: 22px; height: 22px; color: var(--c-blue); margin-top: 2px; }
+.notice--warn { border-left-color: var(--c-amber-700); background: var(--c-amber-50); }
+.notice--warn svg { color: var(--c-amber-700); }
+.notice p + p { margin-top: 4px; }
+
+/* ---------- 27. Zadnja provjera sadržaja (usluga, vodič, poziv) ---------- */
+.checked { display: block; margin-top: var(--sp-7); padding: var(--sp-4) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.checked a { display: inline-block; min-height: 24px; padding: 2px 0; }
+
+/* ---------- 28. Tehnički list alata (S2) ----------
+   Za koga · što radi · ŠTO NE RADI · status. AI alati: oznaka „AI asistent”,
+   pokretanje tek na klik (stranica ne učitava ništa od asistenta prije klika). */
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-5) 0; border-bottom: 1px solid #2D628C; }
+.tool-list { border-top: 1px solid #2D628C; }
+.tool h3 { font-size: 1.5rem; display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.tool__tags { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.tool dl { grid-column: 1 / -1; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px var(--sp-4); font-size: 1rem; }
+.tool dt { font-family: var(--font-mono); font-size: .78125rem; color: var(--c-blue-100t); text-transform: uppercase; letter-spacing: .05em; padding-top: 4px; }
+.tool__act { grid-column: 1 / -1; display: flex; gap: var(--sp-4); flex-wrap: wrap; align-items: center; margin-top: var(--sp-2); }
+.tool__note { font-size: .9375rem; color: var(--c-blue-100t); border-left: 3px solid var(--c-green); padding: 4px 12px; max-width: 36em; }
+.tool--light { border-color: var(--rule); }
+.tool--light dt { color: var(--text-2); }
+.tool--light .tool__note { color: var(--text); }
+@media (max-width: 759px) { .tool { grid-template-columns: 1fr; } .tool dl { grid-template-columns: 1fr; gap: 0; } .tool dd { margin-bottom: var(--sp-2); } }
+
+/* Statični primjer razgovora (PITAI iz letka) — ne pokreće asistenta */
+.chat { background: #fff; color: var(--text); border-radius: var(--radius-m); overflow: hidden; }
+.chat__h { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--rule); font-weight: var(--fw-bold); color: var(--c-blue); }
+.chat__b { padding: 18px; display: flex; flex-direction: column; gap: 12px; background: #F7FAFC; }
+.chat__q { align-self: flex-end; background: var(--c-blue-50); padding: 10px 14px; border-radius: 10px 10px 2px 10px; max-width: 85%; font-size: 1rem; }
+.chat__a { align-self: flex-start; background: var(--c-green-50); padding: 10px 14px; border-radius: 10px 10px 10px 2px; max-width: 90%; font-size: 1rem; border: 1px solid var(--c-green-200); }
+.chat__f { padding: 12px 18px; font-size: .875rem; color: var(--text-2); border-top: 1px solid var(--rule); }
+
+/* ---------- 29. Karta suradnje (S2) ----------
+   SVG iz podataka (granice + razred po JLS-u iz CMS-a). Razredi: boja + šrafura (razred 1)
+   + tablica kao tekstualni ekvivalent u <details>. Interakcija samo na zahtjev. */
+.map { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+.map__fig { grid-column: 1 / 9; margin: 0; background: #fff; border: 1px solid var(--rule); padding: var(--sp-4); }
+.map__fig svg { width: 100%; height: auto; }
+.map__fig path.m { stroke: #fff; stroke-width: 1.2; transition: opacity var(--dur); }
+.map .c3 { fill: var(--c-map-3); } .map .c2 { fill: var(--c-map-2); } .map .c1 { fill: url(#hatch1); } .map .c0 { fill: var(--c-map-0); }
+.sw { display: inline-block; width: 18px; height: 18px; flex: none; border: 1px solid var(--c-line-ui); }
+.sw3 { background: var(--c-map-3); } .sw2 { background: var(--c-map-2); } .sw1 { background: repeating-linear-gradient(135deg, var(--c-map-1) 0 3px, var(--c-map-2) 3px 4.5px); } .sw0 { background: var(--c-map-0); }
+.map__fig .ol { fill: none; stroke: var(--c-blue); stroke-width: 2.5; pointer-events: none; }
+.map__fig text { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; fill: var(--c-ink); pointer-events: none; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.map__fig text.on3 { fill: #fff; stroke: var(--c-map-3); }
+.map__fig text.big { font-size: 13.5px; font-weight: 700; }
+.map svg[data-f] path.m, .map svg[data-h] path.m { opacity: .18; }
+.map svg[data-f="3"] path.c3, .map svg[data-f="2"] path.c2, .map svg[data-f="1"] path.c1, .map svg[data-f="0"] path.c0 { opacity: 1; }
+.map svg[data-h] path.m.hl { opacity: 1; stroke: var(--c-ink); stroke-width: 2.5; }
+.map svg[data-f="3"] text:not([data-c="3"]), .map svg[data-f="2"] text:not([data-c="2"]), .map svg[data-f="1"] text:not([data-c="1"]), .map svg[data-f="0"] text:not([data-c="0"]), .map svg[data-h] text:not(.hl) { fill: var(--text-2); stroke: #fff; }
+.map path.m.sel { stroke: var(--c-ink) !important; stroke-width: 3 !important; opacity: 1 !important; }
+.map__side { grid-column: 9 / 13; display: flex; flex-direction: column; gap: var(--sp-5); }
+.map__big { font-size: var(--fs-num-xl); font-weight: var(--fw-bold); line-height: 1; color: var(--c-blue); letter-spacing: -.03em; }
+.map__big span { color: var(--text-2); font-weight: var(--fw-medium); }
+.legend { border: 0; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.legend legend { font-weight: var(--fw-semibold); font-size: 1rem; padding: 0; float: left; margin-right: var(--sp-2); line-height: 44px; }
+.legend button { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--target); padding: 0 12px; border: 1px solid var(--c-line-ui); background: #fff; border-radius: var(--radius-s); font-size: 1rem; color: var(--text); cursor: pointer; text-align: left; }
+.legend button[aria-pressed="true"] { border: 2px solid var(--c-blue); background: var(--c-blue-50); font-weight: var(--fw-semibold); }
+.legend--static { display: grid; gap: var(--sp-2); }
+.legend--static li { display: flex; gap: var(--sp-2); align-items: center; font-size: .9375rem; }
+.readout { border-left: 4px solid var(--c-green); background: #fff; padding: var(--sp-3) var(--sp-4); min-height: 76px; }
+.readout p { font-weight: var(--fw-semibold); font-size: 1.0625rem; margin-top: 4px; }
+.map__hr { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-4); align-items: center; border-top: 1px solid var(--rule); padding-top: var(--sp-5); }
+.map__hr svg { width: 120px; height: auto; }
+.map__hr b { display: block; font-size: 2.5rem; line-height: 1; color: var(--c-blue); font-weight: var(--fw-bold); }
+.map__case { grid-column: 1 / -1; }
+.map__tbl { grid-column: 1 / -1; }
+.map__tbl summary { cursor: pointer; font-weight: var(--fw-semibold); min-height: var(--target); display: inline-flex; align-items: center; color: var(--c-blue); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 899px) {
+  .map { display: flex; flex-direction: column; }
+  .map__side { order: -1; }
+  .map__hr { order: 5; }
+  .map__fig { padding: var(--sp-2); margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; }
+  .map__fig text.o { display: none; }
+  .map__fig text.big { font-size: 20px; }
+}
+
+/* ---------- 30. Popis novosti i projekata ---------- */
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--rule-top); }
+.news article { position: relative; padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; border-right: 1px solid var(--rule); margin-right: var(--sp-5); }
+.news article:last-child { border-right: 0; margin-right: 0; }
+.news h3 { font-size: 1.25rem; line-height: 1.3; margin-top: 10px; }
+.news h3 a { color: var(--text); text-decoration: none; }
+.news h3 a::after { content: ""; position: absolute; inset: 0; }
+.news article:hover h3 a { color: var(--c-blue); text-decoration: underline; }
+.news h3 a:focus-visible { outline: none; box-shadow: none; }
+.news article:has(a:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+@media (max-width: 899px) { .news { grid-template-columns: 1fr; } .news article { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--rule); padding: var(--sp-4) 0; } }
+.proj td:first-child a { font-weight: var(--fw-bold); }
+
+/* ---------- 31. „Gdje živite?” (izbor grada osnivača, stranica Građani) ----------
+   Radio-skupina + rezultat (aria-live). Bez JS-a: gumb „Prikaži” šalje GET. */
+.where { background: var(--c-blue-50); border-top: var(--accent-top); padding: var(--sp-5); }
+.where fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.where legend { padding: 0; font-size: 1.375rem; font-weight: var(--fw-bold); color: var(--c-blue); margin-bottom: var(--sp-2); }
+.where .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-4); }
+.where .choice { background: #fff; border: 1px solid var(--c-line-ui); border-radius: var(--radius-s); padding: 0 var(--sp-3); min-height: 52px; }
+.where .choice:has(input:checked) { border: 2px solid var(--c-blue); box-shadow: inset 0 0 0 1px var(--c-blue); font-weight: var(--fw-semibold); }
+.where__result { margin-top: var(--sp-4); padding: var(--sp-4); background: #fff; border-left: 4px solid var(--c-green-700); }
+.where__result h2, .where__result h3 { font-size: 1.25rem; color: var(--c-green-700); margin-bottom: 4px; }
+.where__result--other { border-left-color: var(--c-blue); }
+.where__result--other h2, .where__result--other h3 { color: var(--c-blue); }
+@media (max-width: 479px) { .where .choices { grid-template-columns: 1fr; } }
+
+/* ---------- 32. Status poziva (zapis tipa Javni poziv) ---------- */
+.call { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-5) 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.call-list { border-top: var(--rule-top); }
+.call h3 { font-size: 1.25rem; }
+.call__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); align-items: center; }
+.call__meta a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.call .notice, .call__text { grid-column: 1 / -1; }
+@media (max-width: 599px) { .call { grid-template-columns: 1fr; } .call .status { justify-self: start; order: -1; } }
+
+/* ---------- 33. Kontakt (kanali i uredi) ---------- */
+.channels { display: flex; flex-direction: column; gap: 4px; font-size: 1.25rem; font-weight: var(--fw-semibold); }
+.channels a { display: inline-flex; min-height: 40px; align-items: center; }
+.offices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); border-top: var(--rule-top); margin-top: var(--sp-5); }
+.offices > div { padding-top: var(--sp-3); }
+.offices b { display: block; }
+.offices a { display: inline-block; min-height: 24px; padding: 2px 0; }
+@media (max-width: 479px) { .offices { grid-template-columns: 1fr; } }
+
+/* ---------- 34. CTA traka (plava, kraj stranice usluge) ---------- */
+.cta-band { padding: var(--sp-7) 0; }
+.cta-band__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+.cta-band__grid > :first-child { grid-column: 1 / 8; }
+.cta-band__grid > :last-child { grid-column: 8 / 13; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.cta-band h2 em { font-style: normal; color: var(--c-green); }
+.cta-band p { margin-top: var(--sp-3); }
+@media (max-width: 899px) { .cta-band__grid { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); } }
+
+/* ---------- 35. Podnožje ---------- */
+.foot { background: var(--c-blue-900); color: #fff; padding: var(--sp-8) 0 var(--sp-6); font-size: 1rem; }
+.foot a:not(.btn) { color: #fff; }
+.foot__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--sp-6); }
+.foot h2 { font-size: .8125rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--c-green-300); margin-bottom: var(--sp-3); }
+.foot li { margin: 2px 0; }
+.foot li a, .foot__linkbtn { display: inline-flex; min-height: 32px; align-items: center; }
+.foot__logo { width: 210px; margin-bottom: var(--sp-5); }
+.foot__bottom { border-top: 1px solid #2D628C; margin-top: var(--sp-7); padding-top: var(--sp-5); display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; font-size: .875rem; color: var(--c-blue-100t); }
+.foot__bottom a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.foot__linkbtn { background: none; border: 0; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; padding: 0; }
+@media (max-width: 899px) { .foot__grid { grid-template-columns: 1fr 1fr; } .foot__grid > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 419px) { .foot__grid { grid-template-columns: 1fr; } }
+
+/* ---------- 36. Obavijest o kolačićima ----------
+   U toku stranice, IZNAD zaglavlja (ništa ne prekriva sadržaj ni fokus).
+   „Prihvati” i „Odbij” su JEDNAKO istaknuti (isti stil, isti redoslijed važnosti).
+   Ako stranica koristi samo nužne kolačiće, obavijest se ne prikazuje. */
+.cookie { background: var(--c-blue-50); border-bottom: 2px solid var(--c-blue); padding: var(--sp-5) 0; }
+.cookie__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: center; }
+.cookie h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.cookie p { max-width: 60ch; font-size: 1rem; }
+.cookie__act { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
+.cookie__act .btn { min-width: 160px; }
+@media (max-width: 759px) { .cookie__grid { grid-template-columns: 1fr; } .cookie__act .btn { flex: 1 1 140px; } }
+
+/* ---------- 37. Raspored stranice ---------- */
+.page-head { padding-top: var(--sp-6); padding-bottom: var(--sp-7); }
+.page-head h1 { margin-top: var(--sp-3); max-width: 22ch; }
+.page-head .lead { margin-top: var(--sp-4); }
+.layout-aside { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gutter); }
+.layout-aside__main { grid-column: 1 / 9; min-width: 0; }
+.layout-aside__side { grid-column: 9 / 13; grid-row: 1 / span 3; align-self: start; }
+.layout-toc { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.layout-toc__main { max-width: 760px; min-width: 0; }
+.two-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-7) var(--gutter); }
+.two-col > :first-child { grid-column: 1 / 7; }
+.two-col > :last-child { grid-column: 8 / 13; }
+@media (max-width: 1099px) { .layout-toc { grid-template-columns: 1fr; gap: var(--sp-5); } }
+@media (max-width: 899px) {
+  .page-head { padding-top: var(--sp-4); padding-bottom: var(--sp-5); }
+  .layout-aside { display: flex; flex-direction: column; }
+  .two-col { display: flex; flex-direction: column; }
+}
+
+/* ---------- 38. Ispis ---------- */
+@media print {
+  .util, .nav, .m-actions, .mnav, .cookie, .foot, .finder, .legend, .btn { display: none !important; }
+  .band, .section--dark, .case, .idcard { background: #fff !important; color: #000 !important; }
+  a::after { content: " (" attr(href) ")"; font-size: .8em; }
+}
+
+/* ---------- 39. Smanjeno kretanje ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- 40. Uvod naslovnice (hero) ----------
+   Bez slike i animacije. Desktop: tekst (7 st.) + „Za koga radimo” (5 st.) + traženje.
+   Mobitel: H1 → lead → „Za koga radimo” → traženje (ulazi na 1. ili 2. ekranu). */
+.hero { padding: var(--sp-8) 0 0; }
+.hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gutter); grid-template-areas: "t t t t t t t a a a a a" "f f f f f f f a a a a a"; }
+.hero__text { grid-area: t; padding-right: var(--sp-5); }
+.hero__text .eyebrow { margin-bottom: var(--sp-5); }
+.hero__h1 { font-size: var(--fs-display); line-height: 1.04; letter-spacing: -.025em; color: var(--c-blue); }
+.hero__h1 span { display: block; color: var(--c-ink); }
+.hero__text .lead { margin-top: var(--sp-5); }
+.hero__aud { grid-area: a; align-self: start; margin-bottom: var(--sp-7); }
+.hero__finder { grid-area: f; margin-top: var(--sp-6); padding: 0 var(--sp-5) var(--sp-7) 0; }
+@media (max-width: 899px) {
+  .hero { padding-top: var(--sp-5); }
+  .hero__grid { display: flex; flex-direction: column; }
+  .hero__text { padding: 0; }
+  .hero__text .eyebrow { margin-bottom: var(--sp-3); }
+  .hero__text .lead { margin-top: var(--sp-4); }
+  .hero__aud { margin: var(--sp-5) calc(var(--page-pad) * -1) 0; padding: var(--sp-3) var(--page-pad) var(--sp-1); }
+  .hero__aud > ul > li { padding: var(--sp-3) 0; }
+  .audiences__t { font-size: 1.25rem; }
+  .hero__finder { padding: 0 0 var(--sp-6); margin-top: var(--sp-6); }
+}
+
+/* ---------- 41. Odjeljak alata (popis + primjer) ---------- */
+.tools { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+.tools .tool-list { grid-column: 1 / 8; }
+.tools__preview { grid-column: 8 / 13; align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+@media (max-width: 899px) { .tools { display: flex; flex-direction: column; } .tools__preview { position: static; margin-top: var(--sp-4); } }
+
+/* ---------- 42. Stranice publike ---------- */
+.mb-h2 { margin-bottom: var(--sp-5); }
+.aud-facts { padding-top: var(--sp-7); display: grid; gap: var(--sp-4); align-content: start; }
+.aud-facts ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); border-top: var(--accent-top); padding-top: var(--sp-4); }
+.aud-facts .stat__v { font-size: var(--fs-num-m); }
+.aud-facts .meta a { display: inline-block; min-height: 24px; padding: 2px 0; }
+@media (max-width: 899px) { .aud-facts { padding-top: 0; margin-bottom: var(--sp-6); } }
+.page-head--compact { padding-bottom: var(--sp-5); }
+.page-head--compact h1 { margin-top: var(--sp-2); }
+
+/* Građani: prvi ekran = „Gdje živite?” + sažetak poziva */
+.citizen-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; padding-bottom: var(--sp-7); }
+.calls-summary { border-top: var(--rule-top); padding-top: var(--sp-4); }
+.calls-summary h2 { font-size: 1.375rem; margin-bottom: var(--sp-3); }
+.calls-summary li { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule); }
+.calls-summary li a { font-weight: var(--fw-semibold); }
+.calls-summary li .meta { flex-basis: 100%; }
+.calls-summary > .meta { margin-top: var(--sp-3); }
+@media (max-width: 899px) { .citizen-top { grid-template-columns: 1fr; gap: var(--sp-6); } .where { margin: 0 calc(var(--page-pad) * -1); padding: var(--sp-4) var(--page-pad); } }
+
+/* ---------- 43. Vodič ---------- */
+.answer { border-left: 6px solid var(--c-green); background: var(--c-blue-50); padding: var(--sp-4) var(--sp-5); max-width: 46em; }
+.answer__h { font-size: 1rem; font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--c-blue); margin-bottom: var(--sp-2); }
+.answer p { font-size: var(--fs-lead); line-height: 1.5; }
+.guide-sec { padding-top: var(--sp-7); }
+.guide-sec:first-child { padding-top: 0; }
+.guide-sec > h2 { font-size: clamp(1.5rem, 1.3rem + .9vw, 2rem); }
+.sources { list-style: decimal; padding-left: 1.25em; }
+.sources li + li { margin-top: var(--sp-2); }
+.page-head h1 + .answer { margin-top: var(--sp-5); }
+
+/* Svijetla inačica popisa alata */
+.tool-list--light { border-top: var(--rule-top); }
+.related li > svg { color: var(--c-blue); }
+
+/* Brojka ispod uvoda stranice usluge (na mobitelu dolazi nakon „Ukratko”) */
+.page-head + .layout-aside__side + .page-stat, .page-stat { margin-bottom: var(--sp-7); }
+.layout-aside > .page-head { padding-bottom: var(--sp-6); }
+@media (max-width: 899px) { .page-stat { margin: var(--sp-6) 0 var(--sp-5); } }
+@media (max-width: 759px) {
+  /* Mobitel: na stranici usluge krušna mrvica već kaže roditelja; CTA „Ukratko” ostaje na prvom ekranu */
+  .layout-aside > .page-head .eyebrow { display: none; }
+  .layout-aside > .page-head h1 { margin-top: 0; }
+  .keybox dl > div { padding: var(--sp-2) 0; }
+}
+
+/* =====================================================================
+   DIO 2 (F3, integracija 17. 12. 2026.): komponente za predloške sadržaja, dokaza
+   i servisne predloške. Odjeljci 44–51 (sadržaj i dokazi), 52–56 (servisni),
+   57–58 (filtar sklopljen na mobitelu, oznaka financiranja).
+   ===================================================================== */
+/* =====================================================================
+   REA Sjever · design system · DODATAK 2a (F3 sinteza, dio 2a, 17. 12. 2026.)
+   Komponente koje su nedostajale za predloške sadržaja i dokaza
+   (reference, studija slučaja, projekti, projekt, novosti, vijest).
+   Samo tokeni iz tokens.css. A0 ih spaja u komponente.css (prijedlog: 44–49).
+   Opis, upotreba i kontrasti: ../predlosci/NAPOMENE-2a.md
+   ===================================================================== */
+
+/* ---------- 44. Popis novosti (.news-list) ----------
+   Namjena: kronološki popis vijesti na stranici Novosti i „Vijesti projekta”.
+   (.news iz odjeljka 30 je za 3 istaknute vijesti; za 10+ stavki treba redak.)
+   Redak: datum (mono) · vrsta + projekt · naslov · sažetak. Cijeli redak je cilj
+   (poveznica u H3 + ::after, kao .task). Stanja: zadano, hover, fokus retka.
+   Pristupačnost: <ol> (poredak je kronološki), <time datetime>, vrsta je tekst. */
+.news-list { border-top: var(--rule-top); }
+.news-item { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 28px; gap: 6px var(--sp-5); padding: var(--sp-4) 0 var(--sp-5); border-bottom: 1px solid var(--rule); }
+.news-item__date { grid-column: 1; grid-row: 1 / 4; padding-top: 3px; }
+.news-item__kind { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: center; }
+.news-item h3 { grid-column: 2; font-size: 1.25rem; line-height: 1.3; }
+.news-item h3 a { color: var(--text); text-decoration: none; }
+.news-item h3 a::after { content: ""; position: absolute; inset: 0; }
+.news-item:hover h3 a { color: var(--c-blue); text-decoration: underline; }
+.news-item h3 a:focus-visible { outline: none; box-shadow: none; }
+.news-item:has(a:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.news-item__sum { grid-column: 2; color: var(--text-2); font-size: var(--fs-small); max-width: 46em; }
+.news-item > svg { grid-column: 3; grid-row: 1 / 4; align-self: center; width: 24px; height: 24px; color: var(--c-blue); }
+@media (max-width: 759px) {
+  .news-item { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px var(--sp-3); }
+  .news-item__date, .news-item__kind, .news-item h3, .news-item__sum { grid-column: 1; grid-row: auto; }
+  .news-item > svg { grid-column: 2; grid-row: 1 / 5; }
+}
+
+/* ---------- 45. Oznake ishoda: ostvareno / planirano ----------
+   Namjena: projekt i studija slučaja nikad ne miješaju cilj s rezultatom (S4).
+   .tag--done: ostvareno (zelena 700 na zelenoj 50, 5,74 : 1) · .tag (osnovna): planirano.
+   .checks--plan: popis planiranih ciljeva; ikona je prazan iscrtkani krug (ne kvačica),
+   tako da razlika ne ovisi o boji. */
+.tag--done { color: var(--c-green-700); background: var(--c-green-50); border-color: #9CC47A; font-weight: 600; }
+.checks--plan li > svg { color: var(--text-2); }
+
+/* ---------- 46. Karta primjera (.map--case) ----------
+   Namjena: na studiji slučaja ista karta kao na naslovnici, ali bez razreda suradnje:
+   istaknute su samo JLS iz primjera (plava ploha, bijeli natpis 8,15 : 1); ostale
+   su siva ploha (#E4E9EE) s natpisom tinta-2 uz bijeli obrub (6,1 : 1).
+   Statična (bez JS-a i bez interakcije); tekstualni ekvivalent je popis u figcaption. */
+.map--case { margin: 0; background: #fff; border: 1px solid var(--rule); padding: var(--sp-4); }
+.map--case svg { width: 100%; height: auto; }
+.map--case path.m { fill: var(--c-map-0); stroke: #fff; stroke-width: 1.2; }
+.map--case path.m.hl { fill: var(--c-blue); }
+.map--case .ol { fill: none; stroke: var(--c-blue); stroke-width: 2.5; }
+.map--case text { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke-linejoin: round; stroke-width: 3px; fill: var(--text-2); stroke: #fff; }
+.map--case text.big { font-size: 13.5px; font-weight: 700; }
+.map--case text.hl { fill: #fff; stroke: var(--c-blue); }
+.map--case figcaption { margin-top: var(--sp-3); }
+@media (max-width: 899px) {
+  .map--case { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; padding: var(--sp-2); }
+  .map--case text.o:not(.hl) { display: none; }
+  .map--case text.hl { font-size: 15px; }
+  .map--case figcaption { padding: 0 var(--sp-2); }
+}
+
+/* ---------- 47. Brzi izbor (.chip-row) ----------
+   Namjena: poveznice na isti popis s jednim filtrom (npr. „Reference po županijama”).
+   Koristi .chip (odjeljak 10); broj u chipu je dio teksta poveznice. */
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.chip .num { margin-left: 6px; color: var(--text-2); font-weight: var(--fw-semibold); }
+.chip[aria-current="true"] { border: 2px solid var(--c-blue); background: var(--c-blue-50); color: var(--c-blue); }
+
+/* ---------- 48. Druga linija u ćeliji tablice (.sub) ----------
+   Puni naziv projekta ispod akronima, projekt uz referencu klimatskog potvrđivanja. */
+.table .sub { display: block; margin-top: 2px; font-size: .9375rem; font-weight: 400; color: var(--text-2); line-height: 1.4; }
+.table .sub a { font-weight: 400; }
+
+/* ---------- 49. Vijest (.article) ----------
+   Tijelo vijesti: .prose s manjim naslovima (H2 u tekstu vijesti nije naslov odjeljka
+   stranice). Vijest bez slike je normalan slučaj; slika (ako postoji) ide u .article__fig
+   s fiksnim omjerom 16 : 9, bez teksta u slici, s obveznim alt tekstom. */
+.article { max-width: 760px; }
+.article .prose h2 { font-size: clamp(1.375rem, 1.25rem + .5vw, 1.625rem); margin: var(--sp-6) 0 var(--sp-3); }
+.article__meta { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.article__fig { margin: var(--sp-6) 0; }
+.article__fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.article__src { margin-top: var(--sp-6); }
+
+/* ---------- 50. Cilj dodira poveznica u ćelijama i popisima podataka ----------
+   Poveznica uz drugu liniju (.sub) u ćeliji, u „Ukratko” (dd) i u .dl-link nije
+   „poveznica u rečenici”, pa mora imati najmanje 24 px visine (WCAG 2.5.8). */
+.table th > a, .table td > a, .table .cell > a, .keybox dd a, .dl-link a { display: inline-block; min-height: 24px; padding: 2px 0; }
+
+/* ---------- 51. Omotač sadržaja ćelije (.cell) u složenoj tablici ----------
+   .table--stack ispod 760 px pravi mrežu „oznaka | vrijednost” od djece ćelije.
+   Ako ćelija ima više djece (poveznica + .sub, status + napomena), sve ide u .cell,
+   pa druga linija ostaje u stupcu vrijednosti. Datum u ćeliji se ne lomi. */
+.table .cell { display: block; min-width: 0; }
+.table td.num, .table .cell > .num:only-child { white-space: nowrap; }
+
+/* =====================================================================
+   REA Sjever · design system · DODATAK 2b (F3 sinteza, dio 2b)
+   Učitava se nakon komponente.css. Samo tokeni, bez novih boja.
+   A0 ga pri spajanju prenosi na kraj komponente.css kao odjeljke 44–47.
+   Opis, upotreba i kontrasti: ../predlosci/NAPOMENE-2b.md
+   ===================================================================== */
+
+/* ---------- 52. Popis zadataka u jednom stupcu (rezultati pretrage) ----------
+   Isti redak kao .task (cijeli redak je cilj, prsten na retku), ali jedan stupac
+   i redak „vrsta · putanja” iznad naslova. Stanja: zadano, hover, fokus retka. */
+.task-list--1 { grid-template-columns: 1fr; }
+.task-list--1 .task { padding: var(--sp-4) 0; }
+.task-list--1 .task > :not(svg) { grid-column: 1; }
+.task__type { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.task__path { overflow-wrap: anywhere; }
+.task-list--1 .task p { max-width: var(--measure); }
+
+/* ---------- 53. Isticanje traženog pojma ----------
+   <mark> u sažetku rezultata. Tinta na jantaru 50 (#10212F na #FFF3D6, 14,87 : 1);
+   uz boju i podebljanje, pa isticanje ne ovisi samo o boji. */
+mark { background: var(--c-amber-50); color: var(--text); font-weight: var(--fw-semibold); padding: 0 2px; border-radius: var(--radius-xs); }
+
+/* ---------- 54. Skupina rezultata (pretraga, status poziva, dokumenti) ----------
+   H2 skupine + broj u mono oznaci. Razmak između skupina; bez ploha i kartica. */
+.rgroup + .rgroup { margin-top: var(--sp-7); }
+.rgroup > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); margin-bottom: var(--sp-4); }
+.rgroup > h2 .meta { font-weight: 400; }
+.rgroup > h2 .status { font-size: 1rem; }
+
+/* ---------- 55. Datoteka u tablici dokumenata ----------
+   Naziv-poveznica s ikonom preuzimanja; format i veličina u istoj ćeliji (mono)
+   i u skrivenom tekstu poveznice (čitač zaslona čuje „PDF, 226 KB”). */
+.doc { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--sp-2); align-items: start; }
+.doc > svg { width: 22px; height: 22px; color: var(--c-blue); margin-top: 2px; }
+.doc a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 1px 0; }
+.doc .meta { grid-column: 2; }
+@media (max-width: 759px) {
+  .table--stack td.doc-cell { display: block; padding-bottom: var(--sp-2); }
+}
+
+/* ---------- 56. Sitnice za servisne predloške ---------- */
+.page-head--404 .eyebrow { color: var(--c-ink-2); }
+.tool h3 a { text-decoration: none; }
+.tool h3 a:hover { text-decoration: underline; }
+/* „Što ne radi”: ista lista kao .checks, ali ikona informacije u sekundarnoj tinti
+   (zelena kvačica bi sugerirala prednost). Ikona je aria-hidden; značenje nosi naslov. */
+.checks--not li > svg { color: var(--text-2); }
+/* Na mobitelu se putanja rezultata skriva (dugačka, a vrsta i naslov su dovoljni). */
+@media (max-width: 759px) { .task__path { display: none; } }
+
+/* ---------- 57. Filtar sklopljen na mobitelu (.filter__fold) ----------
+   Namjena: filtar s 3–4 polja ne smije zauzeti cijeli prvi ekran mobitela.
+   Ispod 760 px prikazuje se samo sažetak „Filtriraj · N odabrano”; polja su u izvornom
+   details/summary, pa rade bez JS-a (bez JS-a je details otvoren: filtar je potpun, samo nije sklopljen).
+   Na ≥ 760 px sažetak je skriven, a details ostaje otvoren (komponente.js ga otvara).
+   Stanja: sklopljeno, otvoreno, fokus sažetka, broj odabranih. Cilj dodira sažetka 48 px.
+   Pristupačnost: izvorni disclosure (Enter/Space), broj odabranih je tekst, ne samo boja. */
+.filter__sum { display: none; }
+@media (max-width: 759px) {
+  .filter { padding: 0; }
+  .filter__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 48px; padding: 0 var(--page-pad); font-weight: var(--fw-semibold); cursor: pointer; list-style: none; }
+  .filter__sum::-webkit-details-marker { display: none; }
+  .filter__sum::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); flex: none; }
+  .filter__fold[open] > .filter__sum::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  .filter__sum:focus-visible { outline: 3px solid var(--focus-inner); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--focus-outer); }
+  .filter__count { font-weight: 400; color: var(--text-2); margin-right: auto; }
+  .filter__fold[open] > .filter__sum { border-bottom: 1px solid var(--rule); }
+  .filter__grid { padding: var(--sp-4) var(--page-pad); }
+}
+
+/* ---------- 58. Oznaka financiranja kao izbor (.eu-label--*) ----------
+   Namjena: polje „Oznaka financiranja” u tipu Projekt je izbor (EU program · EUKI ·
+   EGP i Norveški fondovi · drugo). Zastava EU samo uz --eu (Interreg, LIFE, Horizon 2020,
+   Erasmus+). Ostale varijante imaju samo tekst programa, bez zastave: EUKI nije program EU.
+   Točan tekst izjave i logo po programu [PROVJERITI]. .editor-note je bilješka za urednika,
+   vidljiva samo u prototipu (isti stil kao .ph). */
+.eu-label--euki, .eu-label--egp, .eu-label--drugo { border-left: 4px solid var(--c-blue); }
+.editor-note { margin-top: var(--sp-4); border: 1px dashed var(--c-ink-2); padding: var(--sp-3) var(--sp-4); font-size: .9375rem; max-width: var(--measure); }
+.editor-note summary { cursor: pointer; font-weight: var(--fw-semibold); min-height: 24px; }
+.editor-note ul { margin-top: var(--sp-2); padding-left: var(--sp-5); list-style: disc; }
+
+/* =====================================================================
+   ITERACIJA 1 · I1-A3a (17. 12. 2026.): struktura i popravci nakon procjene A6 (iteracija 0).
+   Odjeljci 59–65. Svaki: namjena · stanja · pristupačnost.
+   ===================================================================== */
+
+/* ---------- 59. Izbornik s 8 stavki (desktop 1100–1279) ----------
+   Namjena: „Poduzeća” vraćena kao 4. stavka skupine ZA KOGA (ADR-026). Ispod 1280 px oznake
+   skupina ostaju čitačima zaslona (aria-labelledby), a vizualno ih zamjenjuje okomita crta. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .nav__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .head-row { gap: var(--sp-4); }
+  .logo { width: 168px; }
+  .nav__link { padding: 0 8px; }
+}
+
+/* ---------- 60. Usluge u mobilnom izborniku (.mnav__sub) ----------
+   Namjena: svaka usluga u ≤ 2 dodira iz otvorenog izbornika (A6 K3): dodir na „Usluge”
+   otvara sve 4 grupe odjednom (bez ugniježđenih harmonika), drugi dodir je usluga.
+   Izvorni details/summary: radi bez JS-a, Enter/Space, stanje otvoreno najavljuje preglednik.
+   Stanja: zatvoreno, otvoreno (strelica okrenuta), fokus (prsten na cijelom retku), trenutna sekcija (plava crta).
+   Ciljevi: redak 48 px, usluga 44 px. */
+@media (max-width: 1099px) {
+  .mnav__sub summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--rule); color: var(--text); font-weight: var(--fw-semibold); font-size: 1.125rem; cursor: pointer; list-style: none; }
+  .mnav__sub summary::-webkit-details-marker { display: none; }
+  .mnav__sub summary svg { width: 20px; height: 20px; color: var(--c-blue); transition: transform var(--dur) var(--ease); }
+  .mnav__sub details[open] > summary svg { transform: rotate(180deg); }
+  .mnav__sub summary:focus-visible { outline: 3px solid var(--focus-inner); outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--focus-outer); }
+  .mnav__sub summary.is-current { box-shadow: inset 4px 0 0 var(--c-blue); padding-left: var(--sp-3); color: var(--c-blue); }
+  .mnav__panel { border-left: 3px solid var(--c-green); margin: var(--sp-2) 0 var(--sp-3); padding: 0 0 var(--sp-2) var(--sp-4); }
+  .mnav .mnav__all { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: var(--fw-semibold); color: var(--c-blue); }
+  .mnav .mnav__all svg { width: 18px; height: 18px; }
+  .mnav__grp h3 { font-family: var(--font-mono); font-size: .75rem; font-weight: 400; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); margin: var(--sp-3) 0 2px; }
+  .mnav__grp h3 .meta { color: var(--c-green-700); font-weight: 600; }
+  .mnav .mnav__grp li a { display: flex; min-height: 44px; padding: 10px 0; font-size: 1rem; font-weight: var(--fw-medium); line-height: 1.35; color: var(--c-blue); border-bottom: 1px solid var(--rule); }
+  .mnav .mnav__grp li:last-child a { border-bottom: 0; }
+}
+
+/* ---------- 61. Katalog usluga (.svc-cat) i filtar publike (.aud-filter) ----------
+   Namjena: stranica „Usluge”: sve usluge u 4 grupe + skupina za građane i poduzeća, s publikom
+   uz svaku uslugu. Filtar je form GET (?publika=) s izvornim radio gumbima prikazanim kao čipovi:
+   radi bez JS-a (gumb „Prikaži”); s JS-om se popis filtrira odmah, gumb se skriva, broj usluga
+   ide u aria-live, prazne grupe se skrivaju (hidden).
+   Stanja čipa: zadano, hover, odabrano (debeli plavi rub + podebljano, ne samo boja), fokus (prsten na čipu). */
+.aud-form { background: var(--surface-2); padding: var(--sp-4); border: 1px solid var(--rule); }
+@media (max-width: 759px) { .aud-form { margin: 0 calc(var(--page-pad) * -1); border-left: 0; border-right: 0; } }
+.aud-filter { border: 0; padding: 0; margin: 0; min-width: 0; }
+.aud-filter legend { font-weight: var(--fw-semibold); font-size: 1.0625rem; margin-bottom: var(--sp-2); padding: 0; }
+.aud-filter__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.chip--radio { position: relative; cursor: pointer; min-height: 44px; padding: 0 16px; }
+.chip--radio input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.chip--radio:has(input:checked) { border: 2px solid var(--c-blue); background: var(--c-blue-50); color: var(--c-blue); font-weight: var(--fw-bold); }
+.chip--radio:has(input:checked)::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+.chip--radio:has(input:focus-visible) { outline: 3px solid var(--focus-inner); box-shadow: 0 0 0 6px var(--focus-outer); }
+.svc-cat { margin-top: var(--sp-7); }
+.svc-cat > h2 { display: flex; align-items: center; gap: var(--sp-3); font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); color: var(--c-blue); margin-bottom: var(--sp-3); }
+.svc-cat > h2 .svc__n { display: inline; margin-right: 6px; }
+.svc-cat .table td, .svc-cat .table th { vertical-align: top; }
+.svc-cat .svc-cat__name a { font-weight: var(--fw-semibold); font-size: 1.0625rem; }
+.svc-cat .svc-cat__name p { color: var(--text-2); font-size: .9375rem; margin-top: 2px; font-weight: 400; }
+.svc-cat .aud { display: flex; flex-wrap: wrap; gap: 4px; }
+.svc-cat tr:target { background: var(--c-blue-50); box-shadow: inset 4px 0 0 var(--c-green); }
+@media (min-width: 760px) { .svc-cat .table { table-layout: fixed; } .svc-cat .table th:nth-child(1) { width: 56%; } .svc-cat .table th:nth-child(3) { width: 20%; } }
+
+/* ---------- 62. Karta sklopljena na mobitelu (details[data-fold]) ----------
+   Namjena: na mobitelu karta (≈ 2 ekrana) nije prvi sadržaj; odgovor „surađujete li s mojom općinom”
+   daje izbor s popisa i ispis u aria-live. Karta je u details: < 900 px sklopljena (komponente.js),
+   ≥ 900 px uvijek otvorena i bez sažetka; bez JS-a otvorena (ništa se ne gubi).
+   Isti uzorak smije se koristiti za druge velike ilustracije (data-fold="899"). */
+.fold__sum { display: none; }
+@media (max-width: 899px) {
+  .fold__sum { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 48px; padding: 0 var(--sp-4); border: 1px solid var(--c-line-ui); border-radius: var(--radius-s); background: #fff; font-weight: var(--fw-semibold); color: var(--c-blue); cursor: pointer; list-style: none; }
+  .fold__sum::-webkit-details-marker { display: none; }
+  .fold__sum::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); flex: none; }
+  details[open] > .fold__sum::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  details[open] > .fold__sum { margin-bottom: var(--sp-3); }
+}
+.map__fold { grid-column: 1 / 9; min-width: 0; }
+.map__fold > .map__fig { height: 100%; }
+
+/* ---------- 63. Naslovnica na mobitelu: kraći sažetak (A6 S3) ----------
+   < 760 px (body.page-home): skriveni su primjer razgovora PITAI, kartice OJN platforme i Mape solarnog potencijala,
+   mala karta Hrvatske, treći projekt, stupac „Ostvareni rezultati” i „Agencija ukratko” (sve je cijelo na stranicama
+   Alati, Projekti, O agenciji i Za medije); opisi usluga u grupama skraćeni na naziv; razmak odjeljaka 40 px.
+   Mjera: 15 ekrana (iteracija 0) → vidi SPECIFIKACIJA § 4b.
+   Ništa što vodi do zadatka nije skriveno: svaka usluga i alat ostaju poveznica. */
+@media (max-width: 759px) {
+  .page-home { --section-y: 40px; }
+  .page-home .hero__aud > ul > li > p, .page-home .svc__fact, .page-home .svc .ic-circle { display: none; }
+  .page-home .svc h3 { margin-bottom: var(--sp-1); }
+  .page-home .hero__text .eyebrow { display: none; }
+  .page-home .foot__grid { grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-4); }
+  .page-home .foot__grid > div:first-child, .page-home .foot__grid > div:nth-child(2) { grid-column: 1 / -1; }
+  .home-m-hide { display: none !important; }
+  .svc--home li p:not(.svc__fact) { display: none; }
+  .svc--home li { padding: var(--sp-2) 0; }
+  .tools--home .tool dl > dt:first-of-type, .tools--home .tool dl > dd:first-of-type { display: none; }
+}
+.home-m-only { display: none; }
+@media (max-width: 759px) { .home-m-only { display: block; } }
+.aud-more { margin-top: var(--sp-3); font-size: var(--fs-small); color: var(--text-2); }
+.aud-more a { font-weight: var(--fw-semibold); display: inline-block; min-height: 24px; padding: 2px 0; }
+
+/* ---------- 64. Osobe (.people) — Tim i stručnost, Za medije ----------
+   Namjena: partner i novinar biraju ljude, ne ustanovu (A6 V3). Bez fotografija (nema prava ni
+   potrebe): ime (H3), uloga, područje, kontakt. Stanja: zadano; s kontaktom; uloga u pripremi (.ph).
+   Pristupačnost: popis <ul>, ime je naslov (navigacija po naslovima), e-pošta i telefon kao poveznice ≥ 24 px. */
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); border-top: var(--rule-top); }
+.person { padding: var(--sp-4) 0 var(--sp-5); border-bottom: 1px solid var(--rule); }
+.person h3, .person .h3-like { font-size: 1.25rem; font-weight: var(--fw-semibold); }
+.person--lead h2 { font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); }
+.person__role { margin-top: 4px; font-weight: var(--fw-medium); }
+.person__area { margin-top: var(--sp-2); font-size: .9375rem; color: var(--text-2); }
+.person__contact { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }
+.person__contact a { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 0; }
+.person--lead { border-top: 4px solid var(--c-green); background: var(--c-blue-50); padding: var(--sp-4) var(--sp-5) var(--sp-5); border-bottom: 0; }
+@media (max-width: 1099px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .people { grid-template-columns: 1fr; } }
+
+/* ---------- 65. Događaj (.event-when) i stanja prijave ----------
+   Namjena: predložak Događaj (radionica, webinar) s prijavom. Datum je velik i čitljiv (kao rok),
+   „Ukratko” ima jedan glavni gumb „Prijavite se” (sidro na obrazac na istoj stranici).
+   Stanja događaja (polje tipa Događaj): prijave otvorene · popunjeno (gumb se mijenja u
+   „Javite se za listu čekanja”) · prijave zatvorene · održano (gumb vodi na materijale).
+   Status se uvijek piše riječju uz oblik (kao statusi poziva). */
+.event-when { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: baseline; margin-top: var(--sp-4); }
+.event-when b { font-size: var(--fs-num-m); line-height: 1.05; color: var(--c-blue); font-variant-numeric: tabular-nums; }
+.agenda td:first-child, .agenda th:first-child { white-space: nowrap; }
+
+
+/* ---------- 66. Pregled logotipa (.logo-prev), iteracija 1b ----------
+   Namjena: novinar vidi logotip na podlozi na kojoj se koristi, prije preuzimanja (Za medije).
+   Stanja: statično (nema interakcije; preuzimanje je poveznica u tablici ispod). Pristupačnost: img ima alt, figcaption nosi uputu o podlozi.
+   Veličina slike je ograničena (najviše 240 px širine), pa pregled nikad ne preraste. */
+.logo-prev { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-4); }
+.logo-prev__item { margin: 0; }
+.logo-prev__box { display: flex; align-items: center; justify-content: center; padding: var(--sp-5); background: #fff; border: 1px solid var(--rule); }
+.logo-prev__box--blue { background: var(--c-blue); border-color: var(--c-blue); }
+.logo-prev__box img { width: 240px; max-width: 100%; height: auto; aspect-ratio: 403 / 143.5; }
+.logo-prev figcaption { margin-top: var(--sp-2); }
+
+</style>
+<style>@media (min-width: 760px) { .idx { table-layout: fixed; } .idx th:nth-child(1) { width: 34%; } .idx th:nth-child(2) { width: 8%; } }</style>
+</head>
+<body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="site-head"><div class="wrap head-row"><a class="logo" href="naslovnica.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIxOS4wIDIyNi4wIDQwMy40IDE0My41Ij4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSAzNTIuOTUgMjgwLjAwIEMgMzYyLjQ5IDI4OS41NCAzNjIuNDkgMzA1LjAxIDM1Mi45NSAzMTQuNTUgTCAzMDguMDQgMzU5LjQ2IEMgMjk4LjUwIDM2OSAyODMuMDQgMzY5IDI3My41MCAzNTkuNDYgTCAyMjguNTkgMzE0LjU1IEMgMjE5LjA1IDMwNS4wMSAyMTkuMDUgMjg5LjU0IDIyOC41OSAyODAuMDAgTCAyNzMuNTAgMjM1LjA5IEMgMjgzLjA0IDIyNS41NSAyOTguNTAgMjI1LjU1IDMwOC4wNCAyMzUuMDkgWiBNIDM1Mi45NSAyODAuMDAgIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0gMjg2Ljg2IDM0OS4zNyBMIDI4OC43NiAzNDguODkgQyAyODguOTEgMzUwLjA5IDI4OS43NSAzNTAuODIgMjkxLjAwIDM1MC44MiBDIDI5Mi4wOCAzNTAuODIgMjkyLjc3IDM1MC4yOCAyOTIuNzcgMzQ5LjQ1IEMgMjkyLjc3IDM0OC43MSAyOTIuMjEgMzQ4LjI1IDI5MC42MyAzNDcuNjIgQyAyODguMzggMzQ2Ljc0IDI4Ny41OCAzNDUuOTIgMjg3LjU4IDM0NC40OCBDIDI4Ny41OCAzNDIuNzEgMjg4LjkyIDM0MS41MiAyOTAuOTIgMzQxLjUyIEMgMjkyLjM3IDM0MS41MiAyOTMuNTEgMzQyLjE4IDI5NC4xOCAzNDMuNDAgTCAyOTIuNTggMzQ0LjM5IEMgMjkyLjIxIDM0My42NiAyOTEuNTggMzQzLjIzIDI5MC44NiAzNDMuMjMgQyAyOTAuMDkgMzQzLjIzIDI4OS41MSAzNDMuNzQgMjg5LjUxIDM0NC4zOSBDIDI4OS41MSAzNDUuMDEgMjkwLjAzIDM0NS40MyAyOTEuNjMgMzQ2LjA2IEMgMjkzLjk0IDM0Ni45NCAyOTQuNjkgMzQ3Ljc0IDI5NC42OSAzNDkuMjggQyAyOTQuNjkgMzUxLjIwIDI5My4xNyAzNTIuNTMgMjkwLjk3IDM1Mi41MyBDIDI4OC44MyAzNTIuNTMgMjg3LjE2IDM1MS4yNSAyODYuODYgMzQ5LjM3ICIvPgo8cGF0aCBmaWxsPSIjN0ZCRTQxIiBkPSJNIDI5NS4wMyAyNDAgTCAyOTUuMDMgMjUwLjcyIEwgMjkzLjAzIDI1MC43MiBMIDI4OC41MyAyNDMuMzAgTCAyODguNTMgMjUwLjcyIEwgMjg2LjYxIDI1MC43MiBMIDI4Ni42MSAyNDAgTCAyODguNjAgMjQwIEwgMjkzLjEwIDI0Ny4zOCBMIDI5My4xMCAyNDAgWiBNIDI5NS4wMyAyNDAgIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0gMjM1LjE1IDI5MC43MSBMIDIzNy4xNiAyOTAuNzEgTCAyMzkuNDIgMjk4LjUwIEwgMjQxLjc0IDI5MS4zMyBMIDI0My4zOSAyOTEuMzMgTCAyNDUuNzMgMjk4LjUwIEwgMjQ3Ljk4IDI5MC43MSBMIDI0OS45OSAyOTAuNzEgTCAyNDYuNzcgMzAxLjQ0IEwgMjQ0LjkwIDMwMS40NCBMIDI0Mi41NyAyOTQuMzggTCAyNDAuMjMgMzAxLjQ0IEwgMjM4LjM3IDMwMS40NCBaIE0gMjM1LjE1IDI5MC43MSAiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTSAzMzUuNjQgMjkwLjcxIEwgMzQyLjc4IDI5MC43MSBMIDM0Mi43OCAyOTIuNDggTCAzMzcuNTYgMjkyLjQ4IEwgMzM3LjU2IDI5NS4wNCBMIDM0Mi40MSAyOTUuMDQgTCAzNDIuNDEgMjk2LjgxIEwgMzM3LjU2IDI5Ni44MSBMIDMzNy41NiAyOTkuNjcgTCAzNDIuNzggMjk5LjY3IEwgMzQyLjc4IDMwMS40NCBMIDMzNS42NCAzMDEuNDQgWiBNIDMzNS42NCAyOTAuNzEgIi8+CjxwYXRoIGZpbGw9IiM3RkJFNDEiIGQ9Ik0gMzE0LjE5IDI5OC43OCBDIDMxNC4xOSAyOTYuMDMgMzEyLjY1IDI5My42NiAzMTAuNDEgMjkyLjU2IEwgMzEwLjQyIDI5Mi41NSBDIDMwOS41OSAyOTIuMDIgMzA5LjAyIDI5MS4zMCAzMDguODYgMjkwLjQ0IEMgMzA4Ljc4IDI5MC4wMiAzMDguODAgMjg5LjYwIDMwOC45MSAyODkuMTggQyAzMDguOTEgMjg5LjE4IDMwOC45MCAyODkuMTggMzA4Ljg5IDI4OS4xOCBDIDMwOC45NyAyODguNzcgMzA5LjAyIDI4OC4zNSAzMDkuMDIgMjg3LjkyIEMgMzA5LjAyIDI4NC4yMyAzMDYuMDggMjgxLjI0IDMwMi40NSAyODEuMjQgQyAzMDEuNzIgMjgxLjI0IDMwMS4wMSAyODEuMzcgMzAwLjM1IDI4MS42MCBMIDMwMC4zNSAyODEuNTggQyAyOTkuNTUgMjgxLjc1IDI5OC43NiAyODEuNjkgMjk4LjAzIDI4MS4zNSBDIDI5Ny4zOSAyODEuMDUgMjk2Ljg3IDI4MC41NiAyOTYuNTAgMjc5Ljk0IEwgMjk2LjQ4IDI3OS45NCBDIDI5NS4zNSAyNzcuOTUgMjkzLjIyIDI3Ni42MSAyOTAuNzcgMjc2LjYxIEMgMjg4LjMyIDI3Ni42MSAyODYuMTkgMjc3Ljk1IDI4NS4wNyAyNzkuOTQgTCAyODUuMDUgMjc5Ljk0IEMgMjg0LjY3IDI4MC41NiAyODQuMTYgMjgxLjA1IDI4My41MSAyODEuMzUgQyAyODIuNzkgMjgxLjY5IDI4MS45OSAyODEuNzUgMjgxLjE5IDI4MS41OCBMIDI4MS4xOSAyODEuNjAgQyAyODAuNTMgMjgxLjM3IDI3OS44MyAyODEuMjQgMjc5LjA5IDI4MS4yNCBDIDI3NS40NyAyODEuMjQgMjcyLjUzIDI4NC4yMyAyNzIuNTMgMjg3LjkyIEMgMjcyLjUzIDI4OC4zNSAyNzIuNTcgMjg4Ljc3IDI3Mi42NSAyODkuMTggQyAyNzIuNjQgMjg5LjE4IDI3Mi42NCAyODkuMTggMjcyLjYzIDI4OS4xOCBDIDI3Mi43NCAyODkuNjAgMjcyLjc2IDI5MC4wMiAyNzIuNjggMjkwLjQ0IEMgMjcyLjUyIDI5MS4zMCAyNzEuOTUgMjkyLjAyIDI3MS4xMiAyOTIuNTUgTCAyNzEuMTMgMjkyLjU2IEMgMjY4LjkwIDI5My42NiAyNjcuMzUgMjk2LjAzIDI2Ny4zNSAyOTguNzggQyAyNjcuMzUgMzAwLjUwIDI2Ny45NiAzMDIuMDcgMjY4Ljk2IDMwMy4yOCBDIDI2OC42NCAzMDQuNzQgMjY4LjkyIDMwNi4zMyAyNjkuODcgMzA3LjYzIEMgMjcxLjY0IDMxMC4wMyAyNzUuMDAgMzEwLjU0IDI3Ny40MCAzMDguNzggQyAyNzcuNDAgMzA4Ljc4IDI4MS42NSAzMDUuNjkgMjg2LjA5IDMwOC44MSBDIDI4OS41MiAzMTEuMjIgMjg1LjUzIDMxNS4zNyAyODEuODkgMzE3LjEyIEMgMjg0LjM2IDMxNi41NSAyODcuNDMgMzE2LjIwIDI5MC43NyAzMTYuMjAgQyAyOTQuMTEgMzE2LjIwIDI5Ny4xOCAzMTYuNTUgMjk5LjY1IDMxNy4xMiBDIDI5OC4yMSAzMTYuNDMgMjk2LjcxIDMxNS4zNSAyOTUuNjQgMzE0LjE2IEMgMjk0Ljc0IDMxMy4yOCAyOTEuNzcgMzA5LjYwIDI5NC44NiAzMDEuMzMgQyAyOTQuODYgMzAxLjMzIDI5My44NCAzMDUuNTMgMjk0LjgwIDMwOS40MSBDIDI5NC45OCAzMDkuMjAgMjk1LjE5IDMwOSAyOTUuNDYgMzA4LjgxIEMgMjk5Ljg5IDMwNS42OSAzMDQuMTQgMzA4Ljc4IDMwNC4xNCAzMDguNzggQyAzMDYuNTQgMzEwLjU0IDMwOS45MSAzMTAuMDMgMzExLjY3IDMwNy42MyBDIDMxMi42MyAzMDYuMzMgMzEyLjkxIDMwNC43NCAzMTIuNTggMzAzLjI4IEMgMzEzLjU4IDMwMi4wNyAzMTQuMTkgMzAwLjUwIDMxNC4xOSAyOTguNzggIi8+CjxwYXRoIGZpbGw9IiM3RkJFNDEiIGQ9Ik0gMjU1LjMxIDI4OC40NiBMIDI2OC40NCAyNzkuMTQgTCAyNjQuNzIgMjc3LjQ0IEMgMjY1LjYzIDI3NS44OCAyNjYuNjYgMjc0LjM5IDI2Ny44MyAyNzIuOTYgQyAyNjkuNjQgMjcwLjc5IDI3MS43NiAyNjguODEgMjc0LjEzIDI2Ny4xMSBDIDI3OC44NiAyNjMuNzAgMjg0LjYzIDI2MS40NiAyOTAuNzcgMjYwLjc4IEMgMjg0LjY0IDI2MC4wOSAyNzguMTUgMjYwLjk4IDI3Mi4xNSAyNjMuNTMgQyAyNjkuMTUgMjY0LjgwIDI2Ni4yOCAyNjYuNDcgMjYzLjYyIDI2OC41MCBDIDI2MS40NiAyNzAuMTYgMjU5LjQ0IDI3Mi4xMCAyNTcuNjQgMjc0LjE5IEwgMjUzLjgwIDI3Mi40MyBaIE0gMjU1LjMxIDI4OC40NiAiLz4KPHBhdGggZmlsbD0iIzdGQkU0MSIgZD0iTSAyNzAuOTMgMzIzLjMzIEMgMjY5LjM3IDMyMi40MiAyNjcuODggMzIxLjM5IDI2Ni40NiAzMjAuMjEgQyAyNjQuMjggMzE4LjQwIDI2Mi4zMCAzMTYuMjggMjYwLjYxIDMxMy45MiBDIDI1Ny4yMCAzMDkuMTkgMjU0Ljk2IDMwMy40MiAyNTQuMjggMjk3LjI4IEMgMjUzLjU5IDMwMy40MSAyNTQuNDggMzA5LjkwIDI1Ny4wMyAzMTUuOTAgQyAyNTguMzAgMzE4LjkwIDI1OS45NyAzMjEuNzcgMjYyLjAwIDMyNC40MiBDIDI2My42NiAzMjYuNTggMjY1LjU5IDMyOC42MCAyNjcuNjkgMzMwLjQxIEwgMjY1LjkzIDMzNC4yNSBMIDI4MS45NiAzMzIuNzQgTCAyNzIuNjQgMzE5LjYxIFogTSAyNzAuOTMgMzIzLjMzICIvPgo8cGF0aCBmaWxsPSIjN0ZCRTQxIiBkPSJNIDMyNy43NSAzMjIuMTIgTCAzMjYuMjMgMzA2LjA5IEwgMzEzLjExIDMxNS40MSBMIDMxNi44MiAzMTcuMTEgQyAzMTUuOTEgMzE4LjY3IDMxNC44OSAzMjAuMTYgMzEzLjcxIDMyMS41OCBDIDMxMS45MCAzMjMuNzYgMzA5Ljc4IDMyNS43NCAzMDcuNDEgMzI3LjQ0IEMgMzAyLjY5IDMzMC44NSAyOTYuOTEgMzMzLjA5IDI5MC43NyAzMzMuNzYgQyAyOTYuOTEgMzM0LjQ2IDMwMy4zOSAzMzMuNTcgMzA5LjM5IDMzMS4wMiBDIDMxMi4zOSAzMjkuNzUgMzE1LjI3IDMyOC4wOCAzMTcuOTIgMzI2LjA1IEMgMzIwLjA4IDMyNC4zOSAzMjIuMTAgMzIyLjQ2IDMyMy45MSAzMjAuMzYgWiBNIDMyNy43NSAzMjIuMTIgIi8+CjxwYXRoIGZpbGw9IiM3RkJFNDEiIGQ9Ik0gMzEwLjYxIDI3MS4yMiBDIDMxMi4xNyAyNzIuMTQgMzEzLjY2IDI3My4xNiAzMTUuMDggMjc0LjM0IEMgMzE3LjI2IDI3Ni4xNSAzMTkuMjQgMjc4LjI2IDMyMC45NCAyODAuNjMgQyAzMjQuMzQgMjg1LjM2IDMyNi41OSAyOTEuMTQgMzI3LjI2IDI5Ny4yOCBDIDMyNy45NSAyOTEuMTQgMzI3LjA3IDI4NC42NiAzMjQuNTEgMjc4LjY2IEMgMzIzLjI1IDI3NS42NiAzMjEuNTggMjcyLjc4IDMxOS41NCAyNzAuMTMgQyAzMTcuODkgMjY3Ljk3IDMxNS45NSAyNjUuOTUgMzEzLjg1IDI2NC4xNCBMIDMxNS42MiAyNjAuMzAgTCAyOTkuNTkgMjYxLjgyIEwgMzA4LjkxIDI3NC45NCBaIE0gMzEwLjYxIDI3MS4yMiAiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTSAyOTYuMTYgMjkyLjMxIEwgMzAxLjYyIDI5Mi4zMSBMIDI3My40NyAzMTcuMjYgTCAyODYuMDIgMzAwLjM5IEwgMjgxLjI2IDMwMC4zOSBMIDMwOC4wNyAyNzcuMjggWiBNIDI5Ni4xNiAyOTIuMzEgIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0gMjQzLjIxIDMwOC4zNSBMIDI0MS40NiAzMDguMzUgQyAyNDUuNzIgMzI3LjM1IDI2MC43MCAzNDIuMzMgMjc5LjY5IDM0Ni41OSBMIDI3OS42OSAzNDQuODQgQyAyNjEuNjQgMzQwLjYzIDI0Ny40MSAzMjYuNDAgMjQzLjIxIDMwOC4zNSAiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTSAyNzkuNjkgMjQ5LjcxIEwgMjc5LjY5IDI0Ny45NiBDIDI2MC43MCAyNTIuMjIgMjQ1LjcyIDI2Ny4yMCAyNDEuNDYgMjg2LjIwIEwgMjQzLjIxIDI4Ni4yMCBDIDI0Ny40MSAyNjguMTUgMjYxLjY0IDI1My45MiAyNzkuNjkgMjQ5LjcxICIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDMwMS44NSAzNDQuODQgTCAzMDEuODUgMzQ2LjU5IEMgMzIwLjg1IDM0Mi4zMyAzMzUuODIgMzI3LjM1IDM0MC4wOSAzMDguMzUgTCAzMzguMzMgMzA4LjM1IEMgMzM0LjEzIDMyNi40MCAzMTkuOTAgMzQwLjYzIDMwMS44NSAzNDQuODQgIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0gMzM4LjMzIDI4Ni4yMCBMIDM0MC4wOSAyODYuMjAgQyAzMzUuODIgMjY3LjIwIDMyMC44NCAyNTIuMjIgMzAxLjg1IDI0Ny45NiBMIDMwMS44NSAyNDkuNzEgQyAzMTkuOTAgMjUzLjkyIDMzNC4xMyAyNjguMTUgMzM4LjMzIDI4Ni4yMCAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSAzOTEuNDggMjUxLjQ4IEMgMzk0LjM5IDI1MS40OCAzOTUuOTcgMjUwLjY5IDM5NS45NyAyNDguMjUgQyAzOTUuOTcgMjQ1LjgwIDM5NC4zOSAyNDUuMDggMzkxLjQ4IDI0NS4wOCBMIDM4OC4yMSAyNDUuMDggTCAzODguMjEgMjUxLjQ4IFogTSAzOTcuMzcgMjY2LjAxIEwgMzkxLjM3IDI1NS42MiBMIDM4OC4yMSAyNTUuNjIgTCAzODguMjEgMjY2LjAxIEwgMzgzLjc1IDI2Ni4wMSBMIDM4My43NSAyNDAuOTUgTCAzOTEuOTQgMjQwLjk1IEMgMzk3LjkxIDI0MC45NSA0MDAuNDYgMjQzLjY4IDQwMC40NiAyNDguMTcgQyA0MDAuNDYgMjUxLjc3IDM5OC44MSAyNTQuMDcgMzk1LjgzIDI1NS4wOCBMIDQwMi41OCAyNjYuMDEgWiBNIDM5Ny4zNyAyNjYuMDEgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNDE1LjkyIDI1NS4zMyBDIDQxNS45MiAyNTIuOTYgNDE0LjIwIDI1MS41MiA0MTEuODYgMjUxLjUyIEMgNDA5LjE3IDI1MS41MiA0MDcuOTQgMjUzLjUgNDA3Ljc2IDI1NS4zMyBaIE0gNDE5Ljk1IDI1OC41NyBMIDQwNy44MCAyNTguNTcgQyA0MDcuOTggMjYwLjkwIDQwOS40MiAyNjIuNDUgNDEyLjIyIDI2Mi40NSBDIDQxMy44MCAyNjIuNDUgNDE1LjI0IDI2MS45NCA0MTYuNDYgMjYwLjU0IEwgNDE5LjQ1IDI2My4xNyBDIDQxNy41MSAyNjUuMzIgNDE1LjE3IDI2Ni4zNyA0MTIuMTkgMjY2LjM3IEMgNDA2LjA4IDI2Ni4zNyA0MDMuNDkgMjYxLjk4IDQwMy40OSAyNTcuMjMgQyA0MDMuNDkgMjUyLjYwIDQwNi4wMCAyNDcuOTIgNDExLjkwIDI0Ny45MiBDIDQxNy40MCAyNDcuOTIgNDIwLjA2IDI1MS45OCA0MjAuMDYgMjU2LjkxIEMgNDIwLjA2IDI1Ny40NSA0MjAuMDMgMjU3Ljk5IDQxOS45NSAyNTguNTcgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNDI3LjIyIDI1NC41NCBDIDQyNy4yMiAyNTYuMjMgNDI4LjIzIDI1Ny41OSA0MzAuMjQgMjU3LjU5IEMgNDMyLjIxIDI1Ny41OSA0MzMuMTkgMjU2LjI2IDQzMy4xOSAyNTQuNTQgQyA0MzMuMTkgMjUyLjcxIDQzMi4wNyAyNTEuNTIgNDMwLjI0IDI1MS41MiBDIDQyOC40MCAyNTEuNTIgNDI3LjIyIDI1Mi43NCA0MjcuMjIgMjU0LjU0IE0gNDM0LjMzIDI2OC44MSBDIDQzNC4zMyAyNjcuMTkgNDMxLjEwIDI2Ny4yNiA0MjguMDEgMjY2LjczIEwgNDI2LjUwIDI2OC4yMCBDIDQyNi40NiAyNjguMzEgNDI2LjQ2IDI2OC40MiA0MjYuNDYgMjY4LjQ5IEMgNDI2LjQ2IDI3MCA0MjguNjYgMjcwLjQ2IDQzMC42NyAyNzAuNDYgQyA0MzIuNTAgMjcwLjQ2IDQzNC4zMyAyNzAuMDMgNDM0LjMzIDI2OC44MSBNIDQzOC42NSAyNjguNDIgQyA0MzguNjUgMjcyLjEyIDQzNS4yNyAyNzMuNzAgNDMwLjQ5IDI3My43MCBDIDQyNS4yMSAyNzMuNzAgNDIyLjE5IDI3MS43NiA0MjIuMTkgMjY4LjA5IEMgNDIyLjE5IDI2Ny42NiA0MjIuMjIgMjY3LjQ4IDQyMi4yNiAyNjcuMzAgTCA0MjQuNzcgMjY1LjY4IEMgNDIzLjU1IDI2NS4wMCA0MjIuNjkgMjYzLjg5IDQyMi42OSAyNjIuMDUgQyA0MjIuNjkgMjYwLjUxIDQyMy4zMCAyNTkuMzkgNDI0LjM0IDI1OC40OSBDIDQyMy40NCAyNTcuMzggNDIyLjkwIDI1NS45OCA0MjIuOTAgMjU0LjQzIEMgNDIyLjkwIDI1MC41OCA0MjYuMjEgMjQ3LjkyIDQzMC4xNyAyNDcuOTIgQyA0MzEuNzEgMjQ3LjkyIDQzMy4xNSAyNDguMzIgNDM0LjMzIDI0OS4wNCBMIDQzNy4wMyAyNDYuNzQgTCA0MzkuMzAgMjQ5LjQ3IEwgNDM2Ljc1IDI1MS41NSBDIDQzNy4yMSAyNTIuNDUgNDM3LjUwIDI1My41IDQzNy41MCAyNTQuNjQgQyA0MzcuNTAgMjU4LjYwIDQzNC4xOSAyNjEuMTIgNDMwLjMxIDI2MS4xMiBDIDQyOS4wOCAyNjEuMTIgNDI3Ljk0IDI2MC44NyA0MjYuODkgMjYwLjQzIEMgNDI2LjU3IDI2MC42NSA0MjYuMzkgMjYwLjk0IDQyNi4zOSAyNjEuMzcgQyA0MjYuMzkgMjY0Ljc4IDQzOC42NSAyNjEuNTEgNDM4LjY1IDI2OC40MiAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0NDIuMTAgMjQ4LjI4IEwgNDQ2LjQyIDI0OC4yOCBMIDQ0Ni40MiAyNjYuMDEgTCA0NDIuMTAgMjY2LjAxIFogTSA0NDIgMjQwLjk1IEwgNDQ2LjUzIDI0MC45NSBMIDQ0Ni41MyAyNDQuOTQgTCA0NDIgMjQ0Ljk0IFogTSA0NDIgMjQwLjk1ICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQ2My4zMiAyNTcuMTMgQyA0NjMuMzIgMjU0LjIxIDQ2Mi4wMiAyNTEuNzAgNDU4Ljc1IDI1MS43MCBDIDQ1NS40OCAyNTEuNzAgNDU0LjE5IDI1NC4yMSA0NTQuMTkgMjU3LjEzIEMgNDU0LjE5IDI2MC4wMCA0NTUuNDggMjYyLjU5IDQ1OC43NSAyNjIuNTkgQyA0NjIuMDIgMjYyLjU5IDQ2My4zMiAyNjAuMDAgNDYzLjMyIDI1Ny4xMyBNIDQ0OS44NyAyNTcuMTMgQyA0NDkuODcgMjUyLjA5IDQ1My4yNSAyNDcuOTIgNDU4Ljc1IDI0Ny45MiBDIDQ2NC4yMSAyNDcuOTIgNDY3LjYzIDI1Mi4wOSA0NjcuNjMgMjU3LjEzIEMgNDY3LjYzIDI2Mi4xMiA0NjQuMjEgMjY2LjM3IDQ1OC43NSAyNjYuMzcgQyA0NTMuMjUgMjY2LjM3IDQ0OS44NyAyNjIuMTIgNDQ5Ljg3IDI1Ny4xMyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0ODcuMDEgMjU0LjU3IEwgNDg3LjAxIDI2Ni4wMSBMIDQ4Mi43MCAyNjYuMDEgTCA0ODIuNzAgMjU1LjY1IEMgNDgyLjcwIDI1NC40MyA0ODIuNzAgMjUxLjcwIDQ3OS40MiAyNTEuNzAgQyA0NzUuNDAgMjUxLjcwIDQ3NS40MCAyNTUuNzYgNDc1LjQwIDI1OC45MiBMIDQ3NS40MCAyNjYuMDEgTCA0NzEuMDggMjY2LjAxIEwgNDcxLjA4IDI0OC4yOCBMIDQ3NS40MCAyNDguMjggTCA0NzUuNDAgMjUwLjMzIEMgNDc2LjY2IDI0OC42NCA0NzguNjAgMjQ3LjkyIDQ4MC43NSAyNDcuOTIgQyA0ODQuNzUgMjQ3LjkyIDQ4Ny4wMSAyNTAuMzcgNDg3LjAxIDI1NC41NyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA1MDEuNzkgMjU4LjU3IEwgNDk3Ljk0IDI1OC41NyBDIDQ5Ni40NyAyNTguNTcgNDk1LjYwIDI1OC43NSA0OTUuMDMgMjU5LjE3IEMgNDk0LjU3IDI1OS41MCA0OTQuMzEgMjYwLjAwIDQ5NC4zMSAyNjAuNjUgQyA0OTQuMzEgMjYxLjkxIDQ5NS4zNSAyNjIuNzAgNDk3LjA4IDI2Mi43MCBDIDQ5OS42NyAyNjIuNzAgNTAxLjc5IDI2MC44NyA1MDEuNzkgMjU4LjU3IE0gNTA2LjEwIDI1NC44MyBMIDUwNi4xMCAyNjYuMDEgTCA1MDIuMTUgMjY2LjAxIEwgNTAxLjc5IDI2My43MSBDIDUwMC43NSAyNjUuMzYgNDk4LjczIDI2Ni4zNyA0OTYuNDAgMjY2LjM3IEMgNDkyLjY2IDI2Ni4zNyA0OTAgMjYzLjk2IDQ5MCAyNjAuNTggQyA0OTAgMjU4LjQ5IDQ5MC45MyAyNTYuOTEgNDkyLjY2IDI1Ni4xMiBDIDQ5My44NCAyNTUuNTggNDk1LjM1IDI1NS4zMyA0OTcuMzcgMjU1LjMzIEwgNTAxLjc5IDI1NS4zMyBMIDUwMS43OSAyNTQuODMgQyA1MDEuNzkgMjUyLjg5IDUwMC41IDI1MS43MCA0OTguNDQgMjUxLjcwIEMgNDk2LjY1IDI1MS43MCA0OTQuOTYgMjUyLjYzIDQ5My42NiAyNTQuMzYgTCA0OTAuNTQgMjUxLjczIEMgNDkyLjY2IDI0OS4xOCA0OTUuMjggMjQ3LjkyIDQ5OC41MiAyNDcuOTIgQyA1MDMuMTkgMjQ3LjkyIDUwNi4xMCAyNTAuNTUgNTA2LjEwIDI1NC44MyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA1MTAuNDYgMjYxLjc2IEwgNTEwLjQ2IDI0MC45NSBMIDUxNC43NyAyNDAuOTUgTCA1MTQuNzcgMjYxLjQ4IEMgNTE0Ljc3IDI2Mi4yNyA1MTUuMjQgMjYyLjU5IDUxNi4wMyAyNjIuNTkgQyA1MTYuNDIgMjYyLjU5IDUxNi44OSAyNjIuNTIgNTE3LjM5IDI2Mi4zNyBMIDUxNy4zOSAyNjUuODMgQyA1MTYuNDIgMjY2LjE5IDUxNS40NSAyNjYuMzcgNTE0LjYzIDI2Ni4zNyBDIDUxMi4yMiAyNjYuMzcgNTEwLjQ2IDI2NC45MyA1MTAuNDYgMjYxLjc2ICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDUzNi41NiAyNTQuNTcgTCA1MzYuNTYgMjY2LjAxIEwgNTMyLjI1IDI2Ni4wMSBMIDUzMi4yNSAyNTUuNjUgQyA1MzIuMjUgMjU0LjQzIDUzMi4yNSAyNTEuNzAgNTI4Ljk3IDI1MS43MCBDIDUyNC45NCAyNTEuNzAgNTI0Ljk0IDI1NS43NiA1MjQuOTQgMjU4LjkyIEwgNTI0Ljk0IDI2Ni4wMSBMIDUyMC42MyAyNjYuMDEgTCA1MjAuNjMgMjQ4LjI4IEwgNTI0Ljk0IDI0OC4yOCBMIDUyNC45NCAyNTAuMzMgQyA1MjYuMjAgMjQ4LjY0IDUyOC4xNSAyNDcuOTIgNTMwLjMwIDI0Ny45MiBDIDUzNC4yOSAyNDcuOTIgNTM2LjU2IDI1MC4zNyA1MzYuNTYgMjU0LjU3ICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDU1MS4zNCAyNTguNTcgTCA1NDcuNDkgMjU4LjU3IEMgNTQ2LjAxIDI1OC41NyA1NDUuMTYgMjU4Ljc1IDU0NC41OCAyNTkuMTcgQyA1NDQuMTEgMjU5LjUwIDU0My44NiAyNjAuMDAgNTQzLjg2IDI2MC42NSBDIDU0My44NiAyNjEuOTEgNTQ0LjkwIDI2Mi43MCA1NDYuNjMgMjYyLjcwIEMgNTQ5LjIyIDI2Mi43MCA1NTEuMzQgMjYwLjg3IDU1MS4zNCAyNTguNTcgTSA1NTUuNjUgMjU0LjgzIEwgNTU1LjY1IDI2Ni4wMSBMIDU1MS42OSAyNjYuMDEgTCA1NTEuMzQgMjYzLjcxIEMgNTUwLjMwIDI2NS4zNiA1NDguMjggMjY2LjM3IDU0NS45NCAyNjYuMzcgQyA1NDIuMjEgMjY2LjM3IDUzOS41NSAyNjMuOTYgNTM5LjU1IDI2MC41OCBDIDUzOS41NSAyNTguNDkgNTQwLjQ4IDI1Ni45MSA1NDIuMjEgMjU2LjEyIEMgNTQzLjM5IDI1NS41OCA1NDQuOTAgMjU1LjMzIDU0Ni45MSAyNTUuMzMgTCA1NTEuMzQgMjU1LjMzIEwgNTUxLjM0IDI1NC44MyBDIDU1MS4zNCAyNTIuODkgNTUwLjA0IDI1MS43MCA1NDcuOTkgMjUxLjcwIEMgNTQ2LjIwIDI1MS43MCA1NDQuNTEgMjUyLjYzIDU0My4yMSAyNTQuMzYgTCA1NDAuMDggMjUxLjczIEMgNTQyLjIxIDI0OS4xOCA1NDQuODMgMjQ3LjkyIDU0OC4wNyAyNDcuOTIgQyA1NTIuNzQgMjQ3LjkyIDU1NS42NSAyNTAuNTUgNTU1LjY1IDI1NC44MyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSAzOTQuMDcgMjk1LjI4IEMgMzk0LjA3IDI5Mi45MSAzOTIuMzQgMjkxLjQ3IDM5MC4wMCAyOTEuNDcgQyAzODcuMzAgMjkxLjQ3IDM4Ni4wOCAyOTMuNDUgMzg1LjkwIDI5NS4yOCBaIE0gMzk4LjA5IDI5OC41MSBMIDM4NS45NCAyOTguNTEgQyAzODYuMTIgMzAwLjg1IDM4Ny41NiAzMDIuNDAgMzkwLjM2IDMwMi40MCBDIDM5MS45NCAzMDIuNDAgMzkzLjM4IDMwMS44OSAzOTQuNjAgMzAwLjQ5IEwgMzk3LjU5IDMwMy4xMiBDIDM5NS42NSAzMDUuMjggMzkzLjMxIDMwNi4zMiAzOTAuMzMgMzA2LjMyIEMgMzg0LjIxIDMwNi4zMiAzODEuNjIgMzAxLjkzIDM4MS42MiAyOTcuMTkgQyAzODEuNjIgMjkyLjU1IDM4NC4xNCAyODcuODcgMzkwLjA0IDI4Ny44NyBDIDM5NS41NCAyODcuODcgMzk4LjIwIDI5MS45NCAzOTguMjAgMjk2Ljg2IEMgMzk4LjIwIDI5Ny40MCAzOTguMTYgMjk3Ljk0IDM5OC4wOSAyOTguNTEgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNDE3LjY5IDI5NC41MyBMIDQxNy42OSAzMDUuOTYgTCA0MTMuMzcgMzA1Ljk2IEwgNDEzLjM3IDI5NS42MCBDIDQxMy4zNyAyOTQuMzggNDEzLjM3IDI5MS42NSA0MTAuMTAgMjkxLjY1IEMgNDA2LjA4IDI5MS42NSA0MDYuMDggMjk1LjcxIDQwNi4wOCAyOTguODcgTCA0MDYuMDggMzA1Ljk2IEwgNDAxLjc2IDMwNS45NiBMIDQwMS43NiAyODguMjMgTCA0MDYuMDggMjg4LjIzIEwgNDA2LjA4IDI5MC4yOCBDIDQwNy4zMyAyODguNTkgNDA5LjI3IDI4Ny44NyA0MTEuNDMgMjg3Ljg3IEMgNDE1LjQyIDI4Ny44NyA0MTcuNjkgMjkwLjMyIDQxNy42OSAyOTQuNTMgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNDMzLjI5IDI5NS4yOCBDIDQzMy4yOSAyOTIuOTEgNDMxLjU3IDI5MS40NyA0MjkuMjMgMjkxLjQ3IEMgNDI2LjUzIDI5MS40NyA0MjUuMzEgMjkzLjQ1IDQyNS4xMyAyOTUuMjggWiBNIDQzNy4zMiAyOTguNTEgTCA0MjUuMTcgMjk4LjUxIEMgNDI1LjM1IDMwMC44NSA0MjYuNzggMzAyLjQwIDQyOS41OSAzMDIuNDAgQyA0MzEuMTcgMzAyLjQwIDQzMi42MSAzMDEuODkgNDMzLjgzIDMwMC40OSBMIDQzNi44MiAzMDMuMTIgQyA0MzQuODcgMzA1LjI4IDQzMi41NCAzMDYuMzIgNDI5LjU1IDMwNi4zMiBDIDQyMy40NCAzMDYuMzIgNDIwLjg1IDMwMS45MyA0MjAuODUgMjk3LjE5IEMgNDIwLjg1IDI5Mi41NSA0MjMuMzcgMjg3Ljg3IDQyOS4yNiAyODcuODcgQyA0MzQuNzcgMjg3Ljg3IDQzNy40MyAyOTEuOTQgNDM3LjQzIDI5Ni44NiBDIDQzNy40MyAyOTcuNDAgNDM3LjM5IDI5Ny45NCA0MzcuMzIgMjk4LjUxICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQ1My40NiAyODguODggTCA0NTEuMzggMjkyLjY5IEMgNDUwLjc3IDI5Mi4zMCA0NTAuMDggMjkyLjA4IDQ0OS4yMiAyOTIuMDggQyA0NDYuNjAgMjkyLjA4IDQ0NS4zMCAyOTMuNzAgNDQ1LjMwIDI5Ny4wNCBMIDQ0NS4zMCAzMDUuOTYgTCA0NDAuOTkgMzA1Ljk2IEwgNDQwLjk5IDI4OC4yMyBMIDQ0NS4zNCAyODguMjMgTCA0NDUuMzQgMjkxLjI1IEMgNDQ2LjA5IDI4OS4wNiA0NDguMDcgMjg3Ljg3IDQ1MC4wOCAyODcuODcgQyA0NTEuMjcgMjg3Ljg3IDQ1Mi4zMiAyODguMTYgNDUzLjQ2IDI4OC44OCAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0NTguMzUgMjk0LjQ5IEMgNDU4LjM1IDI5Ni4xOCA0NTkuMzYgMjk3LjU1IDQ2MS4zOCAyOTcuNTUgQyA0NjMuMzUgMjk3LjU1IDQ2NC4zMyAyOTYuMjEgNDY0LjMzIDI5NC40OSBDIDQ2NC4zMyAyOTIuNjYgNDYzLjIxIDI5MS40NyA0NjEuMzggMjkxLjQ3IEMgNDU5LjU0IDI5MS40NyA0NTguMzUgMjkyLjY5IDQ1OC4zNSAyOTQuNDkgTSA0NjUuNDggMzA4Ljc2IEMgNDY1LjQ4IDMwNy4xNCA0NjIuMjQgMzA3LjIyIDQ1OS4xNSAzMDYuNjcgTCA0NTcuNjQgMzA4LjE1IEMgNDU3LjYwIDMwOC4yNiA0NTcuNjAgMzA4LjM3IDQ1Ny42MCAzMDguNDQgQyA0NTcuNjAgMzA5Ljk1IDQ1OS44MCAzMTAuNDIgNDYxLjgxIDMxMC40MiBDIDQ2My42NCAzMTAuNDIgNDY1LjQ4IDMwOS45OSA0NjUuNDggMzA4Ljc2IE0gNDY5Ljc5IDMwOC4zNyBDIDQ2OS43OSAzMTIuMDcgNDY2LjQxIDMxMy42NSA0NjEuNjMgMzEzLjY1IEMgNDU2LjM0IDMxMy42NSA0NTMuMzIgMzExLjcxIDQ1My4zMiAzMDguMDQgQyA0NTMuMzIgMzA3LjYxIDQ1My4zNiAzMDcuNDMgNDUzLjM5IDMwNy4yNSBMIDQ1NS45MSAzMDUuNjQgQyA0NTQuNjkgMzA0Ljk1IDQ1My44MyAzMDMuODMgNDUzLjgzIDMwMi4wMCBDIDQ1My44MyAzMDAuNDYgNDU0LjQ0IDI5OS4zNCA0NTUuNDggMjk4LjQ0IEMgNDU0LjU4IDI5Ny4zMyA0NTQuMDQgMjk1LjkzIDQ1NC4wNCAyOTQuMzggQyA0NTQuMDQgMjkwLjUzIDQ1Ny4zNSAyODcuODcgNDYxLjMwIDI4Ny44NyBDIDQ2Mi44NSAyODcuODcgNDY0LjI5IDI4OC4yNyA0NjUuNDggMjg4Ljk5IEwgNDY4LjE3IDI4Ni42OSBMIDQ3MC40NCAyODkuNDIgTCA0NjcuODggMjkxLjUxIEMgNDY4LjM1IDI5Mi40MSA0NjguNjQgMjkzLjQ1IDQ2OC42NCAyOTQuNjAgQyA0NjguNjQgMjk4LjU1IDQ2NS4zMyAzMDEuMDcgNDYxLjQ1IDMwMS4wNyBDIDQ2MC4yMyAzMDEuMDcgNDU5LjA4IDMwMC44MiA0NTguMDMgMzAwLjM5IEMgNDU3LjcxIDMwMC42MCA0NTcuNTMgMzAwLjg5IDQ1Ny41MyAzMDEuMzIgQyA0NTcuNTMgMzA0Ljc0IDQ2OS43OSAzMDEuNDYgNDY5Ljc5IDMwOC4zNyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0ODQuMjEgMjk1LjI4IEMgNDg0LjIxIDI5Mi45MSA0ODIuNDggMjkxLjQ3IDQ4MC4xNSAyOTEuNDcgQyA0NzcuNDUgMjkxLjQ3IDQ3Ni4yMyAyOTMuNDUgNDc2LjA1IDI5NS4yOCBaIE0gNDg4LjI0IDI5OC41MSBMIDQ3Ni4wOCAyOTguNTEgQyA0NzYuMjYgMzAwLjg1IDQ3Ny43MCAzMDIuNDAgNDgwLjUwIDMwMi40MCBDIDQ4Mi4wOSAzMDIuNDAgNDgzLjUyIDMwMS44OSA0ODQuNzUgMzAwLjQ5IEwgNDg3LjczIDMwMy4xMiBDIDQ4NS43OSAzMDUuMjggNDgzLjQ1IDMwNi4zMiA0ODAuNDcgMzA2LjMyIEMgNDc0LjM2IDMwNi4zMiA0NzEuNzcgMzAxLjkzIDQ3MS43NyAyOTcuMTkgQyA0NzEuNzcgMjkyLjU1IDQ3NC4yOCAyODcuODcgNDgwLjE4IDI4Ny44NyBDIDQ4NS42OCAyODcuODcgNDg4LjM0IDI5MS45NCA0ODguMzQgMjk2Ljg2IEMgNDg4LjM0IDI5Ny40MCA0ODguMzEgMjk3Ljk0IDQ4OC4yNCAyOTguNTEgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNDk2Ljk0IDI5MS42NSBMIDQ5Ni45NCAzMDAuNjcgQyA0OTYuOTQgMzAyLjA4IDQ5Ny44MCAzMDIuNzIgNDk5LjIwIDMwMi43MiBDIDQ5OS44MiAzMDIuNzIgNTAwLjU3IDMwMi41OCA1MDEuMzYgMzAyLjMzIEwgNTAxLjM2IDMwNS43OCBDIDUwMC4yOCAzMDYuMTQgNDk5LjIwIDMwNi4zMiA0OTguMTIgMzA2LjMyIEMgNDk1LjE0IDMwNi4zMiA0OTIuNjIgMzA0Ljc3IDQ5Mi42MiAzMDEgTCA0OTIuNjIgMjkxLjY1IEwgNDg5Ljc1IDI5MS42NSBMIDQ4OS43NSAyODguMjMgTCA0OTIuNjIgMjg4LjIzIEwgNDkyLjYyIDI4NC4xMCBMIDQ5Ni45NCAyODAuOTAgTCA0OTYuOTQgMjg4LjIzIEwgNTAxLjM2IDI4OC4yMyBMIDUwMS4zNiAyOTEuNjUgWiBNIDQ5Ni45NCAyOTEuNjUgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNTAzLjY2IDMwMS4zNiBMIDUwNy4xMSAyOTkuODEgQyA1MDcuNTggMzAxLjEwIDUwOC41MSAzMDIuNzIgNTEwLjg5IDMwMi43MiBDIDUxMi45MCAzMDIuNzIgNTEzLjc2IDMwMS41NyA1MTMuNzYgMzAwLjY0IEMgNTEzLjc2IDI5Ny42NSA1MDQuNjMgMjk5LjYzIDUwNC42MyAyOTMuMDUgQyA1MDQuNjMgMjg5LjY0IDUwNy43MiAyODcuODcgNTExLjE0IDI4Ny44NyBDIDUxNC4xOSAyODcuODcgNTE2LjUzIDI4OS4zMSA1MTcuODYgMjkxLjcyIEwgNTE0LjUyIDI5My41NSBDIDUxMy45MSAyOTIuNDQgNTEyLjk0IDI5MS4yOSA1MTEgMjkxLjI5IEMgNTA5LjU5IDI5MS4yOSA1MDguNzMgMjkxLjk3IDUwOC43MyAyOTIuODAgQyA1MDguNzMgMjk1LjUgNTE4LjAxIDI5My45MSA1MTguMDEgMzAwLjM5IEMgNTE4LjAxIDMwNC41MiA1MTQuNDUgMzA2LjMyIDUxMS4xMCAzMDYuMzIgQyA1MDcuMzcgMzA2LjMyIDUwNC41MiAzMDQuMDUgNTAzLjY2IDMwMS4zNiAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA1MjEuNjcgMjgwLjkwIEwgNTI1Ljk5IDI4MC45MCBMIDUyNS45OSAyOTUuNDIgTCA1MzIuNSAyODguMjMgTCA1MzguMjggMjg4LjIzIEwgNTMxLjY3IDI5NS4xMCBMIDUzOS4wNCAzMDUuOTYgTCA1MzMuOTAgMzA1Ljk2IEwgNTI4LjcyIDI5Ny43NiBMIDUyNS45OSAzMDAuNzggTCA1MjUuOTkgMzA1Ljk2IEwgNTIxLjY3IDMwNS45NiBaIE0gNTIxLjY3IDI4MC45MCAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA1NTEuMDUgMjk4LjUxIEwgNTQ3LjIwIDI5OC41MSBDIDU0NS43MyAyOTguNTEgNTQ0Ljg3IDI5OC43MCA1NDQuMjkgMjk5LjEzIEMgNTQzLjgyIDI5OS40NSA1NDMuNTcgMjk5Ljk1IDU0My41NyAzMDAuNjAgQyA1NDMuNTcgMzAxLjg2IDU0NC42MiAzMDIuNjUgNTQ2LjM0IDMwMi42NSBDIDU0OC45MyAzMDIuNjUgNTUxLjA1IDMwMC44MiA1NTEuMDUgMjk4LjUxIE0gNTU1LjM3IDI5NC43OCBMIDU1NS4zNyAzMDUuOTYgTCA1NTEuNDEgMzA1Ljk2IEwgNTUxLjA1IDMwMy42NiBDIDU1MC4wMSAzMDUuMzEgNTQ3Ljk5IDMwNi4zMiA1NDUuNjYgMzA2LjMyIEMgNTQxLjkyIDMwNi4zMiA1MzkuMjYgMzAzLjkxIDUzOS4yNiAzMDAuNTMgQyA1MzkuMjYgMjk4LjQ0IDU0MC4xOSAyOTYuODYgNTQxLjkyIDI5Ni4wNyBDIDU0My4xMCAyOTUuNTMgNTQ0LjYyIDI5NS4yOCA1NDYuNjMgMjk1LjI4IEwgNTUxLjA1IDI5NS4yOCBMIDU1MS4wNSAyOTQuNzggQyA1NTEuMDUgMjkyLjgzIDU0OS43NiAyOTEuNjUgNTQ3LjcxIDI5MS42NSBDIDU0NS45MSAyOTEuNjUgNTQ0LjIyIDI5Mi41OCA1NDIuOTIgMjk0LjMxIEwgNTM5LjgwIDI5MS42OSBDIDU0MS45MiAyODkuMTMgNTQ0LjU0IDI4Ny44NyA1NDcuNzggMjg3Ljg3IEMgNTUyLjQ1IDI4Ny44NyA1NTUuMzcgMjkwLjUwIDU1NS4zNyAyOTQuNzggIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gMzkzLjI0IDMzOC40NyBMIDM4OS4zOSAzMzguNDcgQyAzODcuOTIgMzM4LjQ3IDM4Ny4wNSAzMzguNjUgMzg2LjQ4IDMzOS4wOCBDIDM4Ni4wMSAzMzkuNDAgMzg1Ljc2IDMzOS45MSAzODUuNzYgMzQwLjU1IEMgMzg1Ljc2IDM0MS44MSAzODYuODAgMzQyLjYwIDM4OC41MyAzNDIuNjAgQyAzOTEuMTIgMzQyLjYwIDM5My4yNCAzNDAuNzcgMzkzLjI0IDMzOC40NyBNIDM5Ny41NSAzMzQuNzMgTCAzOTcuNTUgMzQ1LjkxIEwgMzkzLjYwIDM0NS45MSBMIDM5My4yNCAzNDMuNjEgQyAzOTIuMTkgMzQ1LjI2IDM5MC4xOCAzNDYuMjcgMzg3Ljg1IDM0Ni4yNyBDIDM4NC4xMCAzNDYuMjcgMzgxLjQ0IDM0My44NiAzODEuNDQgMzQwLjQ4IEMgMzgxLjQ0IDMzOC40MCAzODIuMzggMzM2LjgyIDM4NC4xMCAzMzYuMDIgQyAzODUuMjkgMzM1LjQ4IDM4Ni44MCAzMzUuMjMgMzg4LjgyIDMzNS4yMyBMIDM5My4yNCAzMzUuMjMgTCAzOTMuMjQgMzM0LjczIEMgMzkzLjI0IDMzMi43OSAzOTEuOTQgMzMxLjYwIDM4OS44OSAzMzEuNjAgQyAzODguMTAgMzMxLjYwIDM4Ni40MSAzMzIuNTQgMzg1LjExIDMzNC4yNiBMIDM4MS45OCAzMzEuNjQgQyAzODQuMTAgMzI5LjA4IDM4Ni43MyAzMjcuODMgMzg5Ljk3IDMyNy44MyBDIDM5NC42NCAzMjcuODMgMzk3LjU1IDMzMC40NSAzOTcuNTUgMzM0LjczICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQwNS42MSAzMzQuNDQgQyA0MDUuNjEgMzM2LjEzIDQwNi42MSAzMzcuNTAgNDA4LjYzIDMzNy41MCBDIDQxMC42MCAzMzcuNTAgNDExLjU4IDMzNi4xNyA0MTEuNTggMzM0LjQ0IEMgNDExLjU4IDMzMi42MSA0MTAuNDYgMzMxLjQyIDQwOC42MyAzMzEuNDIgQyA0MDYuODAgMzMxLjQyIDQwNS42MSAzMzIuNjQgNDA1LjYxIDMzNC40NCBNIDQxMi43MyAzNDguNzEgQyA0MTIuNzMgMzQ3LjEwIDQwOS40OSAzNDcuMTcgNDA2LjQwIDM0Ni42MyBMIDQwNC44OSAzNDguMTAgQyA0MDQuODUgMzQ4LjIxIDQwNC44NSAzNDguMzIgNDA0Ljg1IDM0OC4zOSBDIDQwNC44NSAzNDkuOTAgNDA3LjA1IDM1MC4zNyA0MDkuMDYgMzUwLjM3IEMgNDEwLjg5IDM1MC4zNyA0MTIuNzMgMzQ5Ljk0IDQxMi43MyAzNDguNzEgTSA0MTcuMDQgMzQ4LjMyIEMgNDE3LjA0IDM1Mi4wMiA0MTMuNjYgMzUzLjYwIDQwOC44OCAzNTMuNjAgQyA0MDMuNTkgMzUzLjYwIDQwMC41NyAzNTEuNjYgNDAwLjU3IDM0OCBDIDQwMC41NyAzNDcuNTcgNDAwLjYxIDM0Ny4zOCA0MDAuNjUgMzQ3LjIwIEwgNDAzLjE2IDM0NS41OCBDIDQwMS45NCAzNDQuOTEgNDAxLjA4IDM0My43OSA0MDEuMDggMzQxLjk1IEMgNDAxLjA4IDM0MC40MSA0MDEuNjkgMzM5LjMwIDQwMi43MyAzMzguNDAgQyA0MDEuODMgMzM3LjI4IDQwMS4zMCAzMzUuODggNDAxLjMwIDMzNC4zMyBDIDQwMS4zMCAzMzAuNDkgNDA0LjYwIDMyNy44MyA0MDguNTUgMzI3LjgzIEMgNDEwLjEwIDMyNy44MyA0MTEuNTQgMzI4LjIyIDQxMi43MyAzMjguOTQgTCA0MTUuNDIgMzI2LjY0IEwgNDE3LjY5IDMyOS4zNyBMIDQxNS4xNCAzMzEuNDYgQyA0MTUuNjAgMzMyLjM1IDQxNS44OSAzMzMuNDAgNDE1Ljg5IDMzNC41NSBDIDQxNS44OSAzMzguNTAgNDEyLjU4IDM0MS4wMiA0MDguNzAgMzQxLjAyIEMgNDA3LjQ4IDM0MS4wMiA0MDYuMzMgMzQwLjc3IDQwNS4yOCAzNDAuMzMgQyA0MDQuOTYgMzQwLjU1IDQwNC43OCAzNDAuODQgNDA0Ljc4IDM0MS4yNyBDIDQwNC43OCAzNDQuNjkgNDE3LjA0IDM0MS40MiA0MTcuMDQgMzQ4LjMyICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQzMS40NiAzMzUuMjMgQyA0MzEuNDYgMzMyLjg2IDQyOS43MyAzMzEuNDIgNDI3LjQwIDMzMS40MiBDIDQyNC43MCAzMzEuNDIgNDIzLjQ4IDMzMy40MCA0MjMuMzAgMzM1LjIzIFogTSA0MzUuNDkgMzM4LjQ3IEwgNDIzLjMzIDMzOC40NyBDIDQyMy41MSAzNDAuODAgNDI0Ljk1IDM0Mi4zNSA0MjcuNzYgMzQyLjM1IEMgNDI5LjM0IDM0Mi4zNSA0MzAuNzggMzQxLjg1IDQzMi4wMCAzNDAuNDQgTCA0MzQuOTggMzQzLjA3IEMgNDMzLjA0IDM0NS4yMyA0MzAuNzAgMzQ2LjI3IDQyNy43MiAzNDYuMjcgQyA0MjEuNjEgMzQ2LjI3IDQxOS4wMiAzNDEuODkgNDE5LjAyIDMzNy4xNCBDIDQxOS4wMiAzMzIuNTAgNDIxLjU0IDMyNy44MyA0MjcuNDMgMzI3LjgzIEMgNDMyLjkzIDMyNy44MyA0MzUuNTkgMzMxLjg5IDQzNS41OSAzMzYuODIgQyA0MzUuNTkgMzM3LjM1IDQzNS41NiAzMzcuODkgNDM1LjQ5IDMzOC40NyAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0NTUuMDggMzM0LjQ4IEwgNDU1LjA4IDM0NS45MSBMIDQ1MC43NyAzNDUuOTEgTCA0NTAuNzcgMzM1LjU1IEMgNDUwLjc3IDMzNC4zMyA0NTAuNzcgMzMxLjYwIDQ0Ny41IDMzMS42MCBDIDQ0My40NyAzMzEuNjAgNDQzLjQ3IDMzNS42NiA0NDMuNDcgMzM4LjgzIEwgNDQzLjQ3IDM0NS45MSBMIDQzOS4xNiAzNDUuOTEgTCA0MzkuMTYgMzI4LjE5IEwgNDQzLjQ3IDMyOC4xOSBMIDQ0My40NyAzMzAuMjMgQyA0NDQuNzMgMzI4LjU1IDQ0Ni42NyAzMjcuODMgNDQ4LjgzIDMyNy44MyBDIDQ1Mi44MiAzMjcuODMgNDU1LjA4IDMzMC4yNyA0NTUuMDggMzM0LjQ4ICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQ1OC4xNyAzMzcuMTAgQyA0NTguMTcgMzMyLjQzIDQ2MC45NCAzMjcuODMgNDY2LjczIDMyNy44MyBDIDQ3MC4yNiAzMjcuODMgNDczLjAzIDMyOS41MSA0NzQuMzkgMzMzLjA0IEwgNDcwLjI5IDMzNC42NiBDIDQ2OS44MiAzMzIuNzkgNDY4LjUgMzMxLjYwIDQ2Ni43MyAzMzEuNjAgQyA0NjMuNzUgMzMxLjYwIDQ2Mi42MCAzMzQuMzAgNDYyLjYwIDMzNy4xMCBDIDQ2Mi42MCAzMzkuOTEgNDYzLjcxIDM0Mi41IDQ2Ni43MyAzNDIuNSBDIDQ2OC40NiAzNDIuNSA0NjkuODIgMzQxLjM0IDQ3MC4yOSAzMzkuNTEgTCA0NzQuMjEgMzQxLjAyIEMgNDczLjAzIDM0NC4zMyA0NzAuMjkgMzQ2LjI3IDQ2Ni43NyAzNDYuMjcgQyA0NjAuOTggMzQ2LjI3IDQ1OC4xNyAzNDEuNzggNDU4LjE3IDMzNy4xMCAiLz4KPHBhdGggZmlsbD0iIzAyNTI4QSIgZD0iTSA0NzcuNDggMzI4LjE5IEwgNDgxLjgwIDMyOC4xOSBMIDQ4MS44MCAzNDUuOTEgTCA0NzcuNDggMzQ1LjkxIFogTSA0NzcuMzcgMzIwLjg1IEwgNDgxLjkxIDMyMC44NSBMIDQ4MS45MSAzMjQuODQgTCA0NzcuMzcgMzI0Ljg0IFogTSA0NzcuMzcgMzIwLjg1ICIvPgo8cGF0aCBmaWxsPSIjMDI1MjhBIiBkPSJNIDQ4Ni43NiAzMjAuODUgTCA0OTEuMjkgMzIwLjg1IEwgNDkxLjI5IDMyNC44NCBMIDQ4Ni43NiAzMjQuODQgWiBNIDQ4NC4yNCAzNTMuMDcgTCA0ODQuMjQgMzQ5LjYxIEMgNDg0Ljc1IDM0OS43NiA0ODUuMjEgMzQ5LjgzIDQ4NS42MSAzNDkuODMgQyA0ODYuNDAgMzQ5LjgzIDQ4Ni44NyAzNDkuNTEgNDg2Ljg3IDM0OC43MSBMIDQ4Ni44NyAzMjguMTkgTCA0OTEuMTggMzI4LjE5IEwgNDkxLjE4IDM0OS4wMCBDIDQ5MS4xOCAzNTIuMTcgNDg5LjQyIDM1My42MCA0ODcuMDEgMzUzLjYwIEMgNDg2LjE5IDM1My42MCA0ODUuMjEgMzUzLjQyIDQ4NC4yNCAzNTMuMDcgIi8+CjxwYXRoIGZpbGw9IiMwMjUyOEEiIGQ9Ik0gNTA2LjM5IDMzOC40NyBMIDUwMi41NSAzMzguNDcgQyA1MDEuMDcgMzM4LjQ3IDUwMC4yMSAzMzguNjUgNDk5LjYzIDMzOS4wOCBDIDQ5OS4xNiAzMzkuNDAgNDk4LjkxIDMzOS45MSA0OTguOTEgMzQwLjU1IEMgNDk4LjkxIDM0MS44MSA0OTkuOTYgMzQyLjYwIDUwMS42OCAzNDIuNjAgQyA1MDQuMjcgMzQyLjYwIDUwNi4zOSAzNDAuNzcgNTA2LjM5IDMzOC40NyBNIDUxMC43MSAzMzQuNzMgTCA1MTAuNzEgMzQ1LjkxIEwgNTA2Ljc1IDM0NS45MSBMIDUwNi4zOSAzNDMuNjEgQyA1MDUuMzUgMzQ1LjI2IDUwMy4zMyAzNDYuMjcgNTAxLjAwIDM0Ni4yNyBDIDQ5Ny4yNiAzNDYuMjcgNDk0LjYwIDM0My44NiA0OTQuNjAgMzQwLjQ4IEMgNDk0LjYwIDMzOC40MCA0OTUuNTMgMzM2LjgyIDQ5Ny4yNiAzMzYuMDIgQyA0OTguNDQgMzM1LjQ4IDQ5OS45NiAzMzUuMjMgNTAxLjk3IDMzNS4yMyBMIDUwNi4zOSAzMzUuMjMgTCA1MDYuMzkgMzM0LjczIEMgNTA2LjM5IDMzMi43OSA1MDUuMTAgMzMxLjYwIDUwMy4wNSAzMzEuNjAgQyA1MDEuMjUgMzMxLjYwIDQ5OS41NiAzMzIuNTQgNDk4LjI2IDMzNC4yNiBMIDQ5NS4xNCAzMzEuNjQgQyA0OTcuMjYgMzI5LjA4IDQ5OS44OCAzMjcuODMgNTAzLjEyIDMyNy44MyBDIDUwNy43OSAzMjcuODMgNTEwLjcxIDMzMC40NSA1MTAuNzEgMzM0LjczICIvPgo8cGF0aCBmaWxsPSIjN0ZCRTQxIiBkPSJNIDUyMi4yMSAzMzguODMgTCA1MjYuNjcgMzM3LjcxIEMgNTI3IDM0MC41MSA1MjguOTcgMzQyLjIxIDUzMS44OSAzNDIuMjEgQyA1MzQuNDAgMzQyLjIxIDUzNi4wMiAzNDAuOTUgNTM2LjAyIDMzOS4wMSBDIDUzNi4wMiAzMzcuMjggNTM0LjczIDMzNi4yMCA1MzEuMDIgMzM0LjczIEMgNTI1Ljc3IDMzMi42OCA1MjMuOTAgMzMwLjc3IDUyMy45MCAzMjcuMzkgQyA1MjMuOTAgMzIzLjI2IDUyNy4wMyAzMjAuNDkgNTMxLjcxIDMyMC40OSBDIDUzNS4wOCAzMjAuNDkgNTM3Ljc1IDMyMi4wNCA1MzkuMzMgMzI0Ljg4IEwgNTM1LjU5IDMyNy4xOCBDIDUzNC43MyAzMjUuNDkgNTMzLjI1IDMyNC40OCA1MzEuNTYgMzI0LjQ4IEMgNTI5Ljc2IDMyNC40OCA1MjguNDAgMzI1LjY3IDUyOC40MCAzMjcuMTggQyA1MjguNDAgMzI4LjY2IDUyOS42MiAzMjkuNjIgNTMzLjM2IDMzMS4xMCBDIDUzOC43NSAzMzMuMTUgNTQwLjUxIDMzNS4wMiA1NDAuNTEgMzM4LjYxIEMgNTQwLjUxIDM0My4xMCA1MzYuOTUgMzQ2LjIwIDUzMS44MSAzNDYuMjAgQyA1MjYuODIgMzQ2LjIwIDUyMi45MyAzNDMuMjEgNTIyLjIxIDMzOC44MyAiLz4KPHBhdGggZmlsbD0iIzdGQkU0MSIgZD0iTSA1NDMuOTMgMzIwLjg1IEwgNTQ4LjQ2IDMyMC44NSBMIDU0OC40NiAzMjQuODQgTCA1NDMuOTMgMzI0Ljg0IFogTSA1NDEuNDEgMzUzLjA3IEwgNTQxLjQxIDM0OS42MSBDIDU0MS45MiAzNDkuNzYgNTQyLjM4IDM0OS44MyA1NDIuNzggMzQ5LjgzIEMgNTQzLjU3IDM0OS44MyA1NDQuMDQgMzQ5LjUxIDU0NC4wNCAzNDguNzEgTCA1NDQuMDQgMzI4LjE5IEwgNTQ4LjM1IDMyOC4xOSBMIDU0OC4zNSAzNDkuMDAgQyA1NDguMzUgMzUyLjE3IDU0Ni41OSAzNTMuNjAgNTQ0LjE4IDM1My42MCBDIDU0My4zNSAzNTMuNjAgNTQyLjM4IDM1My40MiA1NDEuNDEgMzUzLjA3ICIvPgo8cGF0aCBmaWxsPSIjN0ZCRTQxIiBkPSJNIDU2NC4zOSAzMzUuMjMgQyA1NjQuMzkgMzMyLjg2IDU2Mi42NiAzMzEuNDIgNTYwLjMyIDMzMS40MiBDIDU1Ny42MyAzMzEuNDIgNTU2LjQxIDMzMy40MCA1NTYuMjMgMzM1LjIzIFogTSA1NjguNDEgMzM4LjQ3IEwgNTU2LjI2IDMzOC40NyBDIDU1Ni40NCAzNDAuODAgNTU3Ljg4IDM0Mi4zNSA1NjAuNjkgMzQyLjM1IEMgNTYyLjI3IDM0Mi4zNSA1NjMuNzEgMzQxLjg1IDU2NC45MiAzNDAuNDQgTCA1NjcuOTEgMzQzLjA3IEMgNTY1Ljk3IDM0NS4yMyA1NjMuNjMgMzQ2LjI3IDU2MC42NSAzNDYuMjcgQyA1NTQuNTQgMzQ2LjI3IDU1MS45NSAzNDEuODkgNTUxLjk1IDMzNy4xNCBDIDU1MS45NSAzMzIuNTAgNTU0LjQ2IDMyNy44MyA1NjAuMzYgMzI3LjgzIEMgNTY1Ljg2IDMyNy44MyA1NjguNTIgMzMxLjg5IDU2OC41MiAzMzYuODIgQyA1NjguNTIgMzM3LjM1IDU2OC40OSAzMzcuODkgNTY4LjQxIDMzOC40NyAiLz4KPHBhdGggZmlsbD0iIzdGQkU0MSIgZD0iTSA1NjkuMzkgMzI4LjE5IEwgNTc0LjEwIDMyOC4xOSBMIDU3OC4zNyAzNDAuMzAgTCA1ODIuNzMgMzI4LjE5IEwgNTg3LjQwIDMyOC4xOSBMIDU4MC4xNyAzNDUuOTEgTCA1NzYuNjEgMzQ1LjkxIFogTSA1NjkuMzkgMzI4LjE5ICIvPgo8cGF0aCBmaWxsPSIjN0ZCRTQxIiBkPSJNIDYwMC4xNiAzMzUuMjMgQyA2MDAuMTYgMzMyLjg2IDU5OC40NCAzMzEuNDIgNTk2LjEwIDMzMS40MiBDIDU5My40MSAzMzEuNDIgNTkyLjE4IDMzMy40MCA1OTIuMDAgMzM1LjIzIFogTSA2MDQuMTkgMzM4LjQ3IEwgNTkyLjA0IDMzOC40NyBDIDU5Mi4yMiAzNDAuODAgNTkzLjY2IDM0Mi4zNSA1OTYuNDYgMzQyLjM1IEMgNTk4LjA0IDM0Mi4zNSA1OTkuNDggMzQxLjg1IDYwMC43MCAzNDAuNDQgTCA2MDMuNjkgMzQzLjA3IEMgNjAxLjc1IDM0NS4yMyA1OTkuNDEgMzQ2LjI3IDU5Ni40MiAzNDYuMjcgQyA1OTAuMzIgMzQ2LjI3IDU4Ny43MyAzNDEuODkgNTg3LjczIDMzNy4xNCBDIDU4Ny43MyAzMzIuNTAgNTkwLjI0IDMyNy44MyA1OTYuMTQgMzI3LjgzIEMgNjAxLjY0IDMyNy44MyA2MDQuMzAgMzMxLjg5IDYwNC4zMCAzMzYuODIgQyA2MDQuMzAgMzM3LjM1IDYwNC4yNiAzMzcuODkgNjA0LjE5IDMzOC40NyAiLz4KPHBhdGggZmlsbD0iIzdGQkU0MSIgZD0iTSA2MjAuMzMgMzI4LjgzIEwgNjE4LjI1IDMzMi42NCBDIDYxNy42NCAzMzIuMjUgNjE2Ljk2IDMzMi4wMyA2MTYuMDkgMzMyLjAzIEMgNjEzLjQ3IDMzMi4wMyA2MTIuMTcgMzMzLjY1IDYxMi4xNyAzMzcgTCA2MTIuMTcgMzQ1LjkxIEwgNjA3Ljg2IDM0NS45MSBMIDYwNy44NiAzMjguMTkgTCA2MTIuMjEgMzI4LjE5IEwgNjEyLjIxIDMzMS4yMSBDIDYxMi45NiAzMjkuMDEgNjE0Ljk0IDMyNy44MyA2MTYuOTYgMzI3LjgzIEMgNjE4LjE0IDMyNy44MyA2MTkuMTkgMzI4LjExIDYyMC4zMyAzMjguODMgIi8+Cjwvc3ZnPg==" width="196" height="70" alt="Regionalna energetska agencija Sjever, naslovnica prototipa"></a>
+<p class="meta">Prototip · pregled predložaka · 17. 12. 2026.</p></div></header>
+<main id="sadrzaj">
+  <header class="wrap page-head">
+    <p class="eyebrow">Nova web stranica REA Sjever · prototip</p>
+    <h1>Pregled predložaka</h1>
+    <p class="lead">40 predložaka u jednom sustavu oblikovanja. Svi su statični HTML prototipi s uzorkom sadržaja; u produkcijskoj stranici sadržaj dolazi iz WordPressa.</p>
+    <p class="mt-4">Što je dobro znati pri pregledu:</p>
+    <ul class="checks mt-2">
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><span class="ph">[u pripremi]</span> i <span class="ph">[PROVJERITI]</span> označavaju sadržaj koji agencija još mora potvrditi. Ništa od toga nije objavljeno.</span></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Filtri, pretraga i obrazac pokazuju izgled i ponašanje, ali nisu povezani s bazom podataka ni s e-poštom.</span></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Obavijest o kolačićima pokaže se uz <a href="naslovnica.html?kolacici">?kolacici</a> na adresi stranice.</span></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Mali zaslon provjerite sužavanjem prozora na 390 px: izbornik, filtri i tablice se slažu za mobitel.</span></li>
+    </ul>
+    <p class="link-row mt-4"><a class="tlink" href="komponente.html">Komponente i stanja (design system) <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </header>
+  <div class="wrap">
+<section class="rgroup" aria-labelledby="g0"><h2 id="g0">Naslovnica i stranice po publici <span class="meta">4</span></h2><table class="table table--stack idx"><caption class="vh">Naslovnica i stranice po publici</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="naslovnica.html">Naslovnica</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T1</span></td><td data-l="Sadržaj"><span class="cell">Za koga radimo, što trebate riješiti, aktualno, usluge u 4 grupe, karta suradnje, alati, projekti, novosti, kontakt.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="publika-gradovi-i-opcine.html">Gradovi i općine</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T2</span></td><td data-l="Sadržaj"><span class="cell">Zadaci općine, što općina mora po zakonu, usluge, reference, kontakt.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="publika-javne-ustanove.html">Javne ustanove</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T2</span></td><td data-l="Sadržaj"><span class="cell">Zadaci ustanove, rokovi, kako se ustanova uključuje u nabavu, česta pitanja.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="publika-gradani.html">Građani</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T2</span></td><td data-l="Sadržaj"><span class="cell">Jednostavan jezik; „Gdje živite?”, status poziva, kako do besplatnog savjeta.</span></td></tr></tbody></table></section><section class="rgroup" aria-labelledby="g1"><h2 id="g1">Usluge, vodiči i dokazi <span class="meta">4</span></h2><table class="table table--stack idx"><caption class="vh">Usluge, vodiči i dokazi</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-ojn.html">Usluga (primjer: objedinjena javna nabava)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Ukratko s jednim glavnim gumbom, koraci s „tko radi”, rokovi, reference, česta pitanja, obrazac iskaza interesa.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="vodic.html">Vodič</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T9</span></td><td data-l="Sadržaj"><span class="cell">Kratki odgovor, za koga vrijedi, koraci, dokumenti, česte pogreške, izvori.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="reference.html">Reference: popis</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T4</span></td><td data-l="Sadržaj"><span class="cell">Filtar, brzi izbor po županijama, tablica s paginacijom.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="referenca-secap-sredisnja-podravina.html">Studija slučaja (primjer: zajednički SECAP, 7 općina)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T5</span></td><td data-l="Sadržaj"><span class="cell">Polazište, napravljeno, rezultat, karta, uloga agencije.</span></td></tr></tbody></table></section><section class="rgroup" aria-labelledby="g2"><h2 id="g2">Projekti i novosti <span class="meta">4</span></h2><table class="table table--stack idx"><caption class="vh">Projekti i novosti</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="projekti.html">Projekti: popis</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T6</span></td><td data-l="Sadržaj"><span class="cell">Filtar (status, uloga, program, tema), tablica sa statusom izračunatim iz datuma.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="projekt.html">Projekt (primjer: REDESIGN)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T7</span></td><td data-l="Sadržaj"><span class="cell">Ostvareno i planirano strogo odvojeno; oznaka financiranja ovisi o izboru programa.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="novosti.html">Novosti: popis</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T8</span></td><td data-l="Sadržaj"><span class="cell">Filtar, kronološki popis, paginacija, za medije.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="vijest.html">Vijest</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T8</span></td><td data-l="Sadržaj"><span class="cell">Vijest bez slike kao normalan slučaj; povezano (projekt, usluga, publika).</span></td></tr></tbody></table></section><section class="rgroup" aria-labelledby="g3"><h2 id="g3">Servisni i okvirni predlošci <span class="meta">10</span></h2><table class="table table--stack idx"><caption class="vh">Servisni i okvirni predlošci</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="dokumenti.html">Službeni dokumenti</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T10</span></td><td data-l="Sadržaj"><span class="cell">Filtar, tablica s formatom i veličinom, pristup informacijama.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="kontakt.html">Kontakt i obrazac</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T11</span></td><td data-l="Sadržaj"><span class="cell">Kanali i uredi, brži putovi, obrazac s porukama o greškama i potvrdom.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="alati.html">Alati: popis</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T12</span></td><td data-l="Sadržaj"><span class="cell">Alati po korisniku, kako koristimo AI.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="alat-pitai.html">Alat (primjer: PITAI)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T12</span></td><td data-l="Sadržaj"><span class="cell">Tehnički list, što radi i što ne radi, statični primjer razgovora, kako se uvodi.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="javni-pozivi.html">Status javnih poziva</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T13</span></td><td data-l="Sadržaj"><span class="cell">Značenje statusa, filtar publike, pozivi grupirani po statusu.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="pretraga.html">Pretraga: rezultati</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T14</span></td><td data-l="Sadržaj"><span class="cell">Rezultati po vrsti, isticanje pojma, sinonimi.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="pretraga-prazno.html">Pretraga: bez rezultata</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T14</span></td><td data-l="Sadržaj"><span class="cell">Savjeti, prečaci prema publici, kontakt.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="404.html">Stranica nije pronađena</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T15</span></td><td data-l="Sadržaj"><span class="cell">Poruka, pretraga, prečaci, kontakt.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="en-naslovnica.html">Naslovnica na engleskom</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T16</span></td><td data-l="Sadržaj"><span class="cell">Za partnere; vlastito EN zaglavlje i podnožje, bez miješanja jezika.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="izjava-o-pristupacnosti.html">Izjava o pristupačnosti</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T17</span></td><td data-l="Sadržaj"><span class="cell">Struktura prema zakonu; podaci koje agencija mora potvrditi označeni su.</span></td></tr></tbody></table></section><section class="rgroup" aria-labelledby="g4"><h2 id="g4">Usluge i građani: sadržaj iz 02_strategija/sadrzaj/ (I1-A3b) <span class="meta">10</span></h2><table class="table table--stack idx"><caption class="vh">Usluge i građani: sadržaj iz 02_strategija/sadrzaj/ (I1-A3b)</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-secap.html">Usluga: SECAP</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Drugi primjer usluge: rokovi prema Sporazumu gradonačelnika, što dobivate, reference, brojka 23.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-plan-rasvjete.html">Usluga: plan rasvjete</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Zakonska osnova (NN 14/19), dva dokumenta, reference; rok označen kao provjera.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-akcijski-plan-energetske-ucinkovitosti.html">Usluga: akcijski plan EnU</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Upozorenje: zakonska osnova se provjerava (NN 155/25).</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-isge.html">Usluga: ISGE</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Tablica obveza iz NN 155/25, što dobivate, česta pitanja.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-klimatsko-potvrdivanje.html">Usluga: klimatsko potvrđivanje</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Treći primjer usluge: javni i privatni investitori, reference po sektoru, brojka 50+.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluga-strategija-zelene-urbane-obnove.html">Usluga: strategija zelene urbane obnove</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3</span></td><td data-l="Sadržaj"><span class="cell">Bez bloka Reference i zakonske osnove dok ih nositelj ne potvrdi.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="savjetovanje.html">Besplatno savjetovanje i tok „Zakažite savjetovanje”</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3b</span></td><td data-l="Sadržaj"><span class="cell">Tko ima pravo, teme, četiri koraka, obrazac s temom i mjestom (?tema=, ?grad=).</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="vodic-visestambene.html">Vodič: obnova višestambene zgrade</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T9</span></td><td data-l="Sadržaj"><span class="cell">Status financiranja (zatvoreno, najavljeno), koraci, kako pomažemo, radionica.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="dogadaj-radionica-visestambene.html">Događaj u stanju „održano” (radionica 16. 12. 2026.)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T18</span></td><td data-l="Sadržaj"><span class="cell">Bez prijave: materijali, poveznice na vodič i savjetovanje.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="dogadaj-primjer-prijave-otvorene.html">Događaj u stanju „prijave otvorene” (primjer, nije stvarni događaj)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T18</span></td><td data-l="Sadržaj"><span class="cell">Obrazac prijave s provjerom; označen kao primjer.</span></td></tr></tbody></table></section><section class="rgroup" aria-labelledby="g5"><h2 id="g5">Iteracija 1: novi predlošci (struktura iz I1-A3a, sadržaj iz I1-A3b) <span class="meta">8</span></h2><table class="table table--stack idx"><caption class="vh">Iteracija 1: novi predlošci (struktura iz I1-A3a, sadržaj iz I1-A3b)</caption><thead><tr><th scope="col">Predložak</th><th scope="col">Oznaka</th><th scope="col">Što pokazuje</th></tr></thead><tbody><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="usluge.html">Usluge: katalog</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T3a</span></td><td data-l="Sadržaj"><span class="cell">Sve usluge u 4 grupe + građani i poduzeća; filtar publike (radi i bez JS-a); upit uz svaku uslugu.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="publika-poduzeca.html">Poduzeća</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T2</span></td><td data-l="Sadržaj"><span class="cell">Klimatsko potvrđivanje kao potvrđena usluga; druge dvije usluge samo kao naziv s oznakom provjere (ADR-026).</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="javni-poziv-enu-5-26.html">Javni poziv: detalj (primjer: EnU-5/26)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T13a</span></td><td data-l="Sadržaj"><span class="cell">Kratki odgovor, status i rok, tko se može prijaviti, koraci s „tko radi”, savjetovanje, izvori.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="tim.html">Tim i stručnost</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T19</span></td><td data-l="Sadržaj"><span class="cell">Tko vodi koju uslugu, ljudi bez fotografija: imena, uloge i kontakti, grupirani po području rada.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="za-medije.html">Za medije</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T20</span></td><td data-l="Sadržaj"><span class="cell">Nikola Terzić na prvom ekranu, činjenice s datumom, logotipi za preuzimanje, priopćenja, teme i stručnjaci.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="o-agenciji.html">O agenciji</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T21</span></td><td data-l="Sadržaj"><span class="cell">Roditelj izbornika; brojke s definicijom, stanjem i izvorom (jedan izvor za cijelu stranicu).</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="en-o-nama.html">About (EN)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T16a</span></td><td data-l="Sadržaj"><span class="cell">Who we are, expertise, team, tools, contact for project cooperation.</span></td></tr><tr><th scope="row" data-l="Predložak"><span class="cell"><a href="en-projekt.html">Project (EN, REDESIGN)</a></span></th><td data-l="Oznaka" class="num"><span class="cell">T16b</span></td><td data-l="Sadržaj"><span class="cell">Isti zapis Projekt kao HR stranica; ostvareno i planirano odvojeno.</span></td></tr></tbody></table></section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><div class="foot__bottom"><p>© 2026. Regionalna energetska agencija Sjever · prototip, nije objavljen</p></div></div></footer>
+</body>
+</html>
