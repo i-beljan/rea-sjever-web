@@ -36,3 +36,15 @@ razlog odabira: hrvatska regionalna energetska agencija (Sjeverozapadna Hrvatska
 
 ## Primjenjivost za REA Sjever: SREDNJA do VISOKA
 Razlog (preporuka): dobar uzor za brojčano predstavljanje projekata i istaknute osnivače; ne preuzeti izostanak ulaza po publici. Usporedba važna jer korisnici JLS poznaju REGEA.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/regea.org-desktop.jpg), [mobitel](../snimke/regea.org-mobile.jpg), [podstranica Energija desktop](../snimke/regea.org-energija-desktop.jpg), [mobitel](../snimke/regea.org-energija-mobile.jpg).
+- **Prvi dojam (činjenica):** hero preko cijelog ekrana: lijeva polovica zasićeno plava s ogromnim bijelim sažetim naslovom "Rethinking energy", desna polovica zračna fotografija solarnog polja. Izbornik tankim svijetlim slovima preko fotografije, bijela "pilula" "Pošalji upit" kao stalni CTA u zaglavlju.
+- **Hijerarhija i tipografija:** snažan vizualni identitet, ali hero (cijeli prvi ekran) kaže samo englesku krilaticu i jednu rečenicu; "Što radimo?" počinje tek ispod pregiba. Tanki izbornik preko fotografije teže se čita na svijetlim dijelovima slike (procjena).
+- **Boja:** monokromna plava s bijelim tekstom, fotografija zelena; dosljedno na podstranici (isti plavi/fotografija hero).
+- **Kolačići:** kartica lijevo dolje s tri jednaka gumba: "Postavke", "Odbij sve", "Prihvati sve". Najbolja praksa među snimljenima.
+- **Pristupačnost:** plutajući tamni gumb "Pristupačnost" s desne strane.
+- **Mobitel:** plavi hero s naslovom i hamburger ikonom (svijetloplava na plavom, mala), fotografija ispod; prvi ekran ne sadrži CTA (CTA "Pošalji upit" nije vidljiv u zaglavlju na mobitelu; sadržaj hamburgera nije otvaran, neprovjereno). Podstranica: naslov "Energija" je blago uvučen u odnosu na tekst ispod (nepodudarni rub).
+- **Uočeni problemi (procjena):** puni hero troši cijeli prvi ekran; izbornik slabog kontrasta preko slike; nema vidljivog CTA na mobitelu.
+- **Preporuka:** preuzeti stalni CTA u zaglavlju i jednako vrijedne gumbe kolačića; hero ograničiti na oko 60 % visine i dodati opis usluga ispod naslova.

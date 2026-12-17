@@ -32,3 +32,6 @@ Obrasci studije slučaja i CTA po publici: visoka/srednja. Globalna navigacija, 
 - Analiza je s tekstualnih izvadaka (WebFetch); **nisu provjereni**: JSON-LD, brzina, mobilni prikaz, vizualni dojam, stvarna pristupačnost. Nema snimki.
 - Nijedna tvrdnja o poslovnom uspjehu ili nagradama (osim Rambollove navedene nagrade u izvoru) nije provjeravana.
 - Guidehouse nije dohvaćen; zamijenjen Sweco i Enerdata. Uzorak ima mali udio hrvatskih i malih tvrtki (samo EIHP, Element).
+
+## Dopuna (preglednik, 17. 12. 2026.)
+Vizualno provjereni [Ramboll](stranice/K2-ramboll.com.md), [Enerdata](stranice/K2-enerdata.net.md) i [EIHP](stranice/K2-eihp.hr.md) (500 px mobilni prikaz). Ramboll: stalni plutajući "Contact us", kontrola pauze na karuselu, ali vrlo tanki naslovi na fotografijama. Enerdata: dva CTA u heroju, ali asimetričan pristanak za kolačiće i prazan hero do učitavanja slike. EIHP: blok s brojkama je snažan; međuekran bot-provjere pri prvom učitavanju, nema "odbij" za kolačiće, tanak font i praznine na podstranici.

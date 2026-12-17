@@ -41,7 +41,7 @@ Definicije podagenata: `/home/claude/.claude/agents/rea-a*.md`. Ako ih okruženj
 2. Agent čita samo navedene ulaze, piše samo u svoju mapu.
 3. Svaki izlaz počinje zaglavljem iz `HANDOFF_PREDLOZAK.md` (status, ulazi, izlazi, činjenice / pretpostavke / preporuke / procjene, otvorena pitanja).
 4. A0 dobiva natrag samo sažetak (≤ 400 riječi) i putanje; puni nalazi ostaju u datotekama.
-5. A0 bilježi svaku značajnu odluku u `ODLUKE.md`, napredak u `STATUS.md`, iteracije u `ITERACIJE.md`.
+5. A0 bilježi svaku značajnu odluku u `DECISION_LOG.md`, napredak u `PROJECT_STATUS.md`, iteracije u `ITERACIJE.md`.
 6. Neslaganje između agenata: A0 traži od obiju strana argument s dokazom u jednoj datoteci, odlučuje i bilježi ADR. Strateška neslaganja idu naručitelju.
 
 ## 4. Pravila rada (za sve agente)

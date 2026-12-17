@@ -36,3 +36,15 @@ razlog odabira: državna agencija (Donja Austrija) s tri ulaza po publici, širo
 
 ## Primjenjivost za REA Sjever: SREDNJA
 Razlog (preporuka): vrijedi preuzeti ulaze po publici, alatnu traku pristupačnosti i strukturirane podatke; izbjeći rascjepkanost na više domena i izostanak brojki. Opseg tema je širi od REA Sjever.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/enu.at-desktop.jpg), [mobitel](../snimke/enu.at-mobile.jpg), [podstranica Gemeinden & Regionen desktop](../snimke/enu.at-gemeinden-desktop.jpg), [mobitel](../snimke/enu.at-gemeinden-mobile.jpg).
+- **Prvi dojam (činjenica):** žuta obavijest preko cijele širine (zatvara se), plava traka s pretragom i društvenim mrežama, žuti kvadrat s logotipom, crni podebljani izbornik s padajućim strelicama i istaknutim plavim gumbom "eNu Akademie". Hero: fotografija preko cijele širine, naslov u tri plave zaobljene oznake (bijeli tekst), desno.
+- **Hijerarhija:** odmah ispod herojа tri velike plave stavke "Privatpersonen | Gemeinden & Regionen | Unternehmen" sa strelicom; najjasniji put po publici među svim snimljenim agencijama. Žuta kartica s naslovom u serifnom (slab-serif) pismu.
+- **Tipografija i boja:** kombinacija serifnog naslova i groteskog teksta; paleta plava, žuta i bijela, snažan kontrast (procjena, nije mjereno). Na podstranici sivi uvodni okvir, plava kartica s kosim izrezom slike.
+- **Gustoća:** srednja; podstranica za općine je duga, ali strukturirana u kartice s imenovanim uslugama i oznakom "kostenlos".
+- **Mobitel:** izbornik u hamburgeru, pretraga uvijek vidljiva; tri ulaza po publici slažu se u velike retke za dodir (dobro). Hero se smanji na malu sliku s oznakama. Plutajući gumb pristupačnosti (OneTap) u donjem desnom kutu na mobitelu prekriva dio sadržaja.
+- **Kolačići:** banner nije prikazan u ovoj sesiji (neprovjereno zašto).
+- **Uočeni problemi (procjena):** gornja žuta obavijest i plava traka troše visinu na malom ekranu; plutajući gumb prekriva sadržaj.
+- **Preporuka:** preuzeti obrazac "tri ulaza ispod herojа" i serifni naslov kao izdvojen identitet; plutajući alat pristupačnosti smjestiti u zaglavlje.

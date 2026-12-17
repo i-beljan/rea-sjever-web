@@ -20,5 +20,5 @@ Usluge bez opisa (IRENA); duplicirani izbornici (REGEA, IRENA); prazne poveznice
 ## Primjenjivost za REA Sjever (preporuka)
 Visoka: Energieinstitut (IA po publici), Energy Saving Trust (stranica usluge za JLS). Srednja do visoka: REGEA, KEA-BW. Srednja: eNu, Energap. Niska/upozorenje: IRENA, KSSENA. Brojke referenci REA Sjever treba preuzeti iz ulazi/ ili s rea-sjever.hr, inače [PROVJERITI].
 
-## Otvoreno
-Za sljedeći korak potrebna preglednička provjera (CWV, kontrast, mobilni prikaz) barem za Energieinstitut, EST i REGEA; dodati Energieagentur Steiermark i REA Kvarner kad budu dostupni.
+## Dopuna (preglednik, 17. 12. 2026.)
+Provjereni vizualni dojam i mobilni prikaz (500 px, najmanja dopuštena širina) za Energieinstitut, eNu, Energy Saving Trust i REGEA; dodani [Energie Agentur Steiermark](stranice/K1-ea-stmk.at.md) i [SEAI](stranice/K1-seai.ie.md). Novo: (1) najčišći put po publici je eNu (tri velike stavke ispod herojа, na mobitelu veliki retci); (2) kolačići: REGEA ima tri jednaka gumba, Energieinstitut "Alle ablehnen" odmah, Energy Saving Trust nema "odbij" na prvoj razini; (3) REGEA ima stalni CTA "Pošalji upit", ali hero zauzima cijeli ekran, a izbornik je tanak preko fotografije; (4) Energieinstitut na mobitelu ima dvostruki izbornik (traka koja se skrola + MENÜ) i prekinut telefonski broj; (5) Steiermark ima zaseban općinski izbornik, ali nema dokaza učinka i ima neispunjene predloške u banneru. Preostaje neprovjereno: kontrast (mjerenje), brzina i CWV.

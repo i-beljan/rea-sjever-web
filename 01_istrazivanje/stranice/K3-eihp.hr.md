@@ -36,3 +36,6 @@ EIHP ima jasne glavne rubrike, ali usluge sakriva pod "O nama", mnogo generički
 
 ## Za sljedećeg agenta
 Koristiti popis "loše prakse" kao kontrolnu listu za vlastiti audit nove stranice.
+
+## Vizualna i mobilna provjera (dopuna)
+Isti rezultati kao za [K2-eihp.hr.md](K2-eihp.hr.md) (ista domena, ista provjera); vidi taj odjeljak i snimke eihp.hr-*.jpg u mapi ../snimke/.

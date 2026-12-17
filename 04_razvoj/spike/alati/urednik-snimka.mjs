@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);
+const pw = require('/opt/npm-tools/node_modules/playwright'); const fs = require('fs');
+const b = await pw.chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });
+await ctx.addCookies(JSON.parse(fs.readFileSync('/tmp/kolacici-urednica.json', 'utf8')));
+const p = await ctx.newPage();
+await p.goto('http://localhost:8881/wp-admin/post-new.php?post_type=projekt', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+const zatvori = p.getByRole('button', { name: /Close|Zatvori/ }).first(); if (await zatvori.isVisible().catch(()=>false)) await zatvori.click();
+await p.waitForTimeout(500);
+await p.screenshot({ path: 'snimke/A-urednik-projekt.png' });
+const dopusteni = await p.evaluate(() => wp.data.select('core/block-editor').getSettings().allowedBlockTypes);
+const ukupno = await p.evaluate(() => wp.blocks.getBlockTypes().length);
+console.log('registrirano blokova:', ukupno, '| dopušteno urednici:', Array.isArray(dopusteni) ? dopusteni.length + ' – ' + dopusteni.join(', ') : dopusteni);
+await b.close();

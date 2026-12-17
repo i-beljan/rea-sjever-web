@@ -41,3 +41,15 @@ razlog odabira: regionalna agencija (Vorarlberg) s jasnom podjelom publike (gra�
 
 ## Primjenjivost za REA Sjever: VISOKA
 Razlog (preporuka): ista logika "ulaz po publici" prirodno pokriva REA Sjever (JLS-ovi, građani/suvlasnici, poduzeća); poseban općinski paket s timom i programom odgovara usluzi SECAP/ISGE/OJN. Izbjeći: naslovnicu pretežno za jednu publiku ako je glavni klijent JLS.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/energieinstitut.at-desktop.jpg), [mobitel](../snimke/energieinstitut.at-mobile.jpg), [podstranica Energieberatung desktop](../snimke/energieinstitut.at-podstranica-desktop.jpg), [podstranica mobitel](../snimke/energieinstitut.at-podstranica-mobile.jpg).
+- **Prvi dojam (činjenica):** svijetla, zračna stranica; zaobljena siva traka s izbornikom po publici (aktivna stavka crvena "pilula"), polje za pretragu uz izbornik; hero je podijeljen: naslov lijevo, kampanjska slika (Speicheraktion 26/27, oznaka "KI generiert") desno.
+- **Hijerarhija i tipografija:** vrlo krupan podebljani groteskni naslov, na podstranici uvodni odlomak oko 30 px; jasna hijerarhija H1 > uvod > "pilule" sidra. Podstranica ima breadcrumb, kružnu zelenu značku "gratis!" za Klimafit-Gebäudeberatung.
+- **Boja:** crvena (CTA, aktivna stavka), zelena (značka, logotip), crno-bijela osnova; dosljedno.
+- **Gustoća:** niska do srednja, puno bijelog prostora. Na desktopu je gornji lijevi dio heroja prazan (naslov je spušten na dno), CTA "Jetzt informieren!" pada na rub prvog ekrana (visina 900 px).
+- **Kolačići:** ispod na dnu; "Alle ablehnen" ima jednaku težinu kao "Alle akzeptieren" (jedan klik; prihvati je ispunjen gumb, odbij samo obris). Dobra praksa.
+- **Mobitel:** izbornik po publici je vodoravna traka koja se skrola s vidljivom klizaonom i odrezanom stavkom ("KIGA & SC..."), uz zasebni gumb "MENÜ"; slabo otkriva četvrti ulaz. Naslov i CTA su iznad pregiba na naslovnici. Telefonski broj u uvodu pada na dva retka usred broja ("202-" / "112"), što otežava poziv.
+- **Uočeni problemi (procjena):** hero promovira kampanju, ne instituciju; dvostruki izbornik na mobitelu (traka + MENÜ); prekinut telefonski broj.
+- **Preporuka za REA Sjever:** izbornik po publici kao fiksni sloj, ali na mobitelu u jednom izborniku; telefon kao poveznica "tel:" bez prijeloma broja.

@@ -32,3 +32,14 @@ razlog odabira: vodeća britanska organizacija za savjetovanje o energiji, jasno
 
 ## Primjenjivost za REA Sjever: VISOKA (za stranicu usluge za JLS)
 Razlog (preporuka): obrazac stranice za lokalne vlasti i obrazac upita izravno su prenosivi; agencija ima više dokumentiranih referenci (projekti, SECAP, ISGE) koje treba pretvoriti u studije slučaja s brojkama [PROVJERITI brojke prije objave].
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/energysavingtrust.org.uk-desktop.jpg), [mobitel](../snimke/energysavingtrust.org.uk-mobile.jpg), [podstranica Energy at home desktop](../snimke/energysavingtrust.org.uk-energy-at-home-desktop.jpg), [mobitel](../snimke/energysavingtrust.org.uk-energy-at-home-mobile.jpg). Podstranica je "Energy at home" (ne stranica za lokalne vlasti iz analize).
+- **Prvi dojam (činjenica):** bijelo zaglavlje s riječnim znakom, osam stavki izbornika i jedini obojeni gumb "Subscribe to newsletter" (grimizni). Hero: tamna fotografija s bijelim naslovom, desno dvije bijele kartice sa strelicom ("Business services", "Save energy at home"), dakle dva ulaza po publici u prvom ekranu.
+- **Tipografija i boja:** geometrijski groteskni font, krupni naslovi; paleta crna, bijela, zelena (podstranica) i grimizna za CTA. Bijeli tekst na tamnom pokrivaču fotografije je čitljiv (procjena).
+- **Podstranica:** svijetlozelena sekundarna traka ("I'm looking for...", "Home energy advice", "Heat pumps", "Financial support...", "Energy saving calculators and tools"), zeleni hero s tamnim tekstom, blok "At a glance" iznad pregiba. Alati su dakle istaknuti u sekundarnoj navigaciji.
+- **Kolačići:** banner se pojavljuje s odgodom (nakon učitavanja); na prvoj razini samo "Allow all cookies" (crno, naglašeno) i "Cookie settings" (tamno sivo), bez gumba "odbij". Na desktopu je kartica desno preko sadržaja, na mobitelu zauzima oko trećine ekrana. Slabija praksa od Energieinstituta.
+- **Mobitel:** zaglavlje s ikonama "Search" i "Menu" s tekstualnim oznakama (dobro); hero naslov i kartice u jednom stupcu; prva kartica vidljiva iznad pregiba.
+- **Uočeni problemi (procjena):** nema "odbij kolačiće" na prvoj razini; odgođena pojava bannera može pomaknuti sadržaj (CLS nije mjeren).
+- **Preporuka:** za REA Sjever preuzeti dva ulaza u heroju i sekundarnu traku s alatima; kolačiće riješiti s jednako istaknutim "Odbij".

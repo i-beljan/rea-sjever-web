@@ -25,3 +25,6 @@ Postojeća REA stranica ima JSON-LD (WebPage, Organization, SearchAction), što 
 
 ## Ograničenja
 Brzina, kontrast i tipkovnička navigacija nisu mjereni; snimke nisu rađene; većina analiza temelji se na WebFetch sažecima, a ne na izravnoj provjeri HTML-a (curl radio samo na FZOEU, France Rénov', EIHP).
+
+## Dopuna (preglednik, 17. 12. 2026.)
+Vizualno provjeren [FZOEU](stranice/K3-fzoeu.hr.md): vremenska crta poziva s datumima je dobar obrazac; tekst plakata u slici postaje nečitak na mobitelu; stranice usluga su guste, bez sažetka i CTA-a. Dodan [BBG](stranice/K3-bbg.gv.at.md): "Neu hier?" put kupac/dobavljač, kartica za općine, pokazatelji s definicijama i protumito oznaka; energija na naslovnici nije potvrđena. EIHP vidi K2.

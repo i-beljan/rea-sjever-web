@@ -37,3 +37,14 @@ Snažan „proizvodni" položaj, ali slab prikaz dokaza; model proizvoda nije iz
 
 ## Neprovjereno
 Rezultati na pojedinim stranicama referenci, performanse, JSON-LD.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/enerdata.net-desktop.jpg), [mobitel](../snimke/enerdata.net-mobile.jpg), [podstranica Consulting desktop](../snimke/enerdata.net-consulting-desktop.jpg), [mobitel](../snimke/enerdata.net-consulting-mobile.jpg).
+- **Prvi dojam (činjenica):** zaglavlje s okruglim logotipom, velikim zaobljenim poljem za pretragu, jezik i "Log in"; ispod izbornik velikim slovima s padajućim strelicama. Hero fotografija (šuma i cesta) s bijelim naslovom i dva narančasta CTA: "TALK TO AN EXPERT", "FREE TRIAL". Na podstranici Consulting: hero s fotografijom i CTA "Discuss your project".
+- **Tipografija i boja:** sažeti font za naslove, humanistički groteskni za tekst; naglasna narančasta (CTA, plutajući gumbi), teal i plava u identitetu. Bijeli tekst na narančastim gumbima djeluje slabijeg kontrasta (procjena, nije mjereno).
+- **Plutajući elementi:** narančasti gumb s kuvertom (kontakt) i strelica prema vrhu, uz narančasto kolo za kolačiće lijevo dolje.
+- **Kolačići (Axeptio):** pojavljuju se s odgodom; na mobitelu modal ima veliki narančasti "OK!" i manji bijeli "I want to choose", a mala podcrtana poveznica "Continue without consent" gore. Odbijanje nije jednako istaknuto kao prihvaćanje (slaba praksa).
+- **Mobitel:** zaglavlje s ikonom računa i hamburgerom (pretraga nije vidljiva); hero slika se u trenutku snimke nije prikazala, hero je bio puna plava/narančasta ploha (vjerojatno odgođeno učitavanje slike, neprovjereno), što upućuje na provjeru LCP-a.
+- **Uočeni problemi (procjena):** asimetrični gumbi pristanka; prazni hero do učitavanja slike.
+- **Preporuka:** preuzeti dva CTA u heroju ("Razgovor sa stručnjakom" naspram besplatnog alata); izbjeći teške slike u heroju na mobitelu.

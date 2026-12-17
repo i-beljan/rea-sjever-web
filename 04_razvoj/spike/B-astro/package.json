@@ -1,0 +1,13 @@
+{
+  "name": "rea-sjever-spike-astro",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "cms": "node scripts/kopiraj-cms.mjs",
+    "uvoz": "node scripts/uvoz-wp.mjs",
+    "dev": "npm run cms && astro dev",
+    "build": "npm run cms && astro build",
+    "preview": "astro preview"
+  }
+}

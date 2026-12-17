@@ -36,3 +36,15 @@ FZOEU je funkcionalno bogat, ali organiziran po programima Fonda, ne po korisnik
 
 ## Za sljedećeg agenta
 Iskoristiti kao protuprimjer za IA po korisniku (JLS / građani / poduzetnici) i kao uzor za sekciju transparentnosti.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/fzoeu.hr-desktop.jpg), [mobitel](../snimke/fzoeu.hr-mobile.jpg), [podstranica Energetska učinkovitost desktop](../snimke/fzoeu.hr-energetska-ucinkovitost-desktop.jpg), [mobitel](../snimke/fzoeu.hr-energetska-ucinkovitost-mobile.jpg).
+- **Prvi dojam (činjenica):** tanka plavosiva uslužna traka (Kontakt, Predaja otpada, jezik, pretraga), logotip lijevo, pet stavki izbornika desno. Hero-karusel s ilustriranim plakatom kampanje "Kreni od sebe" ("do 50 % sufinanciranja"); tekst plakata je dio slike.
+- **Hijerarhija:** ispod karusela traka "Javni pozivi i natječaji" s datumima, datumom početka prijava i naslovima (na mobitelu vremenska crta s datumima u boji ocher), zatim Novosti i Obavijesti. Poziv na prijavu je dakle vidljiv, ali ispod karusela.
+- **Podstranica:** nebo-fotografija s centriranim bijelim H1, lijevi bočni izbornik s ikonom i stablom, breadcrumb, ikone za dijeljenje (ispis, Facebook, Twitter, WhatsApp, Viber) iznad teksta; tekst u jednom gustom stupcu, mali sivi font, dugi odlomci; nema CTA na stranici.
+- **Boja:** plava, zelena i žuta iz logotipa; bijeli H1 na oblacima djeluje slabijeg kontrasta (procjena).
+- **Kolačići:** traka preko cijele širine pri dnu; unaprijed označeno samo "Nužni", jedan gumb "Prihvaćam" (nema izričitog "Odbij"; zadani odabir je minimalan, što je prihvatljivo).
+- **Mobitel:** hamburger u okviru; plakat kampanje se smanji pa je tekst u slici nečitak; ikone za dijeljenje zauzimaju red iznad breadcrumba; kolačići pokrivaju oko četvrtine ekrana.
+- **Uočeni problemi (procjena):** tekst u slikama (nepristupačno i nečitko na mobitelu); guste duge stranice bez sažetka i CTA; dijeljenje putem Twittera/Viber-a ispred sadržaja.
+- **Preporuka:** za REA Sjever preuzeti "vremensku crtu" poziva s datumima, a ne tekst u slikama; dodati sažetak i CTA na vrh stranica usluga.

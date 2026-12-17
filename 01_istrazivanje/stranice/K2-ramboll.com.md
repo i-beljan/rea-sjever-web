@@ -36,3 +36,14 @@ Izvori: [sektorska stranica](https://www.ramboll.com/management-consulting/energ
 
 ## Neprovjereno
 Brzina, mobilno iskustvo, JSON-LD, stvarna vidljivost u AI odgovorima.
+
+## Vizualna i mobilna provjera (dopuna)
+_Metoda: preglednik u oblaku, 17. 12. 2026.; desktop 1440 px, "mobitel" = 500 px (najmanja širina koju preglednik dopušta, ne 390 px; svi testirani izgledi tada prelaze na mobilni raspored). Snimke su JPEG. Činjenice = viđeno na snimci; ocjene su subjektivne procjene; kontrast, brzina i CWV nisu mjereni (neprovjereno)._
+Snimke: [desktop](../snimke/ramboll.com-desktop.jpg), [mobitel](../snimke/ramboll.com-mobile.jpg), [podstranica Energy desktop](../snimke/ramboll.com-energy-desktop.jpg), [mobitel](../snimke/ramboll.com-energy-mobile.jpg).
+- **Prvi dojam (činjenica):** hero-karusel preko cijelog ekrana, tamna slika čiste sobe, naslov vrlo tankim bijelim slovima, plavi CTA "Get the guide"; kontrola "Pause" u kutu (usklađeno sa zahtjevom WCAG 2.2.2 za pomične sadržaje). Prvo se prikazuje središnji Cookiebot modal koji zatamnjuje stranicu: "Use necessary cookies only" (obris) i "Allow all cookies" (ispunjeno), uz prekidače po kategorijama.
+- **Hijerarhija:** bijela traka s izbornikom (Sustainable change, Insights, Sectors, Expertise, Careers) i sekundarnim (About us, Contact, Global, pretraga); logotip kao bijela pločica. Podstranica Energy: breadcrumb "Homepage", tanki H1, uvod, plavi CTA "Engage with us".
+- **Tipografija i boja:** vrlo tanka težina naslova na fotografijama; na svijetlim slikama (podstranica na mobitelu) čitljivost je oslabljena (procjena). Paleta: siva/bijela s jednom plavom.
+- **Stalni CTA:** plutajući plavi gumb "Contact us" (desktop) odnosno ikona razgovora (mobitel) na obje stranice; na mobitelu prekriva dio teksta u donjem desnom kutu.
+- **Mobitel:** hamburger i pretraga u zaglavlju; hero slika izgleda blago mutno (niža razlučivost, procjena); okrugli gumb postavki kolačića lijevo dolje.
+- **Uočeni problemi (procjena):** tanki tekst na fotografiji; modal blokira cijelu stranicu pri prvom posjetu; hero ne govori što se radi dok se ne dođe do H1 ispod.
+- **Preporuka:** zadržati stalni "Contact us" i kontrolu pauze; za naslove na slikama koristiti punu težinu fonta i tamni pokrivač.

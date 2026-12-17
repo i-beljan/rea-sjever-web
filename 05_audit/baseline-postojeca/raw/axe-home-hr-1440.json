@@ -1,0 +1,146 @@
+{
+ "url": "https://rea-sjever.hr/",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "#sm-17974912407291072-7"
+     ],
+     "html": "<a class=\"elementor-item has-submenu\" id=\"sm-17974912407291072-7\" aria-haspopup=\"true\" aria-controls=\"sm-17974912407291072-8\" aria-expanded=\"false\">Baza znanja<"
+    }
+   ]
+  },
+  {
+   "id": "aria-allowed-role",
+   "impact": "minor",
+   "help": "ARIA role should be appropriate for the element",
+   "tags": [],
+   "nodes": 3,
+   "sample": [
+    {
+     "target": [
+      ".post-13029"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13029 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-13021"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13021 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-12972"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12972 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 19,
+   "sample": [
+    {
+     "target": [
+      ".elementor-element-854ad98 > .elementor-widget-container > .elementor-heading-title.elementor-size-default"
+     ],
+     "html": "<h2 class=\"elementor-heading-title elementor-size-default\">Građani</h2>"
+    },
+    {
+     "target": [
+      ".elementor-element-e2bd57a > .elementor-widget-container > .elementor-heading-title.elementor-size-default"
+     ],
+     "html": "<h2 class=\"elementor-heading-title elementor-size-default\">Javni sektor</h2>"
+    },
+    {
+     "target": [
+      ".elementor-element-eb96cca > .elementor-widget-container > .elementor-heading-title.elementor-size-default"
+     ],
+     "html": "<h2 class=\"elementor-heading-title elementor-size-default\">Privatni sektor</h2>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-75a08c0d.elementor-col-25[data-id=\"75a08c0d\"] > .elementor-element-populated.elementor-widget-wrap > .elementor-element-7800413.elementor-nav-menu__align-center[data-id=\"7800413\"] > .elementor-widget-container > .elementor-nav-menu--layout-horizontal.elementor-nav-menu--main.e--pointer-underline"
+     ],
+     "html": "<nav aria-label=\"Menu\" class=\"elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fad"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 5,
+   "sample": [
+    {
+     "target": [
+      ".elementor-sticky--active > .elementor-container.elementor-column-gap-default > .elementor-element-648e28fd.elementor-col-50[data-id=\"648e28fd\"] > .elementor-element-populated.elementor-widget-wrap > .elementor-element-34e74bc.elementor-widget-theme-site-logo[data-id=\"34e74bc\"] > .elementor-widget-container > a[href$=\"rea-sjever.hr\"]"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr\">"
+    },
+    {
+     "target": [
+      ".elementor-element-3af99e5 > .elementor-widget-container > a"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/\">"
+    },
+    {
+     "target": [
+      ".post-13029 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/\" tabindex=\"-1\">"
+    }
+   ]
+  }
+ ],
+ "passes": 50,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "url": "https://rea-sjever.hr/",
+ "violations": [
+  {
+   "id": "aria-allowed-role",
+   "impact": "minor",
+   "help": "ARIA role should be appropriate for the element",
+   "tags": [],
+   "nodes": 3,
+   "sample": [
+    {
+     "target": [
+      ".post-13029"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13029 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-13021"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-13021 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    },
+    {
+     "target": [
+      ".post-12972"
+     ],
+     "html": "<article class=\"elementor-post elementor-grid-item post-12972 post type-post status-publish format-standard has-post-thumbnail hentry category-vijesti tag-istak"
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "nodes": 19,
+   "sample": [
+    {
+     "target": [
+      "#elementor-tab-title-5891 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Građani</a>"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-5892 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Javni sektor</a>"
+    },
+    {
+     "target": [
+      "#elementor-tab-title-5893 > .elementor-toggle-title"
+     ],
+     "html": "<a class=\"elementor-toggle-title\" tabindex=\"0\">Privatni sektor</a>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "tags": [],
+   "nodes": 1,
+   "sample": [
+    {
+     "target": [
+      "h5"
+     ],
+     "html": "<h5 class=\"elementor-heading-title elementor-size-default\">Kontakt</h5>"
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "tags": [
+    "wcag2a",
+    "wcag244",
+    "wcag412"
+   ],
+   "nodes": 4,
+   "sample": [
+    {
+     "target": [
+      ".elementor-element-3af99e5 > .elementor-widget-container > a"
+     ],
+     "html": "<a href=\"https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/\">"
+    },
+    {
+     "target": [
+      ".post-13029 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/\" tabindex=\"-1\">"
+    },
+    {
+     "target": [
+      ".post-13021 > .elementor-post__card > .elementor-post__thumbnail__link"
+     ],
+     "html": "<a class=\"elementor-post__thumbnail__link\" href=\"https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/\" tabindex"
+    }
+   ]
+  }
+ ],
+ "passes": 46,
+ "incomplete": [
+  "color-contrast",
+  "duplicate-id-aria"
+ ]
+}

@@ -1,0 +1,29 @@
+# Zapisnik odluka (ADR)
+
+Format: ID · datum · odluka · razlog · alternativa · tko odobrava · status
+
+**ADR-001** · 17. 12. 2026. · Stvarni podagenti s odvojenim kontekstom, razmjena samo kroz datoteke u `rea-sjever-web/`. · Odvojeni kontekst smanjuje međusobno „zarazno” slaganje i štedi kontekst orkestratora. · Simulirane uloge u jednom razgovoru (jeftinije, ali bez neovisnosti). · A0 · prihvaćeno
+
+**ADR-002** · 17. 12. 2026. · Raspodjela modela prema PLAN.md § 1 (Haiku mehanički, Sonnet istraživanje/audit, Opus prosudba/dizajn/arhitektura/kritika). · Omjer kvalitete i troška po vrsti zadatka. · Opus za sve (skuplje, malo bolje u istraživanju); Fable za A6 (skuplje). · naručitelj (K0) · predloženo
+
+**ADR-003** · 17. 12. 2026. · Postojeći scroll koncept (`03_dizajn/prototipi/scroll-koncept-v1`) je ulaz za A3, smjer 2, a ne zadano rješenje. A6 ga ocjenjuje kao i sve ostalo. · Nastao prije istraživanja i strategije; MASTER PROMPT traži animacije samo s funkcijom. · Proglasiti ga osnovom (brže, ali preskače proces). · A0 · prihvaćeno
+
+**ADR-004** · 17. 12. 2026. · Mjerenja: lokalni Lighthouse (3 pokretanja, medijan, mobilni profil), axe-core, pa11y, W3C validacija, Schema validacija; terenski podaci (CrUX) samo ako naručitelj da pristup Search Consoleu. · PSI API nedostupan (429). · — · A0 · prihvaćeno
+
+**ADR-005** · 17. 12. 2026. · Sav razvoj lokalno / na stagingu; bez produkcije i bez izmjena postojeće stranice. · MASTER PROMPT § 7. · — · A0 · prihvaćeno
+
+**ADR-006** · 17. 12. 2026. · Vizualni identitet: plava #02528A (Pantone 2945 C), zelena #7FBE41 (Pantone 376 C), HK Grotesk (web: Hanken Grotesk, OFL), logo SVG izvučen iz PDF-a naručitelja. · Dostavljeni brand materijali. · — · naručitelj · prihvaćeno
+
+**ADR-007** · otvoreno · Platforma i CMS (WordPress blok-tema bez Elementora / headless / statički generator + Git CMS). Odluka u F4 nakon tehničkog spikea 1f, s usporedbom troška i održavanja. · — · — · naručitelj (K4) · otvoreno
+
+**ADR-008** · otvoreno · Trajno spremište projekta (GitHub repozitorij ili mapa na računalu naručitelja). · Radni prostor traje do 30 dana. · — · naručitelj · otvoreno
+
+**ADR-009** · 17. 12. 2026. · Imenovani tipovi agenata (`.claude/agents/rea-a*.md`) nisu učitani u ovoj sesiji („Agent type not found”). Primijenjena predviđena zamjena: općeniti podagent s istim modelom i razinom razmišljanja, koji prvo čita svoju definiciju uloge iz te datoteke. Kontekst je i dalje odvojen. · Provjereno pri prvom pokretanju. · — · A0 · prihvaćeno
+
+**ADR-008 (ažurirano)** · 17. 12. 2026. · Naručitelj je odabrao GitHub. Sesija ne može stvoriti repozitorij (pristup samo postojećim repozitorijima); zatraženo od naručitelja da otvori prazan privatni `i-beljan/rea-sjever-web`. · — · — · naručitelj · čeka
+
+**ADR-010** · 17. 12. 2026. · Na zahtjev naručitelja A2 radi neovisno i paralelno s A1 (bez pristupa `01_istrazivanje/`); nakon toga A0 kritički uspoređuje rezultate, a strategija, IA, funkcionalnosti i projektni zadatak za dizajnera nastaju iz obaju izvora. · Sprječava sidrenje strategije na tuđe primjere. · Sekvencijalno A1 → A2 (izvorni plan). · naručitelj · prihvaćeno
+
+**ADR-011** · 17. 12. 2026. · Datoteke statusa i odluka preimenovane u `PROJECT_STATUS.md` i `DECISION_LOG.md` (nazivi naručitelja). · — · — · naručitelj · prihvaćeno
+
+**ADR-012** · 17. 12. 2026. · Interni navodi naručitelja iz ranijih razgovora zapisani su u `ulazi/interni-materijali/navodi-narucitelja.md`, označeni kao nepotvrđeni za javnu objavu. · A2 treba poslovni kontekst koji nije javan. · — · A0 · prihvaćeno

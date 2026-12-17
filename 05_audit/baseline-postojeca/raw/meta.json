@@ -1,0 +1,802 @@
+{
+ "home-hr": {
+  "url": "https://rea-sjever.hr/",
+  "status": 200,
+  "bytesHtml": 262881,
+  "lang": "hr",
+  "title": "REA Sjever - Regionalna energetska agencija",
+  "titleLen": 43,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [
+   "en https://rea-sjever.hr/en/home/",
+   "hr https://rea-sjever.hr/"
+  ],
+  "og": [
+   "og:locale",
+   "og:locale:alternate",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name",
+   "og:image",
+   "og:image:width",
+   "og:image:height",
+   "og:image:type"
+  ],
+  "h1Count": 0,
+  "h1": [],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 2,
+    "t": "Građani"
+   },
+   {
+    "l": 2,
+    "t": "Javni sektor"
+   },
+   {
+    "l": 2,
+    "t": "Privatni sektor"
+   },
+   {
+    "l": 3,
+    "t": "UPORNI"
+   },
+   {
+    "l": 3,
+    "t": "DOSLJEDNI"
+   },
+   {
+    "l": 3,
+    "t": "POUZDANI"
+   },
+   {
+    "l": 3,
+    "t": "Istaknuti projekti"
+   },
+   {
+    "l": 4,
+    "t": "Solar Roofs for Green Virovitica"
+   },
+   {
+    "l": 4,
+    "t": "One Sun Connecting North and South"
+   },
+   {
+    "l": 2,
+    "t": "Novosti"
+   },
+   {
+    "l": 3,
+    "t": "Održana završna konferencija projekta REDESIGN"
+   },
+   {
+    "l": 3,
+    "t": "Ostvarite do 600€/kW sufinanciranja za ugrađenu fotonaponsku elektranu"
+   },
+   {
+    "l": 3,
+    "t": "POZIV NA INFORMATIVNU RADIONICU"
+   },
+   {
+    "l": 2,
+    "t": "Projekti na kojima trenutno radimo"
+   },
+   {
+    "l": 2,
+    "t": "E-WATER"
+   },
+   {
+    "l": 2,
+    "t": "CROSS-EV"
+   },
+   {
+    "l": 2,
+    "t": "INDIGENUM"
+   },
+   {
+    "l": 2,
+    "t": "REDESIGN"
+   },
+   {
+    "l": 2,
+    "t": "GeoBuilding"
+   },
+   {
+    "l": 2,
+    "t": "ProcuraMED"
+   },
+   {
+    "l": 2,
+    "t": "BauNOW"
+   },
+   {
+    "l": 2,
+    "t": "RuralMED Mobility"
+   },
+   {
+    "l": 2,
+    "t": "I-PRODER"
+   },
+   {
+    "l": 2,
+    "t": "OUR-CEE"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "ImageObject",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 24,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 7,
+  "internalLinks": 159,
+  "totalLinks": 185,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "home-en": {
+  "url": "https://rea-sjever.hr/en/home/",
+  "status": 200,
+  "bytesHtml": 145821,
+  "lang": "en-GB",
+  "title": "REA North",
+  "titleLen": 9,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/en/home/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [
+   "en https://rea-sjever.hr/en/home/",
+   "hr https://rea-sjever.hr/"
+  ],
+  "og": [
+   "og:locale",
+   "og:locale:alternate",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name"
+  ],
+  "h1Count": 0,
+  "h1": [],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 2,
+    "t": "REA North"
+   },
+   {
+    "l": 2,
+    "t": "News"
+   },
+   {
+    "l": 3,
+    "t": "Final Conference of REDESIGN Project"
+   },
+   {
+    "l": 3,
+    "t": "REA North at the OUR-CEE Final Conference in Bucharest"
+   },
+   {
+    "l": 3,
+    "t": "Online Webinar Held within the REDESIGN Project Bioclimatic Design and Construction Qualit"
+   },
+   {
+    "l": 5,
+    "t": "Contact"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 5,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 3,
+  "internalLinks": 46,
+  "totalLinks": 67,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "usluga-ojn": {
+  "url": "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+  "status": 200,
+  "bytesHtml": 229548,
+  "lang": "hr",
+  "title": "Objedinjena javna nabava električne energije i prirodnog plina - Regionalna energetska agencija",
+  "titleLen": 95,
+  "description": "Akcijski plan energetski i klimatski održivog razvitka (SECAP) strateški je dokument koji gradovima i općinama omogućuje planiranje i provedbu mjera za povećanje energetske učinkovitosti, smanjenje emisija stakleničkih plinova i prilagodbu klimatskim promjenama s ciljem ostvarenja održivih, klimatski otpornih i energetski učinkovitih zajednica. Izrada SECAP-a donosi niz konkretnih koristi lokalnim zajednicama: Energetska učinkovitost i uštede – sustavno praćenje potrošnje energije omogućuje planiranje mjera za smanjenje troškova i potrošnje. Smanjenje emisija CO2 – definirane mjere u SECAP-u doprinose globalnim i nacionalnim klimatskim ciljevima te poboljšanju kvalitete života građana. Pristup financiranju – posjedovanje SECAP-a sve češće je preduvjet za prijavu na nacionalne i EU programe poput EUCF-a i poziva Fonda za zaštitu okoliša i energetsku učinkovitost. Otpornost na klimatske promjene – identifikacijom rizika i planiranjem mjera jača se spremnost zajednice na klimatske izazove.",
+  "canonical": "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [],
+  "og": [
+   "og:locale",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name",
+   "og:image",
+   "og:image:width",
+   "og:image:height",
+   "og:image:type"
+  ],
+  "h1Count": 1,
+  "h1": [
+   "Objedinjena javna nabava električne energije i prirodnog plina"
+  ],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 1,
+    "t": "Objedinjena javna nabava električne energije i prirodnog plina"
+   },
+   {
+    "l": 2,
+    "t": "Izazovi na tržištu energenata"
+   },
+   {
+    "l": 2,
+    "t": "Naša uloga i iskustvo"
+   },
+   {
+    "l": 2,
+    "t": "Ključne prednosti objedinjene nabave"
+   },
+   {
+    "l": 2,
+    "t": "Kome je usluga namijenjena"
+   },
+   {
+    "l": 2,
+    "t": "Zašto REA Sjever"
+   },
+   {
+    "l": 2,
+    "t": "Objedinjena javna nabava energenata: ključne prednosti za gradove, općine, županije i javn"
+   },
+   {
+    "l": 2,
+    "t": "Reference"
+   },
+   {
+    "l": 2,
+    "t": "Kontakt"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "ImageObject",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 4,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 2,
+  "internalLinks": 122,
+  "totalLinks": 146,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "secap": {
+  "url": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+  "status": 200,
+  "bytesHtml": 182895,
+  "lang": "hr",
+  "title": "Akcijski plan energetski i klimatski održivog razvitka (SECAP) - Regionalna energetska agencija",
+  "titleLen": 95,
+  "description": "Akcijski plan energetski i klimatski održivog razvitka (SECAP) strateški je dokument koji gradovima i općinama omogućuje planiranje i provedbu mjera za povećanje energetske učinkovitosti, smanjenje emisija stakleničkih plinova i prilagodbu klimatskim promjenama s ciljem ostvarenja održivih, klimatski otpornih i energetski učinkovitih zajednica. Izrada SECAP-a donosi niz konkretnih koristi lokalnim zajednicama: Energetska učinkovitost i uštede – sustavno praćenje potrošnje energije omogućuje planiranje mjera za smanjenje troškova i potrošnje. Smanjenje emisija CO2 – definirane mjere u SECAP-u doprinose globalnim i nacionalnim klimatskim ciljevima te poboljšanju kvalitete života građana. Pristup financiranju – posjedovanje SECAP-a sve češće je preduvjet za prijavu na nacionalne i EU programe poput EUCF-a i poziva Fonda za zaštitu okoliša i energetsku učinkovitost. Otpornost na klimatske promjene – identifikacijom rizika i planiranjem mjera jača se spremnost zajednice na klimatske izazove.",
+  "canonical": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [],
+  "og": [
+   "og:locale",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name",
+   "og:image",
+   "og:image:width",
+   "og:image:height",
+   "og:image:type"
+  ],
+  "h1Count": 1,
+  "h1": [
+   "Akcijski plan energetski i klimatski održivog razvitka (SECAP)"
+  ],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 1,
+    "t": "Akcijski plan energetski i klimatski održivog razvitka (SECAP)"
+   },
+   {
+    "l": 2,
+    "t": "Zakonska osnova i preduvjeti"
+   },
+   {
+    "l": 2,
+    "t": "Prednosti izrade SECAP-a"
+   },
+   {
+    "l": 2,
+    "t": "Reference"
+   },
+   {
+    "l": 2,
+    "t": "Kontakt za Ponudu"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "ImageObject",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 3,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 1,
+  "internalLinks": 118,
+  "totalLinks": 143,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "kontakt": {
+  "url": "https://rea-sjever.hr/kontakt/",
+  "status": 200,
+  "bytesHtml": 180974,
+  "lang": "hr",
+  "title": "Kontakt - Regionalna energetska agencija",
+  "titleLen": 40,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/kontakt/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [
+   "en https://rea-sjever.hr/en/contact/",
+   "hr https://rea-sjever.hr/kontakt/"
+  ],
+  "og": [
+   "og:locale",
+   "og:locale:alternate",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name"
+  ],
+  "h1Count": 0,
+  "h1": [],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 2,
+    "t": "Regionalna energetska agencija Sjever"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 1,
+  "internalLinks": 118,
+  "totalLinks": 146,
+  "forms": 2,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "novosti": {
+  "url": "https://rea-sjever.hr/novosti/",
+  "status": 200,
+  "bytesHtml": 174289,
+  "lang": "hr",
+  "title": "Novosti - Regionalna energetska agencija",
+  "titleLen": 40,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/novosti/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [
+   "en https://rea-sjever.hr/en/news/",
+   "hr https://rea-sjever.hr/novosti/"
+  ],
+  "og": [
+   "og:locale",
+   "og:locale:alternate",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name"
+  ],
+  "h1Count": 0,
+  "h1": [],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 2,
+    "t": "Novosti"
+   },
+   {
+    "l": 3,
+    "t": "Održana završna konferencija projekta REDESIGN"
+   },
+   {
+    "l": 3,
+    "t": "Ostvarite do 600€/kW sufinanciranja za ugrađenu fotonaponsku elektranu"
+   },
+   {
+    "l": 3,
+    "t": "POZIV NA INFORMATIVNU RADIONICU"
+   },
+   {
+    "l": 3,
+    "t": "U Koprivnici održan drugi sastanak partnera projekta CROSS-EV"
+   },
+   {
+    "l": 3,
+    "t": "Gradovi i općine, iskoristite bespovratna sredstva u iznosu od 60.000 eura iz instrumenta "
+   },
+   {
+    "l": 3,
+    "t": "REA Sjever na završnoj konferenciji projekta OUR-CEE u Bukureštu"
+   },
+   {
+    "l": 3,
+    "t": "GeoBuilding projekt: Učenici srednjih škola iz Mađarske i Hrvatske sudjelovali naradionici"
+   },
+   {
+    "l": 3,
+    "t": "U sklopu projekta REDESIGN održan online webinar Bioklimatski dizajn i osiguranje kvalitet"
+   },
+   {
+    "l": 3,
+    "t": "U Briselu održan početni sastanak partnera projekta FACTORENO"
+   },
+   {
+    "l": 3,
+    "t": "U sklopu projekta REDESIGN u Sisku održan drugi trening o energetskoj obnovi zgrada javne "
+   },
+   {
+    "l": 3,
+    "t": "Poziv na REDESIGN online webinar Bioklimatski dizajn i osiguranje kvalitete izvedbe"
+   },
+   {
+    "l": 3,
+    "t": "U Sofiji održan početni sastanak partnera projekta SKILLSBOOST SEE"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 14,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 12,
+  "internalLinks": 156,
+  "totalLinks": 179,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 9,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "novost": {
+  "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+  "status": 200,
+  "bytesHtml": 167656,
+  "lang": "hr",
+  "title": "Održana završna konferencija projekta REDESIGN - Regionalna energetska agencija",
+  "titleLen": 79,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [],
+  "og": [
+   "og:locale",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name",
+   "og:image",
+   "og:image:width",
+   "og:image:height",
+   "og:image:type"
+  ],
+  "h1Count": 1,
+  "h1": [
+   "Održana završna konferencija projekta REDESIGN"
+  ],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 1,
+    "t": "Održana završna konferencija projekta REDESIGN"
+   },
+   {
+    "l": 2,
+    "t": "Standardi koji moraju biti ambiciozni, ali provedivi"
+   },
+   {
+    "l": 2,
+    "t": "Panel: od europskih zahtjeva do stvarne obnove"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "Article",
+   "WebPage",
+   "ImageObject",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization",
+   "Person"
+  ],
+  "jsonldErrors": [],
+  "imgs": 7,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 6,
+  "internalLinks": 116,
+  "totalLinks": 140,
+  "forms": 1,
+  "landmarks": {
+   "main": 0,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ },
+ "projekti": {
+  "url": "https://rea-sjever.hr/projekti/",
+  "status": 200,
+  "bytesHtml": 226813,
+  "lang": "hr",
+  "title": "Projekti - Regionalna energetska agencija",
+  "titleLen": 41,
+  "description": null,
+  "canonical": "https://rea-sjever.hr/projekti/",
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "viewport": "width=device-width, initial-scale=1",
+  "hreflang": [],
+  "og": [
+   "og:locale",
+   "og:type",
+   "og:title",
+   "og:description",
+   "og:url",
+   "og:site_name"
+  ],
+  "h1Count": 0,
+  "h1": [],
+  "headingSkips": 1,
+  "headings": [
+   {
+    "l": 2,
+    "t": "AKTUALNI PROJEKTI"
+   },
+   {
+    "l": 3,
+    "t": "E-WATER"
+   },
+   {
+    "l": 3,
+    "t": "CROSS-EV"
+   },
+   {
+    "l": 3,
+    "t": "INDIGENUM"
+   },
+   {
+    "l": 3,
+    "t": "REDESIGN"
+   },
+   {
+    "l": 3,
+    "t": "GeoBuilding"
+   },
+   {
+    "l": 3,
+    "t": "ProcuraMED"
+   },
+   {
+    "l": 3,
+    "t": "BauNOW"
+   },
+   {
+    "l": 3,
+    "t": "RuralMED Mobility"
+   },
+   {
+    "l": 3,
+    "t": "I-PRODER"
+   },
+   {
+    "l": 3,
+    "t": "OUR-CEE"
+   },
+   {
+    "l": 2,
+    "t": "Provedeni projekti"
+   },
+   {
+    "l": 3,
+    "t": "CRO skills RELOAD – ponovno pokretanje Nacionalne kvalifikacijske platforme i Nacionalnih "
+   },
+   {
+    "l": 3,
+    "t": "nZEB Ready – enhancing Market Readiness for nZEB Implementation"
+   },
+   {
+    "l": 3,
+    "t": "European City Calculator: Prospective modelling tool supporting public authorities in reac"
+   },
+   {
+    "l": 3,
+    "t": "Solar Roofs for Green Virovitica"
+   },
+   {
+    "l": 3,
+    "t": "One Sun Connecting North and South"
+   },
+   {
+    "l": 3,
+    "t": "Climate Action Zlatibor"
+   },
+   {
+    "l": 3,
+    "t": "Social Green – nastavak"
+   },
+   {
+    "l": 3,
+    "t": "Prominent PLUS"
+   },
+   {
+    "l": 3,
+    "t": "COMPOSE Plus"
+   },
+   {
+    "l": 3,
+    "t": "EduFootprint Plus"
+   },
+   {
+    "l": 3,
+    "t": "Green AURA"
+   },
+   {
+    "l": 3,
+    "t": "REACT"
+   },
+   {
+    "l": 3,
+    "t": "C-Track 50"
+   },
+   {
+    "l": 3,
+    "t": "Prominent MED"
+   },
+   {
+    "l": 3,
+    "t": "COMPOSE"
+   },
+   {
+    "l": 3,
+    "t": "Social Green"
+   },
+   {
+    "l": 3,
+    "t": "BOOSTEE-CE"
+   },
+   {
+    "l": 5,
+    "t": "Kontakt"
+   }
+  ],
+  "jsonldTypes": [
+   "WebPage",
+   "BreadcrumbList",
+   "WebSite",
+   "Organization"
+  ],
+  "jsonldErrors": [],
+  "imgs": 56,
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 7,
+  "internalLinks": 197,
+  "totalLinks": 222,
+  "forms": 1,
+  "landmarks": {
+   "main": 1,
+   "nav": 8,
+   "header": 1,
+   "footer": 2
+  },
+  "skipLink": 1
+ }
+}
