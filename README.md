@@ -1,5 +1,18 @@
 # REA Sjever — nova web stranica (projektni prostor)
 
+## Trenutni koncept (v4.3, 17. 12. 2026.)
+
+Koncept za interni pregled, **nije objavljen na internetu**. Sve je u `08_koncept-scrolltide/`:
+
+- **`stranice/`** — gotove stranice (29 datoteka). Preuzmite mapu i otvorite `index.html` u pregledniku.
+  - `index.html` — naslovnica **A**: gradovi osnivači i suradnja po cijeloj Hrvatskoj
+  - `index-kkz.html` — naslovnica **B**: fokus Koprivničko-križevačka županija
+  - usluge, 7 stranica usluga, 4 stranice „Za koga radimo”, projekti i 10 projekata, novosti, o nama, tim, kontakt
+- **`isporuka/REA Sjever koncept stranice.zip`** — ista mapa kao jedan zip, za slanje kolegama
+- Izvori: `izvor.html` (A) i `izvor-kkz.html` (B), sadržaj u `podstranice/sadrzaj/*.json`, karta u `podaci/`
+- Ponovna izrada: `python3 build_podstranice.py` (gradi i naslovnice), karta: `python3 prep_karta_hr.py`
+- Odluke i povijest promjena: `00_projekt/DECISION_LOG.md`
+
 Zajednička projektna dokumentacija svih agenata. Agenti razmjenjuju rezultate **isključivo kroz datoteke u ovoj mapi**, a ne kroz razgovor.
 
 | Mapa | Vlasnik (piše) | Sadržaj |
