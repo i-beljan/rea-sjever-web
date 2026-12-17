@@ -1,0 +1,1 @@
+Fotografije su s rea-sjever.hr (vlasništvo REA Sjever), smanjene za koncept. Izvorne adrese: /tmp/rimg/urls.txt u radnom okruženju; popis u build.py.

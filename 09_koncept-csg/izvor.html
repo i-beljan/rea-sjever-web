@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REA Sjever · Stručni partner općina i gradova za energiju i klimu</title>
+<meta name="claude:search" content="Koncept naslovnice Regionalne energetske agencije Sjever u stilu velikih javnih servisnih grupa: tamnoplava podloga, svijetli krupni naslovi, fotografije s plavo-zelenim prijelazom, kartice za ciljne skupine, popis izazova, priče iz prakse, traka gradova i općina s kojima agencija surađuje i novosti. Redizajn institucionalne web stranice." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Regionalna energetska agencija Sjever: objedinjena nabava struje i plina, planski dokumenti, klimatsko potvrđivanje i podrška mještanima za gradove i općine iz cijele Hrvatske." />
+<meta name="theme-color" content="#052a4c" />
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}" />
+<script>document.documentElement.classList.add('js')</script>
+<style>
+{{FONTS}}
+  :root {
+    --navy: #052a4c;          /* podloga: tamna nijansa plave REA Sjever (#02528A) */
+    --navy-2: #0a3a63;
+    --blue: #02528A;          /* Pantone 2945 C */
+    --blue-2: #0a6db5;        /* svjetlija plava za prijelaze */
+    --green: #7FBE41;         /* Pantone 376 C: naglasak */
+    --green-ink: #3E6E14;     /* zelena za tekst na svijetlom */
+    --mint: #eef5e6;          /* svijetla traka (novosti) */
+    --white: #ffffff;
+    --on-navy-2: #b9cbdb;
+    --line: rgb(255 255 255 / 0.16);
+    --font: 'Hanken Grotesk', 'HK Grotesk', system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 0.88, 0.45, 1);
+    --pad: clamp(1.25rem, 3.4vw, 3.5rem);
+    --r: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--navy); color: var(--white); font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: var(--pad); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--green); color: var(--navy); padding: 0.7rem 1rem; border-radius: 999px; font-weight: 600; }
+  .skip:focus { top: 1rem; }
+  h1, h2, h3 { margin: 0; font-weight: 300; letter-spacing: -0.02em; }
+  .kicker { color: var(--green); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.2; font-weight: 300; letter-spacing: -0.015em; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.7rem 1.25rem; border-radius: 50px; font: 500 14px/1 var(--font); letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; transition: background 0.3s ease-in-out, color 0.3s ease-in-out, box-shadow 0.3s; white-space: nowrap; }
+  .pill--line { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .pill--line:hover { background: var(--white); color: var(--navy); box-shadow: none; }
+  .pill--green { background: var(--green); color: var(--navy); }
+  .pill--green:hover { background: #95cd5f; }
+  .pill--small { min-height: 34px; padding: 0.45rem 0.95rem; font-size: 12px; }
+  .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+  a:hover .arrow { transform: translateX(6px); }
+
+  /* ---------- zaglavlje ---------- */
+  .header { position: sticky; top: 0; z-index: 50; background: var(--navy); transition: transform 0.4s var(--ease); }
+  .header.is-hidden { transform: translateY(-100%); }
+  .header__top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 1.4rem; }
+  .brand svg { width: 178px; height: 64px; display: block; }
+  .header__tools { display: flex; align-items: center; gap: 0.6rem; }
+  .header__nav { display: flex; justify-content: flex-end; padding: 0.4rem 0 1rem; }
+  .menu { display: flex; gap: clamp(1rem, 2.6vw, 2.6rem); list-style: none; margin: 0; padding: 0; }
+  .menu > li { position: static; }
+  .menu > li > a, .menu > li > button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0; background: none; border: 0; color: var(--white); font: 400 18px/1 var(--font); cursor: pointer; text-decoration: none; }
+  .menu > li > a:hover, .menu > li > button:hover, .menu > li > button[aria-expanded="true"] { color: var(--green); }
+  .chev { width: 10px; height: 10px; transition: transform 0.25s; }
+  button[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .mega { position: absolute; left: var(--pad); right: var(--pad); max-width: calc(1440px - 2 * var(--pad)); margin: 0 auto; top: 100%; background: var(--white); color: var(--navy); border-radius: 0 0 var(--r) var(--r); padding: 2rem 2.4rem 2.2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+  .mega.is-open { opacity: 1; visibility: visible; transform: none; }
+  .mega h3 { font-size: 15px; font-weight: 700; letter-spacing: 0; margin-bottom: 0.7rem; }
+  .mega h3 a { text-decoration: none; } .mega h3 a:hover { color: var(--blue); text-decoration: underline; }
+  .mega ul { list-style: none; margin: 0; padding: 0; }
+  .mega li a { display: block; padding: 0.32rem 0; font-size: 15px; text-decoration: none; color: #23405c; }
+  .mega li a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .mega--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu-btn { display: none; }
+  @media (max-width: 1100px) {
+    .header__nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .header__tools .pill--line:not(.menu-btn) { display: none; }
+    .brand svg { width: 140px; height: 50px; }
+    .header__top { padding-block: 1rem; }
+  }
+  .drawer { position: fixed; inset: 0; z-index: 60; background: var(--navy); overflow-y: auto; padding: 1.2rem var(--pad) 2rem; display: none; }
+  .drawer.is-open { display: block; }
+  .drawer__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .drawer details { border-bottom: 1px solid var(--line); }
+  .drawer summary { list-style: none; cursor: pointer; padding: 1rem 0; font-size: 1.4rem; font-weight: 300; display: flex; justify-content: space-between; }
+  .drawer summary::-webkit-details-marker { display: none; }
+  .drawer summary::after { content: '+'; color: var(--green); }
+  .drawer details[open] summary::after { content: '–'; }
+  .drawer ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .drawer li a { display: block; padding: 0.45rem 0; color: var(--on-navy-2); text-decoration: none; }
+  .drawer .plain { display: block; padding: 1rem 0; font-size: 1.4rem; font-weight: 300; text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  /* ---------- traka obavijesti ---------- */
+  .notice { border-bottom: 1px solid var(--line); }
+  .notice .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 2.2rem 2.6rem; }
+  .notice p { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: 300; max-width: 52rem; }
+  .notice p b { font-weight: 500; color: var(--green); }
+  @media (max-width: 760px) { .notice .wrap { flex-direction: column; align-items: flex-start; gap: 1.2rem; } }
+
+  /* ---------- uvod ---------- */
+  .hero { padding-top: 2rem; }
+  .hero__media { position: relative; border-radius: var(--r); overflow: hidden; height: min(78vh, 760px); min-height: 460px; isolation: isolate; }
+  .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: drift 22s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
+  .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(35deg, rgb(2 82 138 / 0.95) 0%, rgb(2 82 138 / 0.72) 32%, rgb(10 109 181 / 0.25) 58%, rgb(127 190 65 / 0.1) 100%); }
+  .hero__copy { position: absolute; left: clamp(1.5rem, 4vw, 3.5rem); right: clamp(1.5rem, 4vw, 3.5rem); bottom: clamp(1.5rem, 4.5vw, 3.6rem); z-index: 1; max-width: 46rem; }
+  .hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.3rem); line-height: 1.12; letter-spacing: -0.025em; }
+  .hero__copy p { margin: 1.3rem 0 0; font-size: clamp(1rem, 1.3vw, 1.2rem); max-width: 36rem; color: #e3edf5; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+
+  /* ---------- za koga ---------- */
+  .block { padding-block: clamp(4rem, 8vw, 7.5rem); }
+  .block--tight-top { padding-top: clamp(3rem, 5vw, 4.5rem); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); margin-top: 2.2rem; list-style: none; padding: 0; }
+  .card { display: flex; flex-direction: column; gap: 1rem; text-decoration: none; }
+  .card__t { font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+  .card:nth-child(even) .card__t { color: var(--green); }
+  .card__img { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .card__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(200deg, rgb(10 109 181 / 0) 45%, rgb(2 82 138 / 0.65) 100%); transition: opacity 0.4s; }
+  .card:nth-child(even) .card__img::after { background: linear-gradient(200deg, rgb(127 190 65 / 0) 45%, rgb(127 190 65 / 0.55) 100%); }
+  .card:hover .card__img img { transform: scale(1.05); }
+  .card__d { color: var(--on-navy-2); font-size: 0.98rem; margin: -0.2rem 0 0; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .card__img { aspect-ratio: 16 / 11; } }
+
+  /* ---------- izazovi ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+  .split p { color: var(--on-navy-2); margin: 1.2rem 0 0; max-width: 26rem; }
+  .big-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .big-links li { border-bottom: 1px solid var(--line); }
+  .big-links a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-weight: 300; line-height: 1.2; text-decoration: none; transition: color 0.3s; }
+  .big-links a:hover { color: var(--green); }
+  .big-links small { display: block; font-size: 0.95rem; color: var(--on-navy-2); margin-top: 0.4rem; font-weight: 400; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+  /* ---------- suradnja (fotografija + kartica) ---------- */
+  .duo { position: relative; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.38fr); align-items: center; }
+  .duo__img { border-radius: var(--r); overflow: hidden; aspect-ratio: 7 / 6; }
+  .duo__img img { width: 100%; height: 100%; object-fit: cover; }
+  .duo__card { margin-left: -14%; position: relative; z-index: 1; border-radius: var(--r); padding: clamp(1.6rem, 3vw, 2.6rem); color: var(--navy); background: linear-gradient(135deg, #ffffff 0%, #ffffff 42%, #d9edc6 72%, #a9d57e 100%); box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6); }
+  .duo__card h2 { font-weight: 600; font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; }
+  .duo__card p { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; margin: 1rem 0 1.6rem; }
+  .duo__card .pill--line { color: var(--navy); }
+  .duo__card .pill--line:hover { background: var(--navy); color: var(--white); }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } .duo__card { margin: -18% 1rem 0; } }
+
+  /* ---------- iz prakse ---------- */
+  .stories-wrap { background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 45%, var(--blue) 100%); }
+  .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: 2.2rem; }
+  .story { display: flex; flex-direction: column; gap: 1.1rem; text-decoration: none; }
+  .story h3 { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; max-width: 34rem; }
+  .story:nth-child(even) h3 { color: var(--green); }
+  .story__img { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 12; }
+  .story__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .story:hover .story__img img { transform: scale(1.04); }
+  .story__tag { position: absolute; left: 1.2rem; bottom: 1.2rem; display: flex; align-items: baseline; gap: 0.6rem; background: rgb(5 42 76 / 0.82); backdrop-filter: blur(6px); border-radius: 14px; padding: 0.8rem 1.1rem; }
+  .story__tag b { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; color: var(--green); line-height: 1; letter-spacing: -0.03em; }
+  .story__tag span { font-size: 0.95rem; color: #e3edf5; }
+  @media (max-width: 760px) { .stories { grid-template-columns: 1fr; } }
+
+  /* ---------- s nama rade (traka) ---------- */
+  .partners { background: var(--navy); padding-block: clamp(3.5rem, 6vw, 5rem); overflow: hidden; }
+  .partners__head { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .partners__head .figs { margin-left: auto; display: flex; gap: clamp(1.2rem, 3vw, 2.6rem); }
+  .figs div b { display: block; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 300; line-height: 1; color: var(--white); letter-spacing: -0.03em; }
+  .figs div span { color: var(--on-navy-2); font-size: 0.9rem; }
+  .marquee { margin-top: 2.4rem; display: grid; gap: 1rem; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee__row { display: flex; width: max-content; gap: 0.7rem; animation: slide 90s linear infinite; }
+  .marquee__row:nth-child(2) { animation-direction: reverse; animation-duration: 110s; }
+  .marquee__row span { white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1.1rem; font-size: 1.05rem; color: #e3edf5; }
+  .marquee__row span.z { border-color: rgb(127 190 65 / 0.6); color: var(--green); }
+  .marquee:hover .marquee__row { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .src { margin-top: 1.4rem; color: var(--on-navy-2); font-size: 0.85rem; }
+
+  /* ---------- novosti ---------- */
+  .feed { background: var(--mint); color: var(--navy); }
+  .feed .kicker { color: var(--green-ink); }
+  .feed__head { display: flex; align-items: center; gap: 1.2rem; }
+  .feed__head .pill--line:hover { background: var(--navy); color: var(--white); }
+  .posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); margin-top: 2.2rem; list-style: none; padding: 0; }
+  .post { display: flex; flex-direction: column; height: 100%; background: var(--white); border-radius: var(--r); overflow: hidden; text-decoration: none; box-shadow: 0 1px 0 rgb(5 42 76 / 0.06); transition: box-shadow 0.5s, transform 0.5s var(--ease); }
+  .post:hover { box-shadow: 0 24px 50px -24px rgb(5 42 76 / 0.45); transform: translateY(-4px); }
+  .post__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .post__img img { width: 100%; height: 100%; object-fit: cover; }
+  .post__body { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.2rem 1.3rem 1.4rem; flex: 1; }
+  .post__meta { font-size: 0.82rem; color: #4b6075; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .post__meta b { color: var(--blue); font-weight: 600; }
+  .post h3 { font-size: 1.08rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .post .pill { margin-top: auto; align-self: flex-start; background: var(--blue); color: var(--white); }
+  .post:hover .pill { background: var(--navy); }
+  @media (max-width: 1100px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .posts { grid-template-columns: 1fr; } }
+
+  /* ---------- poziv ---------- */
+  .cta { background: var(--blue); }
+  .cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; padding-block: clamp(2.4rem, 4vw, 3.4rem); }
+  .cta p { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; }
+  .cta__btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+  /* ---------- podnožje ---------- */
+  .footer { background: var(--navy); padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
+  .footer__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .footer h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-bottom: 0.9rem; }
+  .footer ul { list-style: none; margin: 0; padding: 0; }
+  .footer li a { display: block; padding: 0.32rem 0; text-decoration: none; color: #dbe6ef; }
+  .footer li a:hover { color: var(--green); }
+  .footer address { font-style: normal; color: var(--on-navy-2); margin-top: 1.4rem; line-height: 1.7; }
+  .footer__legal { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.85rem; color: var(--on-navy-2); }
+  .footer__legal a { text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
+  .footer__legal a:hover { color: var(--white); text-decoration: underline; }
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+
+  .badge { position: fixed; right: 10px; bottom: 10px; z-index: 45; margin: 0; padding: 6px 10px; border-radius: 999px; background: #041a2c; color: #cfe6b6; font: 500 11px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); pointer-events: none; opacity: 0.9; }
+
+  /* pojavljivanje pri skrolanju */
+  .js [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.5s ease-in-out, transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } .marquee__row { animation: none; flex-wrap: wrap; width: auto; } }
+</style>
+</head>
+<body>
+{{LOGO_SYMBOL}}
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+<header class="header" data-header>
+  <div class="wrap header__top">
+    <a class="brand" href="#top" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
+    <div class="header__tools">
+      <a class="pill pill--line pill--small" href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a>
+      <a class="pill pill--green pill--small" href="#kontakt">Kontakt</a>
+      <button class="pill pill--line pill--small menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-open>Izbornik</button>
+    </div>
+  </div>
+  <nav class="wrap header__nav" aria-label="Glavna navigacija">
+    <ul class="menu">
+      <li><button type="button" aria-expanded="false" aria-controls="mega-koga" data-mega>Za koga radimo <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="mega" id="mega-koga">
+          <div><h3><a href="https://rea-sjever.hr/usluge/">Gradovi i općine</a></h3><ul>
+            <li><a href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/">SECAP</a></li>
+            <li><a href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/">Plan rasvjete</a></li>
+            <li><a href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/">ISGE</a></li>
+            <li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Projekti za EU sredstva</a></li>
+            <li><a href="https://pitai.opcinalegrad.hr" rel="noopener">PITAI: virtualni asistent</a></li></ul></div>
+          <div><h3><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Javne ustanove</a></h3><ul>
+            <li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Objedinjena nabava struje i plina</a></li>
+            <li><a href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/">Praćenje potrošnje (ISGE)</a></li></ul></div>
+          <div><h3><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Građani</a></h3><ul>
+            <li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Obnova obiteljske kuće</a></li>
+            <li><a href="https://rea-sjever.hr/energetska-obnova-visestambenih-zgrada/">Višestambene zgrade</a></li>
+            <li><a href="https://rea-sjever.hr/solarna-elektrana-na-krovu-vase-kuce/">Sunčana elektrana na krovu</a></li>
+            <li><a href="https://vireas.rea-sjever.hr" rel="noopener">VIREAS: AI asistent</a></li></ul></div>
+          <div><h3><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Poduzeća</a></h3><ul>
+            <li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Klimatsko potvrđivanje projekata</a></li></ul></div>
+        </div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="mega-usluge" data-mega>Usluge <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="mega" id="mega-usluge">
+          <div><h3>Nabava i potrošnja energije</h3><ul>
+            <li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Objedinjena javna nabava struje i plina</a></li>
+            <li><a href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/">Upravljanje i održavanje ISGE-a</a></li></ul></div>
+          <div><h3>Planski dokumenti</h3><ul>
+            <li><a href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/">Plan rasvjete</a></li>
+            <li><a href="https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/">Akcijski plan energetske učinkovitosti</a></li>
+            <li><a href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/">SECAP</a></li></ul></div>
+          <div><h3>Priprema projekata</h3><ul>
+            <li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Klimatsko potvrđivanje</a></li>
+            <li><a href="https://rea-sjever.hr/strategija-zelene-urbane-obnove/">Strategija zelene urbane obnove</a></li></ul></div>
+          <div><h3>Podrška mještanima</h3><ul>
+            <li><a href="https://pitai.opcinalegrad.hr" rel="noopener">PITAI: virtualni asistent općine</a></li>
+            <li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Energetsko savjetovanje</a></li></ul></div>
+        </div></li>
+      <li><a href="https://rea-sjever.hr/projekti/">Projekti</a></li>
+      <li><a href="#novosti">Novosti</a></li>
+      <li><button type="button" aria-expanded="false" aria-controls="mega-agencija" data-mega>O nama <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="mega mega--3" id="mega-agencija">
+          <div><h3>Agencija</h3><ul>
+            <li><a href="https://rea-sjever.hr/o-nama/">O nama</a></li>
+            <li><a href="https://rea-sjever.hr/upravno-vijece-i-osnivaci/">Osnivači i upravno vijeće</a></li>
+            <li><a href="https://rea-sjever.hr/tim/">Tim</a></li></ul></div>
+          <div><h3>Dokumenti</h3><ul>
+            <li><a href="https://rea-sjever.hr/sluzbeni-dokumenti/">Službeni dokumenti</a></li>
+            <li><a href="https://rea-sjever.hr/strucni-dokumenti/">Stručni dokumenti</a></li>
+            <li><a href="https://rea-sjever.hr/javna-nabava/">Javna nabava agencije</a></li></ul></div>
+          <div><h3>Kontakt</h3><ul>
+            <li><a href="#kontakt">Uredi u Koprivnici i Varaždinu</a></li>
+            <li><a href="https://rea-sjever.hr/rad-u-rea-sjever/">Rad u REA Sjever</a></li>
+            <li><a href="mailto:nikola.terzic@rea-sjever.hr">Za medije</a></li></ul></div>
+        </div></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Izbornik" data-drawer>
+  <div class="drawer__top"><a class="brand" href="#top" aria-label="Početna"><svg aria-hidden="true" style="width:140px;height:50px"><use href="#rea-logo"/></svg></a><button class="pill pill--line pill--small" type="button" data-close>Zatvori</button></div>
+  <details><summary>Za koga radimo</summary><ul>
+    <li><a href="https://rea-sjever.hr/usluge/">Gradovi i općine</a></li><li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Javne ustanove</a></li><li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Građani</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Poduzeća</a></li></ul></details>
+  <details><summary>Usluge</summary><ul>
+    <li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Objedinjena nabava struje i plina</a></li><li><a href="https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/">ISGE</a></li><li><a href="https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/">Plan rasvjete</a></li><li><a href="https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/">Akcijski plan EnU</a></li><li><a href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/">SECAP</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Klimatsko potvrđivanje</a></li><li><a href="https://rea-sjever.hr/strategija-zelene-urbane-obnove/">Strategija zelene urbane obnove</a></li></ul></details>
+  <a class="plain" href="https://rea-sjever.hr/projekti/">Projekti</a>
+  <a class="plain" href="#novosti" data-close>Novosti</a>
+  <details><summary>O nama</summary><ul>
+    <li><a href="https://rea-sjever.hr/o-nama/">O nama</a></li><li><a href="https://rea-sjever.hr/tim/">Tim</a></li><li><a href="https://rea-sjever.hr/sluzbeni-dokumenti/">Službeni dokumenti</a></li><li><a href="#kontakt" data-close>Kontakt</a></li></ul></details>
+  <p style="margin-top:1.6rem;display:flex;gap:.6rem"><a class="pill pill--green" href="#kontakt" data-close>Kontakt</a><a class="pill pill--line" href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></p>
+</div>
+
+<div id="top"></div>
+<main id="sadrzaj">
+  <section class="notice" aria-label="Obavijest">
+    <div class="wrap">
+      <p><b>Za građane:</b> do 600 €/kW sufinanciranja za već ugrađenu sunčanu elektranu. Poziv EnU-5/26 otvoren je do 31. 12. 2026. ili do iskorištenja sredstava.</p>
+      <a class="pill pill--line" href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/">Pročitajte više</a>
+    </div>
+  </section>
+
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero__media">
+        <img src="img/hero.jpg" alt="" fetchpriority="high" />
+        <div class="hero__copy">
+          <h1 id="h1">Stručni partner općina i gradova za energiju i klimu.</h1>
+          <p>Javna neprofitna ustanova gradova Koprivnice, Varaždina i Virovitice. Radimo za gradove, općine i javne ustanove iz cijele Hrvatske.</p>
+          <div class="hero__ctas"><a class="pill pill--green" href="#za-koga">Za koga radimo</a><a class="pill pill--line" href="#kontakt">Pošaljite upit</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="za-koga" aria-labelledby="koga-h">
+    <div class="wrap">
+      <h2 class="kicker" id="koga-h" data-reveal>Gdje stvaramo učinak</h2>
+      <ul class="cards">
+        <li data-reveal><a class="card" href="https://rea-sjever.hr/usluge/"><span class="card__t">Gradovi i općine <span class="arrow" aria-hidden="true">→</span></span><span class="card__img"><img src="img/za-gradove.jpg" alt="Sudionici stručnog skupa prate predavanje u dvorani." loading="lazy" /></span><span class="card__d">Zakonske obveze, planski dokumenti, nabava energije i projekti za EU sredstva.</span></a></li>
+        <li data-reveal style="--i:1"><a class="card" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/"><span class="card__t">Javne ustanove <span class="arrow" aria-hidden="true">→</span></span><span class="card__img"><img src="img/za-ustanove.jpg" alt="Prijenosno računalo s grafovima potrošnje energije na stolu." loading="lazy" /></span><span class="card__d">Objedinjena nabava struje i plina i praćenje potrošnje u ISGE-u.</span></a></li>
+        <li data-reveal style="--i:2"><a class="card" href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/"><span class="card__t">Građani <span class="arrow" aria-hidden="true">→</span></span><span class="card__img"><img src="img/za-gradane.jpg" alt="Građani na informativnoj radionici." loading="lazy" /></span><span class="card__d">Besplatno savjetovanje o obnovi kuća za građane Koprivnice, Varaždina i Virovitice.</span></a></li>
+        <li data-reveal style="--i:3"><a class="card" href="https://rea-sjever.hr/klimatsko-potvrdivanje/"><span class="card__t">Poduzeća <span class="arrow" aria-hidden="true">→</span></span><span class="card__img"><img src="img/za-poduzeca.jpg" alt="Maketa zgrade sa sunčanim panelima i drvećem." loading="lazy" /></span><span class="card__d">Klimatsko potvrđivanje infrastrukturnih projekata za EU fondove.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block--tight-top" aria-labelledby="izazovi-h">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 class="kicker" id="izazovi-h">Rješavamo izazove sa 121 gradom i općinom iz cijele Hrvatske</h2>
+        <p>Stručnjaci za objedinjenu nabavu energije, planske dokumente, klimatsko potvrđivanje i pripremu projekata, na jednom mjestu.</p>
+      </div>
+      <ul class="big-links" data-reveal style="--i:1">
+        <li><a href="https://rea-sjever.hr/usluge/">Zakonske obveze i planski dokumenti <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Nabava struje i plina <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Projekti za EU sredstva <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Energetska obnova i sunčane elektrane <span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block--tight-top" aria-labelledby="suradnja-h">
+    <div class="wrap duo">
+      <div class="duo__img" data-reveal><img src="img/suradnja.jpg" alt="Sudionici radionice REA Sjever na zajedničkoj fotografiji." loading="lazy" /></div>
+      <div class="duo__card" data-reveal style="--i:1">
+        <h2 id="suradnja-h">Vaši planovi vode našu suradnju</h2>
+        <p>Slušamo, pitamo i zajedno pripremamo: vaše poznavanje općine i naše iskustvo u energetici i zaštiti klime.</p>
+        <a class="pill pill--line" href="#kontakt">Razgovarajmo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories-wrap block" aria-labelledby="praksa-h">
+    <div class="wrap">
+      <h2 class="kicker" id="praksa-h" data-reveal>Iz prakse: stvarni rezultati sa stvarnim partnerima</h2>
+      <div class="stories">
+        <a class="story" href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/" data-reveal>
+          <h3>Sedam općina, jedan SECAP: zajednički plan za Legrad, Đelekovec, Hlebine, Golu, Novigrad Podravski, Peteranec i Koprivnički Ivanec</h3>
+          <span class="story__img"><img src="img/praksa-secap.jpg" alt="Vjetroelektrana i sunčana elektrana na zelenom brežuljku." loading="lazy" /><span class="story__tag"><b>7</b><span>općina, jedan dokument</span></span></span>
+        </a>
+        <a class="story" href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/" data-reveal style="--i:1">
+          <h3>Objedinjena nabava struje i plina: zajednički postupci umjesto mnogih pojedinačnih, već gotovo deset godina</h3>
+          <span class="story__img"><img src="img/praksa-ojn.jpg" alt="Brošura o objedinjenoj javnoj nabavi energenata na stolu." loading="lazy" /><span class="story__tag"><b>230+</b><span>javnih naručitelja</span></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" aria-labelledby="rade-h">
+    <div class="wrap">
+      <div class="partners__head" data-reveal>
+        <h2 class="kicker" id="rade-h">S nama rade</h2>
+        <a class="pill pill--line pill--small" href="https://rea-sjever.hr/o-nama/">O agenciji</a>
+        <div class="figs"><div><b>121</b><span>grad i općina</span></div><div><b>8</b><span>županija</span></div><div><b>3</b><span>grada osnivača</span></div></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">{{MARQUEE}}</div>
+    <div class="wrap"><p class="src">Izvor: REA Sjever, popis suradnje 10. 12. 2026. Županije su istaknute zeleno.</p><p class="sr-only">{{JLS_TEXT}}</p></div>
+  </section>
+
+  <section class="feed block" id="novosti" aria-labelledby="novosti-h">
+    <div class="wrap">
+      <div class="feed__head" data-reveal><h2 class="kicker" id="novosti-h">Novosti</h2><a class="pill pill--line pill--small" href="https://rea-sjever.hr/vijesti/">Sve novosti</a></div>
+      <ul class="posts">{{POSTS}}</ul>
+    </div>
+  </section>
+
+  <section class="cta" id="kontakt" aria-labelledby="cta-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="cta-h">Kontakt</h2>
+      <p>Recite nam što vaša općina ili grad planira. Predložit ćemo kako to zajedno pripremiti.</p>
+      <div class="cta__btns"><a class="pill pill--green" href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a><a class="pill pill--line" href="tel:+38548289245">048 289 245</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
+        <address>Trg dr. Žarka Dolinara 1, 48000 Koprivnica · sjedište<br />Trg bana Josipa Jelačića 17, 42000 Varaždin · ured<br /><a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a> · <a href="tel:+38548289245">048 289 245</a></address>
+      </div>
+      <div><h3>Za koga radimo</h3><ul><li><a href="https://rea-sjever.hr/usluge/">Gradovi i općine</a></li><li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Javne ustanove</a></li><li><a href="https://rea-sjever.hr/gradani-energetska-obnova-obiteljskih-kuca/">Građani</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Poduzeća</a></li></ul></div>
+      <div><h3>Usluge</h3><ul><li><a href="https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/">Objedinjena nabava</a></li><li><a href="https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/">SECAP</a></li><li><a href="https://rea-sjever.hr/klimatsko-potvrdivanje/">Klimatsko potvrđivanje</a></li><li><a href="https://rea-sjever.hr/usluge/">Sve usluge</a></li></ul></div>
+      <div><h3>Agencija</h3><ul><li><a href="https://rea-sjever.hr/o-nama/">O nama</a></li><li><a href="https://rea-sjever.hr/tim/">Tim</a></li><li><a href="https://rea-sjever.hr/projekti/">Projekti</a></li><li><a href="#novosti">Novosti</a></li><li><a href="mailto:nikola.terzic@rea-sjever.hr">Za medije: Nikola Terzić</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026. Regionalna energetska agencija Sjever</span>
+      <a href="https://rea-sjever.hr/zastita-podataka/">Pravo na pristup informacijama</a>
+      <a href="https://rea-sjever.hr/zastita-podataka-i-gdpr/">Zaštita osobnih podataka</a>
+      <a href="https://rea-sjever.hr/javna-nabava/">Javna nabava agencije</a>
+      <a href="https://rea-sjever.hr/politika-kolacica-eu/">Kolačići</a>
+    </div>
+  </div>
+</footer>
+<aside aria-label="Napomena"><p class="badge">Koncept · interni pregled</p></aside>
+
+<script>
+{
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mega izbornik: otvara se klikom, prelaskom miša i tipkovnicom */
+  const triggers = [...document.querySelectorAll('[data-mega]')];
+  const close = (except) => triggers.forEach((b) => { if (b === except) return; b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).classList.remove('is-open'); });
+  const open = (b) => { close(b); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).classList.add('is-open'); };
+  triggers.forEach((b) => {
+    const panel = document.getElementById(b.getAttribute('aria-controls'));
+    const li = b.parentElement; let t = 0;
+    b.addEventListener('click', () => (b.getAttribute('aria-expanded') === 'true' ? close() : open(b)));
+    li.addEventListener('mouseenter', () => { clearTimeout(t); if (matchMedia('(hover: hover)').matches) open(b); });
+    li.addEventListener('mouseleave', () => { t = setTimeout(() => { b.setAttribute('aria-expanded', 'false'); panel.classList.remove('is-open'); }, 180); });
+    panel.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) { b.setAttribute('aria-expanded', 'false'); panel.classList.remove('is-open'); } });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { const o = triggers.find((b) => b.getAttribute('aria-expanded') === 'true'); close(); o?.focus(); closeDrawer(); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) close(); });
+
+  /* mobilni izbornik */
+  const drawer = document.querySelector('[data-drawer]'), opener = document.querySelector('[data-open]');
+  const closeDrawer = () => { if (!drawer.classList.contains('is-open')) return; drawer.classList.remove('is-open'); opener.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; opener.focus(); };
+  opener.addEventListener('click', () => { drawer.classList.add('is-open'); opener.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; drawer.querySelector('summary').focus(); });
+  drawer.querySelectorAll('[data-close]').forEach((x) => x.addEventListener('click', closeDrawer));
+
+  /* zaglavlje se skriva pri skrolanju prema dolje, vraća prema gore */
+  const header = document.querySelector('[data-header]'); let lastY = scrollY, ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { const y = scrollY; if (Math.abs(y - lastY) > 6) { header.classList.toggle('is-hidden', y > lastY && y > 300 && !header.contains(document.activeElement)); lastY = y; } ticking = false; }); }, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  /* pojavljivanje */
+  const els = document.querySelectorAll('[data-reveal]');
+  if (reduced || !('IntersectionObserver' in window)) els.forEach((el) => el.classList.add('is-in'));
+  else { const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' }); els.forEach((el) => io.observe(el)); }
+  setTimeout(() => els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in'); }), 1800);
+}
+</script>
+</body>
+</html>
