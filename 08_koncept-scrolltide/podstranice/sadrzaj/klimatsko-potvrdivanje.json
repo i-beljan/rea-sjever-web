@@ -1,0 +1,179 @@
+{
+ "slug": "klimatsko-potvrdivanje",
+ "url_postojeca": "https://rea-sjever.hr/klimatsko-potvrdivanje/",
+ "grupa": "Priprema projekata",
+ "grupa_n": "03",
+ "naslov": "Klimatsko potvrđivanje",
+ "sluzbeni_naziv": "Klimatsko potvrđivanje (procjena otpornosti na klimatske promjene)",
+ "nadnaslov": "Za javne i privatne investitore",
+ "lead": "Većina infrastrukturnih projekata koji se financiraju iz EU fondova 2021. – 2027. mora proći procjenu otpornosti na klimatske promjene. Izrađujemo taj dokument za javne i privatne investitore, prilagođen projektu i natječaju.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Javni i privatni nositelji infrastrukturnih projekata"
+  },
+  {
+   "k": "Kada",
+   "v": "Uz prijavu projekta na EU fondove 2021. – 2027."
+  },
+  {
+   "k": "Metoda",
+   "v": "Tehničke smjernice Europske komisije (2021/C 373/01)"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Zašto je procjena potrebna",
+  "odlomci": [
+   "Klimatsko potvrđivanje je strukturirani postupak. Utvrđuje koliko je projekt izložen klimatskim rizicima, poput toplinskih valova, poplava, suša, požara i porasta razine mora, i predlaže mjere kojima se ti rizici ublažavaju ili izbjegavaju.",
+   "Za većinu infrastrukturnih projekata financiranih iz EU fondova to je obveza. Procjenom se dokazuje usklađenost s načelom „ne nanosi bitnu štetu” (DNSH), koje je uvjet za dodjelu sredstava EU. Obveza vrijedi za projekte iz EFRR-a, Kohezijskog fonda, CEF-a, InvestEU-a i Fonda za pravednu tranziciju.",
+   "Dobra procjena smanjuje rizik od klimatskih šteta i troškova u budućnosti i povećava kvalitetu i vjerodostojnost prijave kod tijela koja dodjeljuju sredstva."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što procjena obuhvaća",
+  "stavke": [
+   {
+    "t": "Ublažavanje klimatskih promjena",
+    "d": "Koliko projekt opterećuje klimu: emisije stakleničkih plinova tijekom izgradnje i korištenja te mjere za njihovo smanjenje."
+   },
+   {
+    "t": "Prilagodba klimatskim promjenama",
+    "d": "Koliko je projekt otporan na postojeće i buduće učinke klimatskih promjena: rizici, njihove posljedice i mjere za veću otpornost na ekstremne vremenske uvjete."
+   },
+   {
+    "t": "Dokument prilagođen projektu",
+    "d": "Svaki dokument izrađujemo posebno, prema projektu i natječajnoj dokumentaciji, usklađen sa strategijama i planovima na međunarodnoj, nacionalnoj i lokalnoj razini."
+   },
+   {
+    "t": "Multidisciplinarni tim",
+    "d": "Stručnjaci za zaštitu okoliša, građevinu, elektrotehniku i strojarstvo, s iskustvom u EU fondovima."
+   }
+  ]
+ },
+ "koraci": null,
+ "brojka": {
+  "v": "50+",
+  "t": "dokumenata klimatskog potvrđivanja"
+ },
+ "reference": {
+  "naslov": "Projekti za koje smo izradili procjenu",
+  "skupine": [
+   {
+    "k": "Zgradarstvo",
+    "stavke": [
+     "Kompleks Gradski bazeni Varaždin",
+     "Energetska obnova zgrade „HNK Varaždin“",
+     "Energetska obnova zgrade udruga – Graberje 33, Varaždin",
+     "Bazeni sportsko-turistički centar Virovitica",
+     "Rekonstrukcija postojeće zgrade bazena i izgradnja vanjskih bazena i ulazne zgrade – Grad Koprivnica",
+     "Rekonstrukcija poslovne građevine – centar kreativnih i kulturnih industrija, Grad Varaždin",
+     "Izgradnja zgrade DVD-a Okrugljača, Općina Špišić Bukovica",
+     "Glazbena škola Jan Vlašimsky u Virovitici (izgradnja)",
+     "Rekonstrukcija zgrade interpretacijskog centra klapskog pjevanja, Općina Sveti Filip i Jakov",
+     "Kazalište Virovitica (rekonstrukcija)",
+     "Gradska knjižnica i čitaonica Virovitica (rekonstrukcija)",
+     "Obnova kuće Malančec u Koprivnici (rekonstrukcija)",
+     "Dvorana za tenis s pratećim sadržajima, Grad Varaždin",
+     "Rekonstrukcija postojeće građevine Turističko informativni centar – prezentacijski centar, Grad Varaždin",
+     "Znanstveno inovacijski park Koprivnica, ITU mehanizam urbanog područja Grada Koprivnice",
+     "Izgradnja građevine turističke namjene – posjetiteljski centar, Općina Martijanec",
+     "Gradnja nove građevine poduzetničkog inkubatora Glina, Sisačko-moslavačka županija",
+     "Izvođenje radova u svrhu prilagođavanja prostora novim potrebama – Poduzetnički inkubator Sisak 2, Sisačko-moslavačka županija",
+     "Poduzetnički inkubator Sisak 1 – Poslovni kompleks Sisak, Sisačko – moslavačka županija",
+     "Poduzetnički inkubator Sisak 3 – Rekonstrukcija zgrade Gradskog magazina, Sisačko – moslavačka županija",
+     "Sportsko – rekreacijska zona u Opuzenu, Grad Opuzen",
+     "Rekonstrukcija i dogradnja III. Osnovne škole Varaždin",
+     "Rekonstrukcija i dogradnja VII. Osnovne škole Varaždin"
+    ]
+   },
+   {
+    "k": "Prometna infrastruktura",
+    "stavke": [
+     "Izgradnja biciklističke staze Đakovo - jezero Jošava",
+     "Unaprjeđenje sustava javnog prijevoza na urbanom području Grada Koprivnice",
+     "Kamp Cerine, Grad Koprivnica",
+     "Izgradnja parkirališta i punionica za električne autobuse, Grad Varaždin",
+     "Izgradnja punionica na području Grada Virovitice"
+    ]
+   },
+   {
+    "k": "Zelena infrastruktura",
+    "stavke": [
+     "Revitalizacija Strossmayerovog perivoja u Đakovu"
+    ]
+   },
+   {
+    "k": "Privatni sektor",
+    "stavke": [
+     "Rekonstrukcija građevine ugostiteljsko-turističke namjene – HOTEL 4****, AMALIA UGOSTITELJSTVO d.o.o.",
+     "Rekonstrukcija postojeće građevine 2.b skupine, mješovite poslovno-stambene i društvene namjene, BEN d.o.o.",
+     "Eko biljna farma i hotel, MARA1 d.o.o.",
+     "Održavanje stambeno-poslovne zgrade „Leut“",
+     "Rekonstrukcija i dogradnja građevine turističke namjene – Hotel Jezerčica, Međunarodna agencija za razvoj d.o.o.",
+     "Rekonstrukcija hotelskog kompleksa Minerva (zeleno - digitalna transformacija), Specijalna bolnica za medicinsku rehabilitaciju Varaždinske Toplice"
+    ]
+   }
+  ],
+  "napomena": "Izradili smo više od 50 dokumenata klimatskog potvrđivanja za javne i privatne naručitelje diljem Hrvatske. Ovdje je dio njih, kako je naveden na dosadašnjoj stranici usluge."
+ },
+ "pitanja": [
+  {
+   "p": "Treba li procjena za svaki projekt?",
+   "o": "Ne za baš svaki, ali za veliku većinu projekata financiranih iz EU fondova 2021. – 2027. Ako niste sigurni, javite nam se i provjerit ćemo spada li vaš projekt pod obvezu."
+  },
+  {
+   "p": "Kada krenuti?",
+   "o": "Što ranije, idealno već u fazi projektiranja. Tada su rješenja jeftinija i kvalitetnija nego kad se dodaju naknadno."
+  },
+  {
+   "p": "Što ako procjena nije priložena?",
+   "o": "Prijava može dobiti negativnu ocjenu ili biti odbijena, jer se bez procjene ne može dokazati usklađenost s načelom DNSH."
+  },
+  {
+   "p": "Koja je razlika između ublažavanja i prilagodbe?",
+   "o": "Ublažavanje gleda kako projekt utječe na klimu, kroz emisije stakleničkih plinova. Prilagodba gleda kako klima utječe na projekt, odnosno koliko je otporan na poplave, suše, vrućine i požare."
+  },
+  {
+   "p": "Radite li i za privatne investitore?",
+   "o": "Da. Među našim referencama su hoteli i poslovne građevine privatnih naručitelja. Ako projekt ima više namjena, svaka se komponenta procjenjuje zasebno."
+  }
+ ],
+ "povezano": [
+  "strategija-zelene-urbane-obnove",
+  "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+ ],
+ "nositelj": {
+  "ime": "Damir Mandić",
+  "uloga": "Voditelj razvoja poslovanja",
+  "email": "damir.mandic@rea-sjever.hr",
+  "tel": "099 524 9816"
+ },
+ "nositelji": [
+  {
+   "ime": "Damir Mandić",
+   "uloga": "Voditelj razvoja poslovanja",
+   "email": "damir.mandic@rea-sjever.hr",
+   "tel": "099 524 9816"
+  },
+  {
+   "ime": "Matej Viljevac",
+   "uloga": "Mlađi voditelj projekata",
+   "email": "matej.viljevac@rea-sjever.hr",
+   "tel": "099 671 6973"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/klimatsko-potvrdivanje/",
+  "08_koncept-scrolltide/podstranice/izvor-web/klimatsko-potvrdivanje.txt",
+  "https://rea-sjever.hr/vijesti/od-biciklistickih-staza-do-hotela-za-koje-sve-projekte-je-potrebno-izraditi-procjenu-otpornosti-na-klimatske-promjene/",
+  "02_strategija/sadrzaj/brojke-registar.md (klimatsko-dokumenti = 50+)",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Smije li na popisu referenci ostati naručitelj koji je fizička osoba (zgrada „Leut”)?"
+ ]
+}

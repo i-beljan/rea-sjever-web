@@ -1,0 +1,139 @@
+{
+ "slug": "usluge",
+ "url_postojeca": "https://rea-sjever.hr/usluge/",
+ "naslov": "Usluge za općine, gradove i javne ustanove",
+ "nadnaslov": "Četiri skupine usluga",
+ "lead": "Stručna podrška u energetici, zaštiti klime i pripremi projekata: od objedinjene nabave struje i plina i ISGE-a do planova, klimatskog potvrđivanja i podrške mještanima. Odaberite uslugu ili nam recite što vaša općina planira.",
+ "grupe": [
+  {
+   "n": "01",
+   "naslov": "Nabava i potrošnja energije",
+   "opis": "Nabava struje i plina i praćenje potrošnje energije i vode u javnim zgradama.",
+   "usluge": [
+    {
+     "slug": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+     "naziv": "Objedinjena javna nabava električne energije i prirodnog plina",
+     "opis": "Jedan postupak za više naručitelja: od dokumentacije do okvirnog sporazuma."
+    },
+    {
+     "slug": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+     "naziv": "Upravljanje i održavanje ISGE-a",
+     "opis": "Obvezni sustav za praćenje potrošnje energije i vode u javnim zgradama."
+    }
+   ]
+  },
+  {
+   "n": "02",
+   "naslov": "Planski dokumenti",
+   "opis": "Planovi i izvješća koje traže zakon ili Sporazum gradonačelnika.",
+   "usluge": [
+    {
+     "slug": "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete",
+     "naziv": "Plan rasvjete i akcijski plan vanjske rasvjete",
+     "opis": "Dokumenti koje gradovi i općine moraju donijeti prema Zakonu o zaštiti od svjetlosnog onečišćenja."
+    },
+    {
+     "slug": "akcijski-plan-energetske-ucinkovitosti",
+     "naziv": "Akcijski plan energetske učinkovitosti i godišnja izvješća",
+     "opis": "Trogodišnji plan i godišnja izvješća koje moraju izraditi županije i veliki gradovi (više od 35.000 stanovnika)."
+    },
+    {
+     "slug": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
+     "naziv": "SECAP",
+     "opis": "Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizija. Sve češće je preduvjet za prijavu na EUCF i pozive Fonda."
+    }
+   ]
+  },
+  {
+   "n": "03",
+   "naslov": "Priprema projekata",
+   "opis": "Dokumenti i podloge koje projekt pripremaju za financiranje.",
+   "usluge": [
+    {
+     "slug": "klimatsko-potvrdivanje",
+     "naziv": "Klimatsko potvrđivanje",
+     "opis": "Procjena otpornosti infrastrukturnih projekata na klimatske promjene."
+    },
+    {
+     "slug": "strategija-zelene-urbane-obnove",
+     "naziv": "Strategija zelene urbane obnove",
+     "opis": "Zelena infrastruktura, otpornost i kružno gospodarenje prostorom."
+    },
+    {
+     "slug": null,
+     "naziv": "Priprema energetskih projekata",
+     "opis": "Stručne podloge za energetska ulaganja općine."
+    }
+   ]
+  },
+  {
+   "n": "04",
+   "naslov": "Podrška mještanima",
+   "opis": "Programi i alati koje općina nudi svojim mještanima.",
+   "usluge": [
+    {
+     "slug": null,
+     "naziv": "Lokalni programi energetske obnove kuća",
+     "opis": "Financijski instrumenti općine za obnovu obiteljskih kuća."
+    },
+    {
+     "slug": null,
+     "naziv": "Energetsko savjetovanje mještana",
+     "opis": "Organizacija savjetovanja u vašoj općini."
+    },
+    {
+     "slug": null,
+     "naziv": "PITAI: virtualni asistent općine",
+     "opis": "Odgovara mještanima 24/7/365 iz javnih dokumenata općine, uz navedeni izvor."
+    }
+   ]
+  }
+ ],
+ "za_koga": [
+  {
+   "naziv": "Gradovi i općine",
+   "opis": "Zakonske obveze, planski dokumenti, nabava energije i priprema projekata.",
+   "sidro": "za-gradove"
+  },
+  {
+   "naziv": "Javne ustanove",
+   "opis": "Uključivanje u objedinjenu nabavu struje i plina i praćenje potrošnje (ISGE).",
+   "sidro": "za-ustanove"
+  },
+  {
+   "naziv": "Poduzeća",
+   "opis": "Klimatsko potvrđivanje projekata koji se prijavljuju na EU fondove.",
+   "sidro": "za-poduzeca"
+  },
+  {
+   "naziv": "Građani",
+   "opis": "Besplatno savjetovanje o obnovi obiteljskih kuća i pozivima za sufinanciranje za građane Koprivnice, Varaždina i Virovitice.",
+   "sidro": "za-gradane"
+  }
+ ],
+ "pitanja": [
+  {
+   "p": "Radite li samo u sjevernoj Hrvatskoj?",
+   "o": "Ne. Surađujemo sa 121 gradom i općinom iz cijele Hrvatske."
+  },
+  {
+   "p": "Koliko usluge koštaju?",
+   "o": "Usluge za gradove, općine i ustanove izrađujemo prema ponudi. Pošaljite upit i poslat ćemo vam ponudu."
+  },
+  {
+   "p": "Kome se javiti?",
+   "o": "Pišite na info@rea-sjever.hr ili nazovite 048 289 245. Upit prosljeđujemo osobi koja vodi uslugu."
+  },
+  {
+   "p": "Ne znamo koja nam usluga treba. Što sad?",
+   "o": "Recite nam što vaša općina ili grad planira. Predložit ćemo kako to zajedno pripremiti."
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/usluge/",
+  "08_koncept-scrolltide/podstranice/izvor-web/usluge.txt",
+  "ulazi/interni-materijali/REA_Sjever_brosura_v3.pdf (POTVRDENO_iz_materijala.md)",
+  "08_koncept-scrolltide/izvor.html",
+  "02_strategija/sadrzaj/brojke-registar.md (jls-suradnja = 121)"
+ ]
+}

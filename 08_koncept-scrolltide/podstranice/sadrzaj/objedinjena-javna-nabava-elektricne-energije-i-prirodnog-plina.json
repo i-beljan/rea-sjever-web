@@ -1,0 +1,279 @@
+{
+ "slug": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+ "url_postojeca": "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+ "grupa": "Nabava i potrošnja energije",
+ "grupa_n": "01",
+ "naslov": "Objedinjena javna nabava struje i plina",
+ "sluzbeni_naziv": "Objedinjena javna nabava električne energije i prirodnog plina",
+ "nadnaslov": "Za javne i sektorske naručitelje",
+ "lead": "Kao središnje tijelo za javnu nabavu provodimo jedan postupak nabave struje i plina za više naručitelja, od analize potrošnje do okvirnog sporazuma. Svaki naručitelj zatim sklapa svoj ugovor s opskrbljivačem na temelju tog sporazuma.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Gradovi, općine, županije i javne ustanove iz cijele Hrvatske"
+  },
+  {
+   "k": "Energenti",
+   "v": "Električna energija i prirodni plin"
+  },
+  {
+   "k": "Zakonska osnova",
+   "v": "Zakon o javnoj nabavi: nabava putem središnjeg tijela"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Jedan postupak umjesto mnogih pojedinačnih.",
+  "odlomci": [
+   "Tržište struje i plina je nestabilno i ovisi o političkim i gospodarskim prilikama. Zato je nabava energenata za javne naručitelje složena, traje dugo i nosi financijski rizik.",
+   "REA Sjever kao središnje tijelo za javnu nabavu okuplja naručitelje u jedan postupak i provodi ga u njihovo ime. Zakon o javnoj nabavi dopušta da naručitelj nabavi struju ili plin na temelju okvirnog sporazuma koji je sklopilo središnje tijelo.",
+   "Objedinjenu nabavu provodimo gotovo deset godina. Osim postupka javne nabave poznajemo i tržište energenata te sustav distribucije i opskrbe strujom i plinom."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što preuzimamo umjesto vas",
+  "stavke": [
+   {
+    "t": "Analiza potrošnje",
+    "d": "Za svakog naručitelja analiziramo potrošnju struje i plina, ažuriramo popis mjernih mjesta i određujemo količinu koju treba ugovoriti."
+   },
+   {
+    "t": "Dokumentacija i objava",
+    "d": "Pripremamo dokumentaciju o nabavi i objavljujemo poziv u Elektroničkom oglasniku javne nabave (EOJN). Trošak objave snosi središnje tijelo, a ne svaki naručitelj posebno."
+   },
+   {
+    "t": "Odabir ponude",
+    "d": "Odgovaramo na upite ponuditelja i biramo najpovoljniju ponudu prema kriteriju iz poziva."
+   },
+   {
+    "t": "Žalbe",
+    "d": "Ako netko uloži žalbu, odgovornost preuzimamo mi i komuniciramo s Državnom komisijom za kontrolu postupaka javne nabave (DKOM) u zakonskim rokovima."
+   },
+   {
+    "t": "Okvirni sporazum",
+    "d": "Sklapamo okvirni sporazum s odabranim opskrbljivačem. Na temelju njega svaki naručitelj sklapa svoj ugovor."
+   },
+   {
+    "t": "Manji rizik revizije",
+    "d": "Ažurni podaci u dokumentaciji i planu nabave te poštivanje načela javne nabave smanjuju rizik negativnog nalaza revizije."
+   }
+  ]
+ },
+ "koraci": {
+  "naslov": "Kako se uključiti: pet koraka",
+  "uvod": "Za uključivanje trebaju nam tri dokumenta: ovlaštenje, postojeći ugovor s opskrbljivačem i račun za posljednje obračunsko razdoblje.",
+  "stavke": [
+   {
+    "t": "Ovlaštenje i dokumenti",
+    "d": "Naručitelj ovlašćuje REA Sjever kao središnje tijelo za javnu nabavu i dostavlja ugovor s opskrbljivačem te račun za zadnje obračunsko razdoblje (jedan mjesec)."
+   },
+   {
+    "t": "Analiza potrošnje",
+    "d": "Za svakog naručitelja analiziramo potrošnju struje i plina i određujemo količinu koju treba ugovoriti."
+   },
+   {
+    "t": "Dokumentacija i postupak",
+    "d": "Pripremamo dokumentaciju, objavljujemo poziv u EOJN-u i provodimo postupak u ime svih naručitelja. Ako se netko žali, mi komuniciramo s DKOM-om."
+   },
+   {
+    "t": "Okvirni sporazum",
+    "d": "Biramo ekonomski najpovoljnijeg ponuditelja i sklapamo okvirni sporazum. Jedan postupak umjesto zasebnog postupka za svakog naručitelja."
+   },
+   {
+    "t": "Ugovori",
+    "d": "Svaki naručitelj sklapa ugovor na temelju okvirnog sporazuma."
+   }
+  ]
+ },
+ "brojka": {
+  "v": "230+",
+  "t": "javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina"
+ },
+ "reference": {
+  "naslov": "Za koga smo proveli nabavu",
+  "skupine": [
+   {
+    "k": "Električna energija",
+    "stavke": [
+     "Međimurska županija",
+     "Grad Buje - Buie",
+     "Grad Đakovo",
+     "Grad Drniš",
+     "Grad Hvar",
+     "Grad Ivanec",
+     "Grad Kastav",
+     "Grad Koprivnica",
+     "Grad Križevci",
+     "Grad Lepoglava",
+     "Grad Ludbreg",
+     "Grad Makarska",
+     "Grad Mursko Središće",
+     "Grad Novi Marof",
+     "Grad Ozalj",
+     "Grad Prelog",
+     "Grad Sinj",
+     "Grad Skradin",
+     "Grad Supetar",
+     "Grad Trilj",
+     "Grad Varaždin",
+     "Grad Varaždinske Toplice",
+     "Grad Virovitica",
+     "Grad Vrbovec",
+     "Grad Vrgorac",
+     "Grad Zlatar",
+     "Općina Bedekovčina",
+     "Općina Belica",
+     "Općina Bibinje",
+     "Općina Breznica",
+     "Općina Civljane",
+     "Općina Đelekovec",
+     "Općina Domašinec",
+     "Općina Donji Kraljevec",
+     "Općina Donji Lapac",
+     "Općina Drnje",
+     "Općina Đurđenovac",
+     "Općina Ferdinandovac",
+     "Općina Galovac",
+     "Općina Gola",
+     "Općina Goričan",
+     "Općina Gornja Rijeka",
+     "Općina Gornji Mihaljevec",
+     "Općina Hlebine",
+     "Općina Hrvatska Dubica",
+     "Općina Kalinovac",
+     "Općina Kaštelir - Labinci - Castelliere - S. Domenica",
+     "Općina Klis",
+     "Općina Kloštar Podravski",
+     "Općina Kolan",
+     "Općina Končanica",
+     "Općina Koprivnički Bregi",
+     "Općina Kraljevec na Sutli",
+     "Općina Lećevica",
+     "Općina Legrad",
+     "Općina Ližnjan",
+     "Općina Ljubešćica",
+     "Općina Lovinac",
+     "Općina Lovran",
+     "Općina Mače",
+     "Općina Majur",
+     "Općina Nedelišće",
+     "Općina Netretić",
+     "Općina Novigrad Podravski",
+     "Općina Novo Virje",
+     "Općina Otok",
+     "Općina Pakoštane",
+     "Općina Perušić",
+     "Općina Peteranec",
+     "Općina Pitomača",
+     "Općina Podbablje",
+     "Općina Poličnik",
+     "Općina Posedarje",
+     "Općina Prgomet",
+     "Općina Rasinja",
+     "Općina Sali",
+     "Općina Selnica",
+     "Općina Sirač",
+     "Općina Škabrnja",
+     "Općina Špišić Bukovica",
+     "Općina Starigrad",
+     "Općina Štrigova",
+     "Općina Sunja",
+     "Općina Sveta Marija",
+     "Općina Sveti Ilija",
+     "Općina Sveti Juraj na Bregu",
+     "Općina Sveti Martin na Muri",
+     "Općina Sveti Petar Orehovec",
+     "Općina Tkon",
+     "Općina Trnovec Bartolovečki",
+     "Općina Veliki Bukovec",
+     "Općina Vidovec",
+     "Općina Virje",
+     "Općina Zagvozd",
+     "Općina Zemunik Donji"
+    ]
+   },
+   {
+    "k": "Prirodni plin",
+    "stavke": [
+     "Grad Koprivnica",
+     "Grad Križevci",
+     "Grad Mursko Središće",
+     "Grad Nova Gradiška",
+     "Grad Prelog",
+     "Grad Varaždin",
+     "Grad Virovitica",
+     "Grad Vrbovec",
+     "Grad Zlatar",
+     "Općina Domašinec",
+     "Općina Drnje",
+     "Općina Đelekovec",
+     "Općina Ferdinandovac",
+     "Općina Gola",
+     "Općina Goričan",
+     "Općina Gornji Mihaljevec",
+     "Općina Kalinovac",
+     "Općina Kloštar Podravski",
+     "Općina Koprivnički Bregi",
+     "Općina Legrad",
+     "Općina Nedelišće",
+     "Općina Novigrad Podravski",
+     "Općina Novo Virje",
+     "Općina Peteranec",
+     "Općina Selnica",
+     "Općina Sveti Juraj na Bregu",
+     "Općina Sveti Martin na Muri",
+     "Općina Štrigova",
+     "Općina Trnovec Bartolovečki",
+     "Općina Vidovec"
+    ]
+   }
+  ],
+  "napomena": "Popis gradova, općina i županija preuzet je s dosadašnje stranice usluge. Brojka 230+ obuhvaća i ustanove i druge javne naručitelje koji ovdje nisu navedeni pojedinačno."
+ },
+ "pitanja": [
+  {
+   "p": "Tko se može uključiti?",
+   "o": "Svi javni i sektorski naručitelji. Uključiti se mogu i naručitelji čija godišnja potrošnja podliježe jednostavnoj nabavi, a ne samo javnoj nabavi."
+  },
+  {
+   "p": "Što trebamo dostaviti?",
+   "o": "Ovlaštenje središnjem tijelu za javnu nabavu, postojeći ugovor s trenutnim opskrbljivačem i račun za posljednje obračunsko razdoblje, odnosno za jedan mjesec."
+  },
+  {
+   "p": "Tko sklapa ugovor s opskrbljivačem?",
+   "o": "Svaki naručitelj sam, na temelju okvirnog sporazuma koji REA Sjever sklapa kao središnje tijelo za nabavu."
+  },
+  {
+   "p": "Što ako netko uloži žalbu?",
+   "o": "Odgovornost u žalbenom postupku preuzimamo mi i komuniciramo s DKOM-om u zakonskim rokovima."
+  },
+  {
+   "p": "Kome se javiti za uključivanje?",
+   "o": "Pišite na ojn@rea-sjever.hr ili info@rea-sjever.hr. Više o usluzi je i na stranici objedinjenanabava.hr."
+  }
+ ],
+ "povezano": [
+  "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+  "akcijski-plan-energetske-ucinkovitosti"
+ ],
+ "nositelj": null,
+ "kontakt_usluge": {
+  "email": "ojn@rea-sjever.hr",
+  "napomena": "Za uključivanje u postupak objedinjene nabave (adresa s dosadašnje stranice usluge)."
+ },
+ "izvori": [
+  "https://rea-sjever.hr/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina/",
+  "08_koncept-scrolltide/podstranice/izvor-web/objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.txt",
+  "https://www.objedinjenanabava.hr/",
+  "02_strategija/sadrzaj/brojke-registar.md",
+  "ulazi/interni-materijali/REA_Sjever_brosura_v3.pdf (POTVRDENO_iz_materijala.md)",
+  "08_koncept-scrolltide/izvor.html"
+ ],
+ "otvoreno": [
+  "Kada je sljedeći postupak za struju i za plin i do kada se naručitelj može uključiti (javni rok)?",
+  "Smije li se objaviti cijena usluge ili način obračuna?"
+ ]
+}

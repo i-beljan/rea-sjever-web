@@ -1,0 +1,55 @@
+Upravljanje i održavanje informacijskog sustava za gospodarenje energijom (ISGE)
+Nacionalni informacijski sustav za gospodarenje energijom (ISGE) omogućava jedinicama lokalne i regionalne samouprave nadzor i analizu potrošnje energije i vode u javnim zgradama te jednostavan pristup podatcima o potrošnji i troškovima za energiju s grafičkim i tabličnim prikazom i ispisom podataka.
+Zakonska osnova
+Temeljem odredbi Zakona o energetskoj učinkovitosti i Pravilnika o sustavnom gospodarenju energijom u javnom sektoru, jedinice lokalne i regionalne samouprave obavezne su koristiti 
+informacijski sustav za gospodarenje energijom (ISGE)
+ te sustavno pratiti i upravljati potrošnjom energije i vode u javnim zgradama, ali i provoditi mjere koje će doprinijeti smanjenju potrošnje te energetskim uštedama na razini lokalne i regionalne samouprave.
+Prednosti uvođenja i korištenja ISGE sustava
+ISGE
+ je internetska aplikacija koja jedinicama lokalne i regionalne samouprave omogućava:
+Centralizirani nadzor potrošnje energenata i vode:
+ kroz pregled podataka o potrošnji po objektima.
+Kvalitetno planiranje i kontrola troškova:
+ kroz generiranje grafičkih i tabličnih prikaza potrošnje i troškova te mogućnost jednostavnog ispisa izvještaja za interne potrebe, javnu nabavu i strateško planiranje.
+Mogućnost integracije naprednih sustava očitanja:
+ putem prihvata satnih podataka s brojila s daljinskim očitanjem.
+Smanjenje administrativnog opterećenja
+Pravovremeno i pravilno korištenje ISGE-a omogućiti će ukidanje potrebe za ishođenjem kartica o potrošnji od operatora distribucijskog sustava i time smanjiti troškove postupka javne nabave energenata i ubrzati postupak pripreme dokumentacije za nabavu.
+Što uključuje usluga upravljanja i održavanja informacijskog sustava za gospodarenje energijom (ISGE)?
+provjera i revizija obračunskih mjernih mjesta za sve objekte JL(R)S kako bi bio omogućen automatski unosa računa od strane opskrbljivača u ISGE,
+mapiranje obračunskih mjernih mjesta te njihovo usklađenje s podacima sa računa za energente i vodu,
+unos novih obračunskih mjernih mjesta te ispravak postojećih u ISGE sustavu,
+provjeru potpunosti i točnosti podataka o mjesečnoj potrošnji energenata i vode te podataka o općim i tehničkim svojstvima zgrada,
+izrada godišnjeg izvješća o potrošnji energenata i vode te dostava Izvještaja za prethodnu godinu u Agenciju za pravni promet i posredovanje nekretninama (APN),
+pravovremena obavijest o identifikaciji mjernih mjesta s većom potrošnjom energenata i vode radi ugrađivanja sustava daljinskog očitovanja potrošnje te povezivanja s nacionalnim ISGE-om.
+Zašto odabrati REA Sjever?
+Naše poznavanje i višegodišnje iskustvo poznavanja izazova svakodnevnog upravljanja javnim objektima u vlasništvu jedinica lokalne i regionalne samouprave te objektima koje one koriste omogućuje nam da vam pružimo potpunu podršku pri korištenju ISGE sustava.
+ISGE obveza za gradove i općine: što propisuje Zakon o energetskoj učinkovitosti
+Jedinice lokalne i područne (regionalne) samouprave dužne su potrošnju energije i vode u zgradama koje koriste unositi u nacionalni Informacijski sustav za gospodarenje energijom (ISGE) najmanje jednom mjesečno.
+Pročitajte više
+Reference
+Grad Koprivnica
+Grad Varaždin
+Grad Virovitica
+Grad Split
+Grad Osijek
+Varaždinska županija
+Dubrovačko-neretvanska županija
+Ličko-senjska županija
+Općina Koprivnički Ivanec
+Općina Končanica
+Grad Beli Manastir
+Općina Veliko Trgovišće
+Grad Novalja
+Grad Bakar
+Općina Koprivnički Bregi
+Kontakt za Ponudu
+Za više informacija i izradu ponude kontaktirajte nas putem:
+E-mail: 
+zvonimir.perko@rea-sjever.hr
+Telefon: 
+099 503 3677
+Kontaktirajte nas za ponudu
+
+IMGS: https://rea-sjever.hr/wp-content/uploads/2025/11/naslovna-2-1170x700.jpg https://rea-sjever.hr/wp-content/uploads/2026/08/naslovna-4.8.2026-750x510.png
+PDFS: 

@@ -1,0 +1,165 @@
+{
+ "slug": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
+ "url_postojeca": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+ "grupa": "Planski dokumenti",
+ "grupa_n": "02",
+ "naslov": "SECAP",
+ "sluzbeni_naziv": "Akcijski plan energetski i klimatski održivog razvitka (SECAP)",
+ "nadnaslov": "Za gradove i općine",
+ "lead": "SECAP je akcijski plan energetski i klimatski održivog razvitka kojim grad ili općina planira mjere za energetsku učinkovitost, manje emisija i prilagodbu klimatskim promjenama. Izrađujemo SECAP, izvješća o provedbi i reviziju.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Gradovi i općine potpisnici Sporazuma gradonačelnika"
+  },
+  {
+   "k": "Osnova",
+   "v": "Sporazum gradonačelnika za klimu i energiju"
+  },
+  {
+   "k": "Rokovi",
+   "v": "Izrada u dvije godine, izvješće svake dvije godine"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Zašto i kada",
+  "odlomci": [
+   "Grad ili općina izrađuje SECAP kad pristupi Sporazumu gradonačelnika za klimu i energiju (Covenant of Mayors), dobrovoljnoj europskoj inicijativi. Potpisnik se obvezuje smanjiti emisije stakleničkih plinova za najmanje 55 % do 2030., povećati udio obnovljivih izvora energije i jačati otpornost na klimatske promjene.",
+   "SECAP treba izraditi u roku od dvije godine od odluke o pristupanju. O napretku provedbe izvještava se svake dvije godine. Nakon četiri godine provedbe izrađuje se četverogodišnje izvješće, odnosno revizija SECAP-a, s kontrolnim inventarom emisija CO₂.",
+   "SECAP je sve češće preduvjet za prijavu na nacionalne i EU programe, poput instrumenta EUCF i poziva Fonda za zaštitu okoliša i energetsku učinkovitost."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što izrađujemo",
+  "stavke": [
+   {
+    "t": "SECAP",
+    "d": "Plan mjera za energetsku učinkovitost, smanjenje emisija stakleničkih plinova i prilagodbu klimatskim promjenama, uz prepoznavanje klimatskih rizika."
+   },
+   {
+    "t": "Izvješća svake dvije godine",
+    "d": "Izvješće o napretku provedbe mjera i ažuriranje planiranih aktivnosti."
+   },
+   {
+    "t": "Revizija nakon četiri godine",
+    "d": "Četverogodišnje izvješće o provedbi s kontrolnim inventarom emisija CO₂."
+   },
+   {
+    "t": "Zajednički SECAP",
+    "d": "Jedan dokument za više općina. Za sedam općina središnje Podravine izradili smo zajednički SECAP."
+   }
+  ]
+ },
+ "koraci": {
+  "naslov": "Rokovi za potpisnike Sporazuma",
+  "stavke": [
+   {
+    "t": "Pristupanje Sporazumu",
+    "d": "Grad ili općina donosi odluku o pristupanju Sporazumu gradonačelnika."
+   },
+   {
+    "t": "SECAP u dvije godine",
+    "d": "Plan se izrađuje u roku od dvije godine od odluke o pristupanju."
+   },
+   {
+    "t": "Izvješće svake dvije godine",
+    "d": "O napretku provedbe mjera i ažuriranju planiranih aktivnosti."
+   },
+   {
+    "t": "Revizija nakon četiri godine",
+    "d": "Četverogodišnje izvješće o provedbi s kontrolnim inventarom emisija CO₂."
+   }
+  ]
+ },
+ "brojka": {
+  "v": "23",
+  "t": "grada i općine obuhvaćena SECAP-om"
+ },
+ "reference": {
+  "naslov": "Za koga smo izradili SECAP",
+  "skupine": [
+   {
+    "k": "Gradovi",
+    "stavke": [
+     "Grad Varaždin",
+     "Grad Koprivnica",
+     "Grad Virovitica",
+     "Grad Kastav",
+     "Grad Đakovo",
+     "Grad Križevci",
+     "Grad Ludbreg",
+     "Grad Slatina",
+     "Grad Beli Manastir",
+     "Grad Vodnjan",
+     "Grad Ivanec"
+    ]
+   },
+   {
+    "k": "Općine",
+    "stavke": [
+     "Općina Matulji",
+     "Općina Ferdinandovac",
+     "Općina Jelenje",
+     "Općina Suhopolje",
+     "Općina Špišić Bukovica"
+    ]
+   },
+   {
+    "k": "Zajednički SECAP za sedam općina",
+    "stavke": [
+     "Općina Legrad",
+     "Općina Đelekovec",
+     "Općina Hlebine",
+     "Općina Gola",
+     "Općina Novigrad Podravski",
+     "Općina Peteranec",
+     "Općina Koprivnički Ivanec"
+    ]
+   }
+  ],
+  "napomena": "16 pojedinačnih SECAP-a i jedan zajednički za sedam općina središnje Podravine: ukupno 23 grada i općine. Izrađujemo i izvješća o njihovoj provedbi."
+ },
+ "pitanja": [
+  {
+   "p": "Je li SECAP obvezan?",
+   "o": "Za potpisnike Sporazuma gradonačelnika jest: izrađuje se u roku od dvije godine od odluke o pristupanju, a o provedbi se izvještava svake dvije godine. Sporazumu se pristupa dobrovoljno."
+  },
+  {
+   "p": "Što je revizija SECAP-a?",
+   "o": "Četverogodišnje izvješće o provedbi. Uz izvještaj o provedenim mjerama sadrži i kontrolni inventar emisija CO₂."
+  },
+  {
+   "p": "Može li više općina imati jedan SECAP?",
+   "o": "Može. Zajednički SECAP imaju općine Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec."
+  },
+  {
+   "p": "Čemu SECAP služi osim ispunjenja obveze?",
+   "o": "Pomaže planirati mjere za manju potrošnju i niže troškove energije, priprema zajednicu na klimatske rizike i sve je češće preduvjet za prijavu na programe poput EUCF-a i poziva Fonda za zaštitu okoliša i energetsku učinkovitost."
+  }
+ ],
+ "povezano": [
+  "klimatsko-potvrdivanje",
+  "akcijski-plan-energetske-ucinkovitosti",
+  "strategija-zelene-urbane-obnove"
+ ],
+ "nositelj": {
+  "ime": "Zvonimir Perko",
+  "uloga": "Stariji voditelj projekata",
+  "email": "zvonimir.perko@rea-sjever.hr",
+  "tel": "099 503 3677"
+ },
+ "izvori": [
+  "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+  "08_koncept-scrolltide/podstranice/izvor-web/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap.txt",
+  "02_strategija/sadrzaj/brojke-registar.md (secap-jls = 23)",
+  "ulazi/interni-materijali/REA_Sjever_brosura_v3.pdf (POTVRDENO_iz_materijala.md)",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Koliko okvirno traje izrada SECAP-a i koje podatke grad ili općina dostavlja?"
+ ]
+}

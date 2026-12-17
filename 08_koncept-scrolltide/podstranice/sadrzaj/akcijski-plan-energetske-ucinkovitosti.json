@@ -1,0 +1,149 @@
+{
+ "slug": "akcijski-plan-energetske-ucinkovitosti",
+ "url_postojeca": "https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/",
+ "grupa": "Planski dokumenti",
+ "grupa_n": "02",
+ "naslov": "Akcijski plan energetske učinkovitosti i godišnja izvješća",
+ "sluzbeni_naziv": "Akcijski plan energetske učinkovitosti",
+ "nadnaslov": "Za županije i velike gradove",
+ "lead": "Županije i veliki gradovi donose akcijski plan energetske učinkovitosti za trogodišnje razdoblje i svake godine izvještavaju o njegovoj provedbi. Izrađujemo plan i godišnja izvješća.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Županije i veliki gradovi (više od 35.000 stanovnika)"
+  },
+  {
+   "k": "Zakonska osnova",
+   "v": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 14."
+  },
+  {
+   "k": "Učestalost",
+   "v": "Plan na tri godine, izvješće o provedbi svake godine"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Što zakon traži",
+  "odlomci": [
+   "Akcijski plan je akt strateškog planiranja kojim županija ili veliki grad utvrđuje politiku energetske učinkovitosti na svom području za tri godine. Prema Zakonu o energetskoj učinkovitosti (NN 155/25), koji vrijedi od 1. siječnja 2026., plan moraju donijeti županije i veliki gradovi, a mogu ga donijeti i drugi gradovi i općine.",
+   "Plan donosi predstavničko tijelo odlukom, najkasnije do 31. prosinca tekuće godine za sljedeće tri godine. Prije toga provodi se savjetovanje s dionicima, među njima s energetskim agencijama i javnošću, koje traje najmanje 30 dana. U roku od 15 dana od donošenja plan se dostavlja nadležnom ministarstvu.",
+   "Plan sadrži obveze smanjenja potrošnje energije, godišnje energetske obnove zgrada te obnove javne rasvjete i sustava vodoopskrbe i odvodnje. Nakon donošenja svake se godine izrađuje izvješće o provedbi s podacima o provedenim projektima, mjerama i ostvarenim uštedama."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što izrađujemo",
+  "stavke": [
+   {
+    "t": "Akcijski plan za tri godine",
+    "d": "Analiza potrošnje energije u zgradarstvu, prometu i javnoj rasvjeti te planirane mjere energetske učinkovitosti."
+   },
+   {
+    "t": "Godišnje izvješće o provedbi",
+    "d": "Podaci o provedenim projektima, mjerama iz plana i ostvarenim uštedama za prethodnu godinu."
+   },
+   {
+    "t": "Podloga za ulaganja",
+    "d": "Plan olakšava planiranje ulaganja u energetske projekte, a godišnja izvješća uvode redovito praćenje projekata i troškova energije."
+   }
+  ]
+ },
+ "koraci": {
+  "naslov": "Kako se plan donosi",
+  "uvod": "Postupak i rokove propisuje Zakon o energetskoj učinkovitosti (NN 155/25).",
+  "stavke": [
+   {
+    "t": "Izrada plana",
+    "d": "Plan obuhvaća sva javna tijela u nadležnosti županije ili velikoga grada."
+   },
+   {
+    "t": "Savjetovanje",
+    "d": "Najmanje 30 dana, s dionicima, energetskim agencijama i javnošću."
+   },
+   {
+    "t": "Donošenje",
+    "d": "Predstavničko tijelo donosi plan odlukom najkasnije do 31. prosinca za sljedeće tri godine."
+   },
+   {
+    "t": "Dostava ministarstvu",
+    "d": "U roku od 15 dana, kroz sustav za praćenje, mjerenje i verifikaciju ušteda energije."
+   },
+   {
+    "t": "Godišnje izvješće",
+    "d": "Svake godine izrađuje se izvješće o provedbi plana za prethodnu godinu."
+   }
+  ]
+ },
+ "brojka": null,
+ "reference": {
+  "naslov": "Naši naručitelji",
+  "skupine": [
+   {
+    "k": "Županije",
+    "stavke": [
+     "Koprivničko-križevačka županija",
+     "Brodsko-posavska županija",
+     "Dubrovačko-neretvanska županija",
+     "Ličko-senjska županija",
+     "Varaždinska županija"
+    ]
+   },
+   {
+    "k": "Gradovi",
+    "stavke": [
+     "Grad Osijek",
+     "Grad Split",
+     "Grad Šibenik",
+     "Grad Varaždin"
+    ]
+   }
+  ],
+  "napomena": "Za ove županije i gradove izradili smo akcijske planove i godišnja izvješća (popis s dosadašnje stranice usluge)."
+ },
+ "pitanja": [
+  {
+   "p": "Tko mora donijeti akcijski plan?",
+   "o": "Županije i veliki gradovi, odnosno gradovi s više od 35.000 stanovnika. Drugi gradovi i općine mogu ga donijeti dobrovoljno."
+  },
+  {
+   "p": "Je li obveza ostala i po novom zakonu?",
+   "o": "Da. I Zakon o energetskoj učinkovitosti (NN 155/25), koji vrijedi od 1. siječnja 2026., traži da županije i veliki gradovi donose akcijski plan za trogodišnje razdoblje."
+  },
+  {
+   "p": "Na koliko se godina donosi plan?",
+   "o": "Na tri godine. Predstavničko tijelo donosi ga najkasnije do 31. prosinca tekuće godine za sljedeće tri godine."
+  },
+  {
+   "p": "Što sadrži godišnje izvješće?",
+   "o": "Podatke o provedenim projektima, mjerama iz akcijskog plana i ostvarenim uštedama."
+  },
+  {
+   "p": "Kako se plan povezuje s javnom rasvjetom?",
+   "o": "Zakon traži da se u akcijskom planu planira zamjena javne rasvjete tako da do 31. prosinca 2035. bude zamijenjena sva energetski neučinkovita javna rasvjeta."
+  }
+ ],
+ "povezano": [
+  "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+  "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete",
+  "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+ ],
+ "nositelj": {
+  "ime": "Zvonimir Perko",
+  "uloga": "Stariji voditelj projekata",
+  "email": "zvonimir.perko@rea-sjever.hr",
+  "tel": "099 503 3677"
+ },
+ "izvori": [
+  "https://rea-sjever.hr/akcijski-plan-energetske-ucinkovitosti/",
+  "08_koncept-scrolltide/podstranice/izvor-web/akcijski-plan-energetske-ucinkovitosti.txt",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2025_12_155_2318.html (čl. 14., 22. st. 2.)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2005_10_129_2385.html (veliki grad: više od 35.000 stanovnika)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_09_98_1772.html (čl. 9., izvješće o provedbi; za akcijske planove na snazi prema čl. 73. st. 3. ZEU)",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Izrađujete li akcijski plan i za gradove i općine koji ga donose dobrovoljno?"
+ ]
+}

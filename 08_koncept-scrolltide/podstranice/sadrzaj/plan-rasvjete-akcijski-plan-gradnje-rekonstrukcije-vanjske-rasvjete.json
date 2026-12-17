@@ -1,0 +1,158 @@
+{
+ "slug": "plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete",
+ "url_postojeca": "https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/",
+ "grupa": "Planski dokumenti",
+ "grupa_n": "02",
+ "naslov": "Plan rasvjete i akcijski plan vanjske rasvjete",
+ "sluzbeni_naziv": "Plan rasvjete i Akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete",
+ "nadnaslov": "Za gradove i općine",
+ "lead": "Zakon o zaštiti od svjetlosnog onečišćenja traži od gradova i općina plan rasvjete i akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete. Izrađujemo oba dokumenta, s kartama zona rasvijetljenosti i planom rekonstrukcije za pet godina.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Gradovi i općine"
+  },
+  {
+   "k": "Zakonska osnova",
+   "v": "Zakon o zaštiti od svjetlosnog onečišćenja (NN 14/19)"
+  },
+  {
+   "k": "Razdoblje",
+   "v": "Akcijski plan: pet godina"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Što propis traži",
+  "odlomci": [
+   "Plan rasvjete za svoje područje donosi gradsko ili općinsko vijeće. Plan određuje zone rasvijetljenosti i tehničke parametre rasvjete, mora biti usklađen s prostornim planovima i podloga je za svaki projekt vanjske rasvjete.",
+   "Na temelju plana rasvjete izrađuje se akcijski plan gradnje i/ili rekonstrukcije vanjske rasvjete, za razdoblje od pet godina. U njemu se planira gradnja nove rasvjete i usklađivanje postojeće sa zakonom. Oba dokumenta dostavljaju se nadležnom ministarstvu.",
+   "Zakon o energetskoj učinkovitosti (NN 155/25) traži da javna tijela do 31. prosinca 2035. zamijene svu energetski neučinkovitu javnu rasvjetu. Akcijski plan određuje gdje je rekonstrukcija nužna i kojim redom se provodi."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što dobivate",
+  "stavke": [
+   {
+    "t": "Plan rasvjete: karte",
+    "d": "Kartografski prikaz zona rasvijetljenosti, usklađen s prostornim planom grada ili općine."
+   },
+   {
+    "t": "Plan rasvjete: tekstualni dio",
+    "d": "Zakonodavni okvir, metodologija, zone rasvijetljenosti, mjere zaštite posebno osjetljivih područja i smjernice razvoja javne rasvjete."
+   },
+   {
+    "t": "Akcijski plan: postojeće stanje",
+    "d": "Opis područja s kartama, dopuštene vrijednosti rasvjetljavanja, načini upravljanja rasvjetom te analiza i ocjena usklađenosti postojeće rasvjete s propisima."
+   },
+   {
+    "t": "Akcijski plan: pet godina",
+    "d": "Plan i aktivnosti rekonstrukcije za pet godina, s tehničkom analizom, mjerama za očuvanje područja i planom održavanja javne rasvjete."
+   }
+  ]
+ },
+ "koraci": {
+  "naslov": "Kako se dokumenti donose",
+  "uvod": "Postupak propisuju zakon i pravilnik (NN 22/23). Dio poslova izrade grad ili općina može povjeriti stručnom izrađivaču.",
+  "stavke": [
+   {
+    "t": "Izrada plana rasvjete",
+    "d": "Plan određuje zone rasvijetljenosti i tehničke parametre rasvjete, usklađene s prostornim planovima."
+   },
+   {
+    "t": "Savjetovanje s javnošću",
+    "d": "Grad ili općina predstavlja podatke iz plana javnosti i provodi savjetovanje."
+   },
+   {
+    "t": "Donošenje i objava",
+    "d": "Plan donosi gradsko ili općinsko vijeće. Odluka se objavljuje u službenom glasilu, a plan na mrežnim stranicama."
+   },
+   {
+    "t": "Dostava ministarstvu",
+    "d": "Plan s odlukom o donošenju dostavlja se nadležnom ministarstvu najkasnije 15 dana od donošenja."
+   },
+   {
+    "t": "Akcijski plan",
+    "d": "Na temelju plana rasvjete izrađuje se akcijski plan za pet godina i dostavlja nadležnom ministarstvu."
+   }
+  ]
+ },
+ "brojka": null,
+ "reference": {
+  "naslov": "Naši naručitelji",
+  "skupine": [
+   {
+    "k": "Gradovi",
+    "stavke": [
+     "Grad Varaždin",
+     "Grad Virovitica",
+     "Grad Crikvenica",
+     "Grad Koprivnica",
+     "Grad Osijek",
+     "Grad Ludbreg",
+     "Grad Omiš",
+     "Grad Knin",
+     "Grad Mursko Središće",
+     "Grad Vrbovec",
+     "Grad Novalja"
+    ]
+   },
+   {
+    "k": "Općine",
+    "stavke": [
+     "Općina Novigrad Podravski",
+     "Općina Martijanec",
+     "Općina Strizivojna",
+     "Općina Končanica",
+     "Općina Tkon",
+     "Općina Hlebine",
+     "Općina Pašman",
+     "Općina Đelekovec"
+    ]
+   }
+  ],
+  "napomena": "Za ove gradove i općine izradili smo ili izrađujemo planske dokumente javne rasvjete (popis s dosadašnje stranice usluge)."
+ },
+ "pitanja": [
+  {
+   "p": "Mora li općina imati plan rasvjete?",
+   "o": "Da. Prema Zakonu o zaštiti od svjetlosnog onečišćenja (NN 14/19) plan rasvjete za svoje područje donosi predstavničko tijelo svakog grada i općine."
+  },
+  {
+   "p": "Na koje razdoblje se donosi akcijski plan?",
+   "o": "Na pet godina. Izrađuje se na temelju plana rasvjete."
+  },
+  {
+   "p": "Kakve veze plan rasvjete ima s energetskom učinkovitošću?",
+   "o": "Zakon o energetskoj učinkovitosti (NN 155/25) traži da javna tijela održavaju i rekonstruiraju javnu rasvjetu tako da smanjuju potrošnju struje i ispunjavaju uvjete zakona o zaštiti od svjetlosnog onečišćenja. Svu energetski neučinkovitu javnu rasvjetu treba zamijeniti do 31. prosinca 2035."
+  },
+  {
+   "p": "Što grad ili općina dobiva osim ispunjene obveze?",
+   "o": "Učinkovitiju javnu rasvjetu, veću prometnu sigurnost i bolje planiranje ulaganja u vanjsku rasvjetu."
+  }
+ ],
+ "povezano": [
+  "akcijski-plan-energetske-ucinkovitosti",
+  "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+ ],
+ "nositelj": {
+  "ime": "Zvonimir Perko",
+  "uloga": "Stariji voditelj projekata",
+  "email": "zvonimir.perko@rea-sjever.hr",
+  "tel": "099 503 3677"
+ },
+ "izvori": [
+  "https://rea-sjever.hr/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete/",
+  "08_koncept-scrolltide/podstranice/izvor-web/plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete.txt",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2019_02_14_271.html (čl. 12. i 13.)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_02_22_377.html (čl. 12., 14., 15., 17. i 18.)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2025_12_155_2318.html (čl. 22., 74. st. 17.)",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Koje podatke grad ili općina dostavlja za izradu (npr. postojeće stanje rasvjete) i koliko izrada okvirno traje?"
+ ]
+}

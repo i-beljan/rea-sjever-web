@@ -1,0 +1,116 @@
+{
+ "slug": "strategija-zelene-urbane-obnove",
+ "url_postojeca": "https://rea-sjever.hr/strategija-zelene-urbane-obnove/",
+ "grupa": "Priprema projekata",
+ "grupa_n": "03",
+ "naslov": "Strategija zelene urbane obnove",
+ "sluzbeni_naziv": "Strategija zelene urbane obnove",
+ "nadnaslov": "Za gradove i općine",
+ "lead": "Strategija zelene urbane obnove srednjoročni je plan grada ili općine za zelenu infrastrukturu, otpornost na klimatske promjene i bolje korištenje prostora. Izrađujemo je kao podlogu za projekte i prijave na nacionalne i EU fondove.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Gradovi i općine"
+  },
+  {
+   "k": "Razdoblje",
+   "v": "Pet do deset godina"
+  },
+  {
+   "k": "Okvir",
+   "v": "Nacionalni programi zelene infrastrukture i kružnoga gospodarenja prostorom i zgradama 2021. – 2030."
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Zašto i kada izraditi strategiju",
+  "odlomci": [
+   "Strategija pokazuje prostorne potencijale, razvojne potrebe i klimatske rizike grada ili općine. Određuje smjer razvoja zelene infrastrukture i daje konkretne mjere za održivo uređenje prostora za razdoblje od pet do deset godina.",
+   "Služi kao vodič za projekte koji unapređuju javne površine, smanjuju urbane toplinske otoke, potiču održivu mobilnost i razvijaju kružno gospodarenje prostorom i zgradama. Umjesto pojedinačnih zahvata, grad ili općina dobiva usklađen plan.",
+   "Strategija se oslanja na dva nacionalna programa za razdoblje 2021. – 2030.: Program razvoja zelene infrastrukture u urbanim područjima i Program razvoja kružnoga gospodarenja prostorom i zgradama."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što strategija donosi",
+  "stavke": [
+   {
+    "t": "Plan umjesto pojedinačnih zahvata",
+    "d": "Urbano područje razvija se usklađeno i prema potrebama zajednice."
+   },
+   {
+    "t": "Otpornost na klimatske promjene",
+    "d": "Strategija prepoznaje rizike poput toplinskih otoka, poplava i ekstremnih vremenskih uvjeta i određuje mjere zaštite."
+   },
+   {
+    "t": "Kvalitetniji javni prostor",
+    "d": "Više zelenih površina, bolje uređen javni prostor i održiva mobilnost."
+   },
+   {
+    "t": "Bolje korištenje prostora i zgrada",
+    "d": "Zapušteni prostori i neiskorištene zgrade prepoznaju se kao potencijal za kružno gospodarenje i nove javne sadržaje."
+   },
+   {
+    "t": "Spremnost za fondove",
+    "d": "Jasni prioriteti i pripremljena dokumentacija olakšavaju prijave na nacionalne i EU fondove."
+   },
+   {
+    "t": "Povezani dionici",
+    "d": "Strategija povezuje gradske službe, stručnjake i građane i usklađuje provedbu mjera."
+   }
+  ]
+ },
+ "koraci": null,
+ "brojka": null,
+ "reference": null,
+ "pitanja": [
+  {
+   "p": "Na koje razdoblje se izrađuje strategija?",
+   "o": "Za srednjoročno razdoblje od pet do deset godina."
+  },
+  {
+   "p": "Što strategija obuhvaća?",
+   "o": "Prostorne potencijale, razvojne potrebe i klimatske rizike, smjer razvoja zelene infrastrukture i mjere za održivo uređenje prostora."
+  },
+  {
+   "p": "Kako strategija pomaže kod financiranja?",
+   "o": "Grad ili općina s kvalitetnom strategijom ima jasne prioritete i spremnu dokumentaciju, što povećava izglede za financiranje projekata iz nacionalnih i EU fondova."
+  }
+ ],
+ "povezano": [
+  "klimatsko-potvrdivanje",
+  "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
+ ],
+ "nositelj": {
+  "ime": "Damir Mandić",
+  "uloga": "Voditelj razvoja poslovanja",
+  "email": "damir.mandic@rea-sjever.hr",
+  "tel": "099 524 9816"
+ },
+ "nositelji": [
+  {
+   "ime": "Damir Mandić",
+   "uloga": "Voditelj razvoja poslovanja",
+   "email": "damir.mandic@rea-sjever.hr",
+   "tel": "099 524 9816"
+  },
+  {
+   "ime": "Matej Viljevac",
+   "uloga": "Mlađi voditelj projekata",
+   "email": "matej.viljevac@rea-sjever.hr",
+   "tel": "099 671 6973"
+  }
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/strategija-zelene-urbane-obnove/",
+  "08_koncept-scrolltide/podstranice/izvor-web/strategija-zelene-urbane-obnove.txt",
+  "https://mpgi.gov.hr/UserDocsImages/dokumenti/NPOO/ZUO_NPOO/Prirucnik_za_implementaciju_strategija_ZUO.pdf (str. 11: nadređeni programi)",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/2021_12_147_2540.html",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Postoje li izrađene ili započete strategije koje se smiju navesti kao reference?"
+ ]
+}

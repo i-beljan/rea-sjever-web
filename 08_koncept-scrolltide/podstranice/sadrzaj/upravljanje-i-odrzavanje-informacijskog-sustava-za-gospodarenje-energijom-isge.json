@@ -1,0 +1,145 @@
+{
+ "slug": "upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge",
+ "url_postojeca": "https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/",
+ "grupa": "Nabava i potrošnja energije",
+ "grupa_n": "01",
+ "naslov": "Upravljanje i održavanje ISGE-a",
+ "sluzbeni_naziv": "Upravljanje i održavanje informacijskog sustava za gospodarenje energijom (ISGE)",
+ "nadnaslov": "Za gradove, općine i županije",
+ "lead": "ISGE je nacionalni sustav u koji javna tijela unose potrošnju energije i vode u zgradama koje koriste. Vodimo ga umjesto vas, od revizije mjernih mjesta do godišnjeg izvješća.",
+ "meta": [
+  {
+   "k": "Za koga",
+   "v": "Gradovi, općine i županije"
+  },
+  {
+   "k": "Zakonska osnova",
+   "v": "Zakon o energetskoj učinkovitosti (NN 155/25), čl. 17. i 18."
+  },
+  {
+   "k": "Učestalost",
+   "v": "Unos potrošnje najmanje jednom mjesečno"
+  },
+  {
+   "k": "Cijena",
+   "v": "Prema ponudi"
+  }
+ ],
+ "zasto": {
+  "naslov": "Što zakon traži od javnih tijela",
+  "odlomci": [
+   "Od 1. siječnja 2026. vrijedi novi Zakon o energetskoj učinkovitosti (NN 155/25). Javna tijela, među njima gradovi, općine i županije te njihove ustanove, moraju najmanje jednom mjesečno unositi u ISGE potrošnju energije i vode u zgradama koje koriste. Najmanje jednom godišnje unose potrošnju energije u vozilima, ažuriraju podatke o zgradama i vozilima te kroz ISGE analiziraju potrošnju.",
+   "Javno tijelo odlukom imenuje osobu odgovornu za sustavno gospodarenje energijom i odgovara za točnost podataka. Od distributera energije i isporučitelja vodnih usluga treba zatražiti da podatke s mjernih mjesta dostavljaju izravno u ISGE. Na mjernim mjestima s godišnjim troškom energije i vode od 100.000 eura ili više treba ugraditi daljinsko očitanje i povezati ga s ISGE-om.",
+   "Javna tijela moraju smanjivati krajnju potrošnju energije za najmanje 1,9 % godišnje u odnosu na 2021. Agencija za pravni promet i posredovanje nekretninama (APN) kroz ISGE svakom tijelu javlja njegovu ciljanu putanju potrošnje i upozorava ga na odstupanja."
+  ]
+ },
+ "dobivate": {
+  "naslov": "Što radimo umjesto vas",
+  "stavke": [
+   {
+    "t": "Revizija mjernih mjesta",
+    "d": "Provjeravamo obračunska mjerna mjesta svih objekata kako bi opskrbljivači račune u ISGE unosili automatski."
+   },
+   {
+    "t": "Usklađivanje s računima",
+    "d": "Mapiramo mjerna mjesta i usklađujemo ih s računima za energente i vodu. Unosimo nova i ispravljamo postojeća mjerna mjesta u ISGE-u."
+   },
+   {
+    "t": "Provjera podataka",
+    "d": "Provjeravamo jesu li mjesečni podaci o potrošnji potpuni i točni, kao i opći i tehnički podaci o zgradama."
+   },
+   {
+    "t": "Godišnje izvješće",
+    "d": "Izrađujemo godišnje izvješće o potrošnji energenata i vode i dostavljamo ga APN-u za prethodnu godinu."
+   },
+   {
+    "t": "Daljinsko očitanje",
+    "d": "Na vrijeme javljamo koja mjerna mjesta imaju veću potrošnju, kako biste na njima ugradili daljinsko očitanje i povezali ih s ISGE-om."
+   },
+   {
+    "t": "Lakša nabava energenata",
+    "d": "Kad je ISGE uredan i ažuran, za javnu nabavu energenata više ne trebate kartice potrošnje od operatora distribucijskog sustava. Dokumentacija se priprema brže i jeftinije."
+   }
+  ]
+ },
+ "koraci": null,
+ "brojka": null,
+ "reference": {
+  "naslov": "Naši naručitelji",
+  "skupine": [
+   {
+    "k": "Gradovi",
+    "stavke": [
+     "Grad Koprivnica",
+     "Grad Varaždin",
+     "Grad Virovitica",
+     "Grad Split",
+     "Grad Osijek",
+     "Grad Beli Manastir",
+     "Grad Novalja",
+     "Grad Bakar"
+    ]
+   },
+   {
+    "k": "Županije",
+    "stavke": [
+     "Varaždinska županija",
+     "Dubrovačko-neretvanska županija",
+     "Ličko-senjska županija"
+    ]
+   },
+   {
+    "k": "Općine",
+    "stavke": [
+     "Općina Koprivnički Ivanec",
+     "Općina Končanica",
+     "Općina Veliko Trgovišće",
+     "Općina Koprivnički Bregi"
+    ]
+   }
+  ],
+  "napomena": "Popis s dosadašnje stranice usluge."
+ },
+ "pitanja": [
+  {
+   "p": "Je li ISGE obvezan?",
+   "o": "Da. Zakon o energetskoj učinkovitosti (NN 155/25) obvezuje javna tijela da prate potrošnju energije i vode u zgradama koje koriste i da je u ISGE unose najmanje jednom mjesečno."
+  },
+  {
+   "p": "Tko u gradu ili općini unosi podatke?",
+   "o": "Osoba odgovorna za sustavno gospodarenje energijom, koju javno tijelo imenuje odlukom. Ako taj posao dobije postojeći zaposlenik uz redovne poslove, poslodavac mu mora osigurati naknadu plaće za najmanje četiri sata tjedno. Za točnost podataka odgovara javno tijelo."
+  },
+  {
+   "p": "Do kada treba ugraditi daljinsko očitanje?",
+   "o": "Zakon je za mjerna mjesta s godišnjim troškom energije i vode od 100.000 eura ili više odredio rok 31. prosinca 2026. Daljinsko očitanje treba povezati s ISGE-om."
+  },
+  {
+   "p": "Vrijedi li obveza smanjenja potrošnje od 1,9 % za sve odmah?",
+   "o": "Ne. Za javna tijela u gradovima i općinama s 5.000 do 49.999 stanovnika obveza vrijedi od 2027., a u onima s manje od 5.000 stanovnika od 2030."
+  },
+  {
+   "p": "Kako ISGE pomaže kod nabave struje i plina?",
+   "o": "Kad su podaci u ISGE-u uredni i ažurni, za javnu nabavu energenata ne trebaju kartice potrošnje od operatora distribucijskog sustava. Dokumentacija za nabavu priprema se brže i jeftinije."
+  }
+ ],
+ "povezano": [
+  "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
+  "akcijski-plan-energetske-ucinkovitosti"
+ ],
+ "nositelj": {
+  "ime": "Zvonimir Perko",
+  "uloga": "Stariji voditelj projekata",
+  "email": "zvonimir.perko@rea-sjever.hr",
+  "tel": "099 503 3677"
+ },
+ "izvori": [
+  "https://rea-sjever.hr/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge/",
+  "08_koncept-scrolltide/podstranice/izvor-web/upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge.txt",
+  "https://rea-sjever.hr/vijesti/isge-obveza-za-gradove-i-opcine-sto-propisuje-zakon-o-energetskoj-ucinkovitosti/",
+  "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2025_12_155_2318.html (čl. 16., 17., 18., 74. st. 10., 11. i 16.)",
+  "02_strategija/sadrzaj/tim.md"
+ ],
+ "otvoreno": [
+  "Vodite li ISGE i za općine i manje gradove, odnosno za ustanove (proračunske korisnike)? Odgovor mijenja polje „Za koga”."
+ ]
+}
