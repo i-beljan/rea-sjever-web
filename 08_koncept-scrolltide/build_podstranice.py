@@ -437,5 +437,19 @@ if overview:
     (OUT / 'usluge.html').write_text(usluge(overview), encoding='utf-8')
 for s, d in pages.items():
     (OUT / f'{s}.html').write_text(service(d), encoding='utf-8')
+
+# ---------- oznaka koncepta (paket za interni pregled) ----------
+SEARCH = ('Koncept nove web stranice Regionalne energetske agencije Sjever za interni pregled: naslovnica, pregled usluga i sedam stranica usluga. '
+          'Posjetitelj skrola kroz kartu suradnje i animiranu shemu objedinjene nabave te otvara stranice usluga. '
+          'Plava i zelena boja agencije, tamni uvod i svijetle sekcije. Redizajn institucionalne web stranice.')
+BADGE = ('<p style="position:fixed;left:12px;bottom:12px;z-index:45;margin:0;padding:6px 10px;border-radius:999px;'
+         'background:#041a2c;color:#cfe6b6;font:500 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;'
+         'text-transform:uppercase;box-shadow:0 4px 16px rgb(0 0 0/.25);pointer-events:none">Koncept · interni pregled</p>')
+for f in OUT.glob('*.html'):
+    t = f.read_text(encoding='utf-8')
+    if 'claude:search' not in t:
+        t = re.sub(r'(</title>)', r'\1\n<meta name="claude:search" content="' + e(SEARCH) + '" />\n<meta name="robots" content="noindex, nofollow" />', t, count=1)
+        t = t.replace('<body>', '<body>\n' + BADGE, 1)
+        f.write_text(t, encoding='utf-8')
 for f in sorted(OUT.glob('*.html')):
     print(f.name, round(f.stat().st_size / 1024), 'kB')
