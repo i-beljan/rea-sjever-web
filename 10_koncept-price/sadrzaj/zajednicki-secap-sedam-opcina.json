@@ -1,0 +1,72 @@
+{
+ "slug": "zajednicki-secap-sedam-opcina",
+ "naslov": "Kako je sedam općina Koprivničke Podravine dobilo SECAP jednim zajedničkim dokumentom",
+ "kratko": "Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec imaju zajednički akcijski plan energetski i klimatski održivog razvitka.",
+ "naručitelj": "Općine Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec",
+ "sektor": "Gradovi i općine",
+ "usluga": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
+ "razdoblje": "2022.",
+ "izazov": {
+  "podnaslov": "Male općine, isti zahtjevi",
+  "odlomci": [
+   "SECAP obuhvaća inventar emisija, procjenu klimatskih rizika i plan mjera. Sve se češće traži pri prijavi projekata na nacionalne i EU izvore, primjerice na pozive Fonda za zaštitu okoliša i energetsku učinkovitost i na instrument EUCF.",
+   "Za manju općinu samostalna izrada SECAP-a znači sav trošak i sav administrativni teret izrade."
+  ]
+ },
+ "brojke": [
+  {
+   "v": "7",
+   "t": "općina s jednim zajedničkim SECAP-om",
+   "izvor": "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/; https://rea-sjever.hr/vijesti/rea-sjever-pomaze-gradovima-i-opcinama-da-postanu-zelenija-sredina/ (13. 1. 2023.)"
+  }
+ ],
+ "rjesenje": {
+  "podnaslov": "Jedan plan za sedam općina",
+  "odlomci": [
+   "REA Sjever izradila je za sedam općina jedan zajednički akcijski plan energetski i klimatski održivog razvitka (Joint SECAP). Izradu je 2022. podržao projekt Climate Action Zlatibor, koji je agencija vodila uz financiranje Europske klimatske inicijative (EUKI).",
+   "Zajednički SECAP je model u kojem nekoliko susjednih općina dijeli troškove i administrativni teret izrade."
+  ],
+  "natuknice": [
+   "Jedan dokument za sedam općina umjesto sedam zasebnih izrada",
+   "Mjere ublažavanja klimatskih promjena i prilagodbe njima",
+   "Okvir Sporazuma gradonačelnika za klimu i energiju",
+   "Podloga za prijavu projekata na nacionalne i EU izvore"
+  ]
+ },
+ "rezultati": {
+  "podnaslov": "Rezultati",
+  "natuknice": [
+   {
+    "istaknuto": "Zajednički SECAP izrađen 2022.",
+    "tekst": "za Legrad, Đelekovec, Hlebine, Golu, Novigrad Podravski, Peteranec i Koprivnički Ivanec."
+   },
+   {
+    "istaknuto": "Otvorena mogućnost prijave projekata",
+    "tekst": "i povlačenja sredstava iz nacionalnih i EU izvora, za mjere ublažavanja klimatskih promjena i prilagodbe njima."
+   },
+   {
+    "istaknuto": "Sedam od 23 grada i općine",
+    "tekst": "koje je agencija dosad obuhvatila SECAP-om pokriveno je ovim jednim dokumentom."
+   }
+  ]
+ },
+ "izjava": null,
+ "slika": {
+  "url": "https://rea-sjever.hr/wp-content/uploads/2023/01/secap-vijest-pr4-1.png",
+  "alt": "Ilustracija uz vijest REA Sjever o SECAP-ima, siječanj 2023.",
+  "napomena": "Nije fotografija ove priče, nego ilustracija s logotipom. Preporuka: umjesto fotografije karta sedam općina (iz karte Koprivničko-križevačke županije u konceptu) [PROVJERITI: ima li agencija fotografiju s izrade ili usvajanja plana]."
+ },
+ "slike_dodatne": [],
+ "povezane": [
+  "objedinjena-nabava-36-suncanih-elektrana",
+  "punionice-cetiri-ruralne-opcine"
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/vijesti/rea-sjever-pomaze-gradovima-i-opcinama-da-postanu-zelenija-sredina/",
+  "https://rea-sjever.hr/projekti/climate-action-zlatibor-2/",
+  "https://rea-sjever.hr/akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap/",
+  "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
+  "02_strategija/sadrzaj/brojke-registar.md (secap-jls = 23)",
+  "ulazi/interni-materijali/POTVRDENO_iz_materijala.md (studija slučaja u brošuri)"
+ ]
+}

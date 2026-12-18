@@ -1,0 +1,79 @@
+{
+ "slug": "varazdin-mapa-solarnog-potencijala",
+ "naslov": "Kako je Varaždin mapom solarnog potencijala osvojio prvu nacionalnu nagradu za okoliš",
+ "kratko": "Građani Varaždina i devet prigradskih naselja na interaktivnoj mapi računaju snagu, trošak i isplativost sunčane elektrane na svojem objektu.",
+ "naručitelj": "Grad Varaždin",
+ "sektor": "Gradovi i općine",
+ "usluga": "gradani",
+ "razdoblje": "2021. – 2022. (projekt Social Green)",
+ "izazov": {
+  "podnaslov": "Energetsko siromaštvo i previše nepoznanica",
+  "odlomci": [
+   "Grad Varaždin htio je građanima olakšati odluku o sunčanoj elektrani na vlastitom krovu, s ciljem borbe protiv energetskog siromaštva i ublažavanja posljedica rata i pandemije bolesti COVID-19.",
+   "Građanin koji razmišlja o elektrani treba znati koliku snagu može postaviti, koliko to stoji, koliko će uštedjeti i kada se ulaganje vraća, i to uz sufinanciranje Fonda za zaštitu okoliša i energetsku učinkovitost."
+  ]
+ },
+ "brojke": [
+  {
+   "v": "1.",
+   "t": "nagrada Green Prix 2022 u kategoriji jedinica lokalne i područne samouprave",
+   "izvor": "https://rea-sjever.hr/vijesti/grad-varazdin-osvojio-prvu-nagradu-za-projekt-mapa-solarnog-potencijala/ (17. 6. 2022.)"
+  },
+  {
+   "v": "120+",
+   "t": "upita građana agenciji o sljedećim koracima prema elektrani, od predstavljanja mape do lipnja 2022.",
+   "izvor": "https://rea-sjever.hr/vijesti/grad-varazdin-osvojio-prvu-nagradu-za-projekt-mapa-solarnog-potencijala/ (17. 6. 2022.)"
+  }
+ ],
+ "rjesenje": {
+  "podnaslov": "Interaktivna mapa s izračunom isplativosti",
+  "odlomci": [
+   "Grad Varaždin izradio je, u suradnji s tvrtkom GDi i REA Sjever, web platformu s mapom solarnog potencijala. Mapa je izrađena u projektu Social Green (Interreg Europe), u kojem je REA Sjever partner."
+  ],
+  "natuknice": [
+   "Preporučena snaga sunčane elektrane za objekt koji građanin pronađe na mapi",
+   "Investicijski trošak, ušteda energije i emisija CO₂ te isplativost ulaganja",
+   "Izračun isplativosti uz 40 % sufinanciranja Fonda za zaštitu okoliša i energetsku učinkovitost",
+   "Upute za sve korake do postavljanja elektrane",
+   "Obuhvat: grad Varaždin i svih devet prigradskih naselja"
+  ]
+ },
+ "rezultati": {
+  "podnaslov": "Rezultati",
+  "natuknice": [
+   {
+    "istaknuto": "Prva nagrada Green Prix 2022.",
+    "tekst": "Nacionalna nagrada za okoliš, u kategoriji jedinica lokalne i područne (regionalne) samouprave za razdoblje 2021. – 2022."
+   },
+   {
+    "istaknuto": "Više od 120 upita građana",
+    "tekst": "agencija je zaprimila putem kontaktnog obrasca nakon javnog predstavljanja mape."
+   },
+   {
+    "istaknuto": "Mapu je 2025. dobila i Općina Legrad,",
+    "tekst": "za krovove svih zgrada u općini, u projektu BauNOW; REA Sjever savjetovala je općinu pri izradi specifikacija za nabavu."
+   }
+  ]
+ },
+ "izjava": null,
+ "slika": {
+  "url": "https://rea-sjever.hr/wp-content/uploads/2022/06/msp-1.png",
+  "alt": "Snimka zaslona mape solarnog potencijala Grada Varaždina"
+ },
+ "slike_dodatne": [
+  {
+   "url": "https://rea-sjever.hr/wp-content/uploads/2025/03/IMG_5789-1170x700.jpg",
+   "alt": "Predstavljanje mape solarnog potencijala Općine Legrad, 3. 3. 2025."
+  }
+ ],
+ "povezane": [
+  "zajednicki-secap-sedam-opcina",
+  "objedinjena-nabava-36-suncanih-elektrana"
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/vijesti/grad-varazdin-osvojio-prvu-nagradu-za-projekt-mapa-solarnog-potencijala/",
+  "https://rea-sjever.hr/projekti/social-green-nastavak/",
+  "https://rea-sjever.hr/vijesti/predstavljena-mapa-solarnog-potencijala-opcine-legrad/",
+  "https://www.solarnamapa.hr/grad-varazdin/ (poveznica iz vijesti; nije provjerena)"
+ ]
+}
