@@ -1,66 +1,61 @@
 {
  "slug": "punionice-cetiri-ruralne-opcine",
- "naslov": "Kako je Koprivničko-križevačka županija dovela punionice za električna vozila u četiri ruralne općine",
- "kratko": "Gola, Kalnik, Ferdinandovac i Gornja Rijeka dobile su javne punionice uz zdravstvene domove: u prvih 95 dana zabilježeno je 49 punjenja.",
+ "naslov": "Četiri ruralne općine dobile su javne punionice za električna vozila",
+ "kratki_naziv": "Punionice u četiri općine",
+ "kratko": "Uz zdravstvene domove u Goli, Kalniku, Ferdinandovcu i Gornjoj Rijeci električni se automobil puni besplatno.",
+ "sto_smo_napravili": "kao partner u projektu pružili smo županiji tehničku i administrativnu podršku u javnoj nabavi i ugradnji punionica.",
  "naručitelj": "Koprivničko-križevačka županija",
  "sektor": "Županije",
  "usluga": "projekt-ruralmed-mobility",
  "razdoblje": "2024. – 2026.",
  "izazov": {
-  "podnaslov": "Ruralna područja izvan interesa tržišta",
+  "podnaslov": "Izvan interesa tržišta",
   "odlomci": [
-   "Ruralna područja bez komercijalnog interesa slabije su pokrivena javnim punionicama za električna vozila. Bez punionica stanovnici i posjetitelji teže prelaze na električna vozila.",
-   "Županija je htjela ispitati koliko bi se punionice u takvim mjestima koristile i isplati li se ondje ulagati. Za to su trebale stvarne punionice i podaci o njihovu korištenju."
+   "Projekt RuralMED Mobility bavi se ruralnim područjima bez komercijalnog interesa. Cilj je ondje poboljšati mrežu punionica za električna vozila.",
+   "Koprivničko-križevačka županija zato je pokrenula pilot-ulaganje. Njime se ispituje postoji li u takvim područjima potencijal za buduća komercijalna ulaganja."
   ]
  },
  "brojke": [
   {
    "v": "49",
-   "t": "punjenja u prvih 95 dana rada četiriju punionica",
+   "t": "punjenja u 95 dana rada četiriju punionica",
+   "t_kartica": "punjenja u 95 dana rada",
    "izvor": "https://rea-sjever.hr/vijesti/rea-sjever-i-koprivnicko-krizevacka-zupanija-u-spanjolskoj-i-portugalu-sudjelovale-na-zavrsnom-dogadaju-projekta-ruralmed-mobility/ (19. 6. 2026.)"
   },
   {
    "v": "914 kWh",
-   "t": "energije isporučene korisnicima u istom razdoblju",
+   "t": "energije isporučene vozilima u istom razdoblju",
    "izvor": "https://rea-sjever.hr/vijesti/rea-sjever-i-koprivnicko-krizevacka-zupanija-u-spanjolskoj-i-portugalu-sudjelovale-na-zavrsnom-dogadaju-projekta-ruralmed-mobility/ (19. 6. 2026.)"
   }
  ],
  "rjesenje": {
-  "podnaslov": "Pilot-ulaganje županije uz tehničku podršku agencije",
+  "podnaslov": "Četiri lokacije, četiri razloga",
   "odlomci": [
-   "Punionice su pilot-ulaganje Koprivničko-križevačke županije u projektu RuralMED Mobility (Interreg Euro-MED). REA Sjever, partner u projektu, pružila je županiji tehničku i administrativnu podršku u javnoj nabavi i ugradnji punionica.",
-   "Lokacije su odabrane prema prometnoj važnosti, geografskom položaju i razvojnom potencijalu. Sve četiri punionice stoje uz zgrade zdravstvenih domova, koje svakodnevno posjećuje mnogo ljudi, pa su punionice dobro vidljive. Svaka lokacija ispituje drugi aspekt ruralne e-mobilnosti."
+   "REA Sjever, partner u projektu, pružila je županiji tehničku i administrativnu podršku u javnoj nabavi i ugradnji punionica.",
+   "Zdravstveni domovi odabrani su jer ih svakodnevno posjećuje mnogo ljudi. Svaka lokacija pokazuje drugu stranu ruralne e-mobilnosti."
   ],
   "natuknice": [
-   "Kalnik: turistički potencijal poznatog izletničkog i planinarskog odredišta",
+   "Kalnik: poznato izletničko i planinarsko odredište",
    "Gola: blizina graničnog prijelaza prema Mađarskoj",
-   "Ferdinandovac: blizina podravske magistrale (koridor D2)",
-   "Gornja Rijeka: područje niske gustoće naseljenosti",
-   "AC punionice izlazne snage do 11 kW; punjenje je besplatno i otvoreno za sve korisnike"
+   "Ferdinandovac: blizina podravske magistrale",
+   "Gornja Rijeka: rijetko naseljeno područje",
+   "AC punionice snage do 11 kW, otvorene svima"
   ]
  },
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Četiri punionice u radu",
-    "tekst": "u Goli, Kalniku, Ferdinandovcu i Gornjoj Rijeci (vijest 12. 3. 2026.)."
+    "istaknuto": "Punionice se koriste,",
+    "tekst": "a punjenjem je izbjegnuto oko 1.010 kg emisija CO₂ (podatak za istih 95 dana, objavljen u lipnju 2026.)."
    },
    {
-    "istaknuto": "49 punjenja i 914 kWh",
-    "tekst": "isporučene energije u prvih 95 dana rada."
+    "istaknuto": "Iskustvo je predstavljeno partnerima iz Europe:",
+    "tekst": "agencija i županija zajedno su izlagale na šestom transnacionalnom forumu projekta u Badajozu u lipnju 2026."
    },
    {
-    "istaknuto": "Oko 1.010 kg CO₂ manje",
-    "tekst": "procjena izbjegnutih emisija za isto razdoblje."
-   },
-   {
-    "istaknuto": "Rezultati predstavljeni u Europi",
-    "tekst": "REA Sjever i županija zajedno su ih predstavile na završnom forumu projekta u Badajozu (Španjolska) u lipnju 2026."
-   },
-   {
-    "istaknuto": "Cilj sljedećeg koraka:",
-    "tekst": "punionice se povezuju na zajedničku digitalnu platformu za praćenje korištenja, a podaci trebaju pokazati potencijal za buduća komercijalna ulaganja u ruralnim područjima."
+    "istaknuto": "Sljedeći korak:",
+    "tekst": "punionice se trebaju povezati na zajedničku digitalnu platformu za praćenje korištenja (najava iz ožujka 2026.)."
    }
   ]
  },
@@ -81,12 +76,12 @@
   },
   {
    "url": "https://rea-sjever.hr/wp-content/uploads/2026/06/Zvone-preza-1170x700.jpeg",
-   "alt": "Predstavljanje rezultata pilot-aktivnosti na završnom događaju projekta RuralMED Mobility, lipanj 2026."
+   "alt": "Izlaganje na završnom događaju projekta RuralMED Mobility, lipanj 2026."
   }
  ],
  "povezane": [
-  "objedinjena-nabava-36-suncanih-elektrana",
-  "zajednicki-secap-sedam-opcina"
+  "zajednicki-secap-sedam-opcina",
+  "varazdin-mapa-solarnog-potencijala"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/u-opcinama-gola-kalnik-ferdinandovac-i-gornja-rijeka-postavljene-punionice-za-elektricna-vozila/",

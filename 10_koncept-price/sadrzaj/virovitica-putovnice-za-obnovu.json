@@ -1,57 +1,60 @@
 {
  "slug": "virovitica-putovnice-za-obnovu",
- "naslov": "Kako je Virovitica dobila plan obnove javnih zgrada korak po korak",
- "kratko": "Za četiri javne zgrade Grada Virovitice izrađene su putovnice i smjernice za obnovu: mjere po fazama, prema zgradi nultih emisija.",
- "naručitelj": "Grad Virovitica",
+ "naslov": "Virovitica ima plan obnove za četiri javne zgrade, korak po korak",
+ "kratki_naziv": "Putovnice za obnovu zgrada",
+ "kratko": "Tri zgrade imaju putovnicu za obnovu, dvije smjernice po koracima, a Glazbena škola Jan Vlašimsky ima oboje.",
+ "sto_smo_napravili": "vodili smo projekt REDESIGN, u kojem su izrađene tri putovnice za obnovu, a u projektu OUR-CEE predstavili smjernice za dvije zgrade.",
+ "naručitelj": "Izrađeno za Grad Viroviticu, u projektima REDESIGN i OUR-CEE (program EUKI)",
+ "za_koga": "Grad Virovitica, u projektima REDESIGN i OUR-CEE (program EUKI)",
  "sektor": "Gradovi i općine",
  "usluga": "projekt-redesign",
  "razdoblje": "2025. – 2026.",
  "izazov": {
   "podnaslov": "Obnova koja ne donese planirane uštede",
   "odlomci": [
-   "Obnovljene javne zgrade u srednjoj i istočnoj Europi često troše više energije nego što je projektirano, prema nalazima projekta OUR-CEE i do 30 % više. Uzroci se nakupljaju kroz cijeli proces: od formalno izrađenih energetskih pregleda i nabave samo po najnižoj cijeni do slabog nadzora radova i izostanka praćenja potrošnje.",
-   "Revidirana Direktiva o energetskim svojstvima zgrada (EPBD) uvodi minimalne standarde energetskih svojstava (MEPS) za zgrade s najlošijim svojstvima. Grad zato treba znati koje zgrade obnoviti prve i kojim redom provoditi mjere kad novca nema za sve odjednom."
+   "Obnovljene javne zgrade u srednjoj i istočnoj Europi mogu trošiti i do 30 % više energije nego što je projektirano, pokazuju nalazi projekta OUR-CEE. Među uzrocima su formalno izrađeni energetski pregledi, nabava samo po najnižoj cijeni, slab nadzor radova i izostanak praćenja potrošnje.",
+   "Europska pravila uz to uvode minimalne standarde za zgrade s najlošijim energetskim svojstvima. Grad zato treba znati koje zgrade obnoviti prve i kojim redom, prema novcu koji ima."
   ]
  },
  "brojke": [
   {
    "v": "3",
-   "t": "putovnice za obnovu javnih zgrada Grada Virovitice",
+   "t": "putovnice za obnovu: Glazbena škola Jan Vlašimsky, Kazalište Virovitica i Javna vatrogasna postrojba",
+   "t_kartica": "putovnice za obnovu zgrada",
    "izvor": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-virovitici-odrzan-forum-energetske-obnove-inspiracija-za-gradove-i-opcine/ (7. 7. 2026.)"
   },
   {
-   "v": "2050.",
-   "t": "godina do koje smjernice za obnovu vode zgradu do standarda zgrade nultih emisija (ZEB)",
+   "v": "2",
+   "t": "zgrade sa smjernicama za obnovu: Glazbena škola Jan Vlašimsky i OŠ Vladimir Nazor",
    "izvor": "https://rea-sjever.hr/vijesti/poboljsanje-obnova-koje-ne-ostvaruju-puni-potencijal-usteda-rea-sjever-predstavila-smjernice-za-obnovu-tri-zgrade-javne-namjene/ (11. 4. 2025.)"
   }
  ],
  "rjesenje": {
-  "podnaslov": "Od lokalnog plana do putovnice za svaku zgradu",
+  "podnaslov": "Od lokalnog plana do pojedine zgrade",
   "odlomci": [
-   "U projektu REDESIGN (EUKI), koji REA Sjever vodi kao vodeći partner, europski i nacionalni ciljevi prevode se u lokalni plan obnove i putovnicu za pojedinu zgradu. Lokalni plan određuje prioritete obnove, a putovnica strateški cilj pretvara u fazni, financijski razrađen put do zgrade nultih emisija.",
-   "U projektu OUR-CEE (EUKI) agencija je izradila smjernice za obnovu triju javnih zgrada, od kojih su dvije u Virovitici. Mjere su raspoređene u tri koraka: od 2025. do 2030. smanjenje toplinskih gubitaka kroz ovojnicu, od 2030. do 2040. visokoučinkoviti sustavi na obnovljive izvore, od 2040. do 2050. pametno upravljanje energijom."
+   "Putovnice su izrađene u projektu REDESIGN, koji je REA Sjever provela kao vodeći partner. Lokalni plan određuje koje zgrade imaju prednost, a putovnica za svaku daje fazni i financijski razrađen put do zgrade nultih emisija.",
+   "Smjernice su nastale u projektu OUR-CEE. Mjere su raspoređene u tri koraka:"
   ],
   "natuknice": [
-   "Putovnice za obnovu: Glazbena škola Jan Vlašimsky, Kazalište Virovitica i Javna vatrogasna postrojba",
-   "Smjernice za obnovu: Glazbena škola Jan Vlašimsky (energetski razred C prema QH,nd, F prema Eprim) i OŠ Vladimir Nazor (D, odnosno E)",
-   "Forum energetske obnove u Virovitici, 30. 6. 2026., za predstavnike gradova i općina",
-   "Razmjena iskustava s gradovima srednje i istočne Europe: predstavnici Grada Virovitice u Krakowu, prosinac 2025."
+   "2025. – 2030.: manji toplinski gubici kroz ovojnicu",
+   "2030. – 2040.: visokoučinkoviti sustavi na obnovljive izvore",
+   "2040. – 2050.: pametno upravljanje energijom"
   ]
  },
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Tri putovnice za obnovu",
-    "tekst": "kao osnova za buduće projekte obnove Glazbene škole Jan Vlašimsky, Kazališta Virovitica i Javne vatrogasne postrojbe."
+    "istaknuto": "Osnova za buduće projekte obnove:",
+    "tekst": "izrađeni planovi i putovnice ostaju gradu za pripremu radova."
    },
    {
-    "istaknuto": "Smjernice za dvije zgrade",
-    "tekst": "Glazbenu školu Jan Vlašimsky i OŠ Vladimir Nazor, predstavljene u travnju 2025."
+    "istaknuto": "Smjernice su javno objavljene",
+    "tekst": "i predstavljene u travnju 2025., s ciljem da zgrade do 2050. dosegnu standard nultih emisija."
    },
    {
-    "istaknuto": "Podloge ostaju gradu",
-    "tekst": "izrađeni planovi i putovnice podloga su za pripremu obnove zgrada s najlošijim energetskim svojstvima (završna konferencija projekta REDESIGN, 9. 12. 2026.)."
+    "istaknuto": "Iskustvo je podijeljeno s drugim gradovima",
+    "tekst": "na Forumu energetske obnove u Virovitici 30. 6. 2026. i na skupu u Krakowu u prosincu 2025."
    }
   ]
  },
@@ -71,8 +74,8 @@
   }
  ],
  "povezane": [
-  "vrtic-loptica-nabava-inovacija",
-  "objedinjena-nabava-36-suncanih-elektrana"
+  "virovitica-sedam-suncanih-elektrana",
+  "vrtic-loptica-nabava-inovacija"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-virovitici-odrzan-forum-energetske-obnove-inspiracija-za-gradove-i-opcine/",

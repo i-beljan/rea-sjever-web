@@ -714,9 +714,9 @@ html.lenis body {
     <div class="wrap case__grid">
       <div class="seven" aria-hidden="true" data-reveal>7</div>
       <div data-reveal style="--i:1">
-        <p class="eyebrow">Iz prakse · središnja Podravina</p>
+        <p class="eyebrow">Iz prakse · Koprivnička Podravina</p>
         <h2 id="case-h">Sedam općina, <span class="g">jedan</span> SECAP.</h2>
-        <p>Zajednički SECAP za sedam općina središnje Podravine: jedan dokument umjesto sedam. SECAP je sve češće preduvjet za prijavu projekata, npr. na EUCF.</p>
+        <p>Zajednički SECAP za sedam općina Koprivničke Podravine: jedan dokument umjesto sedam. SECAP je sve češće preduvjet za prijavu projekata, npr. na EUCF.</p>
         <p class="names">Legrad · Đelekovec · Hlebine · Gola · Novigrad Podravski · Peteranec · Koprivnički Ivanec</p>
       </div>
       <div data-reveal style="--i:2"><svg class="mini" viewBox="0 0 800 563" role="img" aria-label="Karta Koprivničko-križevačke županije. Istaknuto je sedam općina zajedničkog SECAP-a." data-mini></svg></div>
@@ -777,7 +777,7 @@ html.lenis body {
       <div class="news">
         <a href="https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/" data-reveal><time datetime="2026-12-11">11. 12. 2026. · Projekt REDESIGN</time><h3>Održana završna konferencija projekta REDESIGN</h3><p>Konferencija u Zagrebu, 9. 12. 2026.: kako ubrzati obnovu javnih zgrada s najlošijim energetskim svojstvima i uvesti minimalne standarde (MEPS).</p></a>
         <a href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/" data-reveal style="--i:1"><time datetime="2026-12-08">8. 12. 2026. · Za građane</time><h3>Do 600 €/kW sufinanciranja za ugrađenu sunčanu elektranu</h3><p>Fond za zaštitu okoliša i energetsku učinkovitost objavio je javni poziv EnU-5/26 za građane koji su elektranu već ugradili.</p></a>
-        <a href="https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/" data-reveal style="--i:2"><time datetime="2026-11-12">12. 11. 2026. · Za gradove i općine</time><h3>Do 60.000 eura bespovratno iz instrumenta EUCF</h3><p>Prijave na 8. poziv Europskog instrumenta za gradove za investicijske koncepte energetskih projekata otvorene su do 21. prosinca 2026.</p></a>
+        <a href="https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/" data-reveal style="--i:2"><time datetime="2026-11-12">12. 11. 2026. · Za gradove i općine · zatvoreno</time><h3>Do 60.000 eura bespovratno iz instrumenta EUCF</h3><p>Prijave na 8. poziv Europskog instrumenta za gradove za investicijske koncepte energetskih projekata zaprimale su se do 21. prosinca 2026.</p></a>
       </div>
     </div>
   </section>
@@ -1001,6 +1001,7 @@ html.lenis body {
     // camera
     const z = smooth(range(p, 0.36, 0.5));
     scaleNow = camera(z); sizeLabels();
+    gL.style.opacity = mobile() ? String(range(p, 0.07, 0.12)) : '1';   // na mobitelu natpisi gradova dolaze tek kad se uvod makne (inače prolaze ispod gumba)
     pulse.setAttribute('opacity', (range(p, 0.02, 0.06) * (1 - range(p, 0.36, 0.42))).toFixed(3));
     const zon = smooth(range(p, 0.67, 0.74));
     zups.forEach((zz) => zz.el.classList.toggle('on', !!zz.on && zon > 0.5));
@@ -1018,6 +1019,7 @@ html.lenis body {
     panel.style.translate = mobile() ? '' : `0 ${(-st * 16).toFixed(2)}vh`;
     if (mobile()) mapbox.style.opacity = String(lerp(lerp(base, 1, ease(range(p, 0.04, 0.14))), 0.12, st));
     show(stats, st);
+    if (mobile() && innerHeight < 600) { show(panel, ease(range(p, 0.11, 0.17)) * (1 - st)); mapbox.style.opacity = String(Math.min(+mapbox.style.opacity, 0.3)); }   // nizak prozor (npr. zum 200 %): brojke zamjenjuju ploču, karta je prigušena da tekst ostane čitljiv
     stats.style.transform = `translate3d(0, ${((1 - st) * 3).toFixed(2)}vh, 0)`;
     cue.style.opacity = String(1 - range(p, 0, 0.05));
 

@@ -1,0 +1,31 @@
+.scene svg .pr-big{font:700 72px var(--font);fill:var(--green);letter-spacing:-.05em}
+.scene svg .pr-lbl{font:700 21px var(--font);fill:#fff}
+[data-d] .ln{fill:none;stroke:#cfe6b6;stroke-width:1.6;stroke-dasharray:1;opacity:.7}[data-d] circle{fill:#eef2f5}
+[data-out],[data-env]{stroke-dasharray:1}[data-out]{fill:none}
+[data-p],[data-t]{fill:rgb(255 255 255/.14)}
+.pr-out{fill:none;stroke:#cfe6b6;stroke-width:1.5}.pr-roof{fill:none;stroke:#eef2f5;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.pr-gh{fill:rgb(255 255 255/.05);stroke:rgb(238 242 245/.45);stroke-width:1.5;stroke-dasharray:5 5}
+.pr-sep path{fill:#0f3a5e;stroke:#cfe6b6;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pr-union path{fill:var(--green);stroke:var(--green);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pr-win{fill:#cfe6b6;opacity:.35}.pr-env{fill:none;stroke:var(--green);stroke-width:12}.pr-loss path{stroke:#eef2f5;stroke-width:3;stroke-dasharray:8 7}
+[data-yr] circle{fill:#041a2c;stroke:#a9bccb;stroke-width:3}[data-yr].on circle{fill:var(--green);stroke:var(--green)}
+.scene__note{max-width:34rem;line-height:1.5}
+@media(max-width:880px){.scene svg .sc-s{font-size:20px}.scene svg .sc-t{font-size:25px}.scene svg .pr-lbl{font-size:32px}}
+/* mobitel: staticno zavrsno stanje */
+@media(max-width:880px){.scene.price{height:auto}.scene.price .scene__pin{position:relative;height:auto;padding-block:3.5rem}.scene.price .scene__steps li{display:block;opacity:1}.scene.price .scene__steps p{display:block}.scene.price .scene__art svg{max-height:none}.scene.price .scene__steps li::before{background:none!important;color:var(--on-dark-2)!important;box-shadow:inset 0 0 0 1.5px rgb(238 242 245/.4)!important}}
+.pr-pre{fill:#8fa6b6}.pr-save{fill:rgb(127 190 65/.22);stroke:var(--green)}
+.scene.price{height:calc(var(--n)*70svh + 100svh)}
+@media(min-width:881px) and (min-height:720px){.scene.price .scene__steps li{opacity:.78}.scene.price .scene__steps li.on{opacity:1}.scene.price .scene__steps p{display:block}}
+/* bez JS-a: završno stanje */
+html:not(.js) .price :is([data-n20],[data-a],[data-docs],[data-loss],[data-sep],[data-sel],[data-card]){display:none}
+html:not(.js) .price :is([data-p],[data-t]){fill:var(--green)}html:not(.js) .price [data-r] rect{fill:#143a58}
+html:not(.js) .price .rm-on{fill:var(--green)}html:not(.js) .price [data-lvl]{y:250.8px;height:109.2px}html:not(.js) .price :is([data-c1],[data-c2]){y:264.8px;height:95.2px}
+.rm .scene.price,html:not(.js) .scene.price{height:auto}
+@media(max-width:880px){.scene.price{height:auto}.scene.price [data-one] [data-rows]{display:none}}
+/* scene 7 i 8 */
+.vt-arc{fill:none;stroke:rgb(238 242 245/.22);stroke-width:1.5;stroke-dasharray:3 8}.vt-sun{fill:#eef2f5}.vt-halo{fill:rgb(238 242 245/.14)}
+.vt-win{fill:rgb(238 242 245/.2)}[data-pv]{fill:var(--green);stroke:var(--ink);stroke-width:1.5}.vt-tr{fill:rgb(255 255 255/.12)}
+.kr{fill:#0f3a5e}.kf{fill:#0a2b46}.kw{fill:#143a58}.kw.on{fill:var(--green)}
+.kl{fill:none;stroke:#cfe6b6;stroke-width:4;stroke-linejoin:round}.kc{fill:#8fa6b6}.ks{fill:none;stroke:#8fa6b6;stroke-width:6}.kc.on{fill:var(--green)}.ks.on{stroke:var(--green)}
+.scene svg .kt{font:600 22px var(--font);fill:#fff}
+html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-scan],html:not(.js) .price [data-it]{display:none}html:not(.js) .price .vt-win{fill:#cfe6b6}

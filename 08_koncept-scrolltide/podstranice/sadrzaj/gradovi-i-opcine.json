@@ -36,12 +36,6 @@
    "oznaka": null
   },
   {
-   "naslov": "EUCF: do 60.000 eura za investicijski koncept",
-   "opis": "Uvjet za prijavu je SECAP ili sličan plan s ciljevima smanjenja emisija. Gradovi i općine mogu se prijaviti sami ili u skupini do tri.",
-   "poveznica": "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
-   "oznaka": "Rok 21. 12. 2026. u 17:00"
-  },
-  {
    "naslov": "Projekt za EU sredstva",
    "opis": "Klimatsko potvrđivanje, strategija zelene urbane obnove i stručne podloge za energetska ulaganja.",
    "poveznica": "klimatsko-potvrdivanje",
@@ -159,7 +153,7 @@
  "brojke_stanje": "prosinac 2026., izvor: REA Sjever",
  "primjer": {
   "naslov": "Sedam općina, jedan SECAP",
-  "tekst": "Zajednički SECAP za sedam općina središnje Podravine: Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec. Jedan dokument umjesto sedam, a SECAP je sve češće preduvjet za prijavu projekata, npr. na EUCF.",
+  "tekst": "Zajednički SECAP za sedam općina Koprivničke Podravine: Legrad, Đelekovec, Hlebine, Gola, Novigrad Podravski, Peteranec i Koprivnički Ivanec. Jedan dokument umjesto sedam, a SECAP je sve češće preduvjet za prijavu projekata, npr. na EUCF.",
   "poveznica": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap"
  },
  "usluge_bez_stranice": [
@@ -224,7 +218,7 @@
   },
   {
    "p": "Može li više općina nastupiti zajedno?",
-   "o": "Može. Sedam općina središnje Podravine ima zajednički SECAP, objedinjena nabava okuplja više naručitelja u jedan postupak, a na EUCF se može prijaviti skupina do tri susjedna grada ili općine."
+   "o": "Može. Sedam općina Koprivničke Podravine ima zajednički SECAP, objedinjena nabava okuplja više naručitelja u jedan postupak, a na EUCF se može prijaviti skupina do tri susjedna grada ili općine."
   },
   {
    "p": "Koje obveze ima općina s manje od 35.000 stanovnika?",

@@ -1,39 +1,41 @@
 {
  "slug": "vrtic-loptica-nabava-inovacija",
- "naslov": "Kako je Koprivnica obnovila vrtić Loptica za manje od pola cijene nove zgrade",
- "kratko": "Prva javna nabava inovacija u Hrvatskoj produljila je vijek 35 godina stare montažne zgrade vrtića i donijela europsku nagradu Procura+ 2020.",
+ "naslov": "Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade",
+ "kratki_naziv": "Obnova vrtića Loptica",
+ "kratko": "Umjesto rušenja stare montažne zgrade Grad je proveo prvu javnu nabavu inovacija u Hrvatskoj i za nju dobio europsku nagradu.",
+ "sto_smo_napravili": "s Gradom smo pripremili nabavu: procijenili potrebe, javno objavili ciljeve i organizirali radionicu za moguće ponuditelje.",
  "naručitelj": "Grad Koprivnica",
  "sektor": "Gradovi i općine",
  "usluga": "projekti",
  "razdoblje": "2016. – 2020. (projekt Prominent MED)",
  "izazov": {
-  "podnaslov": "Dotrajala zgrada i strog rok",
+  "podnaslov": "Dotrajala zgrada i kratak rok",
   "odlomci": [
-   "Montažna drvena zgrada vrtića Loptica, stara 35 godina, imala je ozbiljne građevinske nedostatke. Grad je trebao rješenje koje produljuje vijek zgrade u okviru financijskih i vremenskih ograničenja i koje se može primijeniti i na druge zgrade.",
-   "Za projektiranje i izvedbu bilo je na raspolaganju najviše 120 dana, od toga najviše 80 dana za radove. Javnu nabavu inovacija u Hrvatskoj do tada nije proveo nitko."
+   "Montažna drvena zgrada vrtića, stara 35 godina, imala je ozbiljne građevinske nedostatke. Grad je tražio rješenje koje joj produljuje vijek u okviru raspoloživog novca i vremena, a može se primijeniti i na druge zgrade.",
+   "Za projektiranje i izvedbu bilo je najviše 120 dana, od toga najviše 80 za radove."
   ]
  },
  "brojke": [
   {
    "v": "61 %",
-   "t": "manja godišnja potrošnja toplinske energije nakon obnove",
+   "t": "manje toplinske energije godišnje, prema objavljenom dugoročnom učinku obnove",
+   "t_kartica": "manje toplinske energije (objavljeni učinak)",
    "izvor": "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-koprivnica-dobitnici-prestizne-europske-nagrade-procura-awards/ (1. 10. 2020.)"
   },
   {
-   "v": "< 50 %",
-   "t": "cijene nove zgrade: obnova je stajala manje od 500 € po m²",
+   "v": "25+",
+   "t": "godina duži vijek trajanja zgrade",
    "izvor": "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-koprivnica-dobitnici-prestizne-europske-nagrade-procura-awards/ (1. 10. 2020.)"
   }
  ],
  "rjesenje": {
-  "podnaslov": "Javna nabava inovacija umjesto rušenja",
+  "podnaslov": "Najprije razgovor s tržištem",
   "odlomci": [
-   "U projektu Prominent MED (Interreg Mediteran) Grad Koprivnica i REA Sjever proveli su natjecateljski postupak uz pregovore. Agencija je provela opsežnu procjenu potreba, javno objavila ciljeve i organizirala završnu radionicu za potencijalne natjecatelje.",
-   "Radovi su ugovoreni po načelu „projektiraj i gradi” (Design & Build). Obuhvatili su energetsku obnovu, rekonstrukciju vodovoda i kanalizacije te unutrašnjosti: kupaonica, dječjih soba i zajedničkih prostora."
+   "Grad Koprivnica i REA Sjever pripremili su nabavu u projektu Prominent MED (Interreg Mediteran). Agencija je procijenila potrebe, javno objavila ciljeve i organizirala radionicu za moguće ponuditelje.",
+   "Uz energetsku obnovu rekonstruirani su vodovod i kanalizacija, kupaonice, dječje sobe i zajednički prostori."
   ],
   "natuknice": [
-   "Procjena potreba i javno objavljeni ciljevi nabave",
-   "Otvoreno savjetovanje i dijalog s tržištem prije postupka",
+   "Otvoreno savjetovanje s tržištem prije postupka",
    "Natjecateljski postupak uz pregovore",
    "Ugovor tipa „projektiraj i gradi”"
   ]
@@ -42,20 +44,16 @@
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Vijek zgrade produljen za više od 25 godina",
-    "tekst": "po cijeni manjoj od 500 € po m², što je manje od 50 % cijene nove zgrade."
-   },
-   {
-    "istaknuto": "Godišnje 61 % manje toplinske energije,",
-    "tekst": "66 % manje primarne energije i 66 % manje emisija CO₂."
+    "istaknuto": "Obnova za manje od 500 € po m²,",
+    "tekst": "uz 66 % manje primarne energije i emisija CO₂ (objavljeni dugoročni učinak)."
    },
    {
     "istaknuto": "Zgrada od 820 m² nije srušena,",
-    "tekst": "pa nije trebalo zbrinjavati cijelu zgradu ni graditi novu."
+    "tekst": "pa je izbjegnuto zbrinjavanje cijele zgrade."
    },
    {
-    "istaknuto": "Nagrada Procura+ 2020.",
-    "tekst": "u kategoriji javne nabave inovativnog rješenja; 2019. i nacionalna nagrada Hrvatskog savjeta za zelenu gradnju u kategoriji „Građevina godine – rekonstrukcija”."
+    "istaknuto": "Dvije nagrade:",
+    "tekst": "europska Procura+ 2020. za javnu nabavu inovativnog rješenja i nacionalna nagrada Hrvatskog savjeta za zelenu gradnju 2019. („Građevina godine – rekonstrukcija”)."
    },
    {
     "istaknuto": "Iskustvo preneseno misiji OECD-a",
@@ -76,8 +74,8 @@
  },
  "slike_dodatne": [],
  "povezane": [
-  "objedinjena-nabava-36-suncanih-elektrana",
-  "virovitica-putovnice-za-obnovu"
+  "virovitica-putovnice-za-obnovu",
+  "objedinjena-nabava-36-suncanih-elektrana"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-koprivnica-dobitnici-prestizne-europske-nagrade-procura-awards/",

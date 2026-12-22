@@ -1,0 +1,72 @@
+{
+ "slug": "varazdin-50-energetskih-pregleda-kucanstava",
+ "naslov": "Pedeset varaždinskih kućanstava dobilo je energetski pregled i paket za uštedu",
+ "kratki_naziv": "Energetski pregledi kućanstava",
+ "kratko": "Stručnjaci agencije obišli su kućanstva u energetskom siromaštvu i svakome ostavili proizvode prema njegovim potrebama.",
+ "sto_smo_napravili": "obišli smo 50 kućanstava, ispitali njihovu energetsku učinkovitost i svakom ostavili paket štednih proizvoda i službeno izvješće.",
+ "naručitelj": "Projekt I-PRODER, u suradnji s Gradom Varaždinom i Javnom ustanovom Gradski stanovi",
+ "za_koga": "Kućanstva u Varaždinu, u projektu I-PRODER, uz Grad Varaždin i Javnu ustanovu Gradski stanovi",
+ "sektor": "Građani",
+ "usluga": "projekt-i-proder",
+ "razdoblje": "prva polovica 2025.",
+ "izazov": {
+  "podnaslov": "Kad na energiju ode velik dio prihoda",
+  "odlomci": [
+   "Pregledana kućanstva troše energiju neučinkovito, a troškovi energenata uzimaju im znatan dio prihoda. U nekima je to više od polovice.",
+   "Razlike su velike: neka su kućanstva tek na rubu energetskog siromaštva."
+  ]
+ },
+ "brojke": [
+  {
+   "v": "50",
+   "t": "energetskih pregleda kućanstava u prvoj polovici godine",
+   "t_kartica": "energetskih pregleda kućanstava",
+   "izvor": "https://rea-sjever.hr/vijesti/rea-sjever-provela-pedeset-energetskih-pregleda-kucanstava-u-riziku-od-energetskog-siromastva/ (15. 7. 2025.)"
+  }
+ ],
+ "rjesenje": {
+  "podnaslov": "Pregled, paket i pomoć s papirima",
+  "odlomci": [
+   "Stručnjaci su u svakom kućanstvu ispitali energetsku učinkovitost i analizirali potrošnju. Paketi su plaćeni sredstvima projekta I-PRODER (Interreg Slovenija – Hrvatska).",
+   "S Gradom Varaždinom održana je i javna tribina o financiranju obnove za vlasnike obiteljskih kuća koji primaju naknadu iz sustava socijalne skrbi."
+  ],
+  "natuknice": [
+   "Perlatori za slavine i štedne tuš ručke",
+   "Termostatski ventili za radijatore i termoreflektirajuće folije",
+   "LED žarulje i razdjelnici sa sklopkom",
+   "Brtve za prozore i vrata"
+  ]
+ },
+ "rezultati": {
+  "podnaslov": "Rezultati",
+  "natuknice": [
+   {
+    "istaknuto": "Službeno izvješće za svako kućanstvo,",
+    "tekst": "s pregledom potrošnje i energetske učinkovitosti."
+   },
+   {
+    "istaknuto": "Iskazi interesa predani Fondu:",
+    "tekst": "agencija je građanima pomogla ispuniti ih za najavljeni poziv za obnovu kuća, a Grad ih je dostavio Fondu za zaštitu okoliša i energetsku učinkovitost."
+   },
+   {
+    "istaknuto": "Podaci s terena za sljedeći korak:",
+    "tekst": "na njima se treba temeljiti akcijski plan za suzbijanje energetskog siromaštva s preporukama za donositelje odluka."
+   }
+  ]
+ },
+ "izjava": null,
+ "slika": {
+  "url": "https://rea-sjever.hr/wp-content/uploads/2025/07/Energetski-paketi-stednih-proizvoda-1-1170x700.jpg",
+  "alt": "Paket štednih proizvoda iz projekta I-PRODER na stolu: brtva za prozore i vrata, tuš ručka, LED žarulja, termostatski set i razdjelnik sa sklopkom",
+  "napomena": "Na ambalaži se vide robne marke [PROVJERITI: smeta li to naručitelju]."
+ },
+ "slike_dodatne": [],
+ "povezane": [
+  "varazdin-mapa-solarnog-potencijala",
+  "zajednicki-secap-sedam-opcina"
+ ],
+ "izvori": [
+  "https://rea-sjever.hr/vijesti/rea-sjever-provela-pedeset-energetskih-pregleda-kucanstava-u-riziku-od-energetskog-siromastva/"
+ ],
+ "napomena_interna": "Ostvarena ušteda nije objavljena, pa je priča ne navodi [PROVJERITI ima li agencija podatak]."
+}

@@ -1,61 +1,63 @@
 {
  "slug": "objedinjena-nabava-36-suncanih-elektrana",
- "naslov": "Kako je 20 javnih naručitelja jednim postupkom nabave dobilo 36 sunčanih elektrana",
- "kratko": "U projektima One Sun i Solar Roofs for Green Virovitica agencija je okupila gradove, općine i ustanove u jednu objedinjenu nabavu sunčanih elektrana za javne zgrade.",
- "naručitelj": "Gradovi, općine i javne ustanove u projektima One Sun Connecting North and South i Solar Roofs for Green Virovitica (20 naručitelja)",
+ "naslov": "Dvadeset javnih naručitelja jednom je nabavom dobilo 36 sunčanih elektrana",
+ "kratki_naziv": "36 sunčanih elektrana",
+ "kratko": "REA Sjever okupila je gradove, općine i ustanove iz dvaju projekata u jedan postupak nabave, od Belog Manastira do Hvara.",
+ "sto_smo_napravili": "okupili smo 20 naručitelja i, kao središnje tijelo za javnu nabavu, proveli jedan postupak za svih 36 elektrana.",
+ "naručitelj": "Gradovi, općine i javne ustanove iz projekata One Sun Connecting North and South i Solar Roofs for Green Virovitica",
  "sektor": "Gradovi i općine",
  "usluga": "objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina",
  "razdoblje": "2022. – 2024.",
  "izazov": {
-  "podnaslov": "Poziv za velike projekte, a partneri mali",
+  "podnaslov": "Poziv za velike, a partneri mali",
   "odlomci": [
-   "Poziv za povećanje kapaciteta za proizvodnju solarne energije iz programa „Energija i klimatske promjene” (financijski mehanizam Europskog gospodarskog prostora) pogodovao je velikim projektima. Prema ravnatelju agencije Ivanu Šimiću, gradovi osnivači sami nisu imali dovoljno snage elektrana za takav projekt.",
-   "Da je svaki grad ili općina nabavljao svoju elektranu, svaki bi sam nosio rizike postupka javne nabave i sam pripremao dokumentaciju."
+   "Poziv iz programa „Energija i klimatske promjene” (financijski mehanizam Europskog gospodarskog prostora) pogodovao je velikim projektima. Prema riječima ravnatelja Ivana Šimića, agencija unutar svojih granica nije imala dovoljno snage elektrana za takvu prijavu.",
+   "Zasebna nabava svakom bi naručitelju donijela vlastite rizike i vlastiti administrativni posao."
   ]
  },
  "brojke": [
   {
    "v": "36",
-   "t": "sunčanih elektrana na javnim zgradama u 23 mjeseca",
+   "t": "sunčanih elektrana postavljenih na javne zgrade u 23 mjeseca",
+   "t_kartica": "sunčanih elektrana na javnim zgradama",
    "izvor": "https://rea-sjever.hr/vijesti/u-varazdinu-odrzana-zavrsna-konferencija-projekata-one-sun-connecting-north-and-south-i-solar-roofs-for-green-virovitica/ (16. 4. 2024.)"
   },
   {
    "v": "20",
-   "t": "naručitelja u jednom postupku objedinjene javne nabave",
+   "t": "naručitelja u jednom postupku objedinjene nabave",
    "izvor": "https://rea-sjever.hr/vijesti/u-varazdinu-odrzana-zavrsna-konferencija-projekata-one-sun-connecting-north-and-south-i-solar-roofs-for-green-virovitica/ (16. 4. 2024.)"
   }
  ],
  "rjesenje": {
-  "podnaslov": "Model objedinjene nabave struje, primijenjen na elektrane",
+  "podnaslov": "Model nabave struje, primijenjen na elektrane",
   "odlomci": [
-   "Agencija je primijenila logiku koju koristi u objedinjenoj nabavi električne energije. Okupila je partnere s kojima je već surađivala, objedinila njihove projekte i kao središnje tijelo za javnu nabavu provela jedan postupak nabave sunčanih elektrana za sve naručitelje.",
-   "U projektu One Sun, koji REA Sjever vodi, planirana snaga narasla je s početnih 350 kW na 830 kW. Za One Sun je procijenjena godišnja proizvodnja od 981,87 MWh i 155,72 t manje emisija CO₂ godišnje."
+   "Agencija je primijenila način rada iz objedinjene nabave električne energije: okupila je partnere s kojima je već surađivala, spojila njihove potrebe i kao središnje tijelo za javnu nabavu provela postupak za sve.",
+   "Tako je planirana snaga projekta One Sun narasla s početnih 350 kW na 830 kW. Njegova je godišnja proizvodnja 2022. procijenjena na 981,87 MWh."
   ],
   "natuknice": [
-   "Vodeći partner projekta One Sun i partner u projektu Solar Roofs for Green Virovitica",
-   "Objedinjavanje potražnje: 29 elektrana u projektu One Sun i 7 u projektu Solar Roofs for Green Virovitica",
-   "Jedan postupak objedinjene javne nabave za oba projekta",
-   "Podrška naručiteljima prije i nakon postupka nabave"
+   "One Sun, vodeći partner REA Sjever: 29 elektrana u gradovima i općinama diljem Hrvatske",
+   "Solar Roofs for Green Virovitica, vodeći partner Grad Virovitica: 7 elektrana",
+   "Podrška naručiteljima prije i nakon nabave"
   ]
  },
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "36 sunčanih elektrana ukupne vršne snage više od 1,6 MWp",
-    "tekst": "na školama, vrtićima, sportskim dvoranama, fakultetu i drugim javnim zgradama."
+    "istaknuto": "Struja iz sunca za javne zgrade:",
+    "tekst": "škole, vrtiće, sportske dvorane, fakultet i druge objekte."
    },
    {
     "istaknuto": "Znatno povoljnija cijena",
-    "tekst": "nego ugovaranjem pojedinačnih elektrana, prema izjavi Jurice Perka iz REA Sjever (vijest 23. 3. 2023.)."
+    "tekst": "nego pri ugovaranju pojedinačnih elektrana, prema izjavi Jurice Perka iz REA Sjever (ožujak 2023.)."
    },
    {
-    "istaknuto": "Od istoka do juga Hrvatske",
-    "tekst": "ugovore su potpisali, među ostalima, Đakovo, Beli Manastir, Hvar, Varaždin, Koprivnica, Križevci, Ludbreg, Vrbovec i Virovitica."
+    "istaknuto": "Od istoka do juga Hrvatske:",
+    "tekst": "ugovore su, među ostalima, potpisali Đakovo, Beli Manastir, Hvar, Varaždin, Koprivnica, Križevci, Ludbreg, Vrbovec i Virovitica."
    },
    {
-    "istaknuto": "1.004.330,99 € vrijedan projekt One Sun",
-    "tekst": "od čega je više od 853.000 € bespovratno."
+    "istaknuto": "Više od 853.000 € bespovratno",
+    "tekst": "za projekt One Sun, vrijedan 1.004.330,99 €."
    }
   ]
  },
@@ -67,7 +69,7 @@
  },
  "slika": {
   "url": "https://rea-sjever.hr/wp-content/uploads/2024/04/vz-konf1-scaled.jpg",
-  "alt": "Sudionici završne konferencije projekata One Sun i Solar Roofs for Green Virovitica, Varaždin, 10. 4. 2024.",
+  "alt": "Sudionici završne konferencije projekata One Sun i Solar Roofs for Green Virovitica ispred Geotehničkog fakulteta u Varaždinu, 10. 4. 2024.",
   "napomena": "Nema objavljene fotografije same elektrane. Agencija je za završnu konferenciju izradila zračne snimke elektrana (vijest 16. 4. 2024.) [PROVJERITI: kadar iz tih snimki bio bi bolja naslovna slika]."
  },
  "slike_dodatne": [
@@ -81,8 +83,8 @@
   }
  ],
  "povezane": [
-  "zajednicki-secap-sedam-opcina",
-  "virovitica-putovnice-za-obnovu"
+  "virovitica-sedam-suncanih-elektrana",
+  "varazdin-mapa-solarnog-potencijala"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/u-varazdinu-odrzana-zavrsna-konferencija-projekata-one-sun-connecting-north-and-south-i-solar-roofs-for-green-virovitica/",
@@ -94,5 +96,6 @@
   "https://rea-sjever.hr/vijesti/u-virovitici-potpisani-ugovori-za-izgradnju-fotonaponskih-elektrana-u-sklopu-projekta-solar-roofs-for-green-virovitica/",
   "https://rea-sjever.hr/vijesti/potpisan-ugovor-o-postavljanju-fotonaponske-elektrane-na-djecji-vrtic-na-hvaru/",
   "https://rea-sjever.hr/vijesti/prednosti-i-iskustva-objedinjene-javne-nabave-predstavljene-na-medunarodnoj-konferenciji-o-javnoj-nabavi/"
- ]
+ ],
+ "napomena_interna": "Ukupna snaga nije navedena: vijest od 5. 7. 2023. navodi „više od 1,6 MWp”, a zbroj ostalih objavljenih vrijednosti daje 1,53 do 1,58 MW [PROVJERITI izvedenu snagu]."
 }
