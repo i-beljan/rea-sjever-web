@@ -122,7 +122,7 @@ html.lenis body {
   /* ---------------- the stage: karta suradnje ---------------- */
   .stage { position: relative; }
   .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .mreza { height: 460svh; background: var(--paper); }
+  .mreza { height: 400svh; background: var(--paper); }
   .mreza .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
   .mreza .lift { position: absolute; inset: 0; will-change: transform; }
   .apron { position: absolute; left: 0; right: 0; top: 100%; height: 120vh; background: var(--paper); }
@@ -142,8 +142,8 @@ html.lenis body {
 
   .panel { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; }
   .hero.is-off { pointer-events: none; }
-  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); }
-  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.15em; }
+  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); margin-top: 0.16em; }
+  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.42em; }
   .panel .ptitle { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.035em; margin: 1.2rem 0 0; line-height: 1.05; color: var(--on-dark); max-width: none; }
   .panel p { color: var(--on-dark-2); margin: 0.8rem 0 0; max-width: 30rem; font-size: 1.05rem; }
   .steps { display: flex; gap: 6px; margin-top: 1.6rem; }
@@ -205,12 +205,12 @@ html.lenis body {
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
   /* ---------------- second moment: 230+ naručitelja, jedan postupak ---------------- */
-  .ojn { height: 380svh; background: var(--paper); margin-bottom: clamp(3.5rem, 8vw, 7rem); }
+  .ojn { height: 300svh; background: var(--ink); margin-bottom: 0; }
   .rm .ojn { margin-bottom: 0; }
   .ojn .stage__pin { display: flex; align-items: center; }
   .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5.5rem); align-items: center; width: 100%; }
   .ojn h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; }
-  .ojn h2 .sub { display: block; margin-top: 0.3em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
+  .ojn h2 .sub { display: block; margin-top: 0.75em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
   .ojn .lead { color: var(--muted); font-size: 1.05rem; max-width: 30rem; margin: 1.1rem 0 0; }
   .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 8.4rem; border-top: 1px solid var(--text); padding-top: 1rem; }
   .ojn__step .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -241,6 +241,17 @@ html.lenis body {
   .o-cap i { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); flex: none; }
   .js .o-steps { opacity: 0; }
   .o-steps .d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* tamna podloga: boje na tinti */
+  .ojn .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .ojn .eyebrow, .ojn .o-read { color: var(--green); }
+  .ojn .lead, .ojn__step p, .ojn__step .k, .ojn .o-cap, .ojn .o-read span, .ojn .o-steps .t { color: var(--on-dark-2); }
+  .ojn__step { border-top-color: var(--line-dark); }
+  .ojn__step .h3, .ojn__step .k b, .ojn .o-steps li.done .t, .ojn .o-steps li.on .t { color: #fff; }
+  .o-tile { fill: rgb(255 255 255 / 0.08); } .o-cell { fill: #cfe6b6; } .o-ink { stroke: var(--green); } .o-cap i { background: #cfe6b6; }
+  .ojn .o-steps .n { background: var(--ink-2); box-shadow: inset 0 0 0 2px rgb(238 242 245 / 0.35); color: var(--on-dark-2); }
+  .ojn .o-steps li.done .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  .ojn .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
+  .ojn .pill--line { color: #fff; }
   @media (min-width: 881px) and (max-height: 800px) {
     .ojn .stage__pin { padding-top: 3.5rem; }
     .ojn h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -423,6 +434,10 @@ html.lenis body {
   .rm .o-steps .t, .rm .o-steps .d { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; max-width: none; }
   .rm .o-steps .t { color: var(--text); font-weight: 700; font-size: 1.05rem; }
   .rm .o-steps .d { display: block; color: var(--muted); font-size: 0.95rem; }
+  html:not(.js) .ojn .o-steps li, .rm .ojn .o-steps li { border-top-color: var(--line-dark); }
+  html:not(.js) .ojn .o-steps .n, .rm .ojn .o-steps .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  html:not(.js) .ojn .o-steps .t, .rm .ojn .o-steps .t { color: #fff; }
+  html:not(.js) .ojn .o-steps .d, .rm .ojn .o-steps .d { color: var(--on-dark-2); }
   .rm .nav, .rm .rows > li { transition: none; }
   @media (max-width: 880px) {
     .rm .mreza .stage__pin { grid-template-columns: 1fr; padding-top: 6.5rem; }
@@ -711,7 +726,6 @@ html.lenis body {
   .case-sec .prose p.sub { margin: 0 0 1.2rem; line-height: 1.5; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
   .case-sec .prose p { max-width: 44rem; }
   .case-sec .prose p.sub + p { color: var(--text); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; letter-spacing: -0.012em; }
-  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
   .case-sec ul.ticks { list-style: none; margin: 1.2rem 0 0; padding: 0; max-width: 44rem; }
   .case-sec ul.ticks li { position: relative; padding: 0.75rem 0 0.75rem 2rem; border-top: 1px solid var(--line); }
   .case-sec ul.ticks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
@@ -736,7 +750,9 @@ html.lenis body {
   .case-src h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
   .quote { background: var(--paper-2); border-radius: 28px; padding: clamp(2rem, 5vw, 4rem); position: relative; }
   .quote blockquote { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.3; letter-spacing: -0.025em; max-width: 54rem; }
-  .quote blockquote::before { content: '„'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 5rem; line-height: 1; height: 3.2rem; margin: -2.6rem 0 3rem -0.2rem; color: var(--green); font-weight: 700; }
+  .quote blockquote p { text-indent: -0.45em; }
+  .quote blockquote p::before { content: '„'; color: var(--green-ink); }
+  .quote blockquote p::after { content: '”'; color: var(--green-ink); }
   .quote figcaption { margin-top: 1.6rem; color: var(--muted); }
   .quote figcaption b { display: block; color: var(--text); font-size: 1.05rem; }
   .quote figcaption a { color: var(--blue); }
@@ -747,10 +763,37 @@ html.lenis body {
   .stories-grid .im { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
   .stories-grid .im img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
   .stories-grid a:hover .im img { transform: scale(1.05); }
-  .stories-grid .fig { position: absolute; left: 0.9rem; bottom: 0.9rem; background: rgb(4 26 44 / 0.85); backdrop-filter: blur(6px); color: #fff; border-radius: 14px; padding: 0.55rem 0.85rem; display: flex; gap: 0.5rem; align-items: baseline; max-width: calc(100% - 1.8rem); }
-  .stories-grid .fig b { white-space: nowrap; color: var(--green); font-size: 1.7rem; line-height: 1; letter-spacing: -0.04em; }
-  .stories-grid .fig span { font-size: 0.82rem; color: #d7e4ee; }
-  .stories-grid .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
+  .stories-grid .fig, .story-teaser .fig { display: flex; gap: 0.6rem; align-items: baseline; }
+  .stories-grid .fig b, .story-teaser .fig b { white-space: nowrap; color: var(--green-ink); font-size: clamp(2.4rem, 3.4vw, 3.2rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .stories-grid .fig span, .story-teaser .fig > span { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+  img[src*="mapa-solarnog-potencijala"]:not([src*="potencijala-2"]) { filter: saturate(0.6); }
+  .stories-grid li, .feature { scroll-margin-top: 6rem; }
+  .rm .stories-grid img, .rm .feature img { transform: none !important; transition: none; }
+  /* popis bez fotografija */
+  .story-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .story-rows li { border-bottom: 1px solid var(--line); }
+  .story-rows a { display: grid; grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 3rem); align-items: center; padding: 1.5rem 0; text-decoration: none; }
+  .story-rows b { font-size: clamp(2.6rem, 4.6vw, 4rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--green-ink); white-space: nowrap; }
+  .story-rows strong { display: block; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); text-wrap: balance; }
+  .story-rows .tx span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+  .story-rows .go { color: var(--blue); font-weight: 600; font-size: 1.4rem; transition: transform 0.25s var(--ease); }
+  .story-rows a:hover .go { transform: translateX(6px); } .rm .story-rows a:hover .go { transform: none; }
+  .story-rows a:hover strong, .story-rows a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 620px) { .story-rows a { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.2rem 0; } .story-rows b { font-size: 2.3rem; } .story-rows .go { display: none; } }
+  /* popis priča: karta */
+  .sub-hero:has(.where) { padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+  .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .where__fig { margin: 0; } .where__fig figcaption { margin-top: 0.8rem; color: var(--on-dark-2); font-size: 0.82rem; }
+  .where__map { display: block; width: 100%; max-height: 68svh; }
+  .where__map .hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .where__map [data-g] { fill: var(--green); transition: opacity 0.2s; } .rm .where__map [data-g] { transition: none; }
+  .where__map.is-hi [data-g]:not(.hi) { opacity: 0.25; }
+  .where__list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; max-width: 38rem; }
+  .where__list a { display: block; height: 100%; padding: 0.7rem 0; border-top: 1px solid var(--line-dark); text-decoration: none; }
+  .where__list b { display: block; color: #fff; font-weight: 600; line-height: 1.25; } .where__list a:hover b, .where__list a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+  .where__list span { color: var(--on-dark-2); font-size: 0.9rem; }
+  @media (max-width: 860px) { .where { grid-template-columns: 1fr; gap: 1.6rem; } .where__map { max-height: 34svh; } .where__list { display: none; } }
+  .teasers { display: grid; gap: 1rem; } .story-teaser .eyebrow { color: var(--green-ink); } .story-teaser .fig { margin-top: 0.2rem; }
   .stories-grid h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); }
   .stories-grid p { margin: 0; color: var(--muted); font-size: 0.96rem; }
   .stories-grid .go { margin-top: auto; font-weight: 600; color: var(--blue); }
@@ -806,9 +849,19 @@ html:not(.js) .price .rm-on{fill:var(--green)}html:not(.js) .price [data-lvl]{y:
 .kl{fill:none;stroke:#cfe6b6;stroke-width:4;stroke-linejoin:round}.kc{fill:#8fa6b6}.ks{fill:none;stroke:#8fa6b6;stroke-width:6}.kc.on{fill:var(--green)}.ks.on{stroke:var(--green)}
 .scene svg .kt{font:600 22px var(--font);fill:#fff}
 html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-scan],html:not(.js) .price [data-it]{display:none}html:not(.js) .price .vt-win{fill:#cfe6b6}
+/* mobitel: naslov, crtež (kadar koji objašnjava, vidi MOB u build.py), napomena uz njega, pa koraci */
+[data-mobl]{display:none}[data-mob] [data-mobl]{display:block}.scene__note.note-m{display:none}
+@media(max-width:880px){.scene.price .scene__copy{display:contents}.scene.price .scene__art{order:1}.scene.price .scene__note{order:2;margin:0}.scene.price .scene__steps{order:3;margin-top:.4rem}.scene.price h2{font-size:clamp(1.6rem,7vw,2.2rem)}.scene.price .eyebrow{margin-bottom:-.2rem}
+.js .scene__note.note-m{display:block}.js .scene__note.note-m+.note-d,.js .note-d:has(+.note-m){display:none}
+.scene svg .kt{font-size:27px;paint-order:stroke;stroke:#0f3a5e;stroke-width:7px}.scene.price [data-card] [data-rows]{font-size:26px!important}}
 </style>
 <style>
   html { scroll-padding-block: 6rem 7rem; }
+  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
+  .contact--kratko { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 861px) { .rel:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; } }
+  .group .more.proof { display: flex; align-items: center; min-height: 44px; padding-top: 0.6rem; font-family: var(--font); font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+  .group .more + .more.proof { margin-top: 0; }
   html:not(.js) .menu-btn { display: none; }
   @media (max-height: 560px) { .cue, .mreza .hud { display: none; } aside[aria-label="Verzije naslovnice"] p { bottom: 2px !important; } }
   .njs-btn { display: none; background: var(--blue); color: #fff; border-radius: 999px; padding: 0.85rem 1.2rem; font-weight: 600; font-size: 0.93rem; text-decoration: none; }
@@ -950,14 +1003,14 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
   <section class="s" aria-labelledby="rj-h">
     <div class="wrap case-sec">
       <div data-reveal><p class="eyebrow">02</p><h2 id="rj-h">Naše rješenje</h2></div>
-      <div class="prose" data-reveal style="--i:1"><p class="sub">Zajednička nabava za sve zgrade</p><p>U projektu Solar Roofs for Green Virovitica Grad je bio vodeći partner, a REA Sjever partner i voditelj projekta. Novac je osiguran iz programa „Energija i klimatske promjene” (financijski mehanizam Europskog gospodarskog prostora).</p><p>Agencija je elektrane nabavila objedinjeno, u istom postupku s projektom One Sun. Virovitičkih sedam zato je dio ukupno 36 elektrana iz obaju projekata, a ne dodatak tom broju.</p><ul class="ticks"><li>Palača Pejačević: tri elektrane</li><li>Dvorac Pejačević, Dječji vrtić Cvrčak, Opća bolnica Virovitica i zgrada Virkoma: po jedna</li><li>Na početnoj konferenciji i savjeti građanima koji žele elektranu na kući</li></ul></div>
+      <div class="prose" data-reveal style="--i:1"><p class="sub">Dio veće zajedničke nabave</p><p>U projektu Solar Roofs for Green Virovitica Grad je bio vodeći partner, a REA Sjever partner i voditelj projekta. Novac je osiguran iz programa „Energija i klimatske promjene” (financijski mehanizam Europskog gospodarskog prostora).</p><p>U istoj su nabavi, uz tri naručitelja iz Virovitice, sudjelovali i naručitelji iz drugih gradova i općina. Sedam virovitičkih elektrana zato je dio ukupno 36 elektrana iz obaju projekata, a ne dodatak tom broju.</p><ul class="ticks"><li>Uz gradnju je ugovoren i stručni nadzor</li><li>Na početnoj konferenciji i savjeti građanima koji žele elektranu na kući</li></ul></div>
     </div>
   </section>
   <section class="s" style="padding-top:0" aria-label="Fotografija"><div class="wrap"><figure class="case-fig" data-reveal><div class="case-photo"><img src="img/prica-virovitica-sedam-suncanih-elektrana-2.jpg" alt="" width="1000" height="667" srcset="img/prica-virovitica-sedam-suncanih-elektrana-2-720.jpg 720w, img/prica-virovitica-sedam-suncanih-elektrana-2.jpg 1000w" sizes="92vw" decoding="async" loading="lazy" /></div><figcaption>Potpisivanje ugovora za izgradnju elektrana u Gradu Virovitici, 31. 5. 2023.</figcaption></figure></div></section>
   <section class="s" aria-labelledby="rz-h" style="padding-top:0">
     <div class="wrap case-sec">
       <div data-reveal><p class="eyebrow">03</p><h2 id="rz-h">Rezultati</h2></div>
-      <div data-reveal style="--i:1"><ul class="results"><li data-reveal><b>Oko 800.000 kWh godišnje</b> procijenjena je ušteda električne energije, uz ukupnu snagu od oko 740 kW (veljača 2024.).</li><li data-reveal><b>Provedeno u 23 mjeseca:</b> projekt je trajao od lipnja 2022. do travnja 2024.</li><li data-reveal><b>Povoljniji uvjeti nabave</b> zahvaljujući objedinjenom postupku, kako je agencija istaknula na završnoj konferenciji.</li></ul><a class="more" href="javne-ustanove.html">Što radimo za javne ustanove <span aria-hidden="true">→</span></a></div>
+      <div data-reveal style="--i:1"><ul class="results"><li data-reveal><b>Oko 800.000 kWh godišnje</b> procijenjena je ušteda električne energije, uz očekivanu ukupnu snagu od oko 740 kW (podaci iz veljače 2024.).</li><li data-reveal><b>Provedeno u 23 mjeseca:</b> projekt je trajao od lipnja 2022. do travnja 2024.</li><li data-reveal><b>Povoljniji uvjeti nabave</b> zahvaljujući objedinjenom postupku, kako je agencija istaknula na završnoj konferenciji.</li></ul><a class="more" href="javne-ustanove.html">Što radimo za javne ustanove <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
   <section class="s" style="padding-top:0" aria-label="Izjava naručitelja">
@@ -972,10 +1025,10 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
   <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Priče iz prakse</p><h2 id="dr-h">Još priča.</h2></div><a class="pill pill--line" href="price-iz-prakse.html" data-reveal style="--i:1">Sve priče <span class="arr" aria-hidden="true">→</span></a></div>
-      <ul class="stories-grid"><li data-reveal style="--i:0"><a href="prica-objedinjena-nabava-36-suncanih-elektrana.html"><span class="im"><img src="img/prica-objedinjena-nabava-36-suncanih-elektrana.jpg" alt="Sudionici završne konferencije projekata One Sun i Solar Roofs for Green Virovitica ispred Geotehničkog fakulteta u Varaždinu, 10. 4. 2024." width="1280" height="960" srcset="img/prica-objedinjena-nabava-36-suncanih-elektrana-720.jpg 720w, img/prica-objedinjena-nabava-36-suncanih-elektrana.jpg 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>36</b><span>sunčanih elektrana na javnim zgradama</span></span></span><span class="k">Gradovi i općine</span><h3>Dvadeset javnih naručitelja jednom je nabavom dobilo 36 sunčanih elektrana</h3><p>REA Sjever okupila je gradove, općine i ustanove iz dvaju projekata u jedan postupak nabave, od Belog Manastira do Hvara.</p><span class="go">Pročitajte priču</span></a></li><li data-reveal style="--i:1"><a href="prica-virovitica-putovnice-za-obnovu.html"><span class="im"><img src="img/prica-virovitica-putovnice-za-obnovu.jpg" alt="Zgrada Glazbene škole Jan Vlašimsky u Virovitici" width="970" height="571" srcset="img/prica-virovitica-putovnice-za-obnovu-720.jpg 720w, img/prica-virovitica-putovnice-za-obnovu.jpg 970w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>3</b><span>putovnice za obnovu zgrada</span></span></span><span class="k">Gradovi i općine</span><h3>Virovitica ima plan obnove za četiri javne zgrade, korak po korak</h3><p>Tri zgrade imaju putovnicu za obnovu, dvije smjernice po koracima, a Glazbena škola Jan Vlašimsky ima oboje.</p><span class="go">Pročitajte priču</span></a></li><li data-reveal style="--i:2"><a href="prica-vrtic-loptica-nabava-inovacija.html"><span class="im"><img src="img/prica-vrtic-loptica-nabava-inovacija.jpg" alt="Tim s priznanjem Procura+ Awards 2020 za Grad Koprivnicu" width="990" height="742" srcset="img/prica-vrtic-loptica-nabava-inovacija-720.jpg 720w, img/prica-vrtic-loptica-nabava-inovacija.jpg 990w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>61 %</b><span>manje toplinske energije (objavljeni učinak)</span></span></span><span class="k">Gradovi i općine</span><h3>Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade</h3><p>Umjesto rušenja stare montažne zgrade Grad je proveo prvu javnu nabavu inovacija u Hrvatskoj i za nju dobio europsku nagradu.</p><span class="go">Pročitajte priču</span></a></li></ul>
+      <ul class="story-rows"><li data-reveal><a href="prica-objedinjena-nabava-36-suncanih-elektrana.html"><b>36</b><span class="tx"><strong>Dvadeset javnih naručitelja jednom je nabavom dobilo 36 sunčanih elektrana</strong><span>sunčanih elektrana na javnim zgradama</span></span><span class="go" aria-hidden="true">→</span></a></li><li data-reveal><a href="prica-virovitica-putovnice-za-obnovu.html"><b>3</b><span class="tx"><strong>Virovitica ima plan obnove za četiri javne zgrade, korak po korak</strong><span>putovnice za obnovu zgrada</span></span><span class="go" aria-hidden="true">→</span></a></li><li data-reveal><a href="prica-vrtic-loptica-nabava-inovacija.html"><b>61 %</b><span class="tx"><strong>Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade</strong><span>manje toplinske energije (objavljeni učinak)</span></span><span class="go" aria-hidden="true">→</span></a></li></ul>
     </div>
   </section>
-  <section class="contact dark" id="kontakt" aria-labelledby="kontakt-h">
+  <section class="contact dark contact--kratko" id="kontakt" aria-labelledby="kontakt-h">
     <div class="wrap contact__grid">
       <div data-reveal>
         <p class="eyebrow">Kontakt</p>
@@ -1000,7 +1053,6 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
         <a href="mailto:nikola.terzic@rea-sjever.hr">Nikola Terzić · nikola.terzic@rea-sjever.hr</a>
       </div>
     </div>
-    <div class="wordbox" aria-hidden="true"><span class="wordmark" data-fit>REA <span class="g">Sjever</span></span></div>
   </section>
 </main>
 <noscript><nav class="njs" id="izbornik-bez-js" aria-label="Izbornik"><ul><li><a href="usluge.html">Usluge</a></li><li><a href="price-iz-prakse.html">Priče iz prakse</a></li><li><a href="projekti.html">Projekti</a></li><li><a href="novosti.html">Novosti</a></li><li><a href="gradovi-i-opcine.html">Gradovi i općine</a></li><li><a href="javne-ustanove.html">Javne ustanove</a></li><li><a href="gradani.html">Građani</a></li><li><a href="poduzeca.html">Poduzeća</a></li><li><a href="o-nama.html">O nama</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav></noscript>
@@ -1011,7 +1063,7 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
       <a href="https://rea-sjever.hr/zastita-podataka/">Pravo na pristup informacijama</a>
       <a href="https://rea-sjever.hr/zastita-podataka-i-gdpr/">Zaštita osobnih podataka</a>
       <a href="https://rea-sjever.hr/javna-nabava/">Javna nabava agencije</a>
-      <a href="https://rea-sjever.hr/tim/">Naš tim</a>
+      <a href="tim.html">Naš tim</a>
       <a href="https://rea-sjever.hr/politika-kolacica-eu/">Kolačići</a>
     </nav>
   </div>
@@ -1083,7 +1135,7 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
   /* fitted wordmark */
   const wm = document.querySelector('[data-fit]');
   const fit = () => { wm.style.fontSize = '100px'; const cs = getComputedStyle(wm.parentElement); const avail = wm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (wm.offsetWidth) wm.style.fontSize = `${(100 * avail) / wm.offsetWidth}px`; };
-  fit(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement);
+  if (wm) { fit(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement); }
 
 
   /* koraci: crta i čvorovi prate skrol (bez prikvačivanja) */
@@ -1113,8 +1165,10 @@ html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-s
     const fn = SCENE[sec.dataset.scene]; if (!fn) return;
     const svg = sec.querySelector('[data-scene-svg]'), lis = [...sec.querySelectorAll('.scene__steps li')], n = lis.length;
     const set = (p) => { try { fn(p, svg, U); } catch (err) { console.error(err); } const i = Math.min(n - 1, Math.floor(p * n * 0.9999)); lis.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); }); };
-    if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }
-    const still = matchMedia('(max-width: 880px)'), go = (p) => set(still.matches ? 1 : p); go(0); const d = drive(sec, go); still.addEventListener('change', () => { go(0); d.force(); });
+    const still = matchMedia('(max-width: 880px)'), M = sec.dataset.m ? JSON.parse(sec.dataset.m) : {}, VB = svg.getAttribute('viewBox'), AL = svg.getAttribute('aria-label');
+    const go = (p) => { const m = still.matches; svg.toggleAttribute('data-mob', m); svg.setAttribute('viewBox', (m && M.vb) || VB); svg.setAttribute('aria-label', (m && M.alt) || AL); set(m ? (M.p ?? 1) : p); };
+    if (reduced) { const f = () => { go(1); lis.forEach((li) => li.classList.add('on')); }; f(); still.addEventListener('change', f); return; }
+    go(0); const d = drive(sec, go); still.addEventListener('change', () => { go(0); d.force(); });
   });
 
 })();

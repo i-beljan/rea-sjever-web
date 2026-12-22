@@ -871,6 +871,7 @@ def tim(d):
   <section class="s" aria-label="Članovi tima">
     <div class="wrap">
       <ul class="people">{cards}</ul>
+      <p class="refs-note">Ne vidite osobu za svoju temu (npr. objedinjena nabava ili pitanja građana)? Javite se na opći kontakt: <a href="tel:048289245">048 289 245</a>, <a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a>. Upit prosljeđujemo osobi koja vodi temu.</p>
       <p class="refs-note">U konceptu su fotografije zamijenjene inicijalima.</p>
     </div>
   </section>
@@ -884,6 +885,7 @@ def tim(d):
     return page('tim', 'Tim · REA Sjever', desc_of(d.get('lead')), body, 'o-nama',
                 ld_page(d['naslov'], 'tim', [("Naslovnica", ""), ("O nama", 'o-nama/'), ("Tim", 'tim/')]))
 
+OPCI_TEL = '048 289 245'          # teme bez imenovane osobe vode na opći kontakt
 def kontakt(d):
     cr = [("Naslovnica", "index.html"), ("Kontakt", None)]
     offices = ''
@@ -892,7 +894,9 @@ def kontakt(d):
         offices += f'<div class="office-card" data-reveal style="--i:{i}"><p class="refs-k">{e(u["naziv"])}</p><address>{"<br />".join(e(x) for x in (u.get("adresa") or []))}</address>{tels}{f"<a href={chr(34)}mailto:{e(u[chr(101)+chr(109)+chr(97)+chr(105)+chr(108)])}{chr(34)}>{e(u[chr(101)+chr(109)+chr(97)+chr(105)+chr(108)])}</a>" if u.get("email") else ""}{f"<p class={chr(34)}rv{chr(34)}>{e(u.get(chr(114)+chr(97)+chr(100)+chr(110)+chr(111)+chr(95)+chr(118)+chr(114)+chr(105)+chr(106)+chr(101)+chr(109)+chr(101)))}</p>" if u.get("radno_vrijeme") else ""}</div>'
     rows = ''
     for k in d.get('kontakti') or []:
-        rows += f'<tr><td data-l="Za"><b>{e(k.get("za"))}</b></td><td data-l="Osoba">{e(k.get("ime") or "")}</td><td data-l="E-pošta"><a href="mailto:{e(k.get("email"))}">{e(k.get("email"))}</a></td><td>{e(k.get("tel") or "")}</td></tr>'
+        n = k.get('tel') or ('' if k.get('ime') else OPCI_TEL)
+        tel = f'<td data-l="Telefon"><a href="tel:{re.sub("[^0-9+]", "", n)}">{e(n)}</a></td>' if n else '<td></td>'
+        rows += f'<tr><td data-l="Za"><b>{e(k.get("za"))}</b></td><td data-l="Osoba">{e(k.get("ime")) if k.get("ime") else "Opći kontakt agencije"}</td><td data-l="E-pošta"><a href="mailto:{e(k.get("email"))}">{e(k.get("email"))}</a></td>{tel}</tr>'
     m = d.get('mediji') or {}
     body = hero(cr, d, cta=False) + f'''
   <section class="s" id="kontakt" aria-labelledby="ur-h">

@@ -31,12 +31,12 @@
  "rjesenje": {
   "podnaslov": "Model nabave struje, primijenjen na elektrane",
   "odlomci": [
-   "Agencija je primijenila način rada iz objedinjene nabave električne energije: okupila je partnere s kojima je već surađivala, spojila njihove potrebe i kao središnje tijelo za javnu nabavu provela postupak za sve.",
+   "Agencija je na elektrane primijenila način rada iz objedinjene nabave električne energije: okupila je partnere s kojima je već surađivala i spojila njihove potrebe.",
    "Tako je planirana snaga projekta One Sun narasla s početnih 350 kW na 830 kW. Njegova je godišnja proizvodnja 2022. procijenjena na 981,87 MWh."
   ],
   "natuknice": [
-   "One Sun, vodeći partner REA Sjever: 29 elektrana u gradovima i općinama diljem Hrvatske",
-   "Solar Roofs for Green Virovitica, vodeći partner Grad Virovitica: 7 elektrana",
+   "One Sun vodila je REA Sjever, a Solar Roofs for Green Virovitica Grad Virovitica",
+   "Uz gradnju je ugovoren i stručni nadzor",
    "Podrška naručiteljima prije i nakon nabave"
   ]
  },
@@ -44,16 +44,12 @@
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Struja iz sunca za javne zgrade:",
-    "tekst": "škole, vrtiće, sportske dvorane, fakultet i druge objekte."
-   },
-   {
     "istaknuto": "Znatno povoljnija cijena",
     "tekst": "nego pri ugovaranju pojedinačnih elektrana, prema izjavi Jurice Perka iz REA Sjever (ožujak 2023.)."
    },
    {
-    "istaknuto": "Od istoka do juga Hrvatske:",
-    "tekst": "ugovore su, među ostalima, potpisali Đakovo, Beli Manastir, Hvar, Varaždin, Koprivnica, Križevci, Ludbreg, Vrbovec i Virovitica."
+    "istaknuto": "Uključene su i male općine:",
+    "tekst": "ugovore su potpisale i općine Vidovec, Ljubešćica, Legrad, Ferdinandovac, Đelekovec, Novigrad Podravski, Virje i Majur."
    },
    {
     "istaknuto": "Više od 853.000 € bespovratno",

@@ -12,7 +12,7 @@
   "podnaslov": "Previše nepoznanica prije odluke",
   "odlomci": [
    "Tko razmišlja o sunčanoj elektrani, treba znati koju snagu može postaviti, koliko to stoji, koliko će uštedjeti i kada se ulaganje vraća.",
-   "Grad Varaždin htio je građanima olakšati tu odluku. Cilj je bio smanjiti energetsko siromaštvo i ublažiti posljedice rata i pandemije."
+   "Grad Varaždin mapom je htio pomoći u borbi protiv energetskog siromaštva i ublažiti posljedice rata i pandemije."
   ]
  },
  "brojke": [
@@ -29,16 +29,14 @@
   }
  ],
  "rjesenje": {
-  "podnaslov": "Izračun za svaki krov",
+  "podnaslov": "Od izračuna do uputa",
   "odlomci": [
-   "Grad je u suradnji s tvrtkom GDi i agencijom REA Sjever izradio web platformu s mapom solarnog potencijala. Mapa je nastala u projektu Social Green (Interreg Europe)."
+   "Grad je u suradnji s tvrtkom GDi i agencijom REA Sjever izradio web platformu s mapom solarnog potencijala. Mapa je nastala u projektu Social Green (Interreg Europe).",
+   "Mapa ne staje na izračunu: građanima objašnjava i sve korake do postavljanja elektrane na krov."
   ],
   "natuknice": [
-   "Preporučena snaga elektrane za odabrani objekt",
-   "Trošak ulaganja, ušteda energije, manje emisije CO₂ i isplativost",
-   "Izračun uz sufinanciranje Fonda za zaštitu okoliša i energetsku učinkovitost (2022.: 40 %)",
-   "Upute za sve korake do postavljanja elektrane",
-   "Obuhvat: Varaždin i svih devet prigradskih naselja"
+   "Izračun isplativosti i uz sufinanciranje Fonda za zaštitu okoliša i energetsku učinkovitost (2022.: 40 %)",
+   "Ušteda energije i emisija CO₂ prikazana usporedbama"
   ]
  },
  "rezultati": {

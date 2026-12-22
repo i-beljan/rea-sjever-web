@@ -6,7 +6,7 @@
  "lead": "U EU projektima s partnerima iz Hrvatske i drugih europskih zemalja razvijamo i isprobavamo rješenja za gradove, općine i građane: od obnove javnih zgrada i geotermalne energije do e-mobilnosti i alata umjetne inteligencije.",
  "brojke": [
   {
-   "v": "5",
+   "v": "7",
    "t": "projekata u tijeku"
   },
   {
@@ -18,7 +18,7 @@
    "t": "završena projekta od 2016. do 2026."
   }
  ],
- "aktualni_napomena": "Aktualni i nedavno završeni projekti. Status je izračunat iz objavljenog trajanja (stanje 17. 12. 2026.).",
+ "aktualni_napomena": "Aktualni i nedavno završeni projekti. Status je određen prema objavljenom trajanju ili vijesti o početnom sastanku (stanje 22. 12. 2026.).",
  "aktualni": [
   {
    "slug": "cross-ev",
@@ -69,6 +69,23 @@
    "uloga": "Partner",
    "status": "U tijeku",
    "sazetak": "Plitka geotermalna energija u obnovi javnih zgrada: karta lokacija, dokumentacija za 16 zgrada i tri pokazna sustava grijanja i hlađenja."
+  },
+  {
+   "naziv": "FACTORENO",
+   "program": "LIFE",
+   "trajanje": "početni sastanak 20. i 21. 10. 2026.",
+   "uloga": "Partner",
+   "status": "U tijeku",
+   "sazetak": "Objedinjena energetska obnova zgrada. Istražujemo ima li građevinski sektor u sjevernoj Hrvatskoj dovoljno kapaciteta za takve obnove i što ih koči."
+  },
+  {
+   "naziv": "SKILLSBOOST SEE",
+   "puni_naziv": "Empowering Southeast Europe’s Construction Sector Workforce for Clean Energy Transition",
+   "program": "LIFE",
+   "trajanje": "početni sastanak 20. 10. 2026.",
+   "uloga": "Partner",
+   "status": "U tijeku",
+   "sazetak": "Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju. Sudjeluju partneri iz Bugarske, Hrvatske, Rumunjske i Grčke."
   },
   {
    "slug": "baunow",
@@ -145,7 +162,7 @@
   },
   {
    "naziv": "Solar Roofs for Green Virovitica",
-   "sazetak": "Sedam pilot-projekata fotonaponskih elektrana na javnim zgradama Grada Virovitice, ukupne snage 700 kW.",
+   "sazetak": "Sedam pilot-projekata fotonaponskih elektrana na javnim zgradama Grada Virovitice, ukupne snage oko 740 kW (podatak iz veljače 2024.; u opisu projekta 700 kW).",
    "program": "EGP (EEA Grants)",
    "razdoblje": "lipanj 2022. – travanj 2024.",
    "url": "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/"
@@ -247,6 +264,10 @@
   "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekti.txt",
   "08_koncept-scrolltide/podstranice/izvor-web/ostalo/category_projekti_provedeni-projekti.txt",
   "03_dizajn/predlosci/_izvor/build_2a.py (PROJ: program i trajanje provedenih projekata, prepisano sa stranica projekata)",
-  "https://programme2014-20.interreg-central.eu/Content.Node/BOOSTEE-CE.html (BOOSTEE-CE: program i trajanje)"
+  "https://programme2014-20.interreg-central.eu/Content.Node/BOOSTEE-CE.html (BOOSTEE-CE: program i trajanje)",
+  "https://rea-sjever.hr/vijesti/u-briselu-odrzan-pocetni-sastanak-partnera-projekta-factoreno/ (30. 10. 2026.; razdoblje provedbe nije objavljeno)",
+  "https://rea-sjever.hr/vijesti/u-sofiji-odrzan-pocetni-sastanak-partnera-projekta-skillsboost-see/ (23. 10. 2026.; razdoblje provedbe nije objavljeno)",
+  "https://rea-sjever.hr/vijesti/u-virovitici-odrzan-sastanak-partnera-projekta-green-vtc/ (7. 2. 2024.: oko 740 kW)",
+  "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/ (700 kW)"
  ]
 }

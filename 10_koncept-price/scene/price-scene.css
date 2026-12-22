@@ -29,3 +29,8 @@ html:not(.js) .price .rm-on{fill:var(--green)}html:not(.js) .price [data-lvl]{y:
 .kl{fill:none;stroke:#cfe6b6;stroke-width:4;stroke-linejoin:round}.kc{fill:#8fa6b6}.ks{fill:none;stroke:#8fa6b6;stroke-width:6}.kc.on{fill:var(--green)}.ks.on{stroke:var(--green)}
 .scene svg .kt{font:600 22px var(--font);fill:#fff}
 html:not(.js) .price :is(.kw,.kr){fill:var(--green)}html:not(.js) .price [data-scan],html:not(.js) .price [data-it]{display:none}html:not(.js) .price .vt-win{fill:#cfe6b6}
+/* mobitel: naslov, crtež (kadar koji objašnjava, vidi MOB u build.py), napomena uz njega, pa koraci */
+[data-mobl]{display:none}[data-mob] [data-mobl]{display:block}.scene__note.note-m{display:none}
+@media(max-width:880px){.scene.price .scene__copy{display:contents}.scene.price .scene__art{order:1}.scene.price .scene__note{order:2;margin:0}.scene.price .scene__steps{order:3;margin-top:.4rem}.scene.price h2{font-size:clamp(1.6rem,7vw,2.2rem)}.scene.price .eyebrow{margin-bottom:-.2rem}
+.js .scene__note.note-m{display:block}.js .scene__note.note-m+.note-d,.js .note-d:has(+.note-m){display:none}
+.scene svg .kt{font-size:27px;paint-order:stroke;stroke:#0f3a5e;stroke-width:7px}.scene.price [data-card] [data-rows]{font-size:26px!important}}

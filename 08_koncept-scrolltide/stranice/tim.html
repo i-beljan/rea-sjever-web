@@ -122,7 +122,7 @@ html.lenis body {
   /* ---------------- the stage: karta suradnje ---------------- */
   .stage { position: relative; }
   .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .mreza { height: 460svh; background: var(--paper); }
+  .mreza { height: 400svh; background: var(--paper); }
   .mreza .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
   .mreza .lift { position: absolute; inset: 0; will-change: transform; }
   .apron { position: absolute; left: 0; right: 0; top: 100%; height: 120vh; background: var(--paper); }
@@ -142,8 +142,8 @@ html.lenis body {
 
   .panel { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; }
   .hero.is-off { pointer-events: none; }
-  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); }
-  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.15em; }
+  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); margin-top: 0.16em; }
+  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.42em; }
   .panel .ptitle { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.035em; margin: 1.2rem 0 0; line-height: 1.05; color: var(--on-dark); max-width: none; }
   .panel p { color: var(--on-dark-2); margin: 0.8rem 0 0; max-width: 30rem; font-size: 1.05rem; }
   .steps { display: flex; gap: 6px; margin-top: 1.6rem; }
@@ -205,12 +205,12 @@ html.lenis body {
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
   /* ---------------- second moment: 230+ naručitelja, jedan postupak ---------------- */
-  .ojn { height: 380svh; background: var(--paper); margin-bottom: clamp(3.5rem, 8vw, 7rem); }
+  .ojn { height: 300svh; background: var(--ink); margin-bottom: 0; }
   .rm .ojn { margin-bottom: 0; }
   .ojn .stage__pin { display: flex; align-items: center; }
   .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5.5rem); align-items: center; width: 100%; }
   .ojn h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; }
-  .ojn h2 .sub { display: block; margin-top: 0.3em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
+  .ojn h2 .sub { display: block; margin-top: 0.75em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
   .ojn .lead { color: var(--muted); font-size: 1.05rem; max-width: 30rem; margin: 1.1rem 0 0; }
   .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 8.4rem; border-top: 1px solid var(--text); padding-top: 1rem; }
   .ojn__step .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -241,6 +241,17 @@ html.lenis body {
   .o-cap i { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); flex: none; }
   .js .o-steps { opacity: 0; }
   .o-steps .d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* tamna podloga: boje na tinti */
+  .ojn .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .ojn .eyebrow, .ojn .o-read { color: var(--green); }
+  .ojn .lead, .ojn__step p, .ojn__step .k, .ojn .o-cap, .ojn .o-read span, .ojn .o-steps .t { color: var(--on-dark-2); }
+  .ojn__step { border-top-color: var(--line-dark); }
+  .ojn__step .h3, .ojn__step .k b, .ojn .o-steps li.done .t, .ojn .o-steps li.on .t { color: #fff; }
+  .o-tile { fill: rgb(255 255 255 / 0.08); } .o-cell { fill: #cfe6b6; } .o-ink { stroke: var(--green); } .o-cap i { background: #cfe6b6; }
+  .ojn .o-steps .n { background: var(--ink-2); box-shadow: inset 0 0 0 2px rgb(238 242 245 / 0.35); color: var(--on-dark-2); }
+  .ojn .o-steps li.done .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  .ojn .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
+  .ojn .pill--line { color: #fff; }
   @media (min-width: 881px) and (max-height: 800px) {
     .ojn .stage__pin { padding-top: 3.5rem; }
     .ojn h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -423,6 +434,10 @@ html.lenis body {
   .rm .o-steps .t, .rm .o-steps .d { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; max-width: none; }
   .rm .o-steps .t { color: var(--text); font-weight: 700; font-size: 1.05rem; }
   .rm .o-steps .d { display: block; color: var(--muted); font-size: 0.95rem; }
+  html:not(.js) .ojn .o-steps li, .rm .ojn .o-steps li { border-top-color: var(--line-dark); }
+  html:not(.js) .ojn .o-steps .n, .rm .ojn .o-steps .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  html:not(.js) .ojn .o-steps .t, .rm .ojn .o-steps .t { color: #fff; }
+  html:not(.js) .ojn .o-steps .d, .rm .ojn .o-steps .d { color: var(--on-dark-2); }
   .rm .nav, .rm .rows > li { transition: none; }
   @media (max-width: 880px) {
     .rm .mreza .stage__pin { grid-template-columns: 1fr; padding-top: 6.5rem; }
@@ -795,6 +810,7 @@ html.lenis body {
   <section class="s" aria-label="Članovi tima">
     <div class="wrap">
       <ul class="people"><li data-reveal style="--i:0"><span class="av" aria-hidden="true">IŠ</span><b>Ivan Šimić</b><span class="ul">Ravnatelj agencije</span><div class="ct"><a href="mailto:ivan.simic@rea-sjever.hr">ivan.simic@rea-sjever.hr</a><a href="tel:048289242">048 289 242</a></div></li><li data-reveal style="--i:1"><span class="av" aria-hidden="true">MM</span><b>Maja Mandić</b><span class="ul">Voditelj financija i općih poslova</span><div class="ct"><a href="mailto:maja.mandic@rea-sjever.hr">maja.mandic@rea-sjever.hr</a><a href="tel:048289242">048 289 242</a></div></li><li data-reveal style="--i:2"><span class="av" aria-hidden="true">DP</span><b>Denis Premec</b><span class="ul">Voditelj ključnih projekata</span><p class="pod">PITAI – virtualni asistent općine, BauNOW</p><div class="ct"><a href="mailto:denis.premec@rea-sjever.hr">denis.premec@rea-sjever.hr</a><a href="tel:048289241">048 289 241</a></div></li><li data-reveal style="--i:0"><span class="av" aria-hidden="true">DM</span><b>Damir Mandić</b><span class="ul">Voditelj razvoja poslovanja</span><p class="pod">Klimatsko potvrđivanje, Strategija zelene urbane obnove</p><div class="ct"><a href="mailto:damir.mandic@rea-sjever.hr">damir.mandic@rea-sjever.hr</a><a href="tel:0995249816">099 524 9816</a></div></li><li data-reveal style="--i:1"><span class="av" aria-hidden="true">ZP</span><b>Zvonimir Perko</b><span class="ul">Stariji voditelj projekata</span><p class="pod">SECAP, Plan rasvjete, Akcijski plan energetske učinkovitosti, ISGE</p><div class="ct"><a href="mailto:zvonimir.perko@rea-sjever.hr">zvonimir.perko@rea-sjever.hr</a><a href="tel:0995033677">099 503 3677</a></div></li><li data-reveal style="--i:2"><span class="av" aria-hidden="true">ZB</span><b>Zoran Begić</b><span class="ul">Voditelj projekata</span><div class="ct"><a href="mailto:zoran.begic@rea-sjever.hr">zoran.begic@rea-sjever.hr</a><a href="tel:048289241">048 289 241</a></div></li><li data-reveal style="--i:0"><span class="av" aria-hidden="true">IB</span><b>Ilija Beljan</b><span class="ul">Mlađi voditelj projekata</span><div class="ct"><a href="mailto:ilija.beljan@rea-sjever.hr">ilija.beljan@rea-sjever.hr</a><a href="tel:0994119778">099 411 9778</a></div></li><li data-reveal style="--i:1"><span class="av" aria-hidden="true">MV</span><b>Matej Viljevac</b><span class="ul">Mlađi voditelj projekata</span><p class="pod">Klimatsko potvrđivanje, Strategija zelene urbane obnove, REDESIGN</p><div class="ct"><a href="mailto:matej.viljevac@rea-sjever.hr">matej.viljevac@rea-sjever.hr</a><a href="tel:0996716973">099 671 6973</a></div></li><li data-reveal style="--i:2"><span class="av" aria-hidden="true">NT</span><b>Nikola Terzić</b><span class="ul">Stručni suradnik za komunikaciju</span><p class="pod">Komunikacija i mediji</p><div class="ct"><a href="mailto:nikola.terzic@rea-sjever.hr">nikola.terzic@rea-sjever.hr</a><a href="tel:048289245">048 289 245</a></div></li><li data-reveal style="--i:0"><span class="av" aria-hidden="true">MK</span><b>Maja Knežević</b><span class="ul">Viši stručni suradnik za financije i opće poslove</span><div class="ct"><a href="mailto:maja.knezevic@rea-sjever.hr">maja.knezevic@rea-sjever.hr</a><a href="tel:048289242">048 289 242</a></div></li><li data-reveal style="--i:1"><span class="av" aria-hidden="true">IS</span><b>Ilija Stipić</b><span class="ul">Energetski savjetnik</span><div class="ct"><a href="mailto:ilija.stipic@rea-sjever.hr">ilija.stipic@rea-sjever.hr</a><a href="tel:048289240">048 289 240</a></div></li></ul>
+      <p class="refs-note">Ne vidite osobu za svoju temu (npr. objedinjena nabava ili pitanja građana)? Javite se na opći kontakt: <a href="tel:048289245">048 289 245</a>, <a href="mailto:info@rea-sjever.hr">info@rea-sjever.hr</a>. Upit prosljeđujemo osobi koja vodi temu.</p>
       <p class="refs-note">U konceptu su fotografije zamijenjene inicijalima.</p>
     </div>
   </section>

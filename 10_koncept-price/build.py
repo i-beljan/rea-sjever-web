@@ -97,7 +97,6 @@ CASE_CSS = r"""<style>
   .case-sec .prose p.sub { margin: 0 0 1.2rem; line-height: 1.5; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
   .case-sec .prose p { max-width: 44rem; }
   .case-sec .prose p.sub + p { color: var(--text); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; letter-spacing: -0.012em; }
-  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
   .case-sec ul.ticks { list-style: none; margin: 1.2rem 0 0; padding: 0; max-width: 44rem; }
   .case-sec ul.ticks li { position: relative; padding: 0.75rem 0 0.75rem 2rem; border-top: 1px solid var(--line); }
   .case-sec ul.ticks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
@@ -122,7 +121,9 @@ CASE_CSS = r"""<style>
   .case-src h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
   .quote { background: var(--paper-2); border-radius: 28px; padding: clamp(2rem, 5vw, 4rem); position: relative; }
   .quote blockquote { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.3; letter-spacing: -0.025em; max-width: 54rem; }
-  .quote blockquote::before { content: '„'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 5rem; line-height: 1; height: 3.2rem; margin: -2.6rem 0 3rem -0.2rem; color: var(--green); font-weight: 700; }
+  .quote blockquote p { text-indent: -0.45em; }
+  .quote blockquote p::before { content: '„'; color: var(--green-ink); }
+  .quote blockquote p::after { content: '”'; color: var(--green-ink); }
   .quote figcaption { margin-top: 1.6rem; color: var(--muted); }
   .quote figcaption b { display: block; color: var(--text); font-size: 1.05rem; }
   .quote figcaption a { color: var(--blue); }
@@ -133,10 +134,37 @@ CASE_CSS = r"""<style>
   .stories-grid .im { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
   .stories-grid .im img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
   .stories-grid a:hover .im img { transform: scale(1.05); }
-  .stories-grid .fig { position: absolute; left: 0.9rem; bottom: 0.9rem; background: rgb(4 26 44 / 0.85); backdrop-filter: blur(6px); color: #fff; border-radius: 14px; padding: 0.55rem 0.85rem; display: flex; gap: 0.5rem; align-items: baseline; max-width: calc(100% - 1.8rem); }
-  .stories-grid .fig b { white-space: nowrap; color: var(--green); font-size: 1.7rem; line-height: 1; letter-spacing: -0.04em; }
-  .stories-grid .fig span { font-size: 0.82rem; color: #d7e4ee; }
-  .stories-grid .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
+  .stories-grid .fig, .story-teaser .fig { display: flex; gap: 0.6rem; align-items: baseline; }
+  .stories-grid .fig b, .story-teaser .fig b { white-space: nowrap; color: var(--green-ink); font-size: clamp(2.4rem, 3.4vw, 3.2rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .stories-grid .fig span, .story-teaser .fig > span { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+  img[src*="mapa-solarnog-potencijala"]:not([src*="potencijala-2"]) { filter: saturate(0.6); }
+  .stories-grid li, .feature { scroll-margin-top: 6rem; }
+  .rm .stories-grid img, .rm .feature img { transform: none !important; transition: none; }
+  /* popis bez fotografija */
+  .story-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .story-rows li { border-bottom: 1px solid var(--line); }
+  .story-rows a { display: grid; grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 3rem); align-items: center; padding: 1.5rem 0; text-decoration: none; }
+  .story-rows b { font-size: clamp(2.6rem, 4.6vw, 4rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--green-ink); white-space: nowrap; }
+  .story-rows strong { display: block; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); text-wrap: balance; }
+  .story-rows .tx span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+  .story-rows .go { color: var(--blue); font-weight: 600; font-size: 1.4rem; transition: transform 0.25s var(--ease); }
+  .story-rows a:hover .go { transform: translateX(6px); } .rm .story-rows a:hover .go { transform: none; }
+  .story-rows a:hover strong, .story-rows a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 620px) { .story-rows a { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.2rem 0; } .story-rows b { font-size: 2.3rem; } .story-rows .go { display: none; } }
+  /* popis priča: karta */
+  .sub-hero:has(.where) { padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+  .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .where__fig { margin: 0; } .where__fig figcaption { margin-top: 0.8rem; color: var(--on-dark-2); font-size: 0.82rem; }
+  .where__map { display: block; width: 100%; max-height: 68svh; }
+  .where__map .hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .where__map [data-g] { fill: var(--green); transition: opacity 0.2s; } .rm .where__map [data-g] { transition: none; }
+  .where__map.is-hi [data-g]:not(.hi) { opacity: 0.25; }
+  .where__list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; max-width: 38rem; }
+  .where__list a { display: block; height: 100%; padding: 0.7rem 0; border-top: 1px solid var(--line-dark); text-decoration: none; }
+  .where__list b { display: block; color: #fff; font-weight: 600; line-height: 1.25; } .where__list a:hover b, .where__list a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+  .where__list span { color: var(--on-dark-2); font-size: 0.9rem; }
+  @media (max-width: 860px) { .where { grid-template-columns: 1fr; gap: 1.6rem; } .where__map { max-height: 34svh; } .where__list { display: none; } }
+  .teasers { display: grid; gap: 1rem; } .story-teaser .eyebrow { color: var(--green-ink); } .story-teaser .fig { margin-top: 0.2rem; }
   .stories-grid h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); }
   .stories-grid p { margin: 0; color: var(--muted); font-size: 0.96rem; }
   .stories-grid .go { margin-top: auto; font-weight: 600; color: var(--blue); }
@@ -169,14 +197,25 @@ STORY_CSS = CASE_CSS.replace('</style>', SCENE_PRICE + '</style>')
 def figs_html(brojke):      # zamjena ako priča nema scenu; brojke su uvijek konačne, bez odbrojavanja
     return '<div class="case-figs">' + ''.join(f'<div data-reveal><b>{e(b["v"])}</b><span>{e(b["t"])}</span></div>' for b in brojke[:3]) + '</div>'
 
+# do 880 px crtež miruje na kadru koji objašnjava: p = položaj u sceni, vb = izrez, note/alt = opis onoga što se tada vidi (bez unosa: završni kadar)
+MOB = {'varazdin-50-energetskih-pregleda-kucanstava': {'p': 0.64, 'vb': '0 0 640 400', 'note': 'Shematski prikaz doma · zeleno = dijelovi paketa', 'alt': 'Presjek jednog doma s označenim dijelovima paketa: tuš ručka, perlator, brtve, termostatski ventil, LED žarulja i razdjelnik.'},
+       'varazdin-mapa-solarnog-potencijala': {'p': 0.64, 'vb': '0 0 640 470', 'note': 'Krovovi su ilustracija, ne podaci s mape', 'alt': 'Ilustracija krovova: jedan je odabran, a uz njega je popis podataka iz izračuna: preporučena snaga, trošak ulaganja, ušteda energije i CO₂ te isplativost.'},
+       'zajednicki-secap-sedam-opcina': {'p': 0.33, 'alt': 'Karta sedam općina, svaka s oznakom zasebnog dokumenta, a pokraj njih jedan zajednički SECAP.'}}
 def story_scene(s):
-    h = P.scene_html(f'prica-{s["slug"]}')
-    return h.replace('class="scene"', 'class="scene price"', 1)
+    h = P.scene_html(f'prica-{s["slug"]}').replace('class="scene"', 'class="scene price"', 1)
+    m = MOB.get(s['slug'])
+    if m:
+        h = h.replace('<section ', f'<section data-m="{e(json.dumps({k: v for k, v in m.items() if k != "note"}, ensure_ascii=False))}" ', 1)
+        if m.get('note'): h = re.sub(r'<p class="scene__note">(.*?)</p>', lambda x: f'<p class="scene__note note-d">{x[1]}</p><p class="scene__note note-m">{e(m["note"])}</p>', h, count=1)
+    return h
 
-def still_scene(page):      # do 880 px scena je mirna (završno stanje); pri promjeni širine ponovno se iscrta
-    a = 'set(0); drive(sec, set);'
+def still_scene(page):      # do 880 px scena miruje na zadanom kadru (MOB), i uz smanjeni pokret; pri promjeni širine ponovno se iscrta
+    a = "if (reduced) { set(1); lis.forEach((li) => li.classList.add('on')); return; }\n    set(0); drive(sec, set);"
     assert a in page, 'predložak scene u 08 se promijenio'
-    return page.replace(a, "const still = matchMedia('(max-width: 880px)'), go = (p) => set(still.matches ? 1 : p); go(0); const d = drive(sec, go); still.addEventListener('change', () => { go(0); d.force(); });", 1)
+    return page.replace(a, """const still = matchMedia('(max-width: 880px)'), M = sec.dataset.m ? JSON.parse(sec.dataset.m) : {}, VB = svg.getAttribute('viewBox'), AL = svg.getAttribute('aria-label');
+    const go = (p) => { const m = still.matches; svg.toggleAttribute('data-mob', m); svg.setAttribute('viewBox', (m && M.vb) || VB); svg.setAttribute('aria-label', (m && M.alt) || AL); set(m ? (M.p ?? 1) : p); };
+    if (reduced) { const f = () => { go(1); lis.forEach((li) => li.classList.add('on')); }; f(); still.addEventListener('change', f); return; }
+    go(0); const d = drive(sec, go); still.addEventListener('change', () => { go(0); d.force(); });""", 1)
 
 def sources(s):             # samo javni http(s) URL-ovi; interne putanje iz istog polja ne ispisuju se
     out = []
@@ -195,12 +234,22 @@ def grid(items):            # uredna mreža za svaki broj kartica: redovi po tri
     n = len(items); half = {0: 0, 1: 4, 2: 2}[n % 3] if n > 1 else 0
     return '<ul class="stories-grid">' + ''.join(story_card(x, i, i >= n - half) for i, x in enumerate(items)) + '</ul>'
 
+# gdje slab broj ne smije voditi (A6): na kartici i naslovnici punionice vode brojem punionica u radu, 49 punjenja ide drugo
+LEAD = {'punionice-cetiri-ruralne-opcine': {'v': '4', 't': 'javne punionice u radu', 't_kartica': 'javne punionice u radu'}}
+def figs_of(s):
+    b = s.get('brojke') or []
+    x = LEAD.get(s['slug'])
+    return ([x] + b if x and b and b[0]['v'] != x['v'] else b)
+
+def story_rows(items):      # popis bez fotografija: naslovnica i „Još priča”
+    return '<ul class="story-rows">' + ''.join(f'<li data-reveal><a href="prica-{s["slug"]}.html"><b>{e(b["v"])}</b><span class="tx"><strong>{e(s["naslov"])}</strong><span>{e(b.get("t_kartica") or b["t"])}</span></span><span class="go" aria-hidden="true">→</span></a></li>' for s in items for b in [figs_of(s)[0]]) + '</ul>'
+
 def story_card(s, i=0, half=False):
     sz = {'sizes': '(max-width: 620px) 92vw, 47vw'} if half else {}
-    b = (s.get('brojke') or [{}])[0]
+    b = (figs_of(s) or [{}])[0]
     fig = f'<span class="fig"><b>{e(b.get("v"))}</b><span>{e(b.get("t_kartica") or b.get("t"))}</span></span>' if b.get('v') else ''
     img = pic(s['_img'], main_alt(s), **sz) if s.get('_img') else ''
-    return f'<li{" class=half" if half else ""} data-reveal style="--i:{i % 3}"><a href="prica-{s["slug"]}.html"><span class="im">{img}{fig}</span><span class="k">{e(s.get("sektor"))}</span><h3>{e(s["naslov"])}</h3><p>{e(s.get("kratko"))}</p><span class="go">Pročitajte priču</span></a></li>'
+    return f'<li id="{s["slug"]}"{" class=half" if half else ""} data-reveal style="--i:{i % 3}"><a href="prica-{s["slug"]}.html"><span class="im">{img}</span>{fig}<h3>{e(s["naslov"])}</h3><p>{e(s.get("kratko"))}</p><span class="go">Pročitajte priču</span></a></li>'
 
 def story_page(s):
     slug = s['slug']
@@ -269,7 +318,7 @@ def story_page(s):
         parts.append(f'''  <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Priče iz prakse</p><h2 id="dr-h">Još priča.</h2></div><a class="pill pill--line" href="price-iz-prakse.html" data-reveal style="--i:1">Sve priče <span class="arr" aria-hidden="true">→</span></a></div>
-      {grid(others)}
+      {story_rows(others)}
     </div>
   </section>''')
     parts.append(P.contact(f'Upit: {short(s)}', 'Želite slično i <span class="g">kod vas</span>?', 'Javite nam se. Upit prosljeđujemo osobi koja vodi uslugu.'))
@@ -282,12 +331,15 @@ def story_page(s):
 def list_page():
     if not stories: return ''
     f, rest = stories[0], stories[1:]
+    wl, wm = where_html()
     body = f'''  <section class="sub-hero">
-    <div class="wrap">
+    <div class="wrap where"><div>
       {P.crumbs([("Naslovnica", "index.html"), ("Priče iz prakse", None)])}
       <p class="eyebrow">Priče iz prakse</p>
       <h1>Stvarni rezultati sa stvarnim partnerima.</h1>
       <p class="lead">Kako smo s gradovima, općinama i ustanovama riješili konkretne izazove: od nabave energije do punionica u selima.</p>
+      {wl}</div>
+      {wm}
     </div>
   </section>
   <section class="s" aria-labelledby="sve-h">
@@ -299,33 +351,74 @@ def list_page():
   </section>
 ''' + P.contact('Upit', 'Imate sličan <span class="g">izazov</span>?', 'Javite nam se. Predložit ćemo kako ga zajedno riješiti.')
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Priče iz prakse", "url": 'https://rea-sjever.hr/price-iz-prakse/', "about": P.org()}, P.ld_crumbs([("Naslovnica", ""), ("Priče iz prakse", 'price-iz-prakse/')], 'price')]}
-    return P.page('price-iz-prakse', 'Priče iz prakse · REA Sjever', 'Stvarni rezultati REA Sjever s gradovima, općinama i ustanovama: izazov, rješenje, brojke i rezultati.', body, 'price', ld).replace('</head>', CASE_CSS + '\n</head>', 1)
+    return P.page('price-iz-prakse', 'Priče iz prakse · REA Sjever', 'Stvarni rezultati REA Sjever s gradovima, općinama i ustanovama: izazov, rješenje, brojke i rezultati.', body, 'price', ld, JS_WHERE).replace('</head>', CASE_CSS + '\n</head>', 1)
 
 def feature_html(s, first=False):    # first: slika je na prvom ekranu (popis priča), pa se učitava odmah
-    figs = ''.join(f'<div><b>{e(b["v"])}</b><span>{e(b["t"])}</span></div>' for b in (s.get('brojke') or [])[:2])
+    figs = ''.join(f'<div><b>{e(b["v"])}</b><span>{e(b["t"])}</span></div>' for b in figs_of(s)[:2])
     img = f'<span class="im">{pic(s["_img"], main_alt(s), HIGH if first else LAZY, HALF)}</span>' if s.get('_img') else '<span></span>'
-    return f'<a class="feature" href="prica-{s["slug"]}.html" data-reveal>{img}<span><span class="eyebrow" style="color:var(--green-ink)">Istaknuto · {e(s.get("sektor"))}</span><h3>{e(s["naslov"])}</h3><p>{e(s.get("kratko"))}</p><span class="mini-figs">{figs}</span><span class="go">Pročitajte priču →</span></span></a>'
+    return f'<a class="feature" id="{s["slug"]}" href="prica-{s["slug"]}.html" data-reveal>{img}<span><span class="eyebrow" style="color:var(--green-ink)">Istaknuto · {e(s.get("sektor"))}</span><h3>{e(s["naslov"])}</h3><p>{e(s.get("kratko"))}</p><span class="mini-figs">{figs}</span><span class="go">Pročitajte priču →</span></span></a>'
 
 def home_section(name):
     if not stories: return ''
     f, *rest = [BY[x] for x in HOME[name]]
     return f'''  <!-- Priče iz prakse (po uzoru na case studies) -->
-  <section class="s" id="price" aria-labelledby="price-h">
+  <section class="s" id="price" aria-labelledby="price-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Priče iz prakse</p><h2 id="price-h">Stvarni rezultati sa stvarnim partnerima.</h2></div><a class="pill pill--line" href="price-iz-prakse.html" data-reveal style="--i:1">Sve priče ({len(stories)}) <span class="arr" aria-hidden="true">→</span></a></div>
       {feature_html(f)}
-      {grid(rest)}
+      {story_rows(rest)}
     </div>
   </section>
 '''
 
-TEASER = {'javne-ustanove': 'objedinjena-nabava-36-suncanih-elektrana'}   # škole, vrtići, dvorane (A6, nalaz 7)
-def teaser_for(svc):
-    s = BY.get(TEASER.get(svc)) or next((x for x in stories if x.get('usluga') == svc), None)
-    if not s: return ''
-    img = f'<span class="im">{pic(s["_img"])}</span>' if s.get('_img') else '<span></span>'
-    return f'''  <section class="s" aria-label="Priča iz prakse" style="padding-top:0"><div class="wrap"><a class="story-teaser" href="prica-{s["slug"]}.html" data-reveal>{img}<span><span class="eyebrow" style="color:var(--green-ink)">Priča iz prakse</span><h3>{e(s["naslov"])}</h3><span class="go">Pročitajte priču →</span></span></a></div></section>
+TEASER = {'javne-ustanove': ['objedinjena-nabava-36-suncanih-elektrana'],   # škole, vrtići, dvorane (A6, krug 1)
+          'gradovi-i-opcine': ['objedinjena-nabava-36-suncanih-elektrana'],     # uz SECAP u pojasu „Iz prakse”: priča izvan KKŽ
+          'gradani': ['varazdin-50-energetskih-pregleda-kucanstava', 'varazdin-mapa-solarnog-potencijala'],
+          'projekt-our-cee': ['virovitica-putovnice-za-obnovu'], 'projekt-baunow': ['varazdin-mapa-solarnog-potencijala']}
+def teaser_for(svc, tight=True):    # tight: odjeljak iznad je na papiru, pa razmak ne treba dvaput
+    sl = [BY[x] for x in TEASER.get(svc, []) if x in BY] or [x for x in stories if x.get('usluga') == svc][:1]
+    if not sl: return ''
+    def one(s):
+        b = figs_of(s)[0]
+        return f'<a class="story-teaser" href="prica-{s["slug"]}.html" data-reveal><span class="im">{pic(s["_img"], sizes=HALF)}</span><span><span class="eyebrow">Priča iz prakse</span><span class="fig"><b>{e(b["v"])}</b><span>{e(b.get("t_kartica") or b["t"])}</span></span><h3>{e(s["naslov"])}</h3><span class="go">Pročitajte priču →</span></span></a>'
+    return f'''  <section class="s" aria-label="{'Priče' if len(sl) > 1 else 'Priča'} iz prakse"{' style="padding-top:0"' if tight else ''}><div class="wrap teasers">{"".join(one(s) for s in sl)}</div></section>
 '''
+
+def put_teaser(name, t):     # ispred čestih pitanja, a gdje ih nema ispred kontakta
+    k = t.find('  <section class="s" id="pitanja"')
+    if k < 0: k = t.find('  <section class="contact dark" id="kontakt"')
+    if k < 0: return t
+    prev = t[:k].rfind('<section ')
+    tag = t[prev:t.index('>', prev)]
+    tz = teaser_for(name, tight=not re.search(r'band|steps-sec|scene|stage', tag))
+    return t[:k] + tz + t[k:] if tz else t
+
+# ---------- popis: gdje su priče nastale (imena mjesta su iz priča; granice iz 08/podaci/karta_hr.json) ----------
+WHERE = [('Virovitica', 'Dvije priče', 'virovitica-sedam-suncanih-elektrana', ['Virovitica']),
+         ('Varaždin', 'Dvije priče', 'varazdin-mapa-solarnog-potencijala', ['Varaždin']),
+         ('Koprivnica', 'Obnova vrtića Loptica', 'vrtic-loptica-nabava-inovacija', ['Koprivnica']),
+         ('Koprivnička Podravina', 'Zajednički SECAP', 'zajednicki-secap-sedam-opcina', ['Legrad', 'Đelekovec', 'Hlebine', 'Gola', 'Novigrad Podravski', 'Peteranec', 'Koprivnički Ivanec']),
+         ('Kalnik, Gola, Ferdinandovac i Gornja Rijeka', 'Punionice', 'punionice-cetiri-ruralne-opcine', ['Kalnik', 'Gola', 'Ferdinandovac', 'Gornja Rijeka']),
+         ('Od Belog Manastira do Hvara', '36 sunčanih elektrana', 'objedinjena-nabava-36-suncanih-elektrana', ['Đakovo', 'Beli Manastir', 'Hvar', 'Varaždin', 'Koprivnica', 'Križevci', 'Ludbreg', 'Vrbovec', 'Virovitica',
+           'Vidovec', 'Legrad', 'Ferdinandovac', 'Đelekovec', 'Novigrad Podravski', 'Virje', 'Majur'])]   # drugi red: male općine iz rezultata priče; Ljubešćice nema u izvoru granica, što piše u potpisu karte
+def where_html():
+    k = json.loads((K / 'podaci' / 'karta_hr.json').read_text(encoding='utf-8')); at = {}
+    for i, w in enumerate(WHERE):
+        for n in w[3]: at.setdefault(n, []).append(i)
+    d = {re.sub('^(Grad|Općina) ', '', m['n']): m['d'] for m in k['m'] if m.get('d')}
+    assert all(n in d for n in at), 'mjesto nije na karti'
+    ps = ''.join(f'<path d="{d[n]}" data-g="{" ".join(map(str, g))}" />' for n, g in at.items())
+    li = ''.join(f'<li><a href="#{s}" data-w="{i}"><b>{e(a)}</b><span>{e(b)}</span></a></li>' for i, (a, b, s, _) in enumerate(WHERE))
+    return (f'<ul class="where__list" aria-label="Gdje su priče nastale">{li}</ul>',
+            f'<figure class="where__fig"><svg class="where__map" viewBox="0 0 {k["W"]:g} {k["H"]:g}" aria-hidden="true"><path class="hr" d="{k["hr"]}" />{ps}</svg><figcaption>Označeni su gradovi i općine koje priče imenuju, osim Ljubešćice, čija granica nije u izvoru karte. Granice: geoBoundaries / © OpenStreetMap</figcaption></figure>')
+JS_WHERE = r"""
+  /* popis: prelazak ili fokus na mjesto ističe njegove gradove i općine na karti */
+  const wmap = document.querySelector('.where__map');
+  document.querySelectorAll('.where__list a').forEach((a) => {
+    const on = () => { wmap.classList.add('is-hi'); wmap.querySelectorAll('[data-g]').forEach((p) => p.classList.toggle('hi', p.dataset.g.split(' ').includes(a.dataset.w))); }, off = () => wmap.classList.remove('is-hi');
+    a.addEventListener('pointerenter', on); a.addEventListener('focus', on); a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
+  });
+"""
 
 # ---------- sastavljanje ----------
 if DIST.exists(): shutil.rmtree(DIST)
@@ -340,6 +433,11 @@ if stories: (DIST / 'price-iz-prakse.html').write_text(list_page(), encoding='ut
 LINKS = [('usluge', 'Usluge'), ('price-iz-prakse', 'Priče iz prakse'), ('projekti', 'Projekti'), ('novosti', 'Novosti'), ('gradovi-i-opcine', 'Gradovi i općine'), ('javne-ustanove', 'Javne ustanove'), ('gradani', 'Građani'), ('poduzeca', 'Poduzeća'), ('o-nama', 'O nama'), ('kontakt', 'Kontakt')]
 SITE_CSS = """<style>
   html { scroll-padding-block: 6rem 7rem; }
+  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
+  .contact--kratko { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 861px) { .rel:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; } }
+  .group .more.proof { display: flex; align-items: center; min-height: 44px; padding-top: 0.6rem; font-family: var(--font); font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+  .group .more + .more.proof { margin-top: 0; }
   html:not(.js) .menu-btn { display: none; }
   @media (max-height: 560px) { .cue, .mreza .hud { display: none; } aside[aria-label="Verzije naslovnice"] p { bottom: 2px !important; } }
   .njs-btn { display: none; background: var(--blue); color: #fff; border-radius: 999px; padding: 0.85rem 1.2rem; font-weight: 600; font-size: 0.93rem; text-decoration: none; }
@@ -374,6 +472,12 @@ def everywhere(name, t):
     for a, b in (("function closeMenu() { if (!menu.classList.contains('is-open')) return;", "const menuInert = (on) => [...document.body.children].forEach((x) => { if (x !== menu && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(x.tagName)) x.inert = on; });\n  function closeMenu() { if (!menu.classList.contains('is-open')) return; menuInert(false);"),
                  ("menuBtn.addEventListener('click', () => { menu.classList.add('is-open');", "menuBtn.addEventListener('click', () => { menu.classList.add('is-open'); menuInert(true);")):
         assert t.count(a) == 1, (name, a); t = t.replace(a, b)
+    for u, loc in P.LOCAL.items():       # i stranice priča: lokalne stranice umjesto stare (npr. „Naš tim” u podnožju)
+        if (DIST / loc).exists(): t = re.sub(r'(<a\b[^>]*?\shref=")' + re.escape(u) + '"', lambda m: m.group(1) + loc + '"', t)
+    if not name.startswith('index') and name != 'kontakt.html':     # golemi natpis ostaje na naslovnicama i Kontaktu
+        t = re.sub(r'\s*<div class="wordbox".*?</div>', '', t, flags=re.S)
+        a = 'fit(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement);'; assert t.count(a) == 1, name
+        t = t.replace(a, 'if (wm) { ' + a + ' }').replace('<section class="contact dark"', '<section class="contact dark contact--kratko"')
     t = t.replace('font-display:swap', 'font-display:block')      # font je ugrađen u stranicu: nema čekanja, a nema ni pomaka pri zamjeni
     t = t.replace('</head>', SITE_CSS + '\n</head>', 1)
     t, k = re.subn(r'(<button class="menu-btn"[^>]*>Izbornik</button>)', r'\1<noscript><a class="njs-btn" href="#izbornik-bez-js">Izbornik</a></noscript>', t, count=1); assert k == 1, name
@@ -389,6 +493,7 @@ def everywhere(name, t):
 
 # česti zadaci: zadnji red popunjava širinu i kad broj zadataka nije djeljiv s tri
 TASKS_CSS = '@media (min-width: 961px) { .tasks-grid li:last-child:nth-child(3n+1) { grid-column: 1 / -1; } .tasks-grid li:last-child:nth-child(3n+1) a { min-height: 0; } .tasks-grid li:last-child:nth-child(3n+2) { grid-column: span 2; } .rel a:last-child:nth-child(3n+1) { grid-column: 1 / -1; min-height: 0; } }'
+PROOF = [('objedinjena-nabava-36-suncanih-elektrana', '36 elektrana, jedan postupak'), ('zajednicki-secap-sedam-opcina', 'sedam općina, jedan SECAP'), ('virovitica-putovnice-za-obnovu', 'plan obnove u Virovitici'), ('varazdin-50-energetskih-pregleda-kucanstava', '50 pregleda kućanstava')]
 for f in DIST.glob('*.html'):
     t = f.read_text(encoding='utf-8'); t0 = t
     if not stories: break
@@ -398,20 +503,26 @@ for f in DIST.glob('*.html'):
     t = t.replace('<span class="grp">Što nudimo</span>', '<span class="grp">Što nudimo</span>\n  <a href="price-iz-prakse.html">Priče iz prakse</a>', 1)
     if f.name in ('index.html', 'index-kkz.html'):
         i = t.find('  <!-- Iz prakse -->'); j = t.find('  <!-- Alati -->')
-        if i > 0 and j > i: t = t[:i] + home_section(f.name) + t[j:]
+        assert 0 < i < j; t = t[:i] + t[j:]                 # odjeljak „Iz prakse” zamjenjuju priče, i to prije usluga
+        i = t.index('  <!-- Usluge -->'); t = t[:i] + home_section(f.name) + t[i:]
+        for (sl, txt), gn in zip(PROOF, ('01', '02', '03', '04')):       # uz svaku skupinu usluga jedan dokaz
+            a = t.index(f'<span class="gn">{gn}</span>'); z = t.index('</article>', a)
+            t = t[:z].rstrip() + f'\n          <a class="more proof" href="prica-{sl}.html">Iz prakse: {e(txt)} →</a>\n        ' + t[z:]
         t = t.replace("const mini = document.querySelector('[data-mini]');", "const mini = document.querySelector('[data-mini]'); if (mini) {")
         t = re.sub(r"(const mb = mini\.getBBox\(\); mini\.setAttribute\('viewBox', `[^`]*`\);)", r"\1 }", t)
         t = t.replace('</head>', CASE_CSS + '\n</head>', 1)
     else:
-        svc = f.stem
-        tz = teaser_for(svc)
-        if tz and '<section class="contact dark" id="kontakt"' in t and not f.name.startswith(('prica-', 'price-')):
-            t = t.replace('  <section class="contact dark" id="kontakt"', tz + '  <section class="contact dark" id="kontakt"', 1)
+        t1 = put_teaser(f.stem, t) if not f.name.startswith(('prica-', 'price-')) else t
+        if t1 != t:
+            t = t1
             t = t.replace('</head>', CASE_CSS + '\n</head>', 1)
     if f.name == 'gradovi-i-opcine.html':     # „Iz prakse” vodi na priču, ne na uslugu
         t, k = re.subn(r'(<p class="band-p">Zajednički SECAP.*?</p><a class="pill pill--green" href=")[^"]+(">)Više ', r'\1prica-zajednicki-secap-sedam-opcina.html\2Pročitajte priču ', t, count=1, flags=re.S); assert k == 1
     if f.stem == 'objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina':   # na stranici usluge gumb vodi na kontakt, ne na istu stranicu
         t, k = re.subn(r'(<a class="pill pill--green" href=")[^"]+(">Uključite se u objedinjenu nabavu)', r'\1#kontakt\2', t); assert k == 1
+    if f.name == 'projekti.html':        # projekti koji imaju priču vode na nju, ne na staru stranicu
+        for u, sl in (('one-sun-connecting-north-and-south', 'objedinjena-nabava-36-suncanih-elektrana'), ('solar-roofs-for-green-virovitica', 'virovitica-sedam-suncanih-elektrana')):
+            t, k = re.subn(rf'href="https://rea-sjever\.hr/projekti/{u}/"( rel="noopener")?', f'href="prica-{sl}.html"', t); assert k == 1, u
     if f.stem in ('gradovi-i-opcine', 'javne-ustanove'): t = t.replace('</head>', '<style>' + TASKS_CSS + '</style>\n</head>', 1)
     if f.name.startswith(('prica-', 'price-')) and 'claude:search' not in t:
         t = re.sub(r'(</title>)', r'\1\n<meta name="claude:search" content="' + e(P.SEARCH) + '" />\n<meta name="robots" content="noindex, nofollow" />', t, count=1)

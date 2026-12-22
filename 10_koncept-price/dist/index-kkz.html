@@ -142,8 +142,8 @@ html.lenis body {
 
   .panel { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; }
   .hero.is-off { pointer-events: none; }
-  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); }
-  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.15em; }
+  .panel .count { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--green); margin-top: 0.16em; }
+  .panel .count small { font-size: 0.34em; letter-spacing: -0.02em; color: var(--on-dark-2); margin-left: 0.42em; }
   .panel .ptitle { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.035em; margin: 1.2rem 0 0; line-height: 1.05; color: var(--on-dark); max-width: none; }
   .panel p { color: var(--on-dark-2); margin: 0.8rem 0 0; max-width: 30rem; font-size: 1.05rem; }
   .steps { display: flex; gap: 6px; margin-top: 1.6rem; }
@@ -199,12 +199,12 @@ html.lenis body {
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
   /* ---------------- second moment: 230+ naručitelja, jedan postupak ---------------- */
-  .ojn { height: 380svh; background: var(--paper); margin-bottom: clamp(3.5rem, 8vw, 7rem); }
+  .ojn { height: 300svh; background: var(--ink); margin-bottom: 0; }
   .rm .ojn { margin-bottom: 0; }
   .ojn .stage__pin { display: flex; align-items: center; }
   .ojn__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5.5rem); align-items: center; width: 100%; }
   .ojn h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; }
-  .ojn h2 .sub { display: block; margin-top: 0.3em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
+  .ojn h2 .sub { display: block; margin-top: 0.75em; font-size: 0.5em; line-height: 1.12; letter-spacing: -0.025em; }
   .ojn .lead { color: var(--muted); font-size: 1.05rem; max-width: 30rem; margin: 1.1rem 0 0; }
   .ojn__step { margin-top: clamp(1.4rem, 3vw, 2.4rem); min-height: 8.4rem; border-top: 1px solid var(--text); padding-top: 1rem; }
   .ojn__step .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -235,6 +235,17 @@ html.lenis body {
   .o-cap i { width: 10px; height: 10px; border-radius: 2px; background: var(--blue); flex: none; }
   .js .o-steps { opacity: 0; }
   .o-steps .d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* tamna podloga: boje na tinti */
+  .ojn .stage__pin { background: radial-gradient(120% 90% at 75% 55%, #0a2e4c 0%, var(--ink) 62%); color: var(--on-dark); }
+  .ojn .eyebrow, .ojn .o-read { color: var(--green); }
+  .ojn .lead, .ojn__step p, .ojn__step .k, .ojn .o-cap, .ojn .o-read span, .ojn .o-steps .t { color: var(--on-dark-2); }
+  .ojn__step { border-top-color: var(--line-dark); }
+  .ojn__step .h3, .ojn__step .k b, .ojn .o-steps li.done .t, .ojn .o-steps li.on .t { color: #fff; }
+  .o-tile { fill: rgb(255 255 255 / 0.08); } .o-cell { fill: #cfe6b6; } .o-ink { stroke: var(--green); } .o-cap i { background: #cfe6b6; }
+  .ojn .o-steps .n { background: var(--ink-2); box-shadow: inset 0 0 0 2px rgb(238 242 245 / 0.35); color: var(--on-dark-2); }
+  .ojn .o-steps li.done .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  .ojn .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
+  .ojn .pill--line { color: #fff; }
   @media (min-width: 881px) and (max-height: 800px) {
     .ojn .stage__pin { padding-top: 3.5rem; }
     .ojn h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -417,6 +428,10 @@ html.lenis body {
   .rm .o-steps .t, .rm .o-steps .d { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; max-width: none; }
   .rm .o-steps .t { color: var(--text); font-weight: 700; font-size: 1.05rem; }
   .rm .o-steps .d { display: block; color: var(--muted); font-size: 0.95rem; }
+  html:not(.js) .ojn .o-steps li, .rm .ojn .o-steps li { border-top-color: var(--line-dark); }
+  html:not(.js) .ojn .o-steps .n, .rm .ojn .o-steps .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
+  html:not(.js) .ojn .o-steps .t, .rm .ojn .o-steps .t { color: #fff; }
+  html:not(.js) .ojn .o-steps .d, .rm .ojn .o-steps .d { color: var(--on-dark-2); }
   .rm .nav, .rm .rows > li { transition: none; }
   @media (max-width: 880px) {
     .rm .mreza .stage__pin { grid-template-columns: 1fr; padding-top: 6.5rem; }
@@ -462,7 +477,6 @@ html.lenis body {
   .case-sec .prose p.sub { margin: 0 0 1.2rem; line-height: 1.5; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
   .case-sec .prose p { max-width: 44rem; }
   .case-sec .prose p.sub + p { color: var(--text); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; letter-spacing: -0.012em; }
-  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
   .case-sec ul.ticks { list-style: none; margin: 1.2rem 0 0; padding: 0; max-width: 44rem; }
   .case-sec ul.ticks li { position: relative; padding: 0.75rem 0 0.75rem 2rem; border-top: 1px solid var(--line); }
   .case-sec ul.ticks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
@@ -487,7 +501,9 @@ html.lenis body {
   .case-src h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
   .quote { background: var(--paper-2); border-radius: 28px; padding: clamp(2rem, 5vw, 4rem); position: relative; }
   .quote blockquote { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.3; letter-spacing: -0.025em; max-width: 54rem; }
-  .quote blockquote::before { content: '„'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 5rem; line-height: 1; height: 3.2rem; margin: -2.6rem 0 3rem -0.2rem; color: var(--green); font-weight: 700; }
+  .quote blockquote p { text-indent: -0.45em; }
+  .quote blockquote p::before { content: '„'; color: var(--green-ink); }
+  .quote blockquote p::after { content: '”'; color: var(--green-ink); }
   .quote figcaption { margin-top: 1.6rem; color: var(--muted); }
   .quote figcaption b { display: block; color: var(--text); font-size: 1.05rem; }
   .quote figcaption a { color: var(--blue); }
@@ -498,10 +514,37 @@ html.lenis body {
   .stories-grid .im { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
   .stories-grid .im img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
   .stories-grid a:hover .im img { transform: scale(1.05); }
-  .stories-grid .fig { position: absolute; left: 0.9rem; bottom: 0.9rem; background: rgb(4 26 44 / 0.85); backdrop-filter: blur(6px); color: #fff; border-radius: 14px; padding: 0.55rem 0.85rem; display: flex; gap: 0.5rem; align-items: baseline; max-width: calc(100% - 1.8rem); }
-  .stories-grid .fig b { white-space: nowrap; color: var(--green); font-size: 1.7rem; line-height: 1; letter-spacing: -0.04em; }
-  .stories-grid .fig span { font-size: 0.82rem; color: #d7e4ee; }
-  .stories-grid .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
+  .stories-grid .fig, .story-teaser .fig { display: flex; gap: 0.6rem; align-items: baseline; }
+  .stories-grid .fig b, .story-teaser .fig b { white-space: nowrap; color: var(--green-ink); font-size: clamp(2.4rem, 3.4vw, 3.2rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .stories-grid .fig span, .story-teaser .fig > span { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+  img[src*="mapa-solarnog-potencijala"]:not([src*="potencijala-2"]) { filter: saturate(0.6); }
+  .stories-grid li, .feature { scroll-margin-top: 6rem; }
+  .rm .stories-grid img, .rm .feature img { transform: none !important; transition: none; }
+  /* popis bez fotografija */
+  .story-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .story-rows li { border-bottom: 1px solid var(--line); }
+  .story-rows a { display: grid; grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 3rem); align-items: center; padding: 1.5rem 0; text-decoration: none; }
+  .story-rows b { font-size: clamp(2.6rem, 4.6vw, 4rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--green-ink); white-space: nowrap; }
+  .story-rows strong { display: block; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); text-wrap: balance; }
+  .story-rows .tx span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+  .story-rows .go { color: var(--blue); font-weight: 600; font-size: 1.4rem; transition: transform 0.25s var(--ease); }
+  .story-rows a:hover .go { transform: translateX(6px); } .rm .story-rows a:hover .go { transform: none; }
+  .story-rows a:hover strong, .story-rows a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 620px) { .story-rows a { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.2rem 0; } .story-rows b { font-size: 2.3rem; } .story-rows .go { display: none; } }
+  /* popis priča: karta */
+  .sub-hero:has(.where) { padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+  .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .where__fig { margin: 0; } .where__fig figcaption { margin-top: 0.8rem; color: var(--on-dark-2); font-size: 0.82rem; }
+  .where__map { display: block; width: 100%; max-height: 68svh; }
+  .where__map .hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .where__map [data-g] { fill: var(--green); transition: opacity 0.2s; } .rm .where__map [data-g] { transition: none; }
+  .where__map.is-hi [data-g]:not(.hi) { opacity: 0.25; }
+  .where__list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; max-width: 38rem; }
+  .where__list a { display: block; height: 100%; padding: 0.7rem 0; border-top: 1px solid var(--line-dark); text-decoration: none; }
+  .where__list b { display: block; color: #fff; font-weight: 600; line-height: 1.25; } .where__list a:hover b, .where__list a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+  .where__list span { color: var(--on-dark-2); font-size: 0.9rem; }
+  @media (max-width: 860px) { .where { grid-template-columns: 1fr; gap: 1.6rem; } .where__map { max-height: 34svh; } .where__list { display: none; } }
+  .teasers { display: grid; gap: 1rem; } .story-teaser .eyebrow { color: var(--green-ink); } .story-teaser .fig { margin-top: 0.2rem; }
   .stories-grid h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.15; letter-spacing: -0.025em; color: var(--blue); }
   .stories-grid p { margin: 0; color: var(--muted); font-size: 0.96rem; }
   .stories-grid .go { margin-top: auto; font-weight: 600; color: var(--blue); }
@@ -529,6 +572,11 @@ html.lenis body {
 </style>
 <style>
   html { scroll-padding-block: 6rem 7rem; }
+  .s-head p.eyebrow { font-size: 0.72rem; margin: 0 0 1.2rem; color: var(--green-ink); }
+  .contact--kratko { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 861px) { .rel:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; } }
+  .group .more.proof { display: flex; align-items: center; min-height: 44px; padding-top: 0.6rem; font-family: var(--font); font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+  .group .more + .more.proof { margin-top: 0; }
   html:not(.js) .menu-btn { display: none; }
   @media (max-height: 560px) { .cue, .mreza .hud { display: none; } aside[aria-label="Verzije naslovnice"] p { bottom: 2px !important; } }
   .njs-btn { display: none; background: var(--blue); color: #fff; border-radius: 999px; padding: 0.85rem 1.2rem; font-weight: 600; font-size: 0.93rem; text-decoration: none; }
@@ -720,6 +768,14 @@ html.lenis body {
     </div>
   </section>
 
+  <!-- Priče iz prakse (po uzoru na case studies) -->
+  <section class="s" id="price" aria-labelledby="price-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head"><div data-reveal><p class="eyebrow">Priče iz prakse</p><h2 id="price-h">Stvarni rezultati sa stvarnim partnerima.</h2></div><a class="pill pill--line" href="price-iz-prakse.html" data-reveal style="--i:1">Sve priče (8) <span class="arr" aria-hidden="true">→</span></a></div>
+      <a class="feature" id="punionice-cetiri-ruralne-opcine" href="prica-punionice-cetiri-ruralne-opcine.html" data-reveal><span class="im"><img src="img/prica-punionice-cetiri-ruralne-opcine.jpg" alt="Električni automobil na punionici postavljenoj u projektu RuralMED Mobility" width="1170" height="700" srcset="img/prica-punionice-cetiri-ruralne-opcine-720.jpg 720w, img/prica-punionice-cetiri-ruralne-opcine.jpg 1170w" sizes="(max-width: 900px) 92vw, 48vw" decoding="async" loading="lazy" /></span><span><span class="eyebrow" style="color:var(--green-ink)">Istaknuto · Županije</span><h3>Četiri ruralne općine dobile su javne punionice za električna vozila</h3><p>Uz zdravstvene domove u Goli, Kalniku, Ferdinandovcu i Gornjoj Rijeci električni se automobil puni besplatno.</p><span class="mini-figs"><div><b>4</b><span>javne punionice u radu</span></div><div><b>49</b><span>punjenja u 95 dana rada četiriju punionica</span></div></span><span class="go">Pročitajte priču →</span></span></a>
+      <ul class="story-rows"><li data-reveal><a href="prica-zajednicki-secap-sedam-opcina.html"><b>7</b><span class="tx"><strong>Sedam općina Koprivničke Podravine ima jedan zajednički SECAP</strong><span>općina u jednom dokumentu</span></span><span class="go" aria-hidden="true">→</span></a></li><li data-reveal><a href="prica-vrtic-loptica-nabava-inovacija.html"><b>61 %</b><span class="tx"><strong>Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade</strong><span>manje toplinske energije (objavljeni učinak)</span></span><span class="go" aria-hidden="true">→</span></a></li><li data-reveal><a href="prica-objedinjena-nabava-36-suncanih-elektrana.html"><b>36</b><span class="tx"><strong>Dvadeset javnih naručitelja jednom je nabavom dobilo 36 sunčanih elektrana</strong><span>sunčanih elektrana na javnim zgradama</span></span><span class="go" aria-hidden="true">→</span></a></li></ul>
+    </div>
+  </section>
   <!-- Usluge -->
   <section class="s" id="usluge" aria-labelledby="usluge-h" style="padding-top:0">
     <div class="wrap">
@@ -735,6 +791,7 @@ html.lenis body {
             <li><a class="svc" href="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge.html"><b>Upravljanje i održavanje ISGE-a</b><span>Obvezni sustav za praćenje potrošnje energije i vode u javnim zgradama.</span></a></li>
           </ul>
           <a class="more" href="#ojn">Objedinjena nabava u pet koraka ↓</a>
+          <a class="more proof" href="prica-objedinjena-nabava-36-suncanih-elektrana.html">Iz prakse: 36 elektrana, jedan postupak →</a>
         </article>
         <article class="group" data-reveal style="--i:1">
           <header><span class="gn">02</span><h3>Planski dokumenti</h3></header>
@@ -743,6 +800,7 @@ html.lenis body {
             <li><a class="svc" href="akcijski-plan-energetske-ucinkovitosti.html"><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b><span>Trogodišnji plan i godišnja izvješća koje moraju izraditi županije i veliki gradovi (više od 35.000 stanovnika).</span></a></li>
             <li><a class="svc" href="akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap.html"><b>SECAP</b><span>Akcijski plan energetski i klimatski održivog razvitka: izrada, izvješća o provedbi i revizija. Sve češće je preduvjet za prijavu na EUCF i pozive Fonda.</span></a></li>
           </ul>
+          <a class="more proof" href="prica-zajednicki-secap-sedam-opcina.html">Iz prakse: sedam općina, jedan SECAP →</a>
         </article>
         <article class="group" data-reveal>
           <header><span class="gn">03</span><h3>Priprema projekata</h3></header>
@@ -751,6 +809,7 @@ html.lenis body {
             <li><a class="svc" href="strategija-zelene-urbane-obnove.html"><b>Strategija zelene urbane obnove</b><span>Zelena infrastruktura, otpornost i kružno gospodarenje prostorom.</span></a></li>
             <li><b>Priprema energetskih projekata</b><span>Stručne podloge za energetska ulaganja općine.</span></li>
           </ul>
+          <a class="more proof" href="prica-virovitica-putovnice-za-obnovu.html">Iz prakse: plan obnove u Virovitici →</a>
         </article>
         <article class="group" data-reveal style="--i:1">
           <header><span class="gn">04</span><h3>Podrška mještanima</h3></header>
@@ -759,6 +818,7 @@ html.lenis body {
             <li><b>Energetsko savjetovanje mještana</b><span>Organizacija savjetovanja u vašoj općini.</span></li>
             <li><a class="svc" href="pitai.html"><b>PITAI: virtualni asistent općine <span class="tag">AI</span></b><span>Odgovara mještanima 24/7/365 iz javnih dokumenata općine, uz navedeni izvor.</span></a></li>
           </ul>
+          <a class="more proof" href="prica-varazdin-50-energetskih-pregleda-kucanstava.html">Iz prakse: 50 pregleda kućanstava →</a>
         </article>
       </div>
     </div>
@@ -806,14 +866,6 @@ html.lenis body {
     </div>
   </section>
 
-  <!-- Priče iz prakse (po uzoru na case studies) -->
-  <section class="s" id="price" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Priče iz prakse</p><h2 id="price-h">Stvarni rezultati sa stvarnim partnerima.</h2></div><a class="pill pill--line" href="price-iz-prakse.html" data-reveal style="--i:1">Sve priče (8) <span class="arr" aria-hidden="true">→</span></a></div>
-      <a class="feature" href="prica-punionice-cetiri-ruralne-opcine.html" data-reveal><span class="im"><img src="img/prica-punionice-cetiri-ruralne-opcine.jpg" alt="Električni automobil na punionici postavljenoj u projektu RuralMED Mobility" width="1170" height="700" srcset="img/prica-punionice-cetiri-ruralne-opcine-720.jpg 720w, img/prica-punionice-cetiri-ruralne-opcine.jpg 1170w" sizes="(max-width: 900px) 92vw, 48vw" decoding="async" loading="lazy" /></span><span><span class="eyebrow" style="color:var(--green-ink)">Istaknuto · Županije</span><h3>Četiri ruralne općine dobile su javne punionice za električna vozila</h3><p>Uz zdravstvene domove u Goli, Kalniku, Ferdinandovcu i Gornjoj Rijeci električni se automobil puni besplatno.</p><span class="mini-figs"><div><b>49</b><span>punjenja u 95 dana rada četiriju punionica</span></div><div><b>914 kWh</b><span>energije isporučene vozilima u istom razdoblju</span></div></span><span class="go">Pročitajte priču →</span></span></a>
-      <ul class="stories-grid"><li data-reveal style="--i:0"><a href="prica-zajednicki-secap-sedam-opcina.html"><span class="im"><img src="img/prica-zajednicki-secap-sedam-opcina.jpg" alt="Karta Koprivničko-križevačke županije s označenim općinama Legrad, Đelekovec, Koprivnički Ivanec, Peteranec, Hlebine, Gola i Novigrad Podravski" width="1280" height="960" srcset="img/prica-zajednicki-secap-sedam-opcina-720.jpg 720w, img/prica-zajednicki-secap-sedam-opcina.jpg 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>7</b><span>općina u jednom dokumentu</span></span></span><span class="k">Gradovi i općine</span><h3>Sedam općina Koprivničke Podravine ima jedan zajednički SECAP</h3><p>Umjesto zasebnih dokumenata općine imaju jedan plan za manje emisija i prilagodbu klimatskim promjenama.</p><span class="go">Pročitajte priču</span></a></li><li data-reveal style="--i:1"><a href="prica-vrtic-loptica-nabava-inovacija.html"><span class="im"><img src="img/prica-vrtic-loptica-nabava-inovacija.jpg" alt="Tim s priznanjem Procura+ Awards 2020 za Grad Koprivnicu" width="990" height="742" srcset="img/prica-vrtic-loptica-nabava-inovacija-720.jpg 720w, img/prica-vrtic-loptica-nabava-inovacija.jpg 990w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>61 %</b><span>manje toplinske energije (objavljeni učinak)</span></span></span><span class="k">Gradovi i općine</span><h3>Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade</h3><p>Umjesto rušenja stare montažne zgrade Grad je proveo prvu javnu nabavu inovacija u Hrvatskoj i za nju dobio europsku nagradu.</p><span class="go">Pročitajte priču</span></a></li><li data-reveal style="--i:2"><a href="prica-objedinjena-nabava-36-suncanih-elektrana.html"><span class="im"><img src="img/prica-objedinjena-nabava-36-suncanih-elektrana.jpg" alt="Sudionici završne konferencije projekata One Sun i Solar Roofs for Green Virovitica ispred Geotehničkog fakulteta u Varaždinu, 10. 4. 2024." width="1280" height="960" srcset="img/prica-objedinjena-nabava-36-suncanih-elektrana-720.jpg 720w, img/prica-objedinjena-nabava-36-suncanih-elektrana.jpg 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 46vw, 32vw" decoding="async" loading="lazy" /><span class="fig"><b>36</b><span>sunčanih elektrana na javnim zgradama</span></span></span><span class="k">Gradovi i općine</span><h3>Dvadeset javnih naručitelja jednom je nabavom dobilo 36 sunčanih elektrana</h3><p>REA Sjever okupila je gradove, općine i ustanove iz dvaju projekata u jedan postupak nabave, od Belog Manastira do Hvara.</p><span class="go">Pročitajte priču</span></a></li></ul>
-    </div>
-  </section>
   <!-- Alati -->
   <section class="s" id="alati" aria-labelledby="alati-h">
     <div class="wrap">
@@ -843,7 +895,7 @@ html.lenis body {
     <div class="wrap">
       <div class="s-head">
         <div data-reveal><p class="eyebrow">EU projekti u provedbi</p><h2 id="projekti-h">Projekti u provedbi</h2></div>
-        <p data-reveal style="--i:1">Pet projekata u tijeku (Interreg i EUKI) s partnerima iz Hrvatske, Mađarske, Slovenije i drugih zemalja. Dva vodimo kao vodeći partner. <a href="projekti.html">Svi projekti →</a></p>
+        <p data-reveal style="--i:1">Sedam projekata u tijeku (Interreg, EUKI i LIFE) s partnerima iz Hrvatske, Mađarske, Slovenije i drugih zemalja. Dva vodimo kao vodeći partner. <a href="projekti.html">Svi projekti →</a></p>
       </div>
       <table class="ptable" data-reveal>
         <thead><tr><th scope="col">Projekt</th><th scope="col">Program</th><th scope="col">Trajanje</th><th scope="col">Uloga REA Sjever</th></tr></thead>
@@ -853,6 +905,8 @@ html.lenis body {
           <tr><td><b><a href="projekt-e-water.html">E-WATER</a></b><span>Dizalice topline voda-voda i podzemne vode</span></td><td>Interreg Mađarska – Hrvatska</td><td>05/2026 – 04/2028</td><td><span class="role">Partner</span></td></tr>
           <tr><td><b><a href="projekt-indigenum.html">INDIGENUM</a></b><span>Digitalna rješenja za energetsku učinkovitost na prekograničnom području</span></td><td>Interreg Slovenija – Hrvatska</td><td>03/2026 – 02/2028</td><td><span class="role">Partner</span></td></tr>
           <tr><td><b><a href="projekt-geobuilding.html">GeoBuilding</a></b><span>Plitka geotermalna energija u energetskoj obnovi zgrada</span></td><td>Interreg Mađarska – Hrvatska</td><td>09/2025 – 08/2029</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b>FACTORENO</b><span>Objedinjena energetska obnova zgrada</span></td><td>LIFE</td><td>početni sastanak 20. i 21. 10. 2026.</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b>SKILLSBOOST SEE</b><span>Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju</span></td><td>LIFE</td><td>početni sastanak 20. 10. 2026.</td><td><span class="role">Partner</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1163,12 +1217,12 @@ html.lenis body {
   /* ================= SECOND MOMENT: OJN ================= */
   // One sentence: scrolling fills 230 tiles (one per buyer), squeezes them into one line,
   // and that line becomes the five-step procedure.
-  // 0.03–0.25  tiles fill row by row, left to right; the counter climbs to 230+
-  // 0.25–0.31  hold the full grid
-  // 0.31–0.41  the ten rows close in on the middle row (one direction each half, no crossing)
-  // 0.41–0.47  the gaps close: one bar from step 1 to step 5; the bar recedes to a track
-  // 0.45–0.51  the five steps appear on the track; the counter reads “1 postupak”
-  // 0.51–0.93  the line inks itself step to step (travel, then hold on each step)
+  // 0.02–0.17  tiles fill row by row, left to right; the counter climbs to 230+
+  // 0.17–0.21  hold the full grid
+  // 0.21–0.29  the ten rows close in on the middle row (one direction each half, no crossing)
+  // 0.29–0.34  the gaps close: one bar from step 1 to step 5; the bar recedes to a track
+  // 0.32–0.37  the five steps appear on the track; the counter reads “1 postupak”
+  // 0.38–0.95  the line inks itself step to step (travel, then hold on each step)
   const ojn = document.getElementById('ojn');
   const osvg = ojn.querySelector('[data-ojn]');
   const COLS = 23, ROWS = 10, PITCH = 28, SQ = 22, VBW = 805, MID = 137;
@@ -1193,13 +1247,13 @@ html.lenis body {
   const oN = ojn.querySelector('[data-o-n]'), oT = ojn.querySelector('[data-o-t]'), oB = ojn.querySelector('[data-o-b]');
   const CAPS = ['<i></i>Jedna pločica · jedan naručitelj', 'Jedan postupak · pet koraka do ugovora'];
   let ocur = -1, ophase = -1, oread = '';
-  const LEG = [0.51, 0.93], TRAVEL = 0.62;               // each leg: 62 % travel, 38 % hold on the step
+  const LEG = [0.38, 0.95], TRAVEL = 0.62;               // each leg: 62 % travel, 38 % hold on the step
   if (!reduced) drive(ojn, (p) => {
     // 1 · fill, row-major, one tile per buyer
-    const n = 230 * ease(range(p, 0.03, 0.25));
+    const n = 230 * ease(range(p, 0.02, 0.17));
     // 2 · rows close on the middle, 3 · gaps close into one bar
-    const sq = smooth(range(p, 0.31, 0.41));
-    const jn = smooth(range(p, 0.41, 0.47));
+    const sq = smooth(range(p, 0.21, 0.29));
+    const jn = smooth(range(p, 0.29, 0.34));
     const h = lerp(SQ, BAR, jn), w = lerp(SQ, LW / COLS + 0.6, jn);
     for (let i = 0; i < cells.length; i++) {
       const cl = cells[i];
@@ -1211,10 +1265,10 @@ html.lenis body {
       cl.el.setAttribute('width', w.toFixed(2));
       cl.el.setAttribute('rx', lerp(4, 0, jn).toFixed(2));
     }
-    gTiles.setAttribute('opacity', (1 - range(p, 0.31, 0.38)).toFixed(3));
+    gTiles.setAttribute('opacity', (1 - range(p, 0.21, 0.27)).toFixed(3));
     // the bar recedes to a quiet track once the steps sit on it
-    gCells.setAttribute('opacity', lerp(1, 0.16, smooth(range(p, 0.46, 0.51))).toFixed(3));
-    oList.style.opacity = smooth(range(p, 0.45, 0.51)).toFixed(3);
+    gCells.setAttribute('opacity', lerp(1, 0.16, smooth(range(p, 0.33, 0.37))).toFixed(3));
+    oList.style.opacity = smooth(range(p, 0.32, 0.37)).toFixed(3);
 
     // 4 · the procedure inks itself, step to step
     const u = range(p, ...LEG) * 4;                       // 0 → 4 legs
@@ -1225,13 +1279,13 @@ html.lenis body {
     ink.style.opacity = p < LEG[0] ? '0' : '1';
     rider.style.left = `${(x / VBW * 100).toFixed(3)}%`;
     rider.style.top = `${(MID / 274 * 100).toFixed(3)}%`;
-    rider.style.opacity = String(range(p, 0.5, 0.53) * (k < 4 ? 1 : 1 - range(p, 0.93, 0.96)));
+    rider.style.opacity = String(range(p, 0.37, 0.39) * (k < 4 ? 1 : 1 - range(p, 0.95, 0.98)));
     const reached = p < LEG[0] ? 0 : Math.min(4, Math.floor(k + 0.001));
 
     // readout: count up, then one procedure
-    const read = p < 0.44 ? (n >= 229.5 ? '230+' : String(Math.round(n))) : '1';
+    const read = p < 0.31 ? (n >= 229.5 ? '230+' : String(Math.round(n))) : '1';
     if (read !== oread) { oread = read; oCount.textContent = read; oUnit.textContent = read === '1' ? 'zajednički postupak' : 'naručitelja'; }
-    const phase = p < 0.44 ? 0 : 1;
+    const phase = p < 0.31 ? 0 : 1;
     if (phase !== ophase) { ophase = phase; oCap.innerHTML = CAPS[phase]; }
 
     if (reached !== ocur) {

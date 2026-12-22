@@ -29,16 +29,13 @@
   }
  ],
  "rjesenje": {
-  "podnaslov": "Četiri lokacije, četiri razloga",
+  "podnaslov": "Od javne nabave do ugradnje",
   "odlomci": [
    "REA Sjever, partner u projektu, pružila je županiji tehničku i administrativnu podršku u javnoj nabavi i ugradnji punionica.",
-   "Zdravstveni domovi odabrani su jer ih svakodnevno posjećuje mnogo ljudi. Svaka lokacija pokazuje drugu stranu ruralne e-mobilnosti."
+   "Punionice su postavljene uz zdravstvene domove jer ih svakodnevno posjećuje mnogo ljudi, pa su dobro vidljive."
   ],
   "natuknice": [
-   "Kalnik: poznato izletničko i planinarsko odredište",
-   "Gola: blizina graničnog prijelaza prema Mađarskoj",
-   "Ferdinandovac: blizina podravske magistrale",
-   "Gornja Rijeka: rijetko naseljeno područje",
+   "Lokacije su birane prema prometnoj važnosti, položaju i razvojnom potencijalu područja",
    "AC punionice snage do 11 kW, otvorene svima"
   ]
  },
@@ -55,7 +52,7 @@
    },
    {
     "istaknuto": "Sljedeći korak:",
-    "tekst": "punionice se trebaju povezati na zajedničku digitalnu platformu za praćenje korištenja (najava iz ožujka 2026.)."
+    "tekst": "punionice se trebaju povezati na zajedničku digitalnu platformu. Podaci o korištenju pokazat će koliki je potencijal svake lokacije (najava iz ožujka 2026.)."
    }
   ]
  },

@@ -9,10 +9,10 @@
  "usluga": "akcijski-plan-energetski-i-klimatski-odrzivog-razvitka-secap",
  "razdoblje": "2022.",
  "izazov": {
-  "podnaslov": "Male općine, isti zahtjevi",
+  "podnaslov": "Plan kao uvjet za prijavu",
   "odlomci": [
    "Akcijski plan energetski i klimatski održivog razvitka (SECAP) sve je češće preduvjet za prijavu na nacionalne i EU programe, primjerice na instrument EUCF i pozive Fonda za zaštitu okoliša i energetsku učinkovitost.",
-   "Kad ga manja općina izrađuje sama, sama nosi i sav trošak i sav administrativni posao."
+   "Za EUCF je takav dokument uvjet: općina bez SECAP-a ili drugog odgovarajućeg klimatskog ili energetskog plana ne može se prijaviti."
   ]
  },
  "brojke": [
@@ -23,7 +23,7 @@
   }
  ],
  "rjesenje": {
-  "podnaslov": "Trošak i posao se dijele",
+  "podnaslov": "Izrađeno u europskom projektu",
   "odlomci": [
    "REA Sjever izradila je zajednički SECAP 2022. uz podršku projekta Climate Action Zlatibor (Europska klimatska inicijativa, EUKI), kojemu je bila vodeći partner."
   ],
@@ -41,12 +41,12 @@
     "tekst": "obuhvaćena SECAP-om koji je izradila REA Sjever: 16 pojedinačnih dokumenata i ovaj zajednički (popis referenci, prosinac 2026.)."
    },
    {
-    "istaknuto": "Otvorena mogućnost prijave projekata",
+    "istaknuto": "Otvorena mogućnost prijave određenih projekata",
     "tekst": "i povlačenja sredstava iz nacionalnih i EU izvora."
    },
    {
-    "istaknuto": "Lakši put do provedbe mjera",
-    "tekst": "za ublažavanje klimatskih promjena i prilagodbu njima."
+    "istaknuto": "Lakša provedba mjera",
+    "tekst": "za ublažavanje klimatskih promjena i prilagodbu njima, kao očekivani učinak dokumenta."
    }
   ]
  },
@@ -68,5 +68,6 @@
   "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
   "02_strategija/sadrzaj/brojke-registar.md (secap-jls = 23)",
   "ulazi/interni-materijali/POTVRDENO_iz_materijala.md (studija slučaja u brošuri)"
- ]
+ ],
+ "napomena_interna": "Nijedan izvor ne kaže da je ovih sedam općina dijelilo trošak ili posao: SECAP je izrađen uz podršku projekta Climate Action Zlatibor. Vijest o EUCF-u (12. 11. 2026.) opisuje samo opći model zajedničkog SECAP-a u kojem susjedne jedinice dijele troškove i administrativni teret [PROVJERITI kod agencije kako je bilo u ovom slučaju]. Prijavljeni projekti na temelju SECAP-a nisu objavljeni."
 }

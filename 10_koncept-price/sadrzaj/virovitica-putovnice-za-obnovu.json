@@ -3,7 +3,7 @@
  "naslov": "Virovitica ima plan obnove za četiri javne zgrade, korak po korak",
  "kratki_naziv": "Putovnice za obnovu zgrada",
  "kratko": "Tri zgrade imaju putovnicu za obnovu, dvije smjernice po koracima, a Glazbena škola Jan Vlašimsky ima oboje.",
- "sto_smo_napravili": "vodili smo projekt REDESIGN, u kojem su izrađene tri putovnice za obnovu, a u projektu OUR-CEE predstavili smjernice za dvije zgrade.",
+ "sto_smo_napravili": "vodili smo projekt REDESIGN, u kojem su izrađene tri putovnice za obnovu, a u projektu OUR-CEE izradili smo smjernice za dvije zgrade.",
  "naručitelj": "Izrađeno za Grad Viroviticu, u projektima REDESIGN i OUR-CEE (program EUKI)",
  "za_koga": "Grad Virovitica, u projektima REDESIGN i OUR-CEE (program EUKI)",
  "sektor": "Gradovi i općine",
@@ -12,7 +12,7 @@
  "izazov": {
   "podnaslov": "Obnova koja ne donese planirane uštede",
   "odlomci": [
-   "Obnovljene javne zgrade u srednjoj i istočnoj Europi mogu trošiti i do 30 % više energije nego što je projektirano, pokazuju nalazi projekta OUR-CEE. Među uzrocima su formalno izrađeni energetski pregledi, nabava samo po najnižoj cijeni, slab nadzor radova i izostanak praćenja potrošnje.",
+   "Obnovljene javne zgrade često troše i do 30 % više energije nego što je planirano, pokazuju istraživanja predstavljena na završnoj konferenciji projekta OUR-CEE. Među uzrocima su formalno izrađeni energetski pregledi, nabava samo po najnižoj cijeni, slab nadzor radova i izostanak praćenja potrošnje.",
    "Europska pravila uz to uvode minimalne standarde za zgrade s najlošijim energetskim svojstvima. Grad zato treba znati koje zgrade obnoviti prve i kojim redom, prema novcu koji ima."
   ]
  },
@@ -33,17 +33,18 @@
   "podnaslov": "Od lokalnog plana do pojedine zgrade",
   "odlomci": [
    "Putovnice su izrađene u projektu REDESIGN, koji je REA Sjever provela kao vodeći partner. Lokalni plan određuje koje zgrade imaju prednost, a putovnica za svaku daje fazni i financijski razrađen put do zgrade nultih emisija.",
-   "Smjernice su nastale u projektu OUR-CEE. Mjere su raspoređene u tri koraka:"
+   "Smjernice su nastale u projektu OUR-CEE. Mjere su poredane tako da se može ulagati postupno, prema novcu dostupnom u pojedinom razdoblju.",
+   "Agencija je smjernice izradila za ukupno tri zgrade. Treća je u Varaždinu (Dječji vrtić Varaždin, podružnica „Gortanova”), pa nije među četirima zgradama iz ove priče."
   ],
-  "natuknice": [
-   "2025. – 2030.: manji toplinski gubici kroz ovojnicu",
-   "2030. – 2040.: visokoučinkoviti sustavi na obnovljive izvore",
-   "2040. – 2050.: pametno upravljanje energijom"
-  ]
+  "natuknice": []
  },
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
+   {
+    "istaknuto": "Grad je predstavio obnovu OŠ Vladimir Nazor,",
+    "tekst": "jednu od najvećih investicija u školstvo grada, vrijednu gotovo tri milijuna eura (Forum energetske obnove, 30. 6. 2026.)."
+   },
    {
     "istaknuto": "Osnova za buduće projekte obnove:",
     "tekst": "izrađeni planovi i putovnice ostaju gradu za pripremu radova."
@@ -85,5 +86,6 @@
   "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-virovitica-u-krakowu-na-konferenciji-o-energetskim-obnovama-zgrada-javne-namjene/",
   "08_koncept-scrolltide/podstranice/sadrzaj/projekt-redesign.json",
   "08_koncept-scrolltide/podstranice/sadrzaj/projekt-our-cee.json"
- ]
+ ],
+ "napomena_interna": "OŠ Vladimir Nazor: vijest od 7. 7. 2026. kaže da je Grad na Forumu predstavio energetsku obnovu škole vrijednu gotovo tri milijuna eura. Ne kaže da je obnova rađena prema smjernicama iz projekta OUR-CEE ni jesu li radovi dovršeni [PROVJERITI kod Grada Virovitice: status radova i veza sa smjernicama]."
 }
