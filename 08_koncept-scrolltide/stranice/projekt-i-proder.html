@@ -252,6 +252,16 @@ html.lenis body {
   .ojn .o-steps li.done .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
   .ojn .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
   .ojn .pill--line { color: #fff; }
+  /* nizak prozor na računalu (npr. bočna ploča): bez donje trake, kraći uvod, manji gumbi, pa se ništa ne preklapa */
+  @media (min-width: 881px) and (max-height: 680px) {
+    .mreza .hud, .mreza .cue { display: none; }
+    .hero .lead .dulje { display: none; }
+    .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+    .hero .lead { margin-top: 1.1rem; }
+    .who { margin-top: 1.3rem; } .who a { padding: 0.55rem 0.85rem; font-size: 0.88rem; }
+    .stats { padding-bottom: 2.5rem; }
+    aside[aria-label="Verzije naslovnice"] p { bottom: 10px !important; }
+  }
   @media (min-width: 881px) and (max-height: 800px) {
     .ojn .stage__pin { padding-top: 3.5rem; }
     .ojn h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -837,8 +847,8 @@ html.lenis body {
   <section class="tline dark" aria-labelledby="tl-h">
     <div class="wrap">
       <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p><b>Završen.</b> Trajao je 27 mjeseci.</p></div>
-      <div class="bar" aria-hidden="true"><i style="left:0;width:99.88%"></i><i class="done" style="left:0;width:99.88%"></i><i class="after" style="left:99.88%;width:0.12%"></i><u style="left:84.41%"></u><u style="left:87.82%"></u><u style="left:88.79%"></u><u style="left:100.00%"></u><span style="left:0">travanj 2024.</span><span class="r" style="left:99.88%">lipanj 2026.</span></div>
-      <ol aria-label="Vijesti o projektu, od starije prema novijoj"><li><time datetime="2026-02-23">23. 2. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-varazdinu-odrzan-regionalni-dogadaj-projekta-i-proder/" rel="noopener">Regionalni događaj u Varaždinu</a></li><li><time datetime="2026-03-23">23. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/" rel="noopener">Testiranje modela tehničke pomoći</a></li><li><time datetime="2026-03-31">31. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-okviru-projekta-i-proder-izraden-dokument-definiranje-dionika-i-odgovornosti/" rel="noopener">Definiranje dionika i odgovornosti</a></li><li><time datetime="2026-07-01">1. 7. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-razvijena-dva-dokumenta-usmjerena-na-poticanje-suradnje-dionika-povezanih-s-energetskim-siromastvom-u-pogranicnom-podrucju-hrvatske-i-slovenije/" rel="noopener">Dva dokumenta o suradnji dionika</a></li></ol>
+      <div class="bar" aria-hidden="true"><i style="left:0;width:99.88%"></i><i class="done" style="left:0;width:99.88%"></i><i class="after" style="left:99.88%;width:0.12%"></i><u style="left:83.92%"></u><u style="left:87.82%"></u><u style="left:88.79%"></u><u style="left:100.00%"></u><span style="left:0">travanj 2024.</span><span class="r" style="left:99.88%">lipanj 2026.</span></div>
+      <ol aria-label="Vijesti o projektu, od starije prema novijoj"><li><time datetime="2026-02-19">19. 2. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-varazdinu-odrzan-regionalni-dogadaj-projekta-i-proder/" rel="noopener">Regionalni događaj u Varaždinu</a></li><li><time datetime="2026-03-23">objavljeno 23. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/" rel="noopener">Testiranje modela tehničke pomoći</a></li><li><time datetime="2026-03-31">objavljeno 31. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-okviru-projekta-i-proder-izraden-dokument-definiranje-dionika-i-odgovornosti/" rel="noopener">Definiranje dionika i odgovornosti</a></li><li><time datetime="2026-07-01">objavljeno 1. 7. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-razvijena-dva-dokumenta-usmjerena-na-poticanje-suradnje-dionika-povezanih-s-energetskim-siromastvom-u-pogranicnom-podrucju-hrvatske-i-slovenije/" rel="noopener">Dva dokumenta o suradnji dionika</a></li></ol>
     </div>
   </section>
   <section class="scene" data-scene="projekt-i-proder" aria-labelledby="sc-projekt-i-proder-h" style="--n:4">
@@ -880,7 +890,7 @@ html.lenis body {
   </section>
   <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Projekti u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
       <div class="rel"><a href="projekt-cross-ev.html" data-reveal style="--i:0"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">CROSS-EV</span></b></a><a href="projekt-redesign.html" data-reveal style="--i:1"><span class="k">EUKI – Europska klimatska inicijativa</span><b><span class="nw">REDESIGN</span></b></a><a href="projekt-e-water.html" data-reveal style="--i:2"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">E-WATER</span></b></a></div>
     </div>
   </section>

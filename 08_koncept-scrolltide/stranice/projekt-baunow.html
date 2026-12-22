@@ -252,6 +252,16 @@ html.lenis body {
   .ojn .o-steps li.done .n { background: #eef2f5; box-shadow: none; color: var(--ink); }
   .ojn .o-steps li.on .n { background: var(--green); box-shadow: none; color: var(--ink); }
   .ojn .pill--line { color: #fff; }
+  /* nizak prozor na računalu (npr. bočna ploča): bez donje trake, kraći uvod, manji gumbi, pa se ništa ne preklapa */
+  @media (min-width: 881px) and (max-height: 680px) {
+    .mreza .hud, .mreza .cue { display: none; }
+    .hero .lead .dulje { display: none; }
+    .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+    .hero .lead { margin-top: 1.1rem; }
+    .who { margin-top: 1.3rem; } .who a { padding: 0.55rem 0.85rem; font-size: 0.88rem; }
+    .stats { padding-bottom: 2.5rem; }
+    aside[aria-label="Verzije naslovnice"] p { bottom: 10px !important; }
+  }
   @media (min-width: 881px) and (max-height: 800px) {
     .ojn .stage__pin { padding-top: 3.5rem; }
     .ojn h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -826,19 +836,19 @@ html.lenis body {
     <div class="wrap sub-hero__grid">
       <div>
         <nav class="crumbs" aria-label="Putanja"><ol><li><a href="index.html">Naslovnica</a></li><li><a href="projekti.html">Projekti</a></li><li aria-current="page">BauNOW</li></ol></nav>
-        <p class="eyebrow">Završen projekt · Interreg Euro-MED</p>
+        <p class="eyebrow">Projekt u završnoj fazi · Interreg Euro-MED</p>
         <h1>BauNOW</h1>
         <p class="lead">Novi načini financiranja zelene i pravedne tranzicije za lokalne samouprave. U Hrvatskoj su ih isprobali Općina Legrad i REA Sjever.</p>
         
       </div>
-      <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Euro-MED</dd></div><div><dt>Trajanje</dt><dd>siječanj 2024. – rujan 2026.</dd></div><div><dt>Status</dt><dd>Završen</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Geodetski institut Slovenije</dd></div></dl></aside>
+      <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Euro-MED</dd></div><div><dt>Trajanje</dt><dd>siječanj 2024. – prosinac 2026.</dd></div><div><dt>Status</dt><dd>U tijeku</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Geodetski institut Slovenije</dd></div></dl></aside>
     </div>
   </section>
   <section class="tline dark" aria-labelledby="tl-h">
     <div class="wrap">
-      <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p><b>Završen.</b> Trajao je 33 mjeseca.</p></div>
-      <div class="bar" aria-hidden="true"><i style="left:0;width:92.36%"></i><i class="done" style="left:0;width:92.36%"></i><i class="after" style="left:92.36%;width:7.64%"></i><u style="left:74.22%"></u><u style="left:80.76%"></u><u style="left:81.86%"></u><u style="left:100.00%"></u><span style="left:0">siječanj 2024.</span><span class="r" style="left:92.36%">rujan 2026.</span></div>
-      <ol aria-label="Vijesti o projektu, od starije prema novijoj"><li><time datetime="2026-03-17">17. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/projekt-baunow-u-videu-predstavio-provedene-pilot-investicije/" rel="noopener">Video o pilot-ulaganjima</a></li><li><time datetime="2026-05-27">27. 5. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-rimu-odrzan-zavrsni-sastanak-projekta-baunow/" rel="noopener">Završni sastanak u Rimu</a></li><li><time datetime="2026-06-08">8. 6. 2026.</time><a href="https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/" rel="noopener">Rezultati na Energetskom danu u Rijeci</a></li><li><time datetime="2026-12-22">22. 12. 2026.</time><a href="https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/" rel="noopener">Investicijski forum općina središnje Podravine</a></li></ol>
+      <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p><b>Zadnji od 36 mjeseci</b> provedbe.</p></div>
+      <div class="bar" aria-hidden="true"><i style="left:0;width:100.00%"></i><i class="done" style="left:0;width:99.18%"></i><u style="left:73.61%"></u><u style="left:79.45%"></u><u style="left:80.64%"></u><u style="left:98.54%"></u><span style="left:0">siječanj 2024.</span><u class="now" style="left:99.18%"></u><span class="r" style="left:100.00%;color:var(--green);font-weight:600">danas · kraj: prosinac 2026.</span></div>
+      <ol aria-label="Vijesti o projektu, od starije prema novijoj"><li><time datetime="2026-03-17">objavljeno 17. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/projekt-baunow-u-videu-predstavio-provedene-pilot-investicije/" rel="noopener">Video o pilot-ulaganjima</a></li><li><time datetime="2026-05-20">20. – 22. 5. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-rimu-odrzan-zavrsni-sastanak-projekta-baunow/" rel="noopener">Završni sastanak u Rimu</a></li><li><time datetime="2026-06-02">2. 6. 2026.</time><a href="https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/" rel="noopener">Rezultati na Energetskom danu u Rijeci</a></li><li><time datetime="2026-12-15">15. 12. 2026.</time><a href="https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/" rel="noopener">Investicijski forum općina središnje Podravine</a></li></ol>
     </div>
   </section>
   <section class="scene" data-scene="projekt-baunow" aria-labelledby="sc-projekt-baunow-h" style="--n:4">
@@ -868,7 +878,7 @@ html.lenis body {
   </section>
   <section class="s steps-sec" aria-labelledby="rez-h">
     <div class="wrap split">
-      <div data-reveal><p class="eyebrow">Rezultati</p><h2 id="rez-h">Što ostaje nakon projekta.</h2></div>
+      <div data-reveal><p class="eyebrow">Rezultati</p><h2 id="rez-h">Što je dosad napravljeno.</h2></div>
       <ul class="checks" data-reveal style="--i:1"><li>REA Sjever razvila je VIREAS, virtualnog pomoćnika koji građanima jasno odgovara o energetskoj obnovi. Dostupan je na vireas.rea-sjever.hr, na računalu i mobitelu, bez instalacije (vijest 17. 3. 2026.).</li><li>Općina Legrad izradila je mapu solarnog potencijala krovova svih zgrada u općini (vijest 17. 3. 2026.).</li><li>Na Energetskom danu u Rijeci 2. 6. 2026. predstavljeni su instrument mikrofinanciranja obnove za mještane Općine Legrad, VIREAS, općinski AI alat i GJT Dashboard (vijest 8. 6. 2026.).</li><li>Na Investicijskom forumu 15. 12. 2026. u Koprivnici financijski instrument predstavljen je predstavnicima većine općina središnje Podravine (vijest 22. 12. 2026.).</li></ul>
     </div>
   </section>
@@ -881,7 +891,7 @@ html.lenis body {
   <section class="s" style="padding-top:0"><div class="wrap"><div class="links-row" data-reveal><a class="pill pill--line" href="https://vireas.rea-sjever.hr" rel="noopener">VIREAS – virtualni pomoćnik <span class="arr" aria-hidden="true">↗</span></a></div></div></section>
   <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Projekti u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
       <div class="rel"><a href="projekt-cross-ev.html" data-reveal style="--i:0"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">CROSS-EV</span></b></a><a href="projekt-redesign.html" data-reveal style="--i:1"><span class="k">EUKI – Europska klimatska inicijativa</span><b><span class="nw">REDESIGN</span></b></a><a href="projekt-e-water.html" data-reveal style="--i:2"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">E-WATER</span></b></a></div>
     </div>
   </section>

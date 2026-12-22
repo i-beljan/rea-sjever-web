@@ -80,15 +80,18 @@
  "poveznice": [
   {
    "naziv": "Drugi sastanak partnera u Čakovcu (vijest 8. 10. 2026.)",
-   "url": "https://rea-sjever.hr/nekategorizirano-hr/u-cakovcu-odrzan-2-sastanak-partnera-projekta-indigenum/"
+   "url": "https://rea-sjever.hr/nekategorizirano-hr/u-cakovcu-odrzan-2-sastanak-partnera-projekta-indigenum/",
+   "dogadaj": "2026-10-05"
   },
   {
    "naziv": "Tematski događaj o umjetnoj inteligenciji (vijest 12. 6. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-indigenum-odrzan-tematski-dogadaj-o-primjeni-umjetne-inteligencije-u-jedinicama-lokalne-samouprave/"
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-indigenum-odrzan-tematski-dogadaj-o-primjeni-umjetne-inteligencije-u-jedinicama-lokalne-samouprave/",
+   "dogadaj": "2026-06-11"
   },
   {
    "naziv": "Početna konferencija u Ptuju (vijest 24. 4. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-ptuju-odrzana-pocetna-konferencija-i-projektni-sastanak-partnera-projekta-indigenum/"
+   "url": "https://rea-sjever.hr/vijesti/u-ptuju-odrzana-pocetna-konferencija-i-projektni-sastanak-partnera-projekta-indigenum/",
+   "dogadaj": "2026-04-22"
   }
  ],
  "izvori": [

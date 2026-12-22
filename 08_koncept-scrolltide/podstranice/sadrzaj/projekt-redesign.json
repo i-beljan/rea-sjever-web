@@ -72,19 +72,23 @@
  "poveznice": [
   {
    "naziv": "Završna konferencija u Zagrebu (vijest 11. 12. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/"
+   "url": "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
+   "dogadaj": "2026-12-09"
   },
   {
    "naziv": "Webinar o bioklimatskom dizajnu (vijest 10. 11. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-odrzan-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/"
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-odrzan-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/",
+   "dogadaj": "2026-11-03"
   },
   {
    "naziv": "Trening u Sisku (vijest 28. 10. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-sisku-odrzan-drugi-trening-o-energetskoj-obnovi-zgrada-javne-namjene/"
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-sisku-odrzan-drugi-trening-o-energetskoj-obnovi-zgrada-javne-namjene/",
+   "dogadaj": "2026-10-26"
   },
   {
    "naziv": "Forum energetske obnove u Virovitici (vijest 7. 7. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-virovitici-odrzan-forum-energetske-obnove-inspiracija-za-gradove-i-opcine/"
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-virovitici-odrzan-forum-energetske-obnove-inspiracija-za-gradove-i-opcine/",
+   "dogadaj": "2026-06-30"
   }
  ],
  "izvori": [

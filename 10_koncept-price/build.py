@@ -54,7 +54,7 @@ IZREZ = {'ludbreg-vrtic-radost': {'d': (60, 0, 1020, 720), 'm': (0, 70, 1040, 72
          'prica-varazdin-mapa-solarnog-potencijala': {'d': (640, 140, 1200, 560)},          # obris grada, bez prerezanog sučelja
          'prica-punionice-cetiri-ruralne-opcine-2': {'d': (0, 480, 1200, 1380)}, 'prica-virovitica-putovnice-za-obnovu-2': {'d': (0, 165, 1600, 1365)}}
 ALT = {'varazdin-mapa-solarnog-potencijala': 'Mapa solarnog potencijala: obris Grada Varaždina s krovovima označenima žutom bojom',
-       'vrtic-loptica-nabava-inovacija': 'Isti vrtić prije obnove (lijevo) i nakon nje (desno), s novim žutim pročeljem.',
+       'vrtic-loptica-nabava-inovacija': 'Isti vrtić prije obnove (lijevo) i nakon nje (desno), s novim pročeljem.',
        'bolnica-koprivnica-nova-kotlovnica': 'Crtež: tri bloka kotlova ukupne snage 3,5 MW unutar obrisa prijašnjih kotlova od 10,5 MW'}
 POTPIS = {'bolnica-koprivnica-nova-kotlovnica': 'Crtež u omjeru snaga: 10,5 i 3,5 MW'}
 # ljudi: potpis ugovora, konferencija i nagrada stoje uz izjavu; izvornici su u img/
@@ -295,7 +295,8 @@ def sources(s):             # samo javni http(s) URL-ovi; interne putanje iz ist
 
 def related(s, n=3):        # najprije polje „povezane”, zatim ostale po redoslijedu
     pick = [x for x in (s.get('povezane') or []) if x in BY and x != s['slug']]
-    pick += [x['slug'] for x in stories if x['slug'] != s['slug'] and x['slug'] not in pick]
+    k = next(i for i, x in enumerate(stories) if x['slug'] == s['slug'])      # krećemo od sljedeće priče, da se posvuda ne nude iste
+    pick += [x['slug'] for x in stories[k + 1:] + stories[:k] if x['slug'] not in pick]
     return [BY[x] for x in pick[:n]]
 
 def grid(items):            # uredna mreža za svaki broj kartica: redovi po tri, ostatak u redovima po dvije
@@ -460,7 +461,7 @@ def teaser_for(svc, tight=True):    # tight: odjeljak iznad je na papiru, pa raz
     def one(s):
         b = figs_of(s)[0]
         sl = s['slug']; im = f'<div class="im">{pic(s["_img"], sizes=HALF)}</div>' if s.get('_img') else ''
-        return f'<a class="story-teaser" href="prica-{sl}.html" {lab("t", s)} data-reveal>{im}<div><span class="eyebrow">Priča iz prakse</span><span class="fig" id="to-{sl}"><b>{e(b["v"])}</b><span>{e(b.get("t_kartica") or b["t"])}</span></span><h3 id="t-{sl}">{e(s["naslov"])}</h3><span class="go">Pročitajte priču →</span></div></a>'
+        return f'<a class="story-teaser" href="prica-{sl}.html" {lab("t", s)} data-reveal>{im}<div><span class="eyebrow">{"Slična mapa: Varaždin" if svc == "projekt-baunow" else "Priča iz prakse"}</span><span class="fig" id="to-{sl}"><b>{e(b["v"])}</b><span>{e(b.get("t_kartica") or b["t"])}</span></span><h3 id="t-{sl}">{e(s["naslov"])}</h3><span class="go">Pročitajte priču →</span></div></a>'
     return f'''  <section class="s" aria-label="{'Priče' if len(sl) > 1 else 'Priča'} iz prakse"{' style="padding-top:0"' if tight else ''}><div class="wrap teasers">{"".join(one(s) for s in sl)}</div></section>
 '''
 
@@ -528,7 +529,7 @@ def opcine():
             if pun in g: it.append(('Zajednički SECAP sedam općina' if 'ajednički' in k else 'SECAP', SE))
         if any(pun in g for _, g in grupe(RA)): it.append(('Plan rasvjete', RA))
         if any(pun in g for _, g in grupe(IS)): it.append(('ISGE: praćenje potrošnje', IS))
-        if n == 'Koprivnica': it.append(('Klimatsko potvrđivanje projekata', 'klimatsko-potvrdivanje'))
+        if n == 'Koprivnica': it += [('Obnova vrtića Loptica', 'prica-vrtic-loptica-nabava-inovacija'), ('Nova kotlovnica Opće bolnice', 'prica-bolnica-koprivnica-nova-kotlovnica'), ('Klimatsko potvrđivanje projekata', 'klimatsko-potvrdivanje'), ('Mapa solarnog potencijala krovova', 'https://www.solarnamapa.hr/')]
         if n in ('Koprivnica', 'Križevci', 'Legrad', 'Ferdinandovac', 'Đelekovec', 'Novigrad Podravski', 'Virje'): it.append(('Sunčana elektrana na javnoj zgradi', 'prica-objedinjena-nabava-36-suncanih-elektrana'))
         if n in ('Kalnik', 'Gola', 'Ferdinandovac', 'Gornja Rijeka'): it.append(('Javna punionica za električna vozila', 'prica-punionice-cetiri-ruralne-opcine'))
         if n == 'Legrad': it.append(('Mapa solarnog potencijala i PITAI', 'projekt-baunow'))
@@ -538,7 +539,7 @@ def opcine():
     return sorted(out, key=lambda x: (not x[1].startswith('Grad'), [abc.find(c) for c in x[0].lower()]))
 def opcine_html():
     L = opcine(); opt = lambda p: ''.join(f'<option value="{e(n)}">{e(n)}</option>' for n, pun, _ in L if pun.startswith(p))
-    lis = ''.join(f'<li data-o="{e(n)}"><b>{e(pun)}</b>' + ('<ul>' + ''.join(f'<li><a href="{h}.html">{e(x)} <span aria-hidden="true">→</span></a></li>' for x, h in it) + '</ul>' if it else '<p>Nije na popisu suradnje (prosinac 2026.). <a href="#kontakt">Javite nam se</a>.</p>') + '</li>' for n, pun, it in L)
+    lis = ''.join(f'<li data-o="{e(n)}"><b>{e(pun)}</b>' + ('<ul>' + ''.join((f'<li><a href="{h}" rel="noopener">{e(x)} <span aria-hidden="true">↗</span></a></li>' if h.startswith('http') else f'<li><a href="{h}.html">{e(x)} <span aria-hidden="true">→</span></a></li>') for x, h in it) + '</ul>' if it else '<p>Nije na popisu suradnje (prosinac 2026.). Možemo početi, na primjer, ovime:</p><ul><li><a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Objedinjena nabava struje i plina <span aria-hidden="true">→</span></a></li><li><a href="plan-rasvjete-akcijski-plan-gradnje-rekonstrukcije-vanjske-rasvjete.html">Plan rasvjete <span aria-hidden="true">→</span></a></li><li><a href="#kontakt">Javite nam se <span aria-hidden="true">→</span></a></li></ul>') + '</li>' for n, pun, it in L)
     return f'''  <!-- Što radimo u vašoj općini -->
   <section class="s opc" id="vasa-opcina" aria-labelledby="opc-h">
     <div class="wrap opc__grid">
@@ -551,7 +552,7 @@ def opcine_html():
       </div>
       <svg class="opc__map" aria-hidden="true" data-opc-map data-reveal style="--i:1"></svg>
     </div>
-    <p class="wrap opc__n">Prema popisima objavljenima na stranicama usluga i u pričama iz prakse. Granice: geoBoundaries / © OpenStreetMap</p>
+    <p class="wrap opc__n"><span class="opc__lg"><i></i>surađujemo</span><span class="opc__lg"><i class="ne"></i>nije na popisu suradnje</span><br />Prema popisima objavljenima na stranicama usluga i u pričama iz prakse. Granice: geoBoundaries / © OpenStreetMap</p>
   </section>
 
 '''
@@ -611,6 +612,7 @@ SITE_CSS = """<style>
   .opc__all ul { list-style: none; margin: 0.5rem 0 0; padding: 0; max-width: 32rem; } .opc__all ul li { border-top: 1px solid var(--line); } .opc__all ul a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; color: var(--blue); font-weight: 600; text-decoration: none; } .opc__all ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .opc__map { width: 100%; height: auto; } .opc__map path { fill: #fff; fill-opacity: 0.55; stroke: var(--paper); stroke-width: 2; cursor: pointer; } .opc__map path.on { fill: #a9cf83; fill-opacity: 1; } .opc__map path:hover { fill: #8cc354; fill-opacity: 1; } .opc__map path.sel { fill: var(--blue); fill-opacity: 1; stroke: var(--paper); }
   .opc__map text { font: 700 24px var(--font); fill: var(--text); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; pointer-events: none; }
+  .opc__lg { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 1.2rem 0.5rem 0; } .opc__lg i { width: 14px; height: 14px; border-radius: 4px; background: #a9cf83; } .opc__lg i.ne { background: #fbfaf7; box-shadow: inset 0 0 0 1px rgb(11 30 45 / 0.25); }
   .opc__n { margin-top: 1.2rem; color: var(--muted); font-size: 0.85rem; }
   html:not(.js) :is(.opc__s, .opc__l, .opc__p, .opc__map) { display: none; } html:not(.js) .opc__grid { grid-template-columns: 1fr; } html:not(.js) .opc__all { columns: 3 16rem; column-gap: 3rem; } html:not(.js) .opc__all > li { break-inside: avoid; margin-bottom: 1.4rem; } html:not(.js) .opc__all ul a { padding: 0.3rem 0; }
   @media (max-width: 860px) { .opc__grid { grid-template-columns: 1fr; gap: 0; } .opc__tx { display: contents; } .opc__map { order: 1; max-height: 40svh; margin-top: 1rem; } .opc__l { order: 2; } .opc__s { order: 3; } .opc__r { order: 4; } .opc__s { max-width: none; } .opc__r { min-height: 0; } }
@@ -701,9 +703,9 @@ for f in DIST.glob('*.html'):
     if f.name == 'projekti.html':        # projekti koji imaju priču vode na nju, ne na staru stranicu
         for u, sl in (('one-sun-connecting-north-and-south', 'objedinjena-nabava-36-suncanih-elektrana'), ('solar-roofs-for-green-virovitica', 'virovitica-sedam-suncanih-elektrana')):
             t, k = re.subn(rf'href="https://rea-sjever\.hr/projekti/{u}/"( rel="noopener")?', f'href="prica-{sl}.html"', t); assert k == 1, u
-        link = lambda sl: f'<a class="row-story" href="prica-{sl}.html">Pročitajte priču →</a>'
+        link = lambda sl, tx='Pročitajte priču': f'<a class="row-story" href="prica-{sl}.html">{tx} →</a>'
         for pr, sl in (('baunow', 'varazdin-mapa-solarnog-potencijala'), ('our-cee', 'virovitica-putovnice-za-obnovu'), ('redesign', 'virovitica-putovnice-za-obnovu'), ('i-proder', 'varazdin-50-energetskih-pregleda-kucanstava'), ('ruralmed-mobility', 'punionice-cetiri-ruralne-opcine')):
-            t, k = re.subn(rf'(<a href="projekt-{pr}\.html">[^<]*</a></b><span>[^<]*</span>)', lambda m: m.group(1) + link(sl), t); assert k == 1, pr
+            t, k = re.subn(rf'(<a href="projekt-{pr}\.html">[^<]*</a></b><span>[^<]*</span>)', lambda m: m.group(1) + (link(sl, 'Slična mapa: Varaždin') if pr == 'baunow' else link(sl)), t); assert k == 1, pr
         for nz, sl in (('Prominent MED', 'vrtic-loptica-nabava-inovacija'), ('Social Green – nastavak', 'varazdin-mapa-solarnog-potencijala'), ('Climate Action Zlatibor', 'zajednicki-secap-sedam-opcina')):
             t, k = re.subn(rf'(<li><b>(?:<a [^>]*>)?{nz}(?:</a>)?</b>.*?)(</li>)', lambda m: m.group(1) + link(sl) + m.group(2), t, count=1); assert k == 1, nz
     if f.name == 'index-kkz.html':

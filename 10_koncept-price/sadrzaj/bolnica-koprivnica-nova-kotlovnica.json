@@ -2,7 +2,7 @@
  "slug": "bolnica-koprivnica-nova-kotlovnica",
  "naslov": "Koprivnička bolnica ima novu kotlovnicu s trećinom prijašnje snage",
  "kratki_naziv": "Nova kotlovnica bolnice",
- "kratko": "Prevelike parne kotlove iz 1979. zamijenila su tri bloka kotlova: za paru, grijanje i toplu vodu.",
+ "kratko": "Prevelike parne kotlove iz 1979. zamijenila su tri bloka kotlova, ukupno 3,5 umjesto 10,5 MW.",
  "sto_smo_napravili": "s bolnicom smo šest mjeseci pripremali ulaganje, a zatim smo projekt proveli kroz javnu nabavu i izvedbu.",
  "naručitelj": "Opća bolnica „Dr. Tomislav Bardek” Koprivnica",
  "sektor": "Javne ustanove",
@@ -17,36 +17,32 @@
  },
  "brojke": [
   {
-   "v": "80.000 €",
-   "t": "uštede na energiji godišnje, prema investicijskom izračunu (projekcija)",
-   "t_kartica": "uštede godišnje (projekcija)",
-   "izvor": "https://keep.eu/api/project-attachment/34112/get_file (list dobre prakse projekta BOOSTEE-CE)"
-  },
-  {
    "v": "44 %",
    "t": "manje plina u tri ljetna mjeseca nakon obnove nego u prosjeku 2012. – 2016. (ostvareno)",
    "t_kartica": "manje plina u tri ljetna mjeseca",
    "izvor": "https://fedarene.org/?p=8780 (2018.); https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/generating-energy-savings-county-hospital-dr-t-bardek-hr-2023-04-18_en"
+  },
+  {
+   "v": "80.000 €",
+   "t": "uštede na energiji godišnje, prema investicijskom izračunu (projekcija)",
+   "t_kartica": "uštede godišnje (projekcija)",
+   "izvor": "https://keep.eu/api/project-attachment/34112/get_file (list dobre prakse projekta BOOSTEE-CE)"
   }
  ],
  "rjesenje": {
   "podnaslov": "Povjerenje iz manjih projekata",
   "odlomci": [
    "Dugoročnu energetsku obnovu bolnice agencija je započela 2014. Nakon uspješnih zahvata, među njima obnove krova i solarnih kolektora za toplu vodu, bolnica nam je povjerila i kotlovnicu.",
-   "Umjesto jednog prevelikog sustava ugrađena su tri specijalizirana bloka kotlova. Svaki ima svoju zadaću: proizvodnju pare, grijanje ili toplu vodu."
+   "Redoviti sastanci i pripremljena rješenja olakšali su bolnici odluke o ulaganju."
   ],
-  "natuknice": [
-   "Nova kotlovnica spojena je na postojeće solarne kolektore",
-   "Kondenzat iz parnog sustava vraća se i ponovno koristi",
-   "Redoviti sastanci i pripremljena rješenja olakšali su bolnici odluke"
-  ]
+  "natuknice": []
  },
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "3,5 MW umjesto 10,5 MW",
-    "tekst": "ukupne snage kotlova."
+    "istaknuto": "44 % manje plina u tri ljetna mjeseca",
+    "tekst": "nakon obnove nego u prosjeku 2012. – 2016. Tada rade samo para i topla voda, pa to nije ušteda za cijelu godinu."
    },
    {
     "istaknuto": "707.000 € iz vlastitih sredstava bolnice,",

@@ -465,7 +465,7 @@ def service(d):
     if r and r.get('skupine'):
         total = sum(len(g.get('stavke') or []) for g in r['skupine'])
         uniq = len({x for g in r['skupine'] for x in g.get('stavke') or []})      # isti naručitelj u dvije skupine (struja i plin) broji se jednom
-        refs_u = 'naručitelja na objavljenom popisu' if slug == OJN else 'na popisu'
+        refs_u = 'gradova, općina i županija na popisu, od više od 230 naručitelja' if slug == OJN else 'na popisu'
         blocks = []
         for g in r['skupine']:
             st = g.get('stavke') or []
@@ -759,17 +759,21 @@ def tline(d):
     if not m: return ''
     a = _dt.date(int(m[2]), MJ_N[m[1]], 1); zy, zm = int(m[4]), MJ_N[m[3]]
     z = _dt.date(zy + (zm == 12), zm % 12 + 1, 1) - _dt.timedelta(days=1)
-    ev = sorted((_dt.date(int(x[3]), int(x[2]), int(x[1])), VIJEST.sub('', l['naziv']), l['url']) for l in d.get('poveznice') or [] for x in [VIJEST.search(l['naziv'])] if x)
+    # „dogadaj” je dan događaja prema tekstu vijesti; gdje ga vijest ne navodi, točka je dan objave i tako je i označena
+    def kad(l, x):
+        if l.get('dogadaj'): t = _dt.date.fromisoformat(l['dogadaj']); return t, l.get('dogadaj_tekst') or f'{t.day}. {t.month}. {t.year}.'
+        t = _dt.date(int(x[3]), int(x[2]), int(x[1])); return t, f'objavljeno {t.day}. {t.month}. {t.year}.'
+    ev = sorted((*kad(l, x), VIJEST.sub('', l['naziv']), l['url']) for l in d.get('poveznice') or [] for x in [VIJEST.search(l['naziv'])] if x)
     end = max([z] + [x[0] for x in ev]); pos = lambda t: (t - a).days / (end - a).days * 100
     n = (z.year - a.year) * 12 + z.month - a.month + 1; done = (DANAS.year - a.year) * 12 + DANAS.month - a.month + 1; run = a <= DANAS <= z
     txt = f'Prošlo je <b>{done} od {mjeseci(n)}</b>.' if run and done < n else f'<b>Zadnji od {mjeseci(n)}</b> provedbe.' if run else f'<b>Završen.</b> Trajao je {mjeseci(n)}.'
     bar = f'<i style="left:0;width:{pos(z):.2f}%"></i><i class="done" style="left:0;width:{pos(min(DANAS, z)):.2f}%"></i>'
     if end > z: bar += f'<i class="after" style="left:{pos(z):.2f}%;width:{100 - pos(z):.2f}%"></i>'
-    bar += ''.join(f'<u style="left:{pos(t):.2f}%"></u>' for t, _, _ in ev)
+    bar += ''.join(f'<u style="left:{pos(t):.2f}%"></u>' for t, *_ in ev)
     near = run and pos(DANAS) > 86
     bar += f'<span style="left:0">{e(m[1])} {m[2]}.</span>' + (f'<span class="r" style="left:{pos(z):.2f}%">{e(m[3])} {m[4]}.</span>' if not near else '')
     if run: bar += f'<u class="now" style="left:{pos(DANAS):.2f}%"></u><span class="{"r" if near else "c"}" style="left:{100 if near else pos(DANAS):.2f}%{";color:var(--green);font-weight:600" if near else ""}">{f"danas · kraj: {e(m[3])} {m[4]}." if near else "danas"}</span>'
-    lis = ''.join(f'<li><time datetime="{t.isoformat()}">{t.day}. {t.month}. {t.year}.</time><a href="{e(u)}" rel="noopener">{e(n_)}</a></li>' for t, n_, u in ev)
+    lis = ''.join(f'<li><time datetime="{t.isoformat()}">{e(kd)}</time><a href="{e(u)}" rel="noopener">{e(n_)}</a></li>' for t, kd, n_, u in ev)
     return f'''  <section class="tline dark" aria-labelledby="tl-h">
     <div class="wrap">
       <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p>{txt}</p></div>
@@ -831,7 +835,7 @@ def projekt(d):
         cards = ''.join(f'<a href="projekt-{x}.html" data-reveal style="--i:{i}"><span class="k">{e((projekt_d[x].get("meta") or [{}])[0].get("v", "Projekt"))}</span><b>{nw(projekt_d[x]["naziv"])}</b></a>' for i, x in enumerate(others))
         parts.append(f'''  <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Projekti u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
       <div class="rel">{cards}</div>
     </div>
   </section>''')

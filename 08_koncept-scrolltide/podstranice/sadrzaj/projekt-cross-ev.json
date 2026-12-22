@@ -74,20 +74,24 @@
   }
  ],
  "rezultati": [
-  "Prvi nalazi zajedničke analize za Hrvatsku: javne punionice u zbroju imaju dovoljno snage na razini države, ali ruralna područja ostaju slabije pokrivena. Analiza se dovršava do kraja studenoga 2026. i podloga je za radionice i smjernice (vijest 17. 11. 2026.)."
+  "Prvi nalazi zajedničke analize za Hrvatsku: javne punionice u zbroju imaju dovoljno snage na razini države, ali ruralna područja ostaju slabije pokrivena. Analiza je podloga za radionice i smjernice (vijest 17. 11. 2026.)."
  ],
  "poveznice": [
   {
    "naziv": "Drugi sastanak partnera u Koprivnici (vijest 17. 11. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev/"
+   "url": "https://rea-sjever.hr/vijesti/u-koprivnici-odrzan-drugi-sastanak-partnera-projekta-cross-ev/",
+   "dogadaj": "2026-11-10"
   },
   {
    "naziv": "Prvi sastanak partnera i početni događaj u Gyékényesu (vijest 31. 7. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-gyekenyesu-odrzan-prvi-sastanak-partnera-i-pocetni-dogadaj-projekta-cross-ev/"
+   "url": "https://rea-sjever.hr/vijesti/u-gyekenyesu-odrzan-prvi-sastanak-partnera-i-pocetni-dogadaj-projekta-cross-ev/",
+   "dogadaj": "2026-07-28"
   },
   {
    "naziv": "Studijski posjet agenciji AustriaTech (vijest 6. 7. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-cross-ev-rea-sjever-je-sudjelovala-u-studijskom-posjetu-agenciji-austriatech/"
+   "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-cross-ev-rea-sjever-je-sudjelovala-u-studijskom-posjetu-agenciji-austriatech/",
+   "dogadaj": "2026-06-05",
+   "dogadaj_tekst": "početak lipnja 2026."
   }
  ],
  "izvori": [

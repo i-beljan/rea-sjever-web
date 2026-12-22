@@ -3,7 +3,7 @@
  "url_postojeca": "https://rea-sjever.hr/projekti/aktualni-projekti/baunow/",
  "naziv": "BauNOW",
  "puni_naziv": "Investing in Green and Just Transition for a New Sustainable Business as Usual Economy",
- "nadnaslov": "Završen projekt · Interreg Euro-MED",
+ "nadnaslov": "Projekt u završnoj fazi · Interreg Euro-MED",
  "lead": "Novi načini financiranja zelene i pravedne tranzicije za lokalne samouprave. U Hrvatskoj su ih isprobali Općina Legrad i REA Sjever.",
  "meta": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "k": "Trajanje",
-   "v": "siječanj 2024. – rujan 2026."
+   "v": "siječanj 2024. – prosinac 2026."
   },
   {
    "k": "Status",
-   "v": "Završen"
+   "v": "U tijeku"
   },
   {
    "k": "Uloga REA Sjever",
@@ -111,15 +111,19 @@
   },
   {
    "naziv": "Investicijski forum općina središnje Podravine (vijest 22. 12. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/"
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/",
+   "dogadaj": "2026-12-15"
   },
   {
    "naziv": "Rezultati na Energetskom danu u Rijeci (vijest 8. 6. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/"
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/",
+   "dogadaj": "2026-06-02"
   },
   {
    "naziv": "Završni sastanak u Rimu (vijest 27. 5. 2026.)",
-   "url": "https://rea-sjever.hr/vijesti/u-rimu-odrzan-zavrsni-sastanak-projekta-baunow/"
+   "url": "https://rea-sjever.hr/vijesti/u-rimu-odrzan-zavrsni-sastanak-projekta-baunow/",
+   "dogadaj": "2026-05-20",
+   "dogadaj_tekst": "20. – 22. 5. 2026."
   },
   {
    "naziv": "Video o pilot-ulaganjima (vijest 17. 3. 2026.)",
