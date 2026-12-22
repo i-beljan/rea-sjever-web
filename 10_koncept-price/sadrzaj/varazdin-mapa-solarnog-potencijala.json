@@ -7,7 +7,7 @@
  "naručitelj": "Grad Varaždin",
  "sektor": "Gradovi i općine",
  "usluga": "gradani",
- "razdoblje": "2021. – 2022. (projekt Social Green)",
+ "razdoblje": "2021. – 2022. (projekt Social Green), nadogradnja 2025.",
  "izazov": {
   "podnaslov": "Previše nepoznanica prije odluke",
   "odlomci": [
@@ -44,7 +44,11 @@
   "natuknice": [
    {
     "istaknuto": "Od mape do razgovora s agencijom:",
-    "tekst": "građani su se nakon predstavljanja mape javljali putem kontaktnog obrasca."
+    "tekst": "građani nam se javljaju s pitanjima, a u 2025. obradili smo 18 upita iz Varaždina."
+   },
+   {
+    "istaknuto": "Nadogradnja u srpnju 2025.:",
+    "tekst": "ažuriran je izračun troška i uštede, a detaljan izračun dostupan je i u PDF-u."
    },
    {
     "istaknuto": "Potpora ciljevima grada",
@@ -75,6 +79,8 @@
   "https://rea-sjever.hr/vijesti/grad-varazdin-osvojio-prvu-nagradu-za-projekt-mapa-solarnog-potencijala/",
   "https://rea-sjever.hr/projekti/social-green-nastavak/",
   "https://rea-sjever.hr/vijesti/predstavljena-mapa-solarnog-potencijala-opcine-legrad/",
+  "https://varazdin.hr/novosti/grad-varazdin-predstavio-nove-funkcionalnosti-mapi-solarnog-potencijala-12191/",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf",
   "https://www.solarnamapa.hr/grad-varazdin/ (poveznica iz vijesti; 22. 12. 2026. se otvara, sadržaj nije provjeren)"
  ]
 }

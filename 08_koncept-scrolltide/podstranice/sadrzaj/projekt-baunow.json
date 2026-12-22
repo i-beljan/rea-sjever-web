@@ -101,12 +101,17 @@
  "rezultati": [
   "REA Sjever razvila je VIREAS, virtualnog pomoćnika koji građanima jasno odgovara o energetskoj obnovi. Dostupan je na vireas.rea-sjever.hr, na računalu i mobitelu, bez instalacije (vijest 17. 3. 2026.).",
   "Općina Legrad izradila je mapu solarnog potencijala krovova svih zgrada u općini (vijest 17. 3. 2026.).",
-  "Na Energetskom danu u Rijeci 2. 6. 2026. predstavljeni su instrument mikrofinanciranja obnove za mještane Općine Legrad, VIREAS, općinski AI alat i GJT Dashboard (vijest 8. 6. 2026.)."
+  "Na Energetskom danu u Rijeci 2. 6. 2026. predstavljeni su instrument mikrofinanciranja obnove za mještane Općine Legrad, VIREAS, općinski AI alat i GJT Dashboard (vijest 8. 6. 2026.).",
+  "Na Investicijskom forumu 15. 12. 2026. u Koprivnici financijski instrument predstavljen je predstavnicima većine općina središnje Podravine (vijest 22. 12. 2026.)."
  ],
  "poveznice": [
   {
    "naziv": "VIREAS – virtualni pomoćnik",
    "url": "https://vireas.rea-sjever.hr"
+  },
+  {
+   "naziv": "Investicijski forum općina središnje Podravine (vijest 22. 12. 2026.)",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/"
   },
   {
    "naziv": "Rezultati na Energetskom danu u Rijeci (vijest 8. 6. 2026.)",
@@ -125,6 +130,7 @@
   "https://rea-sjever.hr/projekti/aktualni-projekti/baunow/",
   "https://rea-sjever.hr/vijesti/projekt-baunow-u-videu-predstavio-provedene-pilot-investicije/",
   "https://rea-sjever.hr/vijesti/rea-sjever-na-energetskom-danu-u-rijeci-predstavila-rezultate-projekta-baunow/",
-  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_baunow.txt"
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_baunow.txt",
+  "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/"
  ]
 }

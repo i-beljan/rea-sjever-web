@@ -42,8 +42,12 @@
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Oko 800.000 kWh godišnje",
-    "tekst": "procijenjena je ušteda električne energije, uz očekivanu ukupnu snagu od oko 740 kW (podaci iz veljače 2024.)."
+    "istaknuto": "688 kWp u pet elektrana",
+    "tekst": "za koje je snaga objavljena: na bolnici, zgradi Virkoma, dvorcu i dvije na palači Pejačević. Predviđena im je proizvodnja 735.501 kWh na godinu."
+   },
+   {
+    "istaknuto": "Bolnica proizvodi vlastitu struju od 26. travnja 2024.",
+    "tekst": "Elektrana Virkoma puštena je u pogon u veljači 2024."
    },
    {
     "istaknuto": "Provedeno u 23 mjeseca:",
@@ -62,19 +66,15 @@
   "izvor_url": "https://rea-sjever.hr/vijesti/virovitica-postavlja-solarne-elektrane-na-zgrade-od-strateskog-znacaja/"
  },
  "slika": {
-  "url": "https://rea-sjever.hr/wp-content/uploads/2024/02/VT-Green2-1170x700.jpg",
-  "alt": "Dvorac Pejačević u Virovitici, ružičastog pročelja, sa sunčanim panelima na oba krila krova",
-  "napomena": "Vijest 7. 2. 2024. ne potpisuje fotografiju; zgrada je prepoznata kao dvorac [PROVJERITI: dvorac ili palača]. Na dnu kadra vide se sjene fotografa: rezati prema gore (object-position: 50% 20%)."
+  "url": "img/video/virovitica-dvorac-pejacevic.jpg",
+  "alt": "Dvorac Pejačević u Virovitici iz zraka, sa sunčanim panelima na oba krila krova, usred perivoja",
+  "potpis": "Dvorac Pejačević, Virovitica: 51,75 kWp",
+  "izvor_url": "https://www.youtube.com/watch?v=nGCTaWpc8_E"
  },
- "slike_dodatne": [
-  {
-   "url": "https://rea-sjever.hr/wp-content/uploads/2023/06/VT_1.jpg",
-   "alt": "Potpisivanje ugovora za izgradnju elektrana u Gradu Virovitici, 31. 5. 2023."
-  }
- ],
+ "slike_dodatne": [],
  "povezane": [
   "objedinjena-nabava-36-suncanih-elektrana",
-  "virovitica-putovnice-za-obnovu"
+  "bolnica-koprivnica-nova-kotlovnica"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/virovitica-postavlja-solarne-elektrane-na-zgrade-od-strateskog-znacaja/",
@@ -82,7 +82,44 @@
   "https://rea-sjever.hr/vijesti/u-velikoj-gorici-predstavljeni-projekti-one-sun-i-green-vtc/",
   "https://rea-sjever.hr/vijesti/u-virovitici-odrzan-sastanak-partnera-projekta-green-vtc/",
   "https://rea-sjever.hr/vijesti/u-varazdinu-odrzana-zavrsna-konferencija-projekata-one-sun-connecting-north-and-south-i-solar-roofs-for-green-virovitica/",
-  "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/"
+  "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/",
+  "https://www.youtube.com/watch?v=nGCTaWpc8_E",
+  "https://vijesti.hrt.hr/gospodarstvo/viroviticka-bolnica-pocela-trositi-struju-iz-vlastitih-solara-11540770",
+  "https://www.virkom.hr/2024/02/pustena-u-pogon-fotonaponska-elektrana-u-virkomu/"
  ],
- "napomena_interna": "Snaga i proizvodnja objavljene su različito: 700 kW i 797,09 MWh (stranica projekta), 750 kW i oko 800 MWh (lipanj 2023.), oko 740 kW i 800.000 kWh (veljača 2024.). Navedene su zadnje, kao procjena [PROVJERITI izvedeno stanje]. Vijest o izjavi ne imenuje gradonačelnika; ime je iz vijesti 7. 6. 2023. i 16. 4. 2024."
+ "napomena_interna": "Snage i proizvodnja iz natpisa u videu agencije (10. 6. 2024.; proizvodnja je „predviđena”): dvorac 51,75, bolnica 393,75, Virkom 194,6, palača 32,25, palača II 15,75 kWp; zbroj 688,1 kWp, 645 kW priključno, 735.501 kWh. U natpisima nema DV Cvrčak ni treće elektrane na palači [PROVJERITI njihovu snagu]. Ranije najave (700, 740 i 750 kW; oko 800 MWh) uklonjene su jer su planske. Natpis uz palaču namjerno ne navodi kWp: ne vidi se koja je od triju elektrana u kadru. Vijest o izjavi ne imenuje gradonačelnika; ime je iz vijesti 7. 6. 2023. i 16. 4. 2024.",
+ "galerija": [
+  {
+   "url": "img/video/virovitica-bolnica.jpg",
+   "zgrada": "Opća bolnica Virovitica",
+   "mjesto": "Virovitica",
+   "kwp": "393,75",
+   "potpis": "Opća bolnica Virovitica: 393,75 kWp",
+   "alt": "Zgrade Opće bolnice Virovitica iz zraka, s poljima sunčanih panela na više ravnih krovova",
+   "izvor_url": "https://www.youtube.com/watch?v=nGCTaWpc8_E"
+  },
+  {
+   "url": "img/video/virovitica-palaca-pejacevic.jpg",
+   "zgrada": "Palača Pejačević",
+   "mjesto": "Virovitica",
+   "kwp": null,
+   "potpis": "Palača Pejačević, Virovitica: tri elektrane",
+   "alt": "Sunčani paneli na krovu palače Pejačević u Virovitici, iznad dvorišta s arkadama",
+   "izvor_url": "https://www.youtube.com/watch?v=nGCTaWpc8_E"
+  },
+  {
+   "url": "img/video/virovitica-virkom.jpg",
+   "zgrada": "Virkom",
+   "mjesto": "Virovitica",
+   "kwp": "194,6",
+   "potpis": "Virkom, Virovitica: 194,6 kWp",
+   "alt": "Krovovi pogonskih zgrada Virkoma u Virovitici prekriveni sunčanim panelima, ispred njih službena vozila",
+   "izvor_url": "https://www.youtube.com/watch?v=nGCTaWpc8_E"
+  }
+ ],
+ "video": {
+  "url": "https://www.youtube.com/watch?v=nGCTaWpc8_E",
+  "naslov": "Virovitičke elektrane iz zraka",
+  "trajanje": "4:18"
+ }
 }

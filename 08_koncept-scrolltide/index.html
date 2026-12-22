@@ -162,7 +162,7 @@ html.lenis body {
   .m-hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.32); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .m-label { font: 600 15px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; letter-spacing: 0.01em; }
   .m-label.small { font-size: 12px; font-weight: 500; }
-  .m-label.hq { fill: var(--green); }
+  .m-label.hq { fill: #fff; }
 
   .hud { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem var(--pad); border-top: 1px solid var(--line-dark); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-2); z-index: 3; font-variant-numeric: tabular-nums; }
   .hud b { color: #fff; font-weight: 500; }
@@ -198,7 +198,7 @@ html.lenis body {
   .m-hr { fill: none; stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; }
   .m-city circle.dot { fill: #fff; stroke: var(--green); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
   .m-city text { font: 600 6.2px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 1.6px; stroke-linejoin: round; }
-  .m-city text.hq { fill: var(--green); }
+  .m-city text.hq { fill: #fff; }
   .pulse { fill: none; stroke: var(--green); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease) infinite; }
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
@@ -509,10 +509,10 @@ html.lenis body {
 </symbol></svg>
 <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
 
-<header class="nav" aria-label="Glavna navigacija">
+<header class="nav">
   <a class="brand" href="#top" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
   <div class="nav-right">
-    <ul class="nav-links">
+    <nav aria-label="Glavna navigacija"><ul class="nav-links">
       <li><a href="#za-koga">Za koga radimo</a></li>
       <li><a href="#usluge">Usluge</a></li>
       <li><a href="#ojn">Nabava energije</a></li>
@@ -522,7 +522,7 @@ html.lenis body {
       <li><a href="https://rea-sjever.hr/o-nama/">O nama</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
       <li><a href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></li>
-    </ul>
+    </ul></nav>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Izbornik</button>
   </div>
@@ -594,7 +594,7 @@ html.lenis body {
           </div>
         </div>
 
-        <div class="stats" data-stats aria-hidden="true">
+        <div class="stats" data-stats>
           <div><b>121</b><span>grad i općina s kojima surađujemo</span></div>
           <div><b>8</b><span>županija s kojima surađujemo</span></div>
           <div><b>230+</b><span>javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina</span></div>
@@ -689,7 +689,7 @@ html.lenis body {
         <div class="ojn__copy">
           <p class="eyebrow">Objedinjena javna nabava struje i plina</p>
           <h2 id="ojn-h">Više od 230 naručitelja. <span class="sub">Zajednički postupci umjesto mnogih pojedinačnih.</span></h2>
-          <p class="lead">Već gotovo deset godina kao središnje tijelo za javnu nabavu provodimo zajedničke postupke za gradove, općine, županije i javne ustanove iz cijele Hrvatske, od savjetovanja do sklapanja ugovora.</p>
+          <p class="lead">Od 2016. kao središnje tijelo za javnu nabavu provodimo zajedničke postupke za gradove, općine, županije i javne ustanove iz cijele Hrvatske, od savjetovanja do sklapanja ugovora.</p>
           <div class="ojn__step" aria-hidden="true">
             <span class="k">Korak <b data-o-n>1</b> / 5</span>
             <p class="h3" data-o-t>Ovlaštenje i dokumenti</p>
@@ -777,8 +777,8 @@ html.lenis body {
           <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/e-water/">E-WATER</a></b><span>Dizalice topline voda-voda i podzemne vode</span></td><td>Interreg Mađarska – Hrvatska</td><td>05/2026 – 04/2028</td><td><span class="role">Partner</span></td></tr>
           <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/indigenum/">INDIGENUM</a></b><span>Digitalna rješenja za energetsku učinkovitost na prekograničnom području</span></td><td>Interreg Slovenija – Hrvatska</td><td>03/2026 – 02/2028</td><td><span class="role">Partner</span></td></tr>
           <tr><td><b><a href="https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/">GeoBuilding</a></b><span>Plitka geotermalna energija u energetskoj obnovi zgrada</span></td><td>Interreg Mađarska – Hrvatska</td><td>09/2025 – 08/2029</td><td><span class="role">Partner</span></td></tr>
-          <tr><td><b>FACTORENO</b><span>Objedinjena energetska obnova zgrada</span></td><td>LIFE</td><td>početni sastanak 20. i 21. 10. 2026.</td><td><span class="role">Partner</span></td></tr>
-          <tr><td><b>SKILLSBOOST SEE</b><span>Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju</span></td><td>LIFE</td><td>početni sastanak 20. 10. 2026.</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b>FACTORENO</b><span>Objedinjena energetska obnova zgrada</span></td><td>LIFE</td><td>10/2026 – 09/2029</td><td><span class="role">Partner</span></td></tr>
+          <tr><td><b>SKILLSBOOST SEE</b><span>Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju</span></td><td>LIFE</td><td>09/2026 – 08/2029</td><td><span class="role">Partner</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -792,9 +792,9 @@ html.lenis body {
         <a class="pill pill--line" href="https://rea-sjever.hr/vijesti/" data-reveal style="--i:1">Sve novosti <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="news">
-        <a href="https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/" data-reveal><time datetime="2026-12-11">11. 12. 2026. · Projekt REDESIGN</time><h3>Održana završna konferencija projekta REDESIGN</h3><p>Konferencija u Zagrebu, 9. 12. 2026.: kako ubrzati obnovu javnih zgrada s najlošijim energetskim svojstvima i uvesti minimalne standarde (MEPS).</p></a>
-        <a href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/" data-reveal style="--i:1"><time datetime="2026-12-08">8. 12. 2026. · Za građane</time><h3>Do 600 €/kW sufinanciranja za ugrađenu sunčanu elektranu</h3><p>Fond za zaštitu okoliša i energetsku učinkovitost objavio je javni poziv EnU-5/26 za građane koji su elektranu već ugradili.</p></a>
-        <a href="https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/" data-reveal style="--i:2"><time datetime="2026-11-12">12. 11. 2026. · Za gradove i općine · zatvoreno</time><h3>Do 60.000 eura bespovratno iz instrumenta EUCF</h3><p>Prijave na 8. poziv Europskog instrumenta za gradove za investicijske koncepte energetskih projekata zaprimale su se do 21. prosinca 2026.</p></a>
+        <a href="https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/" data-reveal><time datetime="2026-12-22">22. 12. 2026. · Za općine · BauNOW</time><h3>Održan Investicijski forum općina središnje Podravine</h3><p>S Općinom Legrad okupili smo 15. 12. 2026. u Koprivnici predstavnike većine općina. Predstavljeni su financijski instrument iz projekta BauNOW i PITAI Legrad.</p></a>
+        <a href="https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/" data-reveal style="--i:1"><time datetime="2026-12-11">11. 12. 2026. · Projekt REDESIGN</time><h3>Održana završna konferencija projekta REDESIGN</h3><p>Konferencija u Zagrebu, 9. 12. 2026.: kako ubrzati obnovu javnih zgrada s najlošijim energetskim svojstvima i uvesti minimalne standarde (MEPS).</p></a>
+        <a href="https://rea-sjever.hr/vijesti/ostvarite-do-600e-kw-sufinanciranja-za-ugradenu-fotonaponsku-elektranu/" data-reveal style="--i:2"><time datetime="2026-12-08">8. 12. 2026. · Za građane</time><h3>Do 600 €/kW sufinanciranja za ugrađenu sunčanu elektranu</h3><p>Fond za zaštitu okoliša i energetsku učinkovitost objavio je javni poziv EnU-5/26 za građane koji su elektranu već ugradili.</p></a>
       </div>
     </div>
   </section>
@@ -999,7 +999,7 @@ html.lenis body {
     { e: 'S nama rade · cijela Hrvatska', t: 'Od Istre do Dubrovačko-neretvanske županije', b: 'Boja pokazuje s koliko usluga i projekata radimo u pojedinom gradu ili općini.' },
     { e: 'Županije', t: 'Županije s kojima surađujemo', b: zups.filter((z) => z.on).map((z) => z.n.replace(' županija', '')).join(' · ') },
   ];
-  const show = (el, o) => { const on = o > 0.05; el.style.opacity = String(o); el.style.pointerEvents = on ? 'auto' : 'none'; if (el.getAttribute('aria-hidden') !== String(!on)) el.setAttribute('aria-hidden', String(!on)); };
+  const show = (el, o) => { const on = o > 0.05; el.style.opacity = String(o); el.style.pointerEvents = on ? 'auto' : 'none'; if (el !== stats && el.getAttribute('aria-hidden') !== String(!on)) el.setAttribute('aria-hidden', String(!on)); };
   hero.addEventListener('focusin', () => { if (hero.classList.contains('is-off')) { if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); } });
   const paint = (u, k) => { if (!u.el || Math.abs(u.k - k) < 0.002) return; u.k = k; u.el.style.fill = k > 0.001 ? `rgb(127 190 65 / ${(0.035 + (ALPHA[u.c] - 0.035) * k).toFixed(3)})` : ''; };
   const setStep = (() => { let cur = -1; return (step) => { if (step === cur) return; cur = step; elE.textContent = STEPS[step].e; elT.textContent = STEPS[step].t; elB.textContent = STEPS[step].b; stepsEls.forEach((el, i) => el.classList.toggle('on', i <= step)); legend.style.visibility = step === 0 || step === 3 ? 'hidden' : ''; }; })();
@@ -1034,7 +1034,7 @@ html.lenis body {
     const st = ease(range(p, 0.78, 0.86));
     elB.style.opacity = String(1 - st); stepsWrap.style.opacity = String(1 - st);
     panel.style.translate = mobile() ? '' : `0 ${(-st * 16).toFixed(2)}vh`;
-    if (mobile()) mapbox.style.opacity = String(lerp(lerp(base, 1, ease(range(p, 0.04, 0.14))), 0.12, st));
+    if (mobile()) { mapbox.style.opacity = String(lerp(lerp(base, 1, ease(range(p, 0.04, 0.14))), 0.75, st)); mapbox.style.translate = `0 ${(-st * 23).toFixed(2)}svh`; mapbox.style.scale = String(1 - st * 0.3); }   // karta se podiže u prazan prostor iznad brojki
     show(stats, st);
     if (mobile() && innerHeight < 600) { show(panel, ease(range(p, 0.11, 0.17)) * (1 - st)); mapbox.style.opacity = String(Math.min(+mapbox.style.opacity, 0.3)); }   // nizak prozor (npr. zum 200 %): brojke zamjenjuju ploču, karta je prigušena da tekst ostane čitljiv
     stats.style.transform = `translate3d(0, ${((1 - st) * 3).toFixed(2)}vh, 0)`;

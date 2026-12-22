@@ -30,7 +30,7 @@
   "odlomci": [
    "Tržište struje i plina je nestabilno i ovisi o političkim i gospodarskim prilikama. Zato je nabava energenata za javne naručitelje složena, traje dugo i nosi financijski rizik.",
    "REA Sjever kao središnje tijelo za javnu nabavu okuplja naručitelje u jedan postupak i provodi ga u njihovo ime. Zakon o javnoj nabavi dopušta da naručitelj nabavi struju ili plin na temelju okvirnog sporazuma koji je sklopilo središnje tijelo.",
-   "Objedinjenu nabavu provodimo gotovo deset godina. Osim postupka javne nabave poznajemo i tržište energenata te sustav distribucije i opskrbe strujom i plinom."
+   "Objedinjenu nabavu provodimo od 2016. U 2025. u nabavi struje bilo je 212 naručitelja, a u nabavi plina 124. Isti naručitelj može nabavljati oba energenta, pa se ti brojevi ne zbrajaju. Osim postupka javne nabave poznajemo i tržište energenata te sustav distribucije i opskrbe strujom i plinom."
   ]
  },
  "dobivate": {
@@ -90,7 +90,7 @@
  },
  "brojka": {
   "v": "230+",
-  "t": "javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina"
+  "t": "javnih naručitelja kojima smo dosad proveli objedinjenu nabavu struje i plina"
  },
  "reference": {
   "naslov": "Za koga smo proveli nabavu",
@@ -270,10 +270,18 @@
   "https://www.objedinjenanabava.hr/",
   "02_strategija/sadrzaj/brojke-registar.md",
   "ulazi/interni-materijali/REA_Sjever_brosura_v3.pdf (POTVRDENO_iz_materijala.md)",
-  "08_koncept-scrolltide/izvor.html"
+  "08_koncept-scrolltide/izvor.html",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf (OJN od 2016.; 2025.: 212 i 124 naručitelja)",
+  "https://www.youtube.com/watch?v=1z_PF4fIYJQ"
  ],
  "otvoreno": [
   "Kada je sljedeći postupak za struju i za plin i do kada se naručitelj može uključiti (javni rok)?",
   "Smije li se objaviti cijena usluge ili način obračuna?"
+ ],
+ "poveznice": [
+  {
+   "naziv": "Snimka webinara: Dinamički sustav nabave (50:40)",
+   "url": "https://www.youtube.com/watch?v=1z_PF4fIYJQ"
+  }
  ]
 }

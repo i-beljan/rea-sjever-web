@@ -47,7 +47,7 @@
    },
    {
     "t": "Pilot-ulaganje u Varaždinu",
-    "d": "Dizalica topline voda-voda sa sunčanom elektranom na zgradi Dječjeg vrtića Aleja."
+    "d": "Dizalica topline voda-voda sa sunčanom elektranom na zgradi Dječjeg vrtića Aleja. Predviđena je i rekuperacija. REA Sjever izradila je projektni zadatak za nabavu glavnog strojarskog projekta."
    },
    {
     "t": "Pilot-ulaganje u Mohaču",
@@ -80,6 +80,7 @@
  "izvori": [
   "https://rea-sjever.hr/projekti/aktualni-projekti/e-water/",
   "https://rea-sjever.hr/vijesti/u-mohacu-odrzan-pocetni-sastanak-partnera-projekta-e-water/",
-  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_e-water.txt"
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_e-water.txt",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf"
  ]
 }

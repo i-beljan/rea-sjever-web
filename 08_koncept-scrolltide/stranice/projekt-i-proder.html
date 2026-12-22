@@ -164,7 +164,7 @@ html.lenis body {
   .m-hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.32); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .m-label { font: 600 15px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; letter-spacing: 0.01em; }
   .m-label.small { font-size: 12px; font-weight: 500; }
-  .m-label.hq { fill: var(--green); }
+  .m-label.hq { fill: #fff; }
 
   .hud { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem var(--pad); border-top: 1px solid var(--line-dark); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-2); z-index: 3; font-variant-numeric: tabular-nums; }
   .hud b { color: #fff; font-weight: 500; }
@@ -200,7 +200,7 @@ html.lenis body {
   .m-hr { fill: none; stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; }
   .m-city circle.dot { fill: #fff; stroke: var(--green); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
   .m-city text { font: 600 6.2px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 1.6px; stroke-linejoin: round; }
-  .m-city text.hq { fill: var(--green); }
+  .m-city text.hq { fill: #fff; }
   .pulse { fill: none; stroke: var(--green); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease) infinite; }
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
@@ -537,7 +537,7 @@ html.lenis body {
   .rel a:hover, .rel a:focus-visible { background: #dcd7ca; }
   .rel .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
   .rel b { font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue); }
-  .rel b::after { content: ' →'; }
+  .rel b .nw::after, .obt td.u a .nw::after { content: ' →'; } .nw { white-space: nowrap; }
   @media (max-width: 860px) { .rel { grid-template-columns: 1fr; } .rel a { min-height: 0; } }
 
   /* pregled usluga: lijevo naslov skupine stoji, desno prolaze usluge */
@@ -569,6 +569,33 @@ html.lenis body {
   .contact .who-p + .who-p { margin-top: 1rem; }
   .ojn-wrap .stage.ojn { margin-bottom: 0; }
 
+  /* krug 3: sitni popravci */
+  .refs-u { display: block; margin-top: 0.7rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
+  .refs-more summary { gap: 0.45em; }
+  .steps-grid .stick p.eyebrow { color: var(--green-ink); margin: 0 0 1.2rem; max-width: none; }
+  .vals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem clamp(2rem, 6vw, 6rem); font-size: clamp(1.8rem, 3.6vw, 3.2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--blue); }
+  @media (min-width: 761px) { .ptable--proj th:nth-child(3), .ptable--proj td:nth-child(3) { width: 15.5rem; } .ptable--proj th:nth-child(2), .ptable--proj td:nth-child(2) { width: 12rem; } .ptable--proj th:nth-child(4), .ptable--proj td:nth-child(4) { width: 10rem; } }
+  @media (min-width: 1000px) { .plist--2 { columns: 2; column-gap: clamp(2rem, 5vw, 5rem); border-top: 0; } }
+  .links-row .pill--line:hover, .links-row .pill--line:focus-visible { background: var(--text); color: #fff; box-shadow: none; }
+  .svc-list .tag, .tasks-grid .tag { font-style: normal; }
+  @media (max-width: 960px) {
+    .obt thead { display: none; } .obt tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); } .obt td { display: block; border: 0; padding: 0.15rem 0; }
+    .obt td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .obt td[data-l]:first-child::before { display: none; }
+  }
+  /* gdje je projekt sada */
+  .tline { background: var(--ink); color: var(--on-dark); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .tline .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 2rem; border-top: 1px solid var(--line-dark); padding-top: 1.6rem; }
+  .tline h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.03em; } .tline .top p { margin: 0; color: var(--on-dark-2); }
+  .tline .top b { color: #fff; font-weight: 600; }
+  .tline .bar { position: relative; height: 3.4rem; margin-top: 1.4rem; }
+  .tline .bar i { position: absolute; top: 0.6rem; height: 4px; border-radius: 4px; background: rgb(238 242 245 / 0.18); } .tline .bar i.done { background: var(--green); }
+  .tline .bar i.after { background: repeating-linear-gradient(90deg, rgb(238 242 245 / 0.45) 0 5px, transparent 5px 11px); height: 2px; top: 0.68rem; }
+  .tline .bar u { position: absolute; top: 0.72rem; width: 13px; height: 13px; margin: -6px 0 0 -6px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); text-decoration: none; }
+  .tline .bar u.now { background: var(--green); width: 17px; height: 17px; margin: -8px 0 0 -8px; }
+  .tline .bar span { position: absolute; top: 1.7rem; font-size: 0.86rem; color: var(--on-dark-2); white-space: nowrap; } .tline .bar span.r { transform: translateX(-100%); } .tline .bar span.c { transform: translateX(-50%); color: var(--green); font-weight: 600; }
+  .tline ol { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem clamp(1.2rem, 2.5vw, 2.4rem); }
+  .tline li { border-top: 1px solid var(--line-dark); padding-top: 0.8rem; } .tline li time { display: block; font-size: 0.88rem; color: var(--green); } .tline li a { display: inline-block; margin-top: 0.2rem; line-height: 1.35; color: #fff; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgb(238 242 245 / 0.45); } .tline li a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 700px) { .tline ol { position: relative; grid-template-columns: 1fr; gap: 0; padding-left: 1.6rem; } .tline ol::before { content: ''; position: absolute; left: 5px; top: 1rem; bottom: 1.2rem; width: 2px; background: rgb(238 242 245 / 0.25); } .tline li { position: relative; border: 0; padding: 0.6rem 0; } .tline li::before { content: ''; position: absolute; left: -1.6rem; top: 0.95rem; width: 12px; height: 12px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); } .tline li a { padding: 0.2rem 0; } }
   .facts .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .facts .minis div { padding: 0.9rem 0; border-bottom: 1px solid var(--line-dark); }
   .facts .minis b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; letter-spacing: -0.04em; color: var(--green); }
@@ -753,10 +780,10 @@ html.lenis body {
 <path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 620.339844 328.839844 L 618.253906 332.648438 C 617.644531 332.253906 616.960938 332.039062 616.097656 332.039062 C 613.472656 332.039062 612.179688 333.65625 612.179688 337 L 612.179688 345.914062 L 607.863281 345.914062 L 607.863281 328.191406 L 612.214844 328.191406 L 612.214844 331.210938 C 612.96875 329.019531 614.945312 327.832031 616.960938 327.832031 C 618.144531 327.832031 619.191406 328.117188 620.339844 328.839844 "/>
 </symbol></svg>
 <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
-<header class="nav" aria-label="Glavna navigacija">
+<header class="nav">
   <a class="brand" href="index.html" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
   <div class="nav-right">
-    <ul class="nav-links">
+    <nav aria-label="Glavna navigacija"><ul class="nav-links">
       <li><a href="index.html#za-koga">Za koga radimo</a></li>
       <li><a href="usluge.html">Usluge</a></li>
       <li><a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html">Nabava energije</a></li>
@@ -766,7 +793,7 @@ html.lenis body {
       <li><a href="o-nama.html">O nama</a></li>
       <li><a href="kontakt.html">Kontakt</a></li>
       <li><a href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></li>
-    </ul>
+    </ul></nav>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Izbornik</button>
   </div>
@@ -804,7 +831,14 @@ html.lenis body {
         <p class="lead">Kako gradovi i općine u pograničnom području Hrvatske i Slovenije mogu prepoznati i smanjiti energetsko siromaštvo kućanstava.</p>
         
       </div>
-      <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Slovenija – Hrvatska 2021. – 2027.</dd></div><div><dt>Trajanje</dt><dd>travanj 2024. – ožujak 2026.</dd></div><div><dt>Status</dt><dd>Završen</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Međimurska energetska agencija – MENEA</dd></div></dl></aside>
+      <aside class="facts" aria-label="Ukratko"><dl><div><dt>Program</dt><dd>Interreg Slovenija – Hrvatska 2021. – 2027.</dd></div><div><dt>Trajanje</dt><dd>travanj 2024. – lipanj 2026.</dd></div><div><dt>Status</dt><dd>Završen</dd></div><div><dt>Uloga REA Sjever</dt><dd>Partner</dd></div><div><dt>Vodeći partner</dt><dd>Međimurska energetska agencija – MENEA</dd></div></dl></aside>
+    </div>
+  </section>
+  <section class="tline dark" aria-labelledby="tl-h">
+    <div class="wrap">
+      <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p><b>Završen.</b> Trajao je 27 mjeseci.</p></div>
+      <div class="bar" aria-hidden="true"><i style="left:0;width:99.88%"></i><i class="done" style="left:0;width:99.88%"></i><i class="after" style="left:99.88%;width:0.12%"></i><u style="left:84.41%"></u><u style="left:87.82%"></u><u style="left:88.79%"></u><u style="left:100.00%"></u><span style="left:0">travanj 2024.</span><span class="r" style="left:99.88%">lipanj 2026.</span></div>
+      <ol aria-label="Vijesti o projektu, od starije prema novijoj"><li><time datetime="2026-02-23">23. 2. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-varazdinu-odrzan-regionalni-dogadaj-projekta-i-proder/" rel="noopener">Regionalni događaj u Varaždinu</a></li><li><time datetime="2026-03-23">23. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/" rel="noopener">Testiranje modela tehničke pomoći</a></li><li><time datetime="2026-03-31">31. 3. 2026.</time><a href="https://rea-sjever.hr/vijesti/u-okviru-projekta-i-proder-izraden-dokument-definiranje-dionika-i-odgovornosti/" rel="noopener">Definiranje dionika i odgovornosti</a></li><li><time datetime="2026-07-01">1. 7. 2026.</time><a href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-razvijena-dva-dokumenta-usmjerena-na-poticanje-suradnje-dionika-povezanih-s-energetskim-siromastvom-u-pogranicnom-podrucju-hrvatske-i-slovenije/" rel="noopener">Dva dokumenta o suradnji dionika</a></li></ol>
     </div>
   </section>
   <section class="scene" data-scene="projekt-i-proder" aria-labelledby="sc-projekt-i-proder-h" style="--n:4">
@@ -822,7 +856,7 @@ html.lenis body {
   </section>
   <section class="s" aria-labelledby="cilj-h">
     <div class="wrap split">
-      <div data-reveal><p class="eyebrow">Cilj projekta</p><h2 id="cilj-h">Cilj projekta</h2></div>
+      <div data-reveal><p class="eyebrow">Zašto</p><h2 id="cilj-h">Cilj projekta</h2></div>
       <div class="prose" data-reveal style="--i:1"><p>I-PRODER jača znanje i kompetencije donositelja odluka i potiče ih na djelovanje protiv energetskog siromaštva u kućanstvima.</p><p>Mjere se temelje na preporukama iz usporedne analize stanja i na energetskim pregledima kućanstava.</p></div>
     </div>
   </section>
@@ -844,11 +878,10 @@ html.lenis body {
       <ul class="plist cols" data-reveal><li><b>Međimurska energetska agencija – MENEA</b><span>Hrvatska</span></li><li><b>Lokalna energetska agentura Spodnje Podravje</b><span>Slovenija</span></li><li><b>Lokalna energetska agencija za Pomurje</b><span>Slovenija</span></li></ul>
     </div>
   </section>
-  <section class="s" style="padding-top:0"><div class="wrap"><div class="links-row" data-reveal><a class="pill pill--line" href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-razvijena-dva-dokumenta-usmjerena-na-poticanje-suradnje-dionika-povezanih-s-energetskim-siromastvom-u-pogranicnom-podrucju-hrvatske-i-slovenije/" rel="noopener">Dva dokumenta o suradnji dionika (vijest 1. 7. 2026.) <span class="arr" aria-hidden="true">↗</span></a><a class="pill pill--line" href="https://rea-sjever.hr/vijesti/u-okviru-projekta-i-proder-izraden-dokument-definiranje-dionika-i-odgovornosti/" rel="noopener">Definiranje dionika i odgovornosti (vijest 31. 3. 2026.) <span class="arr" aria-hidden="true">↗</span></a><a class="pill pill--line" href="https://rea-sjever.hr/vijesti/kroz-projekt-i-proder-izradeno-izvjesce-o-rezultatima-testiranja-modela-tehnicke-pomoci/" rel="noopener">Testiranje modela tehničke pomoći (vijest 23. 3. 2026.) <span class="arr" aria-hidden="true">↗</span></a><a class="pill pill--line" href="https://rea-sjever.hr/vijesti/u-varazdinu-odrzan-regionalni-dogadaj-projekta-i-proder/" rel="noopener">Regionalni događaj u Varaždinu (vijest 23. 2. 2026.) <span class="arr" aria-hidden="true">↗</span></a></div></div></section>
   <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="rel"><a href="projekt-cross-ev.html" data-reveal style="--i:0"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b>CROSS-EV</b></a><a href="projekt-redesign.html" data-reveal style="--i:1"><span class="k">EUKI – Europska klimatska inicijativa</span><b>REDESIGN</b></a><a href="projekt-e-water.html" data-reveal style="--i:2"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b>E-WATER</b></a></div>
+      <div class="rel"><a href="projekt-cross-ev.html" data-reveal style="--i:0"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">CROSS-EV</span></b></a><a href="projekt-redesign.html" data-reveal style="--i:1"><span class="k">EUKI – Europska klimatska inicijativa</span><b><span class="nw">REDESIGN</span></b></a><a href="projekt-e-water.html" data-reveal style="--i:2"><span class="k">Interreg Mađarska – Hrvatska 2021. – 2027.</span><b><span class="nw">E-WATER</span></b></a></div>
     </div>
   </section>
   <section class="contact dark" id="kontakt" aria-labelledby="kontakt-h">

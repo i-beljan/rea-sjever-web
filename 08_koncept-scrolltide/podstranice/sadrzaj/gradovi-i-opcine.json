@@ -143,7 +143,7 @@
   },
   {
    "v": "230+",
-   "t": "javnih naručitelja u objedinjenoj nabavi struje i plina"
+   "t": "javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina"
   },
   {
    "v": "23",
@@ -196,6 +196,11 @@
    "naziv": "OJN platforma",
    "opis": "Stranica objedinjene nabave struje i plina: opis usluge, reference i kontakt.",
    "url": "https://www.objedinjenanabava.hr/"
+  },
+  {
+   "naziv": "Webinar: Dinamički sustav nabave",
+   "opis": "Snimka našeg webinara na YouTubeu (50:40).",
+   "url": "https://www.youtube.com/watch?v=1z_PF4fIYJQ"
   }
  ],
  "usluge": [
@@ -242,7 +247,9 @@
   "08_koncept-scrolltide/podstranice/sadrzaj/*.json (usluge, provjereni propisi)",
   "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_12_155_2318.html (ZEU: čl. 10. t. 16, čl. 14, 17, 18, 22)",
   "https://rea-sjever.hr/vijesti/gradovi-i-opcine-iskoristite-bespovratna-sredstva-u-iznosu-od-60-000-eura-iz-instrumenta-eucf/",
-  "ulazi/interni-materijali/navodi-narucitelja.md (opći kontakt za općine)"
+  "ulazi/interni-materijali/navodi-narucitelja.md (opći kontakt za općine)",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf",
+  "https://www.youtube.com/watch?v=1z_PF4fIYJQ"
  ],
  "otvoreno": [
   "Smijemo li uz usluge navesti tko ih plaća (grad ili općina koja naruči) i vrijedi li to i za gradove osnivače?",

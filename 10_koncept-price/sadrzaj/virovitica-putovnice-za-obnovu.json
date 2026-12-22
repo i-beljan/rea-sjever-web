@@ -42,12 +42,12 @@
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Grad je predstavio obnovu OŠ Vladimir Nazor,",
-    "tekst": "jednu od najvećih investicija u školstvo grada, vrijednu gotovo tri milijuna eura (Forum energetske obnove, 30. 6. 2026.)."
+    "istaknuto": "Obnova OŠ Vladimir Nazor završena je u svibnju 2026.",
+    "tekst": "Projekt vrijedan gotovo tri milijuna eura prijavili su Grad i Razvojna agencija VTA. Projektom je predviđeno 82 % manje toplinske energije. Mi smo za tu školu 2025. izradili smjernice."
    },
    {
     "istaknuto": "Osnova za buduće projekte obnove:",
-    "tekst": "izrađeni planovi i putovnice ostaju gradu za pripremu radova."
+    "tekst": "planovi i putovnice ostaju Gradu za pripremu radova na ostalim zgradama."
    },
    {
     "istaknuto": "Smjernice su javno objavljene",
@@ -84,8 +84,10 @@
   "https://rea-sjever.hr/vijesti/odrzana-zavrsna-konferencija-projekta-redesign/",
   "https://rea-sjever.hr/vijesti/rea-sjever-na-zavrsnoj-konferenciji-projekta-our-cee-u-bukurestu/",
   "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-virovitica-u-krakowu-na-konferenciji-o-energetskim-obnovama-zgrada-javne-namjene/",
+  "https://radioportal.hr/jedna-od-najvecih-investicija-u-skolstvo-grada-zavrsena-energetska-obnova-os-vladimir-nazor-vrijedna-gotovo-3-milijuna-eura/",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf",
   "08_koncept-scrolltide/podstranice/sadrzaj/projekt-redesign.json",
   "08_koncept-scrolltide/podstranice/sadrzaj/projekt-our-cee.json"
  ],
- "napomena_interna": "OŠ Vladimir Nazor: vijest od 7. 7. 2026. kaže da je Grad na Forumu predstavio energetsku obnovu škole vrijednu gotovo tri milijuna eura. Ne kaže da je obnova rađena prema smjernicama iz projekta OUR-CEE ni jesu li radovi dovršeni [PROVJERITI kod Grada Virovitice: status radova i veza sa smjernicama]."
+ "napomena_interna": "OŠ Vladimir Nazor: završetak prema RadioPortalu 27. 5. 2026. (prenosi objavu Grada Virovitice). Tekst spominje „26. lipnja”, vjerojatno tipfeler za 26. svibnja. 82,13 % toplinske i 79,07 % primarne energije projektne su vrijednosti, ne izmjerene. Nijedan izvor ne povezuje obnovu sa smjernicama iz projekta OUR-CEE, pa priča to i ne tvrdi [PROVJERITI kod Grada]. Izrada smjernica za školu i postojeću zgradu Glazbene škole: izvješće agencije za 2025."
 }

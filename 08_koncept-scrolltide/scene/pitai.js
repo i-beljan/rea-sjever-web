@@ -9,6 +9,8 @@ function (p, svg, U) {
   show('a1', 0.26, 0.34);
   const src = b('a1').querySelector('.pt-src'); src.style.fill = p > 0.5 && p < 0.76 ? '#7FBE41' : '';
   show('q2', 0.55, 0.62); show('a2', 0.64, 0.72);
+  // mobitel: isti razgovor u većem tekstu, jedno pitanje po ekranu
+  const swap = smooth(range(p, 0.55, 0.6)); show('q1m', 0.02, 0.1); show('a1m', 0.26, 0.34); if (swap > 0) ['q1m', 'a1m'].forEach((k) => { b(k).style.opacity = 1 - swap; }); show('q2m', 0.6, 0.66); show('a2m', 0.68, 0.75);
   const L = ['HR', 'HU', 'EN'], li = p < 0.76 ? 0 : Math.min(2, Math.floor((p - 0.76) / 0.08));
   svg.querySelectorAll('[data-lang]').forEach((g, i) => g.classList.toggle('on', i === li));
 }

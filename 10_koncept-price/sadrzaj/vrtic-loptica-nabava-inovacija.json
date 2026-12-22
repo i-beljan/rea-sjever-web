@@ -3,7 +3,7 @@
  "naslov": "Koprivnica je obnovila vrtić Loptica za manje od pola cijene nove zgrade",
  "kratki_naziv": "Obnova vrtića Loptica",
  "kratko": "Umjesto rušenja stare montažne zgrade Grad je proveo prvu javnu nabavu inovacija u Hrvatskoj i za nju dobio europsku nagradu.",
- "sto_smo_napravili": "s Gradom smo pripremili nabavu: procijenili potrebe, javno objavili ciljeve i organizirali radionicu za moguće ponuditelje.",
+ "sto_smo_napravili": "vodili smo projekt i s Gradom pripremili nabavu: procijenili potrebe, objavili ciljeve i okupili moguće ponuditelje.",
  "naručitelj": "Grad Koprivnica",
  "sektor": "Gradovi i općine",
  "usluga": "projekti",
@@ -32,7 +32,7 @@
   "podnaslov": "Najprije razgovor s tržištem",
   "odlomci": [
    "Grad Koprivnica i REA Sjever pripremili su nabavu u projektu Prominent MED (Interreg Mediteran). Agencija je procijenila potrebe, javno objavila ciljeve i organizirala radionicu za moguće ponuditelje.",
-   "Uz energetsku obnovu rekonstruirani su vodovod i kanalizacija, kupaonice, dječje sobe i zajednički prostori."
+   "Obnovljeni su pročelje, prozori i strop, a vrtić je dobio rekuperaciju, LED rasvjetu i sunčanu elektranu. Uređeni su i vodovod, kupaonice i dječje sobe."
   ],
   "natuknice": [
    "Otvoreno savjetovanje s tržištem prije postupka",
@@ -44,12 +44,12 @@
   "podnaslov": "Rezultati",
   "natuknice": [
    {
-    "istaknuto": "Obnova za manje od 500 € po m²,",
-    "tekst": "uz 66 % manje primarne energije i emisija CO₂ (objavljeni dugoročni učinak)."
+    "istaknuto": "Oko 400.000 € s PDV-om, manje od 500 € po m²:",
+    "tekst": "54 % iz programa Interreg MED, 46 % od Grada Koprivnice."
    },
    {
     "istaknuto": "Zgrada od 820 m² nije srušena,",
-    "tekst": "pa je izbjegnuto zbrinjavanje cijele zgrade."
+    "tekst": "a objavljeni dugoročni učinak je i 66 % manje primarne energije i emisija CO₂."
    },
    {
     "istaknuto": "Dvije nagrade:",
@@ -68,19 +68,44 @@
   "izvor_url": "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-koprivnica-dobitnici-prestizne-europske-nagrade-procura-awards/"
  },
  "slika": {
-  "url": "https://rea-sjever.hr/wp-content/uploads/2020/10/FB-LIn_combination_photo-ProcuraAward.jpg",
-  "alt": "Kolaž: priznanje Procura+ Awards 2020 za Grad Koprivnicu i tim s nagradom",
-  "napomena": "Kolaž s tekstom, a ne fotografija zgrade; na rea-sjever.hr nema objavljene fotografije obnovljenog vrtića [PROVJERITI: fotografija zgrade nakon obnove od Grada ili agencije]."
+  "url": "img/video/loptica-prije-poslije.jpg",
+  "alt": "Prije i poslije obnove: lijevo staro pročelje i dvorište vrtića Loptica, desno obnovljeno",
+  "potpis": "Prije i poslije obnove",
+  "autor": "© REA Sjever",
+  "izvor_url": "https://fedarene.org/best-practice/extensive-energy-transformation-of-a-prefabricated-kindergarten-building-using-public-procurement-of-innovation/"
  },
  "slike_dodatne": [],
  "povezane": [
-  "virovitica-putovnice-za-obnovu",
-  "objedinjena-nabava-36-suncanih-elektrana"
+  "bolnica-koprivnica-nova-kotlovnica",
+  "virovitica-putovnice-za-obnovu"
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/rea-sjever-i-grad-koprivnica-dobitnici-prestizne-europske-nagrade-procura-awards/",
   "https://rea-sjever.hr/projekti/prominent-med/",
   "https://rea-sjever.hr/vijesti/grad-koprivnica-i-rea-sjever-zapoceli-provedbu-projekta-prominent-med/",
-  "https://rea-sjever.hr/vijesti/rea-sjever-prenijela-misiji-oecd-a-iskustva-iz-nabave-inovacija/"
- ]
+  "https://rea-sjever.hr/vijesti/rea-sjever-prenijela-misiji-oecd-a-iskustva-iz-nabave-inovacija/",
+  "https://oneplace.fbk.eu/energy-efficient-cities/module/koprivnica-2/",
+  "https://fedarene.org/best-practice/extensive-energy-transformation-of-a-prefabricated-kindergarten-building-using-public-procurement-of-innovation/"
+ ],
+ "galerija": [
+  {
+   "url": "img/video/loptica-ulaz.jpg",
+   "zgrada": "Dječji vrtić Loptica",
+   "mjesto": "Koprivnica",
+   "potpis": "Ulaz nakon obnove",
+   "alt": "Obnovljeno sivo pročelje vrtića Loptica sa zelenom nadstrešnicom iznad ulaza",
+   "autor": "© REA Sjever",
+   "izvor_url": "https://oneplace.fbk.eu/energy-efficient-cities/module/koprivnica-2/"
+  },
+  {
+   "url": "img/video/loptica-soba.jpg",
+   "zgrada": "Dječji vrtić Loptica",
+   "mjesto": "Koprivnica",
+   "potpis": "Dječja soba nakon obnove",
+   "alt": "Svijetla dječja soba u obnovljenom vrtiću Loptica, s policama, igračkama i velikim prozorom",
+   "autor": "© REA Sjever",
+   "izvor_url": "https://oneplace.fbk.eu/energy-efficient-cities/module/koprivnica-2/"
+  }
+ ],
+ "napomena_interna": "Sukob izvora: list dobre prakse (OnePlace) navodi 67 % manje topline i 850 m², a nagrađeni i više puta objavljeni podatak je 61 % i 820 m²; zadržan je drugi. Ukupni trošak i omjer 54/46 % su iz lista dobre prakse; ugovor o radovima iz travnja 2019. glasio je na 2.765.205 kn s PDV-om (koprivnica.hr). Raniju sliku (tim s nagradom Procura+) može se vratiti kao dodatnu."
 }

@@ -68,24 +68,24 @@
    "trajanje": "rujan 2025. – kolovoz 2029.",
    "uloga": "Partner",
    "status": "U tijeku",
-   "sazetak": "Plitka geotermalna energija u obnovi javnih zgrada: karta lokacija, dokumentacija za 16 zgrada i tri pokazna sustava grijanja i hlađenja."
+   "sazetak": "Plitka geotermalna energija u obnovi javnih zgrada: karta lokacija, dokumentacija za 16 zgrada i tri pokazna sustava grijanja i hlađenja. U Koprivnici je predviđena dizalica topline za Dječji vrtić Crvenkapica."
   },
   {
    "naziv": "FACTORENO",
    "program": "LIFE",
-   "trajanje": "početni sastanak 20. i 21. 10. 2026.",
+   "trajanje": "listopad 2026. – rujan 2029.",
    "uloga": "Partner",
    "status": "U tijeku",
-   "sazetak": "Objedinjena energetska obnova zgrada. Istražujemo ima li građevinski sektor u sjevernoj Hrvatskoj dovoljno kapaciteta za takve obnove i što ih koči."
+   "sazetak": "Objedinjena energetska obnova zgrada. REA Sjever je regionalni koordinator za sjevernu Hrvatsku, a gradovi Koprivnica i Virovitica krajnji su korisnici."
   },
   {
    "naziv": "SKILLSBOOST SEE",
    "puni_naziv": "Empowering Southeast Europe’s Construction Sector Workforce for Clean Energy Transition",
    "program": "LIFE",
-   "trajanje": "početni sastanak 20. 10. 2026.",
+   "trajanje": "rujan 2026. – kolovoz 2029.",
    "uloga": "Partner",
    "status": "U tijeku",
-   "sazetak": "Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju. Sudjeluju partneri iz Bugarske, Hrvatske, Rumunjske i Grčke."
+   "sazetak": "Vještine radnika u građevinarstvu jugoistočne Europe za čistu energetsku tranziciju. Hrvatski partneri uz nas su Građevinski fakultet u Zagrebu i Hrvatska obrtnička komora."
   },
   {
    "slug": "baunow",
@@ -112,7 +112,7 @@
    "naziv": "OUR-CEE",
    "puni_naziv": "Overcoming Underperforming Renovations in Central and Eastern Europe",
    "program": "EUKI",
-   "trajanje": "prosinac 2023. – ožujak 2026.",
+   "trajanje": "prosinac 2023. – rujan 2026.",
    "uloga": "Partner",
    "status": "Završen",
    "sazetak": "Zašto obnovljene javne zgrade troše više energije od projektiranog i kako to izbjeći."
@@ -122,7 +122,7 @@
    "naziv": "I-PRODER",
    "puni_naziv": "Izazovi za sprječavanje i suzbijanje energetskog siromaštva",
    "program": "Interreg Slovenija – Hrvatska",
-   "trajanje": "travanj 2024. – ožujak 2026.",
+   "trajanje": "travanj 2024. – lipanj 2026.",
    "uloga": "Partner",
    "status": "Završen",
    "sazetak": "Energetski pregledi kućanstava, model tehničke pomoći i akcijski plan za suzbijanje energetskog siromaštva u pograničnom području."
@@ -162,14 +162,14 @@
   },
   {
    "naziv": "Solar Roofs for Green Virovitica",
-   "sazetak": "Sedam pilot-projekata fotonaponskih elektrana na javnim zgradama Grada Virovitice, ukupne snage oko 740 kW (podatak iz veljače 2024.; u opisu projekta 700 kW).",
+   "sazetak": "Sedam fotonaponskih elektrana na javnim zgradama u Virovitici. Pet za koje je objavljena snaga ima ukupno 688 kWp.",
    "program": "EGP (EEA Grants)",
    "razdoblje": "lipanj 2022. – travanj 2024.",
    "url": "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/"
   },
   {
    "naziv": "One Sun Connecting North and South",
-   "sazetak": "Više električne energije iz sunca i jača suradnja hrvatskih i norveških organizacija.",
+   "sazetak": "29 fotonaponskih elektrana na javnim zgradama, ukupno 882 kWp, i suradnja hrvatskih i norveških organizacija.",
    "program": "EGP (EEA Grants)",
    "razdoblje": "lipanj 2022. – travanj 2024.",
    "url": "https://rea-sjever.hr/projekti/one-sun-connecting-north-and-south/"
@@ -265,9 +265,13 @@
   "08_koncept-scrolltide/podstranice/izvor-web/ostalo/category_projekti_provedeni-projekti.txt",
   "03_dizajn/predlosci/_izvor/build_2a.py (PROJ: program i trajanje provedenih projekata, prepisano sa stranica projekata)",
   "https://programme2014-20.interreg-central.eu/Content.Node/BOOSTEE-CE.html (BOOSTEE-CE: program i trajanje)",
-  "https://rea-sjever.hr/vijesti/u-briselu-odrzan-pocetni-sastanak-partnera-projekta-factoreno/ (30. 10. 2026.; razdoblje provedbe nije objavljeno)",
-  "https://rea-sjever.hr/vijesti/u-sofiji-odrzan-pocetni-sastanak-partnera-projekta-skillsboost-see/ (23. 10. 2026.; razdoblje provedbe nije objavljeno)",
-  "https://rea-sjever.hr/vijesti/u-virovitici-odrzan-sastanak-partnera-projekta-green-vtc/ (7. 2. 2024.: oko 740 kW)",
-  "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/ (700 kW)"
+  "https://rea-sjever.hr/vijesti/u-briselu-odrzan-pocetni-sastanak-partnera-projekta-factoreno/ (30. 10. 2026.)",
+  "https://rea-sjever.hr/vijesti/u-sofiji-odrzan-pocetni-sastanak-partnera-projekta-skillsboost-see/ (23. 10. 2026.)",
+  "https://rea-sjever.hr/projekti/solar-roofs-for-green-virovitica/ (700 kW)",
+  "https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE25-CET-FACTORENO-101295400/factoreno-renovation-ecosystems-integrating-one-stop-shop-services-and-industrialised-solutions-through-industrial-territorial-strategies (razdoblje)",
+  "https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE25-CET-SKILLSBOOST-SEE-101293959/skillsboost-see-empowering-southeast-europes-construction-sector-workforce-for-clean-energy-transition (razdoblje)",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf (FACTORENO: regionalni koordinator; trajanje OUR-CEE 34 i I-PRODER 27 mjeseci)",
+  "https://www.youtube.com/watch?v=nGCTaWpc8_E (688 kWp)",
+  "https://rea-sjever.hr/onesun/ (882 kWp)"
  ]
 }

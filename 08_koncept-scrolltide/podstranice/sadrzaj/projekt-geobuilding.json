@@ -51,7 +51,7 @@
    },
    {
     "t": "Pilot-ulaganja",
-    "d": "Geotermalno grijanje i hlađenje na tri javne zgrade (dvije u Hrvatskoj, jedna u Mađarskoj), uz mjere energetske obnove."
+    "d": "Geotermalno grijanje i hlađenje na tri javne zgrade (dvije u Hrvatskoj, jedna u Mađarskoj), uz mjere energetske obnove. U Koprivnici su predviđene dizalica topline voda-voda za Dječji vrtić Crvenkapica i sunčana elektrana na upravnoj zgradi Kampusa."
    },
    {
     "t": "Informiranje",
@@ -110,6 +110,7 @@
  "izvori": [
   "https://rea-sjever.hr/projekti/aktualni-projekti/geobuilding/",
   "https://rea-sjever.hr/vijesti/geobuilding-projekt-ucenici-srednjih-skola-iz-madarske-i-hrvatske-sudjelovali-naradionici-o-energetskoj-obnovi-zgrada-primjenom-geotermalne-energije/",
-  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_geobuilding.txt"
+  "08_koncept-scrolltide/podstranice/izvor-web/ostalo/projekt_geobuilding.txt",
+  "https://rea-sjever.hr/wp-content/uploads/2026/04/Spojeno-za-web.pdf"
  ]
 }

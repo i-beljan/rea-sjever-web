@@ -6,6 +6,13 @@
  "lead": "Javni pozivi za gradove, općine i građane, događaji i vijesti iz naših projekata.",
  "stavke": [
   {
+   "naslov": "Održan Investicijski forum općina središnje Podravine",
+   "datum": "2026-12-22",
+   "oznaka": "Za općine · BauNOW",
+   "sazetak": "S Općinom Legrad okupili smo 15. 12. 2026. u Koprivnici predstavnike većine općina središnje Podravine. Predstavljeni su financijski instrument iz projekta BauNOW i virtualni asistent PITAI Legrad.",
+   "url": "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/"
+  },
+  {
    "naslov": "Održana završna konferencija projekta REDESIGN",
    "datum": "2026-12-11",
    "oznaka": "Projekt REDESIGN",
@@ -76,13 +83,6 @@
    "url": "https://rea-sjever.hr/vijesti/u-sklopu-projekta-redesign-u-sisku-odrzan-drugi-trening-o-energetskoj-obnovi-zgrada-javne-namjene/"
   },
   {
-   "naslov": "Poziv na webinar Bioklimatski dizajn i osiguranje kvalitete izvedbe",
-   "datum": "2026-10-27",
-   "oznaka": "Projekt REDESIGN · održano",
-   "sazetak": "Webinar je održan 3. 11. 2026. na internetu. Poziv je bio upućen projektantima, inženjerima i predstavnicima gradova, općina i županija.",
-   "url": "https://rea-sjever.hr/vijesti/poziv-na-redesign-online-webinar-bioklimatski-dizajn-i-osiguranje-kvalitete-izvedbe/"
-  },
-  {
    "naslov": "U Sofiji održan početni sastanak partnera projekta SKILLSBOOST SEE",
    "datum": "2026-10-23",
    "oznaka": "Projekt SKILLSBOOST SEE",
@@ -94,6 +94,7 @@
   "https://rea-sjever.hr/novosti/",
   "08_koncept-scrolltide/podstranice/izvor-web/ostalo/novosti.txt",
   "08_koncept-scrolltide/podstranice/izvor-web/ostalo/category_vijesti.txt",
-  "tekstovi vijesti preko WordPress REST API-ja rea-sjever.hr, 17. 12. 2026."
+  "tekstovi vijesti preko WordPress REST API-ja rea-sjever.hr, 17. 12. 2026.",
+  "https://rea-sjever.hr/vijesti/rea-sjever-odrzala-investicijski-forum-opcina-sredisnje-podravine/"
  ]
 }

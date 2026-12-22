@@ -32,7 +32,7 @@
   "podnaslov": "Model nabave struje, primijenjen na elektrane",
   "odlomci": [
    "Agencija je na elektrane primijenila način rada iz objedinjene nabave električne energije: okupila je partnere s kojima je već surađivala i spojila njihove potrebe.",
-   "Tako je planirana snaga projekta One Sun narasla s početnih 350 kW na 830 kW. Njegova je godišnja proizvodnja 2022. procijenjena na 981,87 MWh."
+   "Tako je planirana snaga projekta One Sun narasla s početnih 350 kW na 830 kW."
   ],
   "natuknice": [
    "One Sun vodila je REA Sjever, a Solar Roofs for Green Virovitica Grad Virovitica",
@@ -43,6 +43,10 @@
  "rezultati": {
   "podnaslov": "Rezultati",
   "natuknice": [
+   {
+    "istaknuto": "882 kWp u 29 elektrana projekta One Sun,",
+    "tekst": "s projektiranom proizvodnjom od oko 982 MWh na godinu. Preostalih sedam elektrana je u Virovitici."
+   },
    {
     "istaknuto": "Znatno povoljnija cijena",
     "tekst": "nego pri ugovaranju pojedinačnih elektrana, prema izjavi Jurice Perka iz REA Sjever (ožujak 2023.)."
@@ -64,18 +68,17 @@
   "izvor_url": "https://rea-sjever.hr/vijesti/zapocelo-potpisivanje-ugovora-za-izgradnju-fotonaponskih-elektrana-koje-ce-se-graditi-od-istoka-do-juga-hrvatske/"
  },
  "slika": {
-  "url": "https://rea-sjever.hr/wp-content/uploads/2024/04/vz-konf1-scaled.jpg",
-  "alt": "Sudionici završne konferencije projekata One Sun i Solar Roofs for Green Virovitica ispred Geotehničkog fakulteta u Varaždinu, 10. 4. 2024.",
-  "napomena": "Nema objavljene fotografije same elektrane. Agencija je za završnu konferenciju izradila zračne snimke elektrana (vijest 16. 4. 2024.) [PROVJERITI: kadar iz tih snimki bio bi bolja naslovna slika]."
+  "url": "img/video/ludbreg-vrtic-radost.jpg",
+  "alt": "Dječji vrtić Radost u Ludbregu iz zraka, sa sunčanim panelima na oba krila crvenog krova",
+  "potpis": "Dječji vrtić Radost, Ludbreg: 16,2 kWp",
+  "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
  },
  "slike_dodatne": [
   {
-   "url": "https://rea-sjever.hr/wp-content/uploads/2023/06/Virovitica_GreenVTC_20230531.jpg",
-   "alt": "Potpisivanje ugovora za izgradnju sunčanih elektrana u Virovitici, 31. 5. 2023."
-  },
-  {
-   "url": "https://rea-sjever.hr/wp-content/uploads/2024/04/vz-knf3-1170x700.jpg",
-   "alt": "Završna konferencija projekata One Sun i Solar Roofs for Green Virovitica u Varaždinu"
+   "url": "img/video/krizevci-sportska-dvorana.jpg",
+   "alt": "Sportska dvorana u Križevcima iz zraka, sa šest polja sunčanih panela na krovu",
+   "potpis": "Sportska dvorana, Križevci: 108 kWp, najveća elektrana projekta One Sun",
+   "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
   }
  ],
  "povezane": [
@@ -84,6 +87,8 @@
  ],
  "izvori": [
   "https://rea-sjever.hr/vijesti/u-varazdinu-odrzana-zavrsna-konferencija-projekata-one-sun-connecting-north-and-south-i-solar-roofs-for-green-virovitica/",
+  "https://rea-sjever.hr/onesun/",
+  "https://www.youtube.com/watch?v=Fm0foqEjM5o",
   "https://rea-sjever.hr/vijesti/zapocelo-potpisivanje-ugovora-za-izgradnju-fotonaponskih-elektrana-koje-ce-se-graditi-od-istoka-do-juga-hrvatske/",
   "https://rea-sjever.hr/vijesti/potpisani-preostali-ugovori-za-izgradnju-elektrana-u-sklopu-projekta-one-sun-connecting-north-and-south/",
   "https://rea-sjever.hr/vijesti/predstavljen-je-projekt-one-sun-connecting-north-and-south-vrijedan-preko-milijun-eura/",
@@ -93,5 +98,48 @@
   "https://rea-sjever.hr/vijesti/potpisan-ugovor-o-postavljanju-fotonaponske-elektrane-na-djecji-vrtic-na-hvaru/",
   "https://rea-sjever.hr/vijesti/prednosti-i-iskustva-objedinjene-javne-nabave-predstavljene-na-medunarodnoj-konferenciji-o-javnoj-nabavi/"
  ],
- "napomena_interna": "Ukupna snaga nije navedena: vijest od 5. 7. 2023. navodi „više od 1,6 MWp”, a zbroj ostalih objavljenih vrijednosti daje 1,53 do 1,58 MW [PROVJERITI izvedenu snagu]."
+ "napomena_interna": "882 kWp, 792,8 kW priključne snage i 982.124 kWh/god. zbroj su svih 29 kartica na mikrostranici /onesun/ (provjereno 22. 12. 2026.); proizvodnja je projektirana, ne izmjerena. Natpisi u videu pokrivaju 28 elektrana (nedostaje jedna u Križevcima, „COOR”, 32,85 kWp). 830 kW je planirana snaga iz 2022./2023., zato se ne uspoređuje s 882 kWp. Zbroj za svih 36 elektrana ne navodimo: za dvije virovitičke nema objavljene snage, a vijest od 5. 7. 2023. navodi „više od 1,6 MWp” [PROVJERITI]. Kadrovi su iz videa agencije, 720p; za produkciju zatražiti izvorne snimke.",
+ "galerija": [
+  {
+   "url": "img/video/varazdin-dvorana-srednjoskolac.jpg",
+   "zgrada": "Sportska dvorana Srednjoškolac",
+   "mjesto": "Varaždin",
+   "kwp": "20,25",
+   "potpis": "Sportska dvorana Srednjoškolac, Varaždin: 20,25 kWp",
+   "alt": "Dva polja sunčanih panela na crijepu sportske dvorane Srednjoškolac u Varaždinu, snimljeno iz zraka",
+   "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
+  },
+  {
+   "url": "img/video/koprivnica-coor-podravsko-sunce.jpg",
+   "zgrada": "COOR Podravsko sunce",
+   "mjesto": "Koprivnica",
+   "kwp": "32,4",
+   "potpis": "COOR Podravsko sunce, Koprivnica: 32,4 kWp",
+   "alt": "Niz sunčanih panela na krovu ustanove COOR Podravsko sunce u Koprivnici, snimljeno iz zraka",
+   "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
+  },
+  {
+   "url": "img/video/krizevci-os-ljudevit-modec.jpg",
+   "zgrada": "OŠ Ljudevit Modec",
+   "mjesto": "Križevci",
+   "kwp": "61,2",
+   "potpis": "OŠ Ljudevit Modec, Križevci: 61,2 kWp",
+   "alt": "Sunčani paneli na zaobljenom krovu OŠ Ljudevit Modec u Križevcima, pogled odozgo",
+   "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
+  },
+  {
+   "url": "img/video/koprivnica-os-antun-nemcic.jpg",
+   "zgrada": "OŠ Antun Nemčić Gostovinski",
+   "mjesto": "Koprivnica",
+   "kwp": "30,6",
+   "potpis": "OŠ Antun Nemčić Gostovinski, Koprivnica: 30,6 kWp",
+   "alt": "Sunčani paneli na kosom krovu OŠ Antun Nemčić Gostovinski u Koprivnici, u pozadini grad",
+   "izvor_url": "https://www.youtube.com/watch?v=Fm0foqEjM5o"
+  }
+ ],
+ "video": {
+  "url": "https://www.youtube.com/watch?v=Fm0foqEjM5o",
+  "naslov": "Elektrane projekta One Sun iz zraka",
+  "trajanje": "6:09"
+ }
 }

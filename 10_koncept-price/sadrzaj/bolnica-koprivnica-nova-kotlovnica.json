@@ -1,0 +1,75 @@
+{
+ "slug": "bolnica-koprivnica-nova-kotlovnica",
+ "naslov": "Koprivnička bolnica ima novu kotlovnicu s trećinom prijašnje snage",
+ "kratki_naziv": "Nova kotlovnica bolnice",
+ "kratko": "Prevelike parne kotlove iz 1979. zamijenila su tri bloka kotlova: za paru, grijanje i toplu vodu.",
+ "sto_smo_napravili": "s bolnicom smo šest mjeseci pripremali ulaganje, a zatim smo projekt proveli kroz javnu nabavu i izvedbu.",
+ "naručitelj": "Opća bolnica „Dr. Tomislav Bardek” Koprivnica",
+ "sektor": "Javne ustanove",
+ "usluga": "javne-ustanove",
+ "razdoblje": "2016. – 2017.",
+ "izazov": {
+  "podnaslov": "Preveliki kotlovi, ograničen novac",
+  "odlomci": [
+   "Bolnica se oslanjala na parne kotlove iz 1979., ukupne snage 10,5 MW. Za njezine su potrebe bili preveliki.",
+   "Energetika nije glavni posao bolnice, a novac za ulaganje trebalo je osigurati. Izvođači uz to nisu bili pripremljeni na nabavu u kojoj ne odlučuje samo najniža cijena."
+  ]
+ },
+ "brojke": [
+  {
+   "v": "80.000 €",
+   "t": "uštede na energiji godišnje, prema investicijskom izračunu (projekcija)",
+   "t_kartica": "uštede godišnje (projekcija)",
+   "izvor": "https://keep.eu/api/project-attachment/34112/get_file (list dobre prakse projekta BOOSTEE-CE)"
+  },
+  {
+   "v": "44 %",
+   "t": "manje plina u tri ljetna mjeseca nakon obnove nego u prosjeku 2012. – 2016. (ostvareno)",
+   "t_kartica": "manje plina u tri ljetna mjeseca",
+   "izvor": "https://fedarene.org/?p=8780 (2018.); https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/generating-energy-savings-county-hospital-dr-t-bardek-hr-2023-04-18_en"
+  }
+ ],
+ "rjesenje": {
+  "podnaslov": "Povjerenje iz manjih projekata",
+  "odlomci": [
+   "Dugoročnu energetsku obnovu bolnice agencija je započela 2014. Nakon uspješnih zahvata, među njima obnove krova i solarnih kolektora za toplu vodu, bolnica nam je povjerila i kotlovnicu.",
+   "Umjesto jednog prevelikog sustava ugrađena su tri specijalizirana bloka kotlova. Svaki ima svoju zadaću: proizvodnju pare, grijanje ili toplu vodu."
+  ],
+  "natuknice": [
+   "Nova kotlovnica spojena je na postojeće solarne kolektore",
+   "Kondenzat iz parnog sustava vraća se i ponovno koristi",
+   "Redoviti sastanci i pripremljena rješenja olakšali su bolnici odluke"
+  ]
+ },
+ "rezultati": {
+  "podnaslov": "Rezultati",
+  "natuknice": [
+   {
+    "istaknuto": "3,5 MW umjesto 10,5 MW",
+    "tekst": "ukupne snage kotlova."
+   },
+   {
+    "istaknuto": "707.000 € iz vlastitih sredstava bolnice,",
+    "tekst": "bez potpora i kredita."
+   },
+   {
+    "istaknuto": "Povrat ulaganja za oko 10 godina,",
+    "tekst": "prema izračunu iz 2016. koji računa s uštedom od 80.000 € na godinu. Ostvarena godišnja ušteda nije objavljena."
+   },
+   {
+    "istaknuto": "Prva takva nabava u bolnici:",
+    "tekst": "ponude su ocijenjene prema kriteriju ekonomski najpovoljnije ponude, a ne samo prema cijeni."
+   }
+  ]
+ },
+ "povezane": [
+  "vrtic-loptica-nabava-inovacija",
+  "virovitica-sedam-suncanih-elektrana"
+ ],
+ "izvori": [
+  "https://keep.eu/api/project-attachment/34112/get_file",
+  "https://fedarene.org/?p=8780",
+  "https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/generating-energy-savings-county-hospital-dr-t-bardek-hr-2023-04-18_en"
+ ],
+ "napomena_interna": "80.000 € je planirana godišnja ušteda iz investicijskog izračuna, ne izmjeren rezultat. 44 % je usporedba potrošnje plina (kWh) u tri ljetna mjeseca, kad je radila samo proizvodnja pare i tople vode, s prosjekom 2012. – 2016.; ne smije se prikazati kao godišnja ušteda. Izvor uštedu veže uz obnovu kotlovnice, ali ne razdvaja učinak kolektora i ovojnice. Godina: list dobre prakse navodi radove 2016., Fedarene dovršetak u svibnju 2017. Povrat: list navodi 10 godina; 707.000 / (80.000 – 12.000 € godišnjih troškova pogona) = 10,4. Ukupno je u bolnicu u tri godine uloženo 920.000 € (Fedarene). Nema objavljene fotografije kotlovnice ni izjave, pa nema polja slika i izjava [PROVJERITI kod bolnice: ostvarena godišnja ušteda, fotografija, izjava]."
+}

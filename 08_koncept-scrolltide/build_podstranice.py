@@ -28,7 +28,13 @@ OJN = ORDER[0]
 pages = {s: json.loads((SAD / f'{s}.json').read_text(encoding='utf-8')) for s in ORDER if (SAD / f'{s}.json').exists()}
 overview = json.loads((SAD / 'usluge.json').read_text(encoding='utf-8')) if (SAD / 'usluge.json').exists() else None
 
-e = lambda s: H.escape(str(s or ''), quote=True)
+def e(s):       # tvrdi razmaci: „čl. 14.”, „NN 14/19”, „2021. – 2027.” ne lome se u dva reda
+    s = H.escape(str(s or ''), quote=True)
+    s = re.sub(r'\b(čl\.|st\.|t\.|NN) (?=\d)', '\\1\u00a0', s)
+    return re.sub(r'(\d{4}\.) ?– ?(?=\d{4}\.)', '\\1\u00a0–\u00a0', s)
+def nw(s):      # zadnja riječ i strelica ostaju zajedno
+    h, _, z = e(s).rpartition(' ')
+    return (h + ' ' if h else '') + f'<span class="nw">{z}</span>'
 def between(s, a, b):
     i = s.index(a); j = s.index(b, i); return s[i:j]
 
@@ -123,7 +129,7 @@ SUB_CSS = r"""
   .rel a:hover, .rel a:focus-visible { background: #dcd7ca; }
   .rel .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
   .rel b { font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue); }
-  .rel b::after { content: ' →'; }
+  .rel b .nw::after, .obt td.u a .nw::after { content: ' →'; } .nw { white-space: nowrap; }
   @media (max-width: 860px) { .rel { grid-template-columns: 1fr; } .rel a { min-height: 0; } }
 
   /* pregled usluga: lijevo naslov skupine stoji, desno prolaze usluge */
@@ -159,10 +165,10 @@ SUB_CSS = r"""
 # ---------- zajednički dijelovi ----------
 def nav(active):
     cur = lambda k: ' aria-current="page"' if k == active else ''
-    return f'''<header class="nav" aria-label="Glavna navigacija">
+    return f'''<header class="nav">
   <a class="brand" href="index.html" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
   <div class="nav-right">
-    <ul class="nav-links">
+    <nav aria-label="Glavna navigacija"><ul class="nav-links">
       <li><a href="index.html#za-koga">Za koga radimo</a></li>
       <li><a href="usluge.html"{cur('usluge')}>Usluge</a></li>
       <li><a href="{OJN}.html"{cur(OJN)}>Nabava energije</a></li>
@@ -172,7 +178,7 @@ def nav(active):
       <li><a href="o-nama.html"{cur('o-nama')}>O nama</a></li>
       <li><a href="kontakt.html"{cur('kontakt')}>Kontakt</a></li>
       <li><a href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></li>
-    </ul>
+    </ul></nav>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Izbornik</button>
   </div>
@@ -442,7 +448,7 @@ def service(d):
         lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(s["t"])}</h3><p>{e(s.get("d"))}</p></li>' for i, s in enumerate(db['stavke']))
         parts.append(f'''  <section class="s" aria-labelledby="dobivate-h"{' style="padding-top:0"' if z and z.get('odlomci') and slug != OJN and not scene_html(slug) else ''}>
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Što dobivate</p><h2 id="dobivate-h">{e(db["naslov"])}</h2></div>{f'<p data-reveal style="--i:1">{e(db.get("uvod"))}</p>' if db.get("uvod") else '<span></span>'}</div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">{"Dokumenti" if db["naslov"].startswith("Što dobivate") else "Što dobivate"}</p><h2 id="dobivate-h">{e(db["naslov"])}</h2></div>{f'<p data-reveal style="--i:1">{e(db.get("uvod"))}</p>' if db.get("uvod") else '<span></span>'}</div>
       <ol class="dl-rows">{lis}</ol>
     </div>
   </section>''')
@@ -458,6 +464,8 @@ def service(d):
     r = d.get('reference')
     if r and r.get('skupine'):
         total = sum(len(g.get('stavke') or []) for g in r['skupine'])
+        uniq = len({x for g in r['skupine'] for x in g.get('stavke') or []})      # isti naručitelj u dvije skupine (struja i plin) broji se jednom
+        refs_u = 'naručitelja na objavljenom popisu' if slug == OJN else 'na popisu'
         blocks = []
         for g in r['skupine']:
             st = g.get('stavke') or []
@@ -470,7 +478,7 @@ def service(d):
             blocks.append(f'<p class="refs-k">{e(g.get("k"))} · {len(st)}</p><div class="refs">{ul}</div>{more}')
         parts.append(f'''  <section class="s" id="reference" aria-labelledby="ref-h"{' style="padding-top:0"' if not (k and k.get('stavke')) or slug == OJN else ''}>
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">{e(r["naslov"])}</h2></div><p data-reveal style="--i:1" class="refs-count">{total}<span class="sr-only"> na popisu</span></p></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">{e(r["naslov"])}</h2></div><p data-reveal style="--i:1" class="refs-count">{uniq}<span class="refs-u">{refs_u}</span></p></div>
       <div data-reveal>{"".join(blocks)}</div>
       {f'<p class="refs-note">{e(r.get("napomena"))}</p>' if r.get('napomena') else ''}
     </div>
@@ -483,9 +491,12 @@ def service(d):
       <div class="faq" data-reveal style="--i:1">{qs}</div>
     </div>
   </section>''')
+    if d.get('poveznice'):
+        links = ''.join(f'<a class="pill pill--line" href="{e(l["url"])}" rel="noopener">{e(l["naziv"])} <span class="arr" aria-hidden="true">↗</span></a>' for l in d['poveznice'])
+        parts.append(f'  <section class="s" style="padding-top:0" aria-label="Poveznice"><div class="wrap"><div class="links-row" data-reveal>{links}</div></div></section>')
     rel = [s for s in (d.get('povezano') or []) if s in pages and s != slug][:3]
     if rel:
-        cards = ''.join(f'<a href="{s}.html" data-reveal style="--i:{i}"><span class="k">{e(pages[s].get("grupa"))}</span><b>{e(short(s))}</b></a>' for i, s in enumerate(rel))
+        cards = ''.join(f'<a href="{s}.html" data-reveal style="--i:{i}"><span class="k">{e(pages[s].get("grupa"))}</span><b>{nw(short(s))}</b></a>' for i, s in enumerate(rel))
         parts.append(f'''  <section class="s" aria-labelledby="rel-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Povezane usluge</p><h2 id="rel-h">Često ide zajedno.</h2></div><a class="pill pill--line" href="usluge.html" data-reveal style="--i:1">Sve usluge <span class="arr" aria-hidden="true">→</span></a></div>
@@ -607,7 +618,7 @@ def faq_sec(qs, title='Što nas najčešće pitaju.', top0=True):
 def rel_sec(slugs, title='Usluge za vas.', eyebrow='Povezane usluge'):
     rel = [s for s in (slugs or []) if s in pages]
     if not rel: return ''
-    cards = ''.join(f'<a href="{s}.html" data-reveal style="--i:{i % 3}"><span class="k">{e(pages[s].get("grupa"))}</span><b>{e(short(s))}</b></a>' for i, s in enumerate(rel))
+    cards = ''.join(f'<a href="{s}.html" data-reveal style="--i:{i % 3}"><span class="k">{e(pages[s].get("grupa"))}</span><b>{nw(short(s))}</b></a>' for i, s in enumerate(rel))
     return f'''  <section class="s" aria-labelledby="rel-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">{e(eyebrow)}</p><h2 id="rel-h">{e(title)}</h2></div><a class="pill pill--line" href="usluge.html" data-reveal style="--i:1">Sve usluge <span class="arr" aria-hidden="true">→</span></a></div>
@@ -631,7 +642,7 @@ def publika(d):
     if ob and ob.get('redovi'):
         rows = ''
         for r in ob['redovi']:
-            us = f'<a href="{r["usluga"]}.html">{e(short(r["usluga"]))} →</a>' if r.get('usluga') in pages else '—'
+            us = f'<a href="{r["usluga"]}.html">{nw(short(r["usluga"]))}</a>' if r.get('usluga') in pages else '—'
             rows += f'<tr><td data-l="Dokument"><b>{e(r["dokument"])}</b></td><td data-l="Tko mora">{e(r.get("tko"))}</td><td data-l="Učestalost">{e(r.get("ucestalost"))}</td><td data-l="Propis">{e(r.get("propis"))}</td><td class="u" data-l="Naša usluga">{us}</td></tr>'
         parts.append(f'''  <section class="s steps-sec" id="obveze" aria-labelledby="ob-h">
     <div class="wrap">
@@ -657,7 +668,7 @@ def publika(d):
         parts.append(f'''  <section class="s band dark" aria-labelledby="pr-h">
     <div class="wrap split">
       <div data-reveal><p class="eyebrow">Iz prakse</p><h2 id="pr-h">{e(pr["naslov"])}</h2></div>
-      <div data-reveal style="--i:1"><p class="band-p">{e(pr.get("tekst"))}</p>{f'<a class="pill pill--green" href="{e(href(pr["poveznica"]))}">Više <span class="arr" aria-hidden="true">→</span></a>' if pr.get('poveznica') else ''}</div>
+      <div data-reveal style="--i:1"><p class="band-p">{e(pr.get("tekst"))}</p>{f'<a class="pill pill--green" href="{e(href(pr["poveznica"]))}">{"Pročitajte vijest" if "/vijesti/" in pr["poveznica"] else "O klimatskom potvrđivanju" if pr["poveznica"].startswith("klimatsko") else "O usluzi SECAP" if "secap" in pr["poveznica"] else "Više"} <span class="arr" aria-hidden="true">→</span></a>' if pr.get('poveznica') else ''}</div>
     </div>
   </section>''')
     ubs = d.get('usluge_bez_stranice') or []
@@ -702,7 +713,7 @@ def projekti(d):
             name = f'<a href="projekt-{p["slug"]}.html">{e(p["naziv"])}</a>' if p.get('slug') in projekt_d else e(p['naziv'])
             role = p.get('uloga') or ''
             rows += f'<tr><td data-l="Projekt"><b>{name}</b><span>{e(p.get("sazetak") or p.get("puni_naziv"))}</span></td><td data-l="Program">{e(p.get("program"))}</td><td data-l="Trajanje">{e(p.get("trajanje"))}</td><td data-l="Uloga"><span class="role{" lead" if role.lower().startswith("vode") else ""}">{e(role)}</span></td></tr>'
-        return f'<table class="ptable" data-reveal><thead><tr><th scope="col">Projekt</th><th scope="col">Program</th><th scope="col">Trajanje</th><th scope="col">Uloga REA Sjever</th></tr></thead><tbody>{rows}</tbody></table>'
+        return f'<table class="ptable ptable--proj" data-reveal><thead><tr><th scope="col">Projekt</th><th scope="col">Program</th><th scope="col">Trajanje</th><th scope="col">Uloga REA Sjever</th></tr></thead><tbody>{rows}</tbody></table>'
     akt = d.get('aktualni') or []
     tij = [p for p in akt if (p.get('status') or 'U tijeku') != 'Završen']
     zav = [p for p in akt if p.get('status') == 'Završen']
@@ -729,12 +740,43 @@ def projekti(d):
         parts.append(f'''  <section class="s" id="provedeni" aria-labelledby="prov-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Arhiva</p><h2 id="prov-h">Provedeni projekti</h2></div><p class="refs-count" data-reveal style="--i:1">{len(prov)}<span class="sr-only"> projekata</span></p></div>
-      <ul class="plist" data-reveal>{lis}</ul>
+      <ul class="plist plist--2" data-reveal>{lis}</ul>
     </div>
   </section>''')
     parts.append(contact('Projektna suradnja', 'Tražite partnera za <span class="g">projekt</span>?', 'Pišite nam kratko o ideji i programu. Javit ćemo se s prijedlogom.'))
     return page('projekti', 'Projekti · REA Sjever', desc_of(d.get('lead')), '\n'.join(parts), 'projekti',
                 ld_page(d['naslov'], 'projekti', [("Naslovnica", ""), ("Projekti", 'projekti/')], 'CollectionPage'))
+
+# gdje je projekt sada: crta iz polja „Trajanje”, točke su datirane vijesti s iste stranice; „danas” je dan izrade koncepta
+import datetime as _dt
+DANAS = _dt.date(2026, 12, 22)
+MJ_N = {m: i + 1 for i, m in enumerate(['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'])}
+VIJEST = re.compile(r'\s*\(vijest (\d+)\. (\d+)\. (\d{4})\.\)')
+def mjeseci(n): return f'{n} mjesec' if n % 10 == 1 and n % 100 != 11 else f'{n} mjeseca' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else f'{n} mjeseci'
+def tline(d):
+    v = next((m['v'] for m in d.get('meta') or [] if m.get('k') == 'Trajanje'), '')
+    m = re.fullmatch(r'(\w+) (\d{4})\. – (\w+) (\d{4})\.', v)
+    if not m: return ''
+    a = _dt.date(int(m[2]), MJ_N[m[1]], 1); zy, zm = int(m[4]), MJ_N[m[3]]
+    z = _dt.date(zy + (zm == 12), zm % 12 + 1, 1) - _dt.timedelta(days=1)
+    ev = sorted((_dt.date(int(x[3]), int(x[2]), int(x[1])), VIJEST.sub('', l['naziv']), l['url']) for l in d.get('poveznice') or [] for x in [VIJEST.search(l['naziv'])] if x)
+    end = max([z] + [x[0] for x in ev]); pos = lambda t: (t - a).days / (end - a).days * 100
+    n = (z.year - a.year) * 12 + z.month - a.month + 1; done = (DANAS.year - a.year) * 12 + DANAS.month - a.month + 1; run = a <= DANAS <= z
+    txt = f'Prošlo je <b>{done} od {mjeseci(n)}</b>.' if run and done < n else f'<b>Zadnji od {mjeseci(n)}</b> provedbe.' if run else f'<b>Završen.</b> Trajao je {mjeseci(n)}.'
+    bar = f'<i style="left:0;width:{pos(z):.2f}%"></i><i class="done" style="left:0;width:{pos(min(DANAS, z)):.2f}%"></i>'
+    if end > z: bar += f'<i class="after" style="left:{pos(z):.2f}%;width:{100 - pos(z):.2f}%"></i>'
+    bar += ''.join(f'<u style="left:{pos(t):.2f}%"></u>' for t, _, _ in ev)
+    near = run and pos(DANAS) > 86
+    bar += f'<span style="left:0">{e(m[1])} {m[2]}.</span>' + (f'<span class="r" style="left:{pos(z):.2f}%">{e(m[3])} {m[4]}.</span>' if not near else '')
+    if run: bar += f'<u class="now" style="left:{pos(DANAS):.2f}%"></u><span class="{"r" if near else "c"}" style="left:{100 if near else pos(DANAS):.2f}%{";color:var(--green);font-weight:600" if near else ""}">{f"danas · kraj: {e(m[3])} {m[4]}." if near else "danas"}</span>'
+    lis = ''.join(f'<li><time datetime="{t.isoformat()}">{t.day}. {t.month}. {t.year}.</time><a href="{e(u)}" rel="noopener">{e(n_)}</a></li>' for t, n_, u in ev)
+    return f'''  <section class="tline dark" aria-labelledby="tl-h">
+    <div class="wrap">
+      <div class="top"><h2 id="tl-h">Gdje je projekt sada</h2><p>{txt}</p></div>
+      <div class="bar" aria-hidden="true">{bar}</div>
+      {f'<ol aria-label="Vijesti o projektu, od starije prema novijoj">{lis}</ol>' if lis else ''}
+    </div>
+  </section>'''
 
 def projekt(d):
     s = d['slug']
@@ -743,13 +785,15 @@ def projekt(d):
     hd = dict(d); hd['naslov'] = d['naziv']
     if d.get('puni_naziv') and not d.get('lead'): hd['lead'] = d['puni_naziv']
     parts = [hero(cr, hd, facts, cta=False)]
+    tl = tline(d)
+    if tl: parts.append(tl)
     sc = scene_html(f'projekt-{s}')
     if sc: parts.append(sc)
     c = d.get('cilj')
     if c and c.get('odlomci'):
         parts.append(f'''  <section class="s" aria-labelledby="cilj-h">
     <div class="wrap split">
-      <div data-reveal><p class="eyebrow">Cilj projekta</p><h2 id="cilj-h">{e(c.get("naslov"))}</h2></div>
+      <div data-reveal><p class="eyebrow">{"Zašto" if (c.get("naslov") or "").startswith("Cilj") else "Cilj projekta"}</p><h2 id="cilj-h">{e(c.get("naslov"))}</h2></div>
       <div class="prose" data-reveal style="--i:1">{"".join(f"<p>{e(p)}</p>" for p in c["odlomci"])}</div>
     </div>
   </section>''')
@@ -766,7 +810,7 @@ def projekt(d):
         lis = ''.join(f'<li>{e(x)}</li>' for x in d['rezultati'])
         parts.append(f'''  <section class="s steps-sec" aria-labelledby="rez-h">
     <div class="wrap split">
-      <div data-reveal><p class="eyebrow">Rezultati</p><h2 id="rez-h">Što ostaje nakon projekta.</h2></div>
+      <div data-reveal><p class="eyebrow">Rezultati</p><h2 id="rez-h">{"Što je dosad napravljeno." if any(m.get("k") == "Status" and m.get("v") == "U tijeku" for m in d.get("meta") or []) else "Što ostaje nakon projekta."}</h2></div>
       <ul class="checks" data-reveal style="--i:1">{lis}</ul>
     </div>
   </section>''')
@@ -778,12 +822,13 @@ def projekt(d):
       <ul class="plist cols" data-reveal>{lis}</ul>
     </div>
   </section>''')
-    if d.get('poveznice'):
-        links = ''.join(f'<a class="pill pill--line" href="{e(l["url"])}" rel="noopener">{e(l["naziv"])} <span class="arr" aria-hidden="true">↗</span></a>' for l in d['poveznice'])
+    ost = [l for l in d.get('poveznice') or [] if not (tl and VIJEST.search(l['naziv']))]      # datirane vijesti već su na vremenskoj crti
+    if ost:
+        links = ''.join(f'<a class="pill pill--line" href="{e(l["url"])}" rel="noopener">{e(l["naziv"])} <span class="arr" aria-hidden="true">↗</span></a>' for l in ost)
         parts.append(f'  <section class="s" style="padding-top:0"><div class="wrap"><div class="links-row" data-reveal>{links}</div></div></section>')
     others = [x for x in PROJ if x in projekt_d and x != s][:3]
     if others:
-        cards = ''.join(f'<a href="projekt-{x}.html" data-reveal style="--i:{i}"><span class="k">{e((projekt_d[x].get("meta") or [{}])[0].get("v", "Projekt"))}</span><b>{e(projekt_d[x]["naziv"])}</b></a>' for i, x in enumerate(others))
+        cards = ''.join(f'<a href="projekt-{x}.html" data-reveal style="--i:{i}"><span class="k">{e((projekt_d[x].get("meta") or [{}])[0].get("v", "Projekt"))}</span><b>{nw(projekt_d[x]["naziv"])}</b></a>' for i, x in enumerate(others))
         parts.append(f'''  <section class="s" aria-labelledby="dr-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Drugi projekti</p><h2 id="dr-h">Također u provedbi.</h2></div><a class="pill pill--line" href="projekti.html" data-reveal style="--i:1">Svi projekti <span class="arr" aria-hidden="true">→</span></a></div>
@@ -826,8 +871,8 @@ def onama(d):
     </div>
   </section>''')
     if d.get('vrijednosti'):
-        lis = ''.join(f'<li data-reveal style="--i:{min(i,3)}"><span class="n" aria-hidden="true">{i+1:02d}</span><h3>{e(v if isinstance(v, str) else v.get("t"))}</h3><p>{"" if isinstance(v, str) else e(v.get("d"))}</p></li>' for i, v in enumerate(d['vrijednosti']))
-        parts.append(f'  <section class="s" style="padding-top:0" aria-labelledby="vr-h"><div class="wrap"><div class="s-head"><div data-reveal><p class="eyebrow">Kako radimo</p><h2 id="vr-h">Naše vrijednosti</h2></div><span></span></div><ol class="dl-rows">{lis}</ol></div></section>')
+        lis = ''.join(f'<li>{e(v if isinstance(v, str) else v.get("t"))}</li>' for v in d['vrijednosti'])
+        parts.append(f'  <section class="s" style="padding-top:0" aria-labelledby="vr-h"><div class="wrap"><div class="s-head"><div data-reveal><p class="eyebrow">Kako radimo</p><h2 id="vr-h">Naše vrijednosti</h2></div><span></span></div><ul class="vals" data-reveal>{lis}</ul></div></section>')
     cols = []
     if d.get('osnivaci'):
         cols.append('<div data-reveal><p class="refs-k">Osnivači</p><ul class="plist">' + ''.join(f'<li><b>{e(o if isinstance(o, str) else o.get("naziv"))}</b></li>' for o in d['osnivaci']) + '</ul></div>')
@@ -916,6 +961,33 @@ def kontakt(d):
                 ld_page(d['naslov'], 'kontakt', [("Naslovnica", ""), ("Kontakt", 'kontakt/')], 'ContactPage', d.get('pitanja')))
 
 MORE_CSS = r"""
+  /* krug 3: sitni popravci */
+  .refs-u { display: block; margin-top: 0.7rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
+  .refs-more summary { gap: 0.45em; }
+  .steps-grid .stick p.eyebrow { color: var(--green-ink); margin: 0 0 1.2rem; max-width: none; }
+  .vals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem clamp(2rem, 6vw, 6rem); font-size: clamp(1.8rem, 3.6vw, 3.2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--blue); }
+  @media (min-width: 761px) { .ptable--proj th:nth-child(3), .ptable--proj td:nth-child(3) { width: 15.5rem; } .ptable--proj th:nth-child(2), .ptable--proj td:nth-child(2) { width: 12rem; } .ptable--proj th:nth-child(4), .ptable--proj td:nth-child(4) { width: 10rem; } }
+  @media (min-width: 1000px) { .plist--2 { columns: 2; column-gap: clamp(2rem, 5vw, 5rem); border-top: 0; } }
+  .links-row .pill--line:hover, .links-row .pill--line:focus-visible { background: var(--text); color: #fff; box-shadow: none; }
+  .svc-list .tag, .tasks-grid .tag { font-style: normal; }
+  @media (max-width: 960px) {
+    .obt thead { display: none; } .obt tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); } .obt td { display: block; border: 0; padding: 0.15rem 0; }
+    .obt td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .obt td[data-l]:first-child::before { display: none; }
+  }
+  /* gdje je projekt sada */
+  .tline { background: var(--ink); color: var(--on-dark); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .tline .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 2rem; border-top: 1px solid var(--line-dark); padding-top: 1.6rem; }
+  .tline h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.03em; } .tline .top p { margin: 0; color: var(--on-dark-2); }
+  .tline .top b { color: #fff; font-weight: 600; }
+  .tline .bar { position: relative; height: 3.4rem; margin-top: 1.4rem; }
+  .tline .bar i { position: absolute; top: 0.6rem; height: 4px; border-radius: 4px; background: rgb(238 242 245 / 0.18); } .tline .bar i.done { background: var(--green); }
+  .tline .bar i.after { background: repeating-linear-gradient(90deg, rgb(238 242 245 / 0.45) 0 5px, transparent 5px 11px); height: 2px; top: 0.68rem; }
+  .tline .bar u { position: absolute; top: 0.72rem; width: 13px; height: 13px; margin: -6px 0 0 -6px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); text-decoration: none; }
+  .tline .bar u.now { background: var(--green); width: 17px; height: 17px; margin: -8px 0 0 -8px; }
+  .tline .bar span { position: absolute; top: 1.7rem; font-size: 0.86rem; color: var(--on-dark-2); white-space: nowrap; } .tline .bar span.r { transform: translateX(-100%); } .tline .bar span.c { transform: translateX(-50%); color: var(--green); font-weight: 600; }
+  .tline ol { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem clamp(1.2rem, 2.5vw, 2.4rem); }
+  .tline li { border-top: 1px solid var(--line-dark); padding-top: 0.8rem; } .tline li time { display: block; font-size: 0.88rem; color: var(--green); } .tline li a { display: inline-block; margin-top: 0.2rem; line-height: 1.35; color: #fff; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgb(238 242 245 / 0.45); } .tline li a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 700px) { .tline ol { position: relative; grid-template-columns: 1fr; gap: 0; padding-left: 1.6rem; } .tline ol::before { content: ''; position: absolute; left: 5px; top: 1rem; bottom: 1.2rem; width: 2px; background: rgb(238 242 245 / 0.25); } .tline li { position: relative; border: 0; padding: 0.6rem 0; } .tline li::before { content: ''; position: absolute; left: -1.6rem; top: 0.95rem; width: 12px; height: 12px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); } .tline li a { padding: 0.2rem 0; } }
   .facts .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .facts .minis div { padding: 0.9rem 0; border-bottom: 1px solid var(--line-dark); }
   .facts .minis b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; letter-spacing: -0.04em; color: var(--green); }

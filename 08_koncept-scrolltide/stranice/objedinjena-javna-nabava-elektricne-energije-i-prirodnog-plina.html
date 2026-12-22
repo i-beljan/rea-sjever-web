@@ -164,7 +164,7 @@ html.lenis body {
   .m-hr { fill: rgb(255 255 255 / 0.04); stroke: rgb(238 242 245 / 0.32); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .m-label { font: 600 15px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; letter-spacing: 0.01em; }
   .m-label.small { font-size: 12px; font-weight: 500; }
-  .m-label.hq { fill: var(--green); }
+  .m-label.hq { fill: #fff; }
 
   .hud { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem var(--pad); border-top: 1px solid var(--line-dark); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-2); z-index: 3; font-variant-numeric: tabular-nums; }
   .hud b { color: #fff; font-weight: 500; }
@@ -200,7 +200,7 @@ html.lenis body {
   .m-hr { fill: none; stroke: rgb(238 242 245 / 0.5); stroke-width: 1.2; }
   .m-city circle.dot { fill: #fff; stroke: var(--green); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
   .m-city text { font: 600 6.2px var(--font); fill: #fff; paint-order: stroke; stroke: var(--ink); stroke-width: 1.6px; stroke-linejoin: round; }
-  .m-city text.hq { fill: var(--green); }
+  .m-city text.hq { fill: #fff; }
   .pulse { fill: none; stroke: var(--green); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease) infinite; }
   @keyframes pulse { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
@@ -537,7 +537,7 @@ html.lenis body {
   .rel a:hover, .rel a:focus-visible { background: #dcd7ca; }
   .rel .k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-ink); }
   .rel b { font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue); }
-  .rel b::after { content: ' →'; }
+  .rel b .nw::after, .obt td.u a .nw::after { content: ' →'; } .nw { white-space: nowrap; }
   @media (max-width: 860px) { .rel { grid-template-columns: 1fr; } .rel a { min-height: 0; } }
 
   /* pregled usluga: lijevo naslov skupine stoji, desno prolaze usluge */
@@ -569,6 +569,33 @@ html.lenis body {
   .contact .who-p + .who-p { margin-top: 1rem; }
   .ojn-wrap .stage.ojn { margin-bottom: 0; }
 
+  /* krug 3: sitni popravci */
+  .refs-u { display: block; margin-top: 0.7rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
+  .refs-more summary { gap: 0.45em; }
+  .steps-grid .stick p.eyebrow { color: var(--green-ink); margin: 0 0 1.2rem; max-width: none; }
+  .vals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem clamp(2rem, 6vw, 6rem); font-size: clamp(1.8rem, 3.6vw, 3.2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--blue); }
+  @media (min-width: 761px) { .ptable--proj th:nth-child(3), .ptable--proj td:nth-child(3) { width: 15.5rem; } .ptable--proj th:nth-child(2), .ptable--proj td:nth-child(2) { width: 12rem; } .ptable--proj th:nth-child(4), .ptable--proj td:nth-child(4) { width: 10rem; } }
+  @media (min-width: 1000px) { .plist--2 { columns: 2; column-gap: clamp(2rem, 5vw, 5rem); border-top: 0; } }
+  .links-row .pill--line:hover, .links-row .pill--line:focus-visible { background: var(--text); color: #fff; box-shadow: none; }
+  .svc-list .tag, .tasks-grid .tag { font-style: normal; }
+  @media (max-width: 960px) {
+    .obt thead { display: none; } .obt tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); } .obt td { display: block; border: 0; padding: 0.15rem 0; }
+    .obt td[data-l]::before { content: attr(data-l); display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.1rem; } .obt td[data-l]:first-child::before { display: none; }
+  }
+  /* gdje je projekt sada */
+  .tline { background: var(--ink); color: var(--on-dark); padding: 0 0 clamp(3rem, 6vw, 5rem); }
+  .tline .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 2rem; border-top: 1px solid var(--line-dark); padding-top: 1.6rem; }
+  .tline h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.03em; } .tline .top p { margin: 0; color: var(--on-dark-2); }
+  .tline .top b { color: #fff; font-weight: 600; }
+  .tline .bar { position: relative; height: 3.4rem; margin-top: 1.4rem; }
+  .tline .bar i { position: absolute; top: 0.6rem; height: 4px; border-radius: 4px; background: rgb(238 242 245 / 0.18); } .tline .bar i.done { background: var(--green); }
+  .tline .bar i.after { background: repeating-linear-gradient(90deg, rgb(238 242 245 / 0.45) 0 5px, transparent 5px 11px); height: 2px; top: 0.68rem; }
+  .tline .bar u { position: absolute; top: 0.72rem; width: 13px; height: 13px; margin: -6px 0 0 -6px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); text-decoration: none; }
+  .tline .bar u.now { background: var(--green); width: 17px; height: 17px; margin: -8px 0 0 -8px; }
+  .tline .bar span { position: absolute; top: 1.7rem; font-size: 0.86rem; color: var(--on-dark-2); white-space: nowrap; } .tline .bar span.r { transform: translateX(-100%); } .tline .bar span.c { transform: translateX(-50%); color: var(--green); font-weight: 600; }
+  .tline ol { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem clamp(1.2rem, 2.5vw, 2.4rem); }
+  .tline li { border-top: 1px solid var(--line-dark); padding-top: 0.8rem; } .tline li time { display: block; font-size: 0.88rem; color: var(--green); } .tline li a { display: inline-block; margin-top: 0.2rem; line-height: 1.35; color: #fff; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgb(238 242 245 / 0.45); } .tline li a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 700px) { .tline ol { position: relative; grid-template-columns: 1fr; gap: 0; padding-left: 1.6rem; } .tline ol::before { content: ''; position: absolute; left: 5px; top: 1rem; bottom: 1.2rem; width: 2px; background: rgb(238 242 245 / 0.25); } .tline li { position: relative; border: 0; padding: 0.6rem 0; } .tline li::before { content: ''; position: absolute; left: -1.6rem; top: 0.95rem; width: 12px; height: 12px; border-radius: 50%; background: #eef2f5; box-shadow: 0 0 0 4px var(--ink); } .tline li a { padding: 0.2rem 0; } }
   .facts .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .facts .minis div { padding: 0.9rem 0; border-bottom: 1px solid var(--line-dark); }
   .facts .minis b { display: block; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; letter-spacing: -0.04em; color: var(--green); }
@@ -753,10 +780,10 @@ html.lenis body {
 <path fill-rule="nonzero" fill="rgb(49.803162%, 73.725891%, 25.881958%)" fill-opacity="1" d="M 620.339844 328.839844 L 618.253906 332.648438 C 617.644531 332.253906 616.960938 332.039062 616.097656 332.039062 C 613.472656 332.039062 612.179688 333.65625 612.179688 337 L 612.179688 345.914062 L 607.863281 345.914062 L 607.863281 328.191406 L 612.214844 328.191406 L 612.214844 331.210938 C 612.96875 329.019531 614.945312 327.832031 616.960938 327.832031 C 618.144531 327.832031 619.191406 328.117188 620.339844 328.839844 "/>
 </symbol></svg>
 <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
-<header class="nav" aria-label="Glavna navigacija">
+<header class="nav">
   <a class="brand" href="index.html" aria-label="Regionalna energetska agencija Sjever, početna"><svg aria-hidden="true"><use href="#rea-logo"/></svg></a>
   <div class="nav-right">
-    <ul class="nav-links">
+    <nav aria-label="Glavna navigacija"><ul class="nav-links">
       <li><a href="index.html#za-koga">Za koga radimo</a></li>
       <li><a href="usluge.html">Usluge</a></li>
       <li><a href="objedinjena-javna-nabava-elektricne-energije-i-prirodnog-plina.html" aria-current="page">Nabava energije</a></li>
@@ -766,7 +793,7 @@ html.lenis body {
       <li><a href="o-nama.html">O nama</a></li>
       <li><a href="kontakt.html">Kontakt</a></li>
       <li><a href="https://rea-sjever.hr/en/home/" lang="en" hreflang="en">EN</a></li>
-    </ul>
+    </ul></nav>
     <a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Izbornik</button>
   </div>
@@ -804,13 +831,13 @@ html.lenis body {
         <p class="lead">Kao središnje tijelo za javnu nabavu provodimo jedan postupak nabave struje i plina za više naručitelja, od analize potrošnje do okvirnog sporazuma. Svaki naručitelj zatim sklapa svoj ugovor s opskrbljivačem na temelju tog sporazuma.</p>
         <div class="cta"><a class="pill pill--green" href="#kontakt">Pošaljite upit <span class="arr" aria-hidden="true">→</span></a><a class="pill pill--line" href="#pitanja">Česta pitanja</a></div>
       </div>
-      <aside class="facts" aria-label="Ukratko"><div class="big"><b>230+</b><span>javnih naručitelja kojima smo proveli objedinjenu nabavu struje i plina</span></div><dl><div><dt>Za koga</dt><dd>Gradovi, općine, županije i javne ustanove iz cijele Hrvatske</dd></div><div><dt>Energenti</dt><dd>Električna energija i prirodni plin</dd></div><div><dt>Zakonska osnova</dt><dd>Zakon o javnoj nabavi: nabava putem središnjeg tijela</dd></div><div><dt>Cijena</dt><dd>Prema ponudi</dd></div></dl></aside>
+      <aside class="facts" aria-label="Ukratko"><div class="big"><b>230+</b><span>javnih naručitelja kojima smo dosad proveli objedinjenu nabavu struje i plina</span></div><dl><div><dt>Za koga</dt><dd>Gradovi, općine, županije i javne ustanove iz cijele Hrvatske</dd></div><div><dt>Energenti</dt><dd>Električna energija i prirodni plin</dd></div><div><dt>Zakonska osnova</dt><dd>Zakon o javnoj nabavi: nabava putem središnjeg tijela</dd></div><div><dt>Cijena</dt><dd>Prema ponudi</dd></div></dl></aside>
     </div>
   </section>
   <section class="s" aria-labelledby="zasto-h">
     <div class="wrap split">
       <div data-reveal><p class="eyebrow">Zašto</p><h2 id="zasto-h">Jedan postupak umjesto mnogih pojedinačnih.</h2></div>
-      <div class="prose" data-reveal style="--i:1"><p>Tržište struje i plina je nestabilno i ovisi o političkim i gospodarskim prilikama. Zato je nabava energenata za javne naručitelje složena, traje dugo i nosi financijski rizik.</p><p>REA Sjever kao središnje tijelo za javnu nabavu okuplja naručitelje u jedan postupak i provodi ga u njihovo ime. Zakon o javnoj nabavi dopušta da naručitelj nabavi struju ili plin na temelju okvirnog sporazuma koji je sklopilo središnje tijelo.</p><p>Objedinjenu nabavu provodimo gotovo deset godina. Osim postupka javne nabave poznajemo i tržište energenata te sustav distribucije i opskrbe strujom i plinom.</p></div>
+      <div class="prose" data-reveal style="--i:1"><p>Tržište struje i plina je nestabilno i ovisi o političkim i gospodarskim prilikama. Zato je nabava energenata za javne naručitelje složena, traje dugo i nosi financijski rizik.</p><p>REA Sjever kao središnje tijelo za javnu nabavu okuplja naručitelje u jedan postupak i provodi ga u njihovo ime. Zakon o javnoj nabavi dopušta da naručitelj nabavi struju ili plin na temelju okvirnog sporazuma koji je sklopilo središnje tijelo.</p><p>Objedinjenu nabavu provodimo od 2016. U 2025. u nabavi struje bilo je 212 naručitelja, a u nabavi plina 124. Isti naručitelj može nabavljati oba energenta, pa se ti brojevi ne zbrajaju. Osim postupka javne nabave poznajemo i tržište energenata te sustav distribucije i opskrbe strujom i plinom.</p></div>
     </div>
   </section>
   <div class="ojn-wrap">
@@ -821,7 +848,7 @@ html.lenis body {
         <div class="ojn__copy">
           <p class="eyebrow">Objedinjena javna nabava struje i plina</p>
           <h2 id="ojn-h">Više od 230 naručitelja. <span class="sub">Zajednički postupci umjesto mnogih pojedinačnih.</span></h2>
-          <p class="lead">Već gotovo deset godina kao središnje tijelo za javnu nabavu provodimo zajedničke postupke za gradove, općine, županije i javne ustanove iz cijele Hrvatske, od savjetovanja do sklapanja ugovora.</p>
+          <p class="lead">Od 2016. kao središnje tijelo za javnu nabavu provodimo zajedničke postupke za gradove, općine, županije i javne ustanove iz cijele Hrvatske, od savjetovanja do sklapanja ugovora.</p>
           <div class="ojn__step" aria-hidden="true">
             <span class="k">Korak <b data-o-n>1</b> / 5</span>
             <p class="h3" data-o-t>Ovlaštenje i dokumenti</p>
@@ -865,7 +892,7 @@ html.lenis body {
   </section>
   <section class="s" id="reference" aria-labelledby="ref-h" style="padding-top:0">
     <div class="wrap">
-      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">Za koga smo proveli nabavu</h2></div><p data-reveal style="--i:1" class="refs-count">125<span class="sr-only"> na popisu</span></p></div>
+      <div class="s-head"><div data-reveal><p class="eyebrow">Reference</p><h2 id="ref-h">Za koga smo proveli nabavu</h2></div><p data-reveal style="--i:1" class="refs-count">96<span class="refs-u">naručitelja na objavljenom popisu</span></p></div>
       <div data-reveal><p class="refs-k">Električna energija · 95</p><div class="refs"><ul><li>Međimurska županija</li><li>Grad Buje - Buie</li><li>Grad Đakovo</li><li>Grad Drniš</li><li>Grad Hvar</li><li>Grad Ivanec</li><li>Grad Kastav</li><li>Grad Koprivnica</li><li>Grad Križevci</li><li>Grad Lepoglava</li><li>Grad Ludbreg</li><li>Grad Makarska</li><li>Grad Mursko Središće</li><li>Grad Novi Marof</li><li>Grad Ozalj</li><li>Grad Prelog</li><li>Grad Sinj</li><li>Grad Skradin</li><li>Grad Supetar</li><li>Grad Trilj</li><li>Grad Varaždin</li><li>Grad Varaždinske Toplice</li><li>Grad Virovitica</li><li>Grad Vrbovec</li><li>Grad Vrgorac</li><li>Grad Zlatar</li><li>Općina Bedekovčina</li><li>Općina Belica</li><li>Općina Bibinje</li><li>Općina Breznica</li></ul></div><details class="refs-more"><summary><span class="closed">Prikaži još 65</span><span class="opened">Sakrij</span></summary><div class="refs"><ul><li>Općina Civljane</li><li>Općina Đelekovec</li><li>Općina Domašinec</li><li>Općina Donji Kraljevec</li><li>Općina Donji Lapac</li><li>Općina Drnje</li><li>Općina Đurđenovac</li><li>Općina Ferdinandovac</li><li>Općina Galovac</li><li>Općina Gola</li><li>Općina Goričan</li><li>Općina Gornja Rijeka</li><li>Općina Gornji Mihaljevec</li><li>Općina Hlebine</li><li>Općina Hrvatska Dubica</li><li>Općina Kalinovac</li><li>Općina Kaštelir - Labinci - Castelliere - S. Domenica</li><li>Općina Klis</li><li>Općina Kloštar Podravski</li><li>Općina Kolan</li><li>Općina Končanica</li><li>Općina Koprivnički Bregi</li><li>Općina Kraljevec na Sutli</li><li>Općina Lećevica</li><li>Općina Legrad</li><li>Općina Ližnjan</li><li>Općina Ljubešćica</li><li>Općina Lovinac</li><li>Općina Lovran</li><li>Općina Mače</li><li>Općina Majur</li><li>Općina Nedelišće</li><li>Općina Netretić</li><li>Općina Novigrad Podravski</li><li>Općina Novo Virje</li><li>Općina Otok</li><li>Općina Pakoštane</li><li>Općina Perušić</li><li>Općina Peteranec</li><li>Općina Pitomača</li><li>Općina Podbablje</li><li>Općina Poličnik</li><li>Općina Posedarje</li><li>Općina Prgomet</li><li>Općina Rasinja</li><li>Općina Sali</li><li>Općina Selnica</li><li>Općina Sirač</li><li>Općina Škabrnja</li><li>Općina Špišić Bukovica</li><li>Općina Starigrad</li><li>Općina Štrigova</li><li>Općina Sunja</li><li>Općina Sveta Marija</li><li>Općina Sveti Ilija</li><li>Općina Sveti Juraj na Bregu</li><li>Općina Sveti Martin na Muri</li><li>Općina Sveti Petar Orehovec</li><li>Općina Tkon</li><li>Općina Trnovec Bartolovečki</li><li>Općina Veliki Bukovec</li><li>Općina Vidovec</li><li>Općina Virje</li><li>Općina Zagvozd</li><li>Općina Zemunik Donji</li></ul></div></details><p class="refs-k">Prirodni plin · 30</p><div class="refs"><ul><li>Grad Koprivnica</li><li>Grad Križevci</li><li>Grad Mursko Središće</li><li>Grad Nova Gradiška</li><li>Grad Prelog</li><li>Grad Varaždin</li><li>Grad Virovitica</li><li>Grad Vrbovec</li><li>Grad Zlatar</li><li>Općina Domašinec</li><li>Općina Drnje</li><li>Općina Đelekovec</li><li>Općina Ferdinandovac</li><li>Općina Gola</li><li>Općina Goričan</li><li>Općina Gornji Mihaljevec</li><li>Općina Kalinovac</li><li>Općina Kloštar Podravski</li><li>Općina Koprivnički Bregi</li><li>Općina Legrad</li><li>Općina Nedelišće</li><li>Općina Novigrad Podravski</li><li>Općina Novo Virje</li><li>Općina Peteranec</li><li>Općina Selnica</li><li>Općina Sveti Juraj na Bregu</li><li>Općina Sveti Martin na Muri</li><li>Općina Štrigova</li><li>Općina Trnovec Bartolovečki</li><li>Općina Vidovec</li></ul></div></div>
       <p class="refs-note">Ovdje su gradovi, općine i županije. Ukupno smo objedinjenu nabavu proveli za više od 230 naručitelja: uz njih i za škole, vrtiće, ustanove i druge javne naručitelje koji ovdje nisu navedeni pojedinačno.</p>
     </div>
@@ -876,10 +903,11 @@ html.lenis body {
       <div class="faq" data-reveal style="--i:1"><details><summary>Tko se može uključiti?</summary><div class="a"><p>Svi javni i sektorski naručitelji. Uključiti se mogu i naručitelji čija godišnja potrošnja podliježe jednostavnoj nabavi, a ne samo javnoj nabavi.</p></div></details><details><summary>Što trebamo dostaviti?</summary><div class="a"><p>Ovlaštenje središnjem tijelu za javnu nabavu, postojeći ugovor s trenutnim opskrbljivačem i račun za posljednje obračunsko razdoblje, odnosno za jedan mjesec.</p></div></details><details><summary>Tko sklapa ugovor s opskrbljivačem?</summary><div class="a"><p>Svaki naručitelj sam, na temelju okvirnog sporazuma koji REA Sjever sklapa kao središnje tijelo za nabavu.</p></div></details><details><summary>Što ako netko uloži žalbu?</summary><div class="a"><p>Odgovornost u žalbenom postupku preuzimamo mi i komuniciramo s DKOM-om u zakonskim rokovima.</p></div></details><details><summary>Kome se javiti za uključivanje?</summary><div class="a"><p>Pišite na ojn@rea-sjever.hr ili info@rea-sjever.hr. Više o usluzi je i na stranici objedinjenanabava.hr.</p></div></details></div>
     </div>
   </section>
+  <section class="s" style="padding-top:0" aria-label="Poveznice"><div class="wrap"><div class="links-row" data-reveal><a class="pill pill--line" href="https://www.youtube.com/watch?v=1z_PF4fIYJQ" rel="noopener">Snimka webinara: Dinamički sustav nabave (50:40) <span class="arr" aria-hidden="true">↗</span></a></div></div></section>
   <section class="s" aria-labelledby="rel-h" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div data-reveal><p class="eyebrow">Povezane usluge</p><h2 id="rel-h">Često ide zajedno.</h2></div><a class="pill pill--line" href="usluge.html" data-reveal style="--i:1">Sve usluge <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="rel"><a href="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge.html" data-reveal style="--i:0"><span class="k">Nabava i potrošnja energije</span><b>Upravljanje i održavanje ISGE-a</b></a><a href="akcijski-plan-energetske-ucinkovitosti.html" data-reveal style="--i:1"><span class="k">Planski dokumenti</span><b>Akcijski plan energetske učinkovitosti i godišnja izvješća</b></a></div>
+      <div class="rel"><a href="upravljanje-i-odrzavanje-informacijskog-sustava-za-gospodarenje-energijom-isge.html" data-reveal style="--i:0"><span class="k">Nabava i potrošnja energije</span><b>Upravljanje i održavanje <span class="nw">ISGE-a</span></b></a><a href="akcijski-plan-energetske-ucinkovitosti.html" data-reveal style="--i:1"><span class="k">Planski dokumenti</span><b>Akcijski plan energetske učinkovitosti i godišnja <span class="nw">izvješća</span></b></a></div>
     </div>
   </section>
   <section class="contact dark" id="kontakt" aria-labelledby="kontakt-h">
